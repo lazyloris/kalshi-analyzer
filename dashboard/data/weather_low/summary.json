@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-11-29T11:17+00:00",
+ "generated_at": "2026-11-29T12:18+00:00",
  "strategy_version": "weather-low-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -36,32 +36,25 @@
   "KXLOWTDEN",
   "KXLOWTLAX"
  ],
- "bankroll": 992.91,
- "open_exposure": 173.1,
+ "bankroll": 984.3,
+ "open_exposure": 144.49,
  "totals": {
-  "n": 111,
-  "wins": 106,
-  "win_rate": 0.955,
-  "pnl": -7.09,
-  "roi": -0.007,
-  "fees": 3.79,
+  "n": 114,
+  "wins": 108,
+  "win_rate": 0.947,
+  "pnl": -15.7,
+  "roi": -0.014,
+  "fees": 3.9,
   "avg_edge": -0.017,
   "avg_model_p": 0.944,
-  "brier_model": 0.0424,
-  "brier_market": 0.0429
+  "brier_model": 0.0488,
+  "brier_market": 0.0495
  },
- "open_count": 18,
- "open_mark_pnl": -86.0,
- "open_marked": 18,
- "open_expected_pnl": -3.15,
+ "open_count": 15,
+ "open_mark_pnl": -57.39,
+ "open_marked": 15,
+ "open_expected_pnl": -2.64,
  "upcoming": [
-  {
-   "results_by": "2026-11-29T14:00+00:00",
-   "closes_at": "2026-11-29T06:00:00Z",
-   "n": 3,
-   "at_risk": 28.61,
-   "expected_pnl": -0.51
-  },
   {
    "results_by": "2026-11-29T15:00+00:00",
    "closes_at": "2026-11-29T07:00:00Z",
@@ -168,70 +161,70 @@
     "brier_market": 0.0574
    },
    "New York": {
-    "n": 17,
-    "wins": 15,
-    "win_rate": 0.882,
-    "pnl": -13.19,
-    "roi": -0.081,
-    "fees": 0.59,
+    "n": 19,
+    "wins": 16,
+    "win_rate": 0.842,
+    "pnl": -22.07,
+    "roi": -0.121,
+    "fees": 0.67,
     "avg_edge": -0.016,
-    "avg_model_p": 0.944,
-    "brier_model": 0.104,
-    "brier_market": 0.108
+    "avg_model_p": 0.942,
+    "brier_model": 0.1378,
+    "brier_market": 0.1433
    },
    "Philadelphia": {
-    "n": 15,
-    "wins": 14,
-    "win_rate": 0.933,
-    "pnl": -4.1,
-    "roi": -0.028,
-    "fees": 0.5,
+    "n": 16,
+    "wins": 15,
+    "win_rate": 0.938,
+    "pnl": -3.83,
+    "roi": -0.025,
+    "fees": 0.53,
     "avg_edge": -0.016,
-    "avg_model_p": 0.944,
-    "brier_model": 0.0618,
-    "brier_market": 0.0633
+    "avg_model_p": 0.945,
+    "brier_model": 0.0581,
+    "brier_market": 0.0594
    }
   },
   "side": {
    "NO": {
-    "n": 111,
-    "wins": 106,
-    "win_rate": 0.955,
-    "pnl": -7.09,
-    "roi": -0.007,
-    "fees": 3.79,
+    "n": 114,
+    "wins": 108,
+    "win_rate": 0.947,
+    "pnl": -15.7,
+    "roi": -0.014,
+    "fees": 3.9,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0424,
-    "brier_market": 0.0429
+    "brier_model": 0.0488,
+    "brier_market": 0.0495
    }
   },
   "edge": {
    "8-12c": {
-    "n": 111,
-    "wins": 106,
-    "win_rate": 0.955,
-    "pnl": -7.09,
-    "roi": -0.007,
-    "fees": 3.79,
+    "n": 114,
+    "wins": 108,
+    "win_rate": 0.947,
+    "pnl": -15.7,
+    "roi": -0.014,
+    "fees": 3.9,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0424,
-    "brier_market": 0.0429
+    "brier_model": 0.0488,
+    "brier_market": 0.0495
    }
   },
   "price": {
    "75-90c": {
-    "n": 111,
-    "wins": 106,
-    "win_rate": 0.955,
-    "pnl": -7.09,
-    "roi": -0.007,
-    "fees": 3.79,
+    "n": 114,
+    "wins": 108,
+    "win_rate": 0.947,
+    "pnl": -15.7,
+    "roi": -0.014,
+    "fees": 3.9,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0424,
-    "brier_market": 0.0429
+    "brier_model": 0.0488,
+    "brier_market": 0.0495
    }
   },
   "days_ahead": {
@@ -248,44 +241,44 @@
     "brier_market": 0.0015
    },
    "1 day(s)": {
-    "n": 104,
-    "wins": 99,
-    "win_rate": 0.952,
-    "pnl": -9.46,
-    "roi": -0.009,
-    "fees": 3.56,
+    "n": 107,
+    "wins": 101,
+    "win_rate": 0.944,
+    "pnl": -18.07,
+    "roi": -0.018,
+    "fees": 3.67,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0451,
-    "brier_market": 0.0456
+    "brier_model": 0.0518,
+    "brier_market": 0.0527
    }
   },
   "bracket_distance": {
    "n/a": {
-    "n": 111,
-    "wins": 106,
-    "win_rate": 0.955,
-    "pnl": -7.09,
-    "roi": -0.007,
-    "fees": 3.79,
-    "avg_edge": -0.017,
-    "avg_model_p": 0.944,
-    "brier_model": 0.0424,
-    "brier_market": 0.0429
-   }
-  },
-  "bracket_type": {
-   "between": {
-    "n": 77,
-    "wins": 73,
-    "win_rate": 0.948,
-    "pnl": -9.84,
-    "roi": -0.013,
-    "fees": 2.64,
+    "n": 114,
+    "wins": 108,
+    "win_rate": 0.947,
+    "pnl": -15.7,
+    "roi": -0.014,
+    "fees": 3.9,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
     "brier_model": 0.0488,
     "brier_market": 0.0495
+   }
+  },
+  "bracket_type": {
+   "between": {
+    "n": 80,
+    "wins": 75,
+    "win_rate": 0.938,
+    "pnl": -18.45,
+    "roi": -0.024,
+    "fees": 2.75,
+    "avg_edge": -0.017,
+    "avg_model_p": 0.944,
+    "brier_model": 0.0576,
+    "brier_market": 0.0588
    },
    "greater": {
     "n": 23,
@@ -314,51 +307,51 @@
   },
   "cause": {
    "longshot_held": {
-    "n": 106,
-    "wins": 106,
+    "n": 108,
+    "wins": 108,
     "win_rate": 1.0,
-    "pnl": 40.78,
+    "pnl": 41.61,
     "roi": 0.04,
-    "fees": 3.62,
+    "fees": 3.69,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
     "brier_model": 0.0033,
     "brier_market": 0.002
    },
    "longshot_hit": {
-    "n": 5,
+    "n": 6,
     "wins": 0,
     "win_rate": 0.0,
-    "pnl": -47.87,
+    "pnl": -57.31,
     "roi": -1.0,
-    "fees": 0.17,
-    "avg_edge": -0.023,
-    "avg_model_p": 0.934,
-    "brier_model": 0.8725,
-    "brier_market": 0.9102
+    "fees": 0.21,
+    "avg_edge": -0.024,
+    "avg_model_p": 0.932,
+    "brier_model": 0.8681,
+    "brier_market": 0.9057
    }
   },
   "version": {
    "weather-low-fade-v2": {
-    "n": 111,
-    "wins": 106,
-    "win_rate": 0.955,
-    "pnl": -7.09,
-    "roi": -0.007,
-    "fees": 3.79,
+    "n": 114,
+    "wins": 108,
+    "win_rate": 0.947,
+    "pnl": -15.7,
+    "roi": -0.014,
+    "fees": 3.9,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0424,
-    "brier_market": 0.0429
+    "brier_model": 0.0488,
+    "brier_market": 0.0495
    }
   }
  },
  "calibration": [
   {
    "bucket": "90-100%",
-   "n": 111,
+   "n": 114,
    "predicted": 0.944,
-   "actual": 0.955
+   "actual": 0.947
   }
  ],
  "forecast_accuracy": [
@@ -466,40 +459,40 @@
    "series": "KXLOWTNYC",
    "city": "New York",
    "days_ahead": 0,
-   "n": 12,
-   "bias": -0.25,
-   "mae": 2.58,
-   "stdev": 3.11,
+   "n": 13,
+   "bias": -0.23,
+   "mae": 2.38,
+   "stdev": 2.99,
    "sigma_used": 1.5
   },
   {
    "series": "KXLOWTNYC",
    "city": "New York",
    "days_ahead": 1,
-   "n": 20,
-   "bias": -0.1,
-   "mae": 3.0,
-   "stdev": 3.66,
+   "n": 21,
+   "bias": -0.14,
+   "mae": 2.9,
+   "stdev": 3.58,
    "sigma_used": 2.0
   },
   {
    "series": "KXLOWTPHIL",
    "city": "Philadelphia",
    "days_ahead": 0,
-   "n": 13,
-   "bias": 1.15,
-   "mae": 2.23,
-   "stdev": 2.41,
+   "n": 14,
+   "bias": 1.29,
+   "mae": 2.29,
+   "stdev": 2.37,
    "sigma_used": 1.5
   },
   {
    "series": "KXLOWTPHIL",
    "city": "Philadelphia",
    "days_ahead": 1,
-   "n": 20,
-   "bias": 0.5,
-   "mae": 1.5,
-   "stdev": 1.91,
+   "n": 21,
+   "bias": 0.62,
+   "mae": 1.57,
+   "stdev": 1.94,
    "sigma_used": 2.0
   }
  ],
@@ -522,7 +515,7 @@
   },
   {
    "priority": 2,
-   "text": "NWS runs cold in Philadelphia (0 day(s) ahead, avg error +1.1F over 13 days). Try bias['KXLOWTPHIL'] = +1.1 in this book's config."
+   "text": "NWS runs cold in Philadelphia (0 day(s) ahead, avg error +1.3F over 14 days). Try bias['KXLOWTPHIL'] = +1.3 in this book's config."
   },
   {
    "priority": 1,
@@ -558,15 +551,15 @@
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in New York (0 day(s) ahead) is 3.11F but the model assumes 1.5F."
+   "text": "Measured forecast spread in New York (0 day(s) ahead) is 2.99F but the model assumes 1.5F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in New York (1 day(s) ahead) is 3.66F but the model assumes 2.0F."
+   "text": "Measured forecast spread in New York (1 day(s) ahead) is 3.58F but the model assumes 2.0F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Philadelphia (0 day(s) ahead) is 2.41F but the model assumes 1.5F."
+   "text": "Measured forecast spread in Philadelphia (0 day(s) ahead) is 2.37F but the model assumes 1.5F."
   }
  ],
  "bankroll_curve": [
@@ -1013,6 +1006,18 @@
   {
    "t": "2026-11-28T15:18+00:00",
    "bankroll": 992.91
+  },
+  {
+   "t": "2026-11-29T12:18+00:00",
+   "bankroll": 993.18
+  },
+  {
+   "t": "2026-11-29T12:18+00:00",
+   "bankroll": 983.74
+  },
+  {
+   "t": "2026-11-29T12:18+00:00",
+   "bankroll": 984.3
   }
  ]
 }
