@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-11-29T12:18+00:00",
+ "generated_at": "2026-11-29T13:18+00:00",
  "strategy_version": "weather-low-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -36,32 +36,25 @@
   "KXLOWTDEN",
   "KXLOWTLAX"
  ],
- "bankroll": 984.3,
- "open_exposure": 144.49,
+ "bankroll": 984.94,
+ "open_exposure": 125.13,
  "totals": {
-  "n": 114,
-  "wins": 108,
-  "win_rate": 0.947,
-  "pnl": -15.7,
+  "n": 116,
+  "wins": 110,
+  "win_rate": 0.948,
+  "pnl": -15.06,
   "roi": -0.014,
-  "fees": 3.9,
+  "fees": 3.96,
   "avg_edge": -0.017,
   "avg_model_p": 0.944,
-  "brier_model": 0.0488,
-  "brier_market": 0.0495
+  "brier_model": 0.048,
+  "brier_market": 0.0487
  },
- "open_count": 15,
- "open_mark_pnl": -57.39,
- "open_marked": 15,
- "open_expected_pnl": -2.64,
+ "open_count": 13,
+ "open_mark_pnl": -38.13,
+ "open_marked": 13,
+ "open_expected_pnl": -2.28,
  "upcoming": [
-  {
-   "results_by": "2026-11-29T15:00+00:00",
-   "closes_at": "2026-11-29T07:00:00Z",
-   "n": 2,
-   "at_risk": 19.36,
-   "expected_pnl": -0.36
-  },
   {
    "results_by": "2026-11-29T16:00+00:00",
    "closes_at": "2026-11-29T08:00:00Z",
@@ -101,28 +94,28 @@
  "breakdowns": {
   "city": {
    "Austin": {
-    "n": 20,
-    "wins": 20,
+    "n": 21,
+    "wins": 21,
     "win_rate": 1.0,
-    "pnl": 6.48,
-    "roi": 0.033,
-    "fees": 0.62,
+    "pnl": 6.85,
+    "roi": 0.034,
+    "fees": 0.65,
     "avg_edge": -0.017,
     "avg_model_p": 0.95,
     "brier_model": 0.0026,
-    "brier_market": 0.0013
+    "brier_market": 0.0014
    },
    "Chicago": {
-    "n": 12,
-    "wins": 12,
+    "n": 13,
+    "wins": 13,
     "win_rate": 1.0,
-    "pnl": 5.34,
-    "roi": 0.047,
-    "fees": 0.46,
+    "pnl": 5.61,
+    "roi": 0.045,
+    "fees": 0.49,
     "avg_edge": -0.02,
-    "avg_model_p": 0.936,
-    "brier_model": 0.0043,
-    "brier_market": 0.0026
+    "avg_model_p": 0.937,
+    "brier_model": 0.0042,
+    "brier_market": 0.0025
    },
    "Denver": {
     "n": 20,
@@ -187,44 +180,44 @@
   },
   "side": {
    "NO": {
-    "n": 114,
-    "wins": 108,
-    "win_rate": 0.947,
-    "pnl": -15.7,
+    "n": 116,
+    "wins": 110,
+    "win_rate": 0.948,
+    "pnl": -15.06,
     "roi": -0.014,
-    "fees": 3.9,
+    "fees": 3.96,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0488,
-    "brier_market": 0.0495
+    "brier_model": 0.048,
+    "brier_market": 0.0487
    }
   },
   "edge": {
    "8-12c": {
-    "n": 114,
-    "wins": 108,
-    "win_rate": 0.947,
-    "pnl": -15.7,
+    "n": 116,
+    "wins": 110,
+    "win_rate": 0.948,
+    "pnl": -15.06,
     "roi": -0.014,
-    "fees": 3.9,
+    "fees": 3.96,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0488,
-    "brier_market": 0.0495
+    "brier_model": 0.048,
+    "brier_market": 0.0487
    }
   },
   "price": {
    "75-90c": {
-    "n": 114,
-    "wins": 108,
-    "win_rate": 0.947,
-    "pnl": -15.7,
+    "n": 116,
+    "wins": 110,
+    "win_rate": 0.948,
+    "pnl": -15.06,
     "roi": -0.014,
-    "fees": 3.9,
+    "fees": 3.96,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0488,
-    "brier_market": 0.0495
+    "brier_model": 0.048,
+    "brier_market": 0.0487
    }
   },
   "days_ahead": {
@@ -241,44 +234,44 @@
     "brier_market": 0.0015
    },
    "1 day(s)": {
-    "n": 107,
-    "wins": 101,
-    "win_rate": 0.944,
-    "pnl": -18.07,
-    "roi": -0.018,
-    "fees": 3.67,
+    "n": 109,
+    "wins": 103,
+    "win_rate": 0.945,
+    "pnl": -17.43,
+    "roi": -0.017,
+    "fees": 3.73,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0518,
-    "brier_market": 0.0527
+    "brier_model": 0.0509,
+    "brier_market": 0.0517
    }
   },
   "bracket_distance": {
    "n/a": {
-    "n": 114,
-    "wins": 108,
-    "win_rate": 0.947,
-    "pnl": -15.7,
+    "n": 116,
+    "wins": 110,
+    "win_rate": 0.948,
+    "pnl": -15.06,
     "roi": -0.014,
-    "fees": 3.9,
+    "fees": 3.96,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0488,
-    "brier_market": 0.0495
+    "brier_model": 0.048,
+    "brier_market": 0.0487
    }
   },
   "bracket_type": {
    "between": {
-    "n": 80,
-    "wins": 75,
-    "win_rate": 0.938,
-    "pnl": -18.45,
-    "roi": -0.024,
-    "fees": 2.75,
+    "n": 82,
+    "wins": 77,
+    "win_rate": 0.939,
+    "pnl": -17.81,
+    "roi": -0.023,
+    "fees": 2.81,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0576,
-    "brier_market": 0.0588
+    "brier_model": 0.0563,
+    "brier_market": 0.0574
    },
    "greater": {
     "n": 23,
@@ -307,16 +300,16 @@
   },
   "cause": {
    "longshot_held": {
-    "n": 108,
-    "wins": 108,
+    "n": 110,
+    "wins": 110,
     "win_rate": 1.0,
-    "pnl": 41.61,
+    "pnl": 42.25,
     "roi": 0.04,
-    "fees": 3.69,
+    "fees": 3.75,
     "avg_edge": -0.017,
-    "avg_model_p": 0.944,
+    "avg_model_p": 0.945,
     "brier_model": 0.0033,
-    "brier_market": 0.002
+    "brier_market": 0.0019
    },
    "longshot_hit": {
     "n": 6,
@@ -333,25 +326,25 @@
   },
   "version": {
    "weather-low-fade-v2": {
-    "n": 114,
-    "wins": 108,
-    "win_rate": 0.947,
-    "pnl": -15.7,
+    "n": 116,
+    "wins": 110,
+    "win_rate": 0.948,
+    "pnl": -15.06,
     "roi": -0.014,
-    "fees": 3.9,
+    "fees": 3.96,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0488,
-    "brier_market": 0.0495
+    "brier_model": 0.048,
+    "brier_market": 0.0487
    }
   }
  },
  "calibration": [
   {
    "bucket": "90-100%",
-   "n": 114,
+   "n": 116,
    "predicted": 0.944,
-   "actual": 0.947
+   "actual": 0.948
   }
  ],
  "forecast_accuracy": [
@@ -359,40 +352,40 @@
    "series": "KXLOWTAUS",
    "city": "Austin",
    "days_ahead": 0,
-   "n": 15,
-   "bias": -0.67,
-   "mae": 2.67,
-   "stdev": 3.13,
+   "n": 16,
+   "bias": -0.88,
+   "mae": 2.75,
+   "stdev": 3.14,
    "sigma_used": 1.5
   },
   {
    "series": "KXLOWTAUS",
    "city": "Austin",
    "days_ahead": 1,
-   "n": 21,
-   "bias": -0.71,
-   "mae": 2.43,
-   "stdev": 2.99,
+   "n": 22,
+   "bias": -0.86,
+   "mae": 2.5,
+   "stdev": 3.0,
    "sigma_used": 2.0
   },
   {
    "series": "KXLOWTCHI",
    "city": "Chicago",
    "days_ahead": 0,
-   "n": 14,
-   "bias": -1.57,
-   "mae": 2.57,
-   "stdev": 4.44,
+   "n": 15,
+   "bias": -1.53,
+   "mae": 2.47,
+   "stdev": 4.29,
    "sigma_used": 1.5
   },
   {
    "series": "KXLOWTCHI",
    "city": "Chicago",
    "days_ahead": 1,
-   "n": 21,
-   "bias": -1.52,
-   "mae": 2.67,
-   "stdev": 3.94,
+   "n": 22,
+   "bias": -1.45,
+   "mae": 2.55,
+   "stdev": 3.86,
    "sigma_used": 2.0
   },
   {
@@ -499,11 +492,11 @@
  "suggestions": [
   {
    "priority": 2,
-   "text": "NWS runs warm in Chicago (0 day(s) ahead, avg error -1.6F over 14 days). Try bias['KXLOWTCHI'] = -1.6 in this book's config."
+   "text": "NWS runs warm in Chicago (0 day(s) ahead, avg error -1.5F over 15 days). Try bias['KXLOWTCHI'] = -1.5 in this book's config."
   },
   {
    "priority": 2,
-   "text": "NWS runs warm in Chicago (1 day(s) ahead, avg error -1.5F over 21 days). Try bias['KXLOWTCHI'] = -1.5 in this book's config."
+   "text": "NWS runs warm in Chicago (1 day(s) ahead, avg error -1.4F over 22 days). Try bias['KXLOWTCHI'] = -1.4 in this book's config."
   },
   {
    "priority": 2,
@@ -519,19 +512,19 @@
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Austin (0 day(s) ahead) is 3.13F but the model assumes 1.5F."
+   "text": "Measured forecast spread in Austin (0 day(s) ahead) is 3.14F but the model assumes 1.5F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Austin (1 day(s) ahead) is 2.99F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Austin (1 day(s) ahead) is 3.0F but the model assumes 2.0F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Chicago (0 day(s) ahead) is 4.44F but the model assumes 1.5F."
+   "text": "Measured forecast spread in Chicago (0 day(s) ahead) is 4.29F but the model assumes 1.5F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Chicago (1 day(s) ahead) is 3.94F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Chicago (1 day(s) ahead) is 3.86F but the model assumes 2.0F."
   },
   {
    "priority": 1,
@@ -1018,6 +1011,14 @@
   {
    "t": "2026-11-29T12:18+00:00",
    "bankroll": 984.3
+  },
+  {
+   "t": "2026-11-29T13:18+00:00",
+   "bankroll": 984.67
+  },
+  {
+   "t": "2026-11-29T13:18+00:00",
+   "bankroll": 984.94
   }
  ]
 }
