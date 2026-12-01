@@ -1,9 +1,9 @@
 name: Arb scan (Kalshi vs Polymarket, paper)
 
 on:
+  # Started every 6h by clock.yml. No cron here: a second start queues
+  # behind the running scan and later begins from an old snapshot.
   workflow_dispatch:
-  schedule:
-    - cron: "7 */6 * * *"
   push:
     branches: [arb-scan]
     paths: [kalshi_analyzer/arb_scan.py, .github/workflows/arb_scan.yml]
