@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-01T13:18+00:00",
+ "generated_at": "2026-12-01T14:18+00:00",
  "strategy_version": "weather-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -36,32 +36,25 @@
   "KXHIGHDEN",
   "KXHIGHLAX"
  ],
- "bankroll": 991.97,
- "open_exposure": 171.91,
+ "bankroll": 992.98,
+ "open_exposure": 152.92,
  "totals": {
-  "n": 234,
-  "wins": 222,
+  "n": 236,
+  "wins": 224,
   "win_rate": 0.949,
-  "pnl": -8.03,
-  "roi": -0.004,
-  "fees": 9.23,
+  "pnl": -7.02,
+  "roi": -0.003,
+  "fees": 9.32,
   "avg_edge": -0.011,
   "avg_model_p": 0.941,
-  "brier_model": 0.0477,
-  "brier_market": 0.0476
+  "brier_model": 0.0473,
+  "brier_market": 0.0472
  },
- "open_count": 18,
- "open_mark_pnl": -39.51,
- "open_marked": 18,
- "open_expected_pnl": -2.41,
+ "open_count": 16,
+ "open_mark_pnl": -19.32,
+ "open_marked": 16,
+ "open_expected_pnl": -2.22,
  "upcoming": [
-  {
-   "results_by": "2026-12-01T16:00+00:00",
-   "closes_at": "2026-12-01T08:00:00Z",
-   "n": 2,
-   "at_risk": 18.99,
-   "expected_pnl": -0.19
-  },
   {
    "results_by": "2026-12-01T17:00+00:00",
    "closes_at": "2026-12-01T09:00:00Z",
@@ -125,16 +118,16 @@
     "brier_market": 0.0264
    },
    "Denver": {
-    "n": 26,
-    "wins": 24,
-    "win_rate": 0.923,
-    "pnl": -7.05,
-    "roi": -0.029,
-    "fees": 1.05,
+    "n": 28,
+    "wins": 26,
+    "win_rate": 0.929,
+    "pnl": -6.04,
+    "roi": -0.023,
+    "fees": 1.14,
     "avg_edge": -0.012,
-    "avg_model_p": 0.938,
-    "brier_model": 0.0713,
-    "brier_market": 0.0716
+    "avg_model_p": 0.939,
+    "brier_model": 0.0665,
+    "brier_market": 0.0668
    },
    "Los Angeles": {
     "n": 30,
@@ -187,44 +180,44 @@
   },
   "side": {
    "NO": {
-    "n": 234,
-    "wins": 222,
+    "n": 236,
+    "wins": 224,
     "win_rate": 0.949,
-    "pnl": -8.03,
-    "roi": -0.004,
-    "fees": 9.23,
+    "pnl": -7.02,
+    "roi": -0.003,
+    "fees": 9.32,
     "avg_edge": -0.011,
     "avg_model_p": 0.941,
-    "brier_model": 0.0477,
-    "brier_market": 0.0476
+    "brier_model": 0.0473,
+    "brier_market": 0.0472
    }
   },
   "edge": {
    "8-12c": {
-    "n": 234,
-    "wins": 222,
+    "n": 236,
+    "wins": 224,
     "win_rate": 0.949,
-    "pnl": -8.03,
-    "roi": -0.004,
-    "fees": 9.23,
+    "pnl": -7.02,
+    "roi": -0.003,
+    "fees": 9.32,
     "avg_edge": -0.011,
     "avg_model_p": 0.941,
-    "brier_model": 0.0477,
-    "brier_market": 0.0476
+    "brier_model": 0.0473,
+    "brier_market": 0.0472
    }
   },
   "price": {
    "75-90c": {
-    "n": 234,
-    "wins": 222,
+    "n": 236,
+    "wins": 224,
     "win_rate": 0.949,
-    "pnl": -8.03,
-    "roi": -0.004,
-    "fees": 9.23,
+    "pnl": -7.02,
+    "roi": -0.003,
+    "fees": 9.32,
     "avg_edge": -0.011,
     "avg_model_p": 0.941,
-    "brier_model": 0.0477,
-    "brier_market": 0.0476
+    "brier_model": 0.0473,
+    "brier_market": 0.0472
    }
   },
   "days_ahead": {
@@ -241,56 +234,56 @@
     "brier_market": 0.0167
    },
    "1 day(s)": {
-    "n": 174,
-    "wins": 163,
-    "win_rate": 0.937,
-    "pnl": -26.78,
-    "roi": -0.016,
-    "fees": 6.88,
+    "n": 176,
+    "wins": 165,
+    "win_rate": 0.938,
+    "pnl": -25.77,
+    "roi": -0.015,
+    "fees": 6.97,
     "avg_edge": -0.011,
     "avg_model_p": 0.941,
-    "brier_model": 0.0582,
-    "brier_market": 0.0583
+    "brier_model": 0.0575,
+    "brier_market": 0.0577
    }
   },
   "bracket_distance": {
    "n/a": {
-    "n": 234,
-    "wins": 222,
+    "n": 236,
+    "wins": 224,
     "win_rate": 0.949,
-    "pnl": -8.03,
-    "roi": -0.004,
-    "fees": 9.23,
+    "pnl": -7.02,
+    "roi": -0.003,
+    "fees": 9.32,
     "avg_edge": -0.011,
     "avg_model_p": 0.941,
-    "brier_model": 0.0477,
-    "brier_market": 0.0476
+    "brier_model": 0.0473,
+    "brier_market": 0.0472
    }
   },
   "bracket_type": {
    "between": {
-    "n": 192,
-    "wins": 180,
+    "n": 193,
+    "wins": 181,
     "win_rate": 0.938,
-    "pnl": -27.97,
+    "pnl": -27.7,
     "roi": -0.015,
-    "fees": 7.57,
+    "fees": 7.6,
     "avg_edge": -0.011,
     "avg_model_p": 0.941,
-    "brier_model": 0.0573,
-    "brier_market": 0.0574
+    "brier_model": 0.057,
+    "brier_market": 0.0571
    },
    "greater": {
-    "n": 18,
-    "wins": 18,
+    "n": 19,
+    "wins": 19,
     "win_rate": 1.0,
-    "pnl": 8.96,
-    "roi": 0.052,
-    "fees": 0.74,
+    "pnl": 9.7,
+    "roi": 0.054,
+    "fees": 0.8,
     "avg_edge": -0.012,
-    "avg_model_p": 0.939,
-    "brier_model": 0.0041,
-    "brier_market": 0.0032
+    "avg_model_p": 0.937,
+    "brier_model": 0.0043,
+    "brier_market": 0.0034
    },
    "less": {
     "n": 24,
@@ -307,12 +300,12 @@
   },
   "cause": {
    "longshot_held": {
-    "n": 222,
-    "wins": 222,
+    "n": 224,
+    "wins": 224,
     "win_rate": 1.0,
-    "pnl": 104.72,
+    "pnl": 105.73,
     "roi": 0.05,
-    "fees": 8.68,
+    "fees": 8.77,
     "avg_edge": -0.011,
     "avg_model_p": 0.942,
     "brier_model": 0.0037,
@@ -333,23 +326,23 @@
   },
   "version": {
    "weather-fade-v2": {
-    "n": 234,
-    "wins": 222,
+    "n": 236,
+    "wins": 224,
     "win_rate": 0.949,
-    "pnl": -8.03,
-    "roi": -0.004,
-    "fees": 9.23,
+    "pnl": -7.02,
+    "roi": -0.003,
+    "fees": 9.32,
     "avg_edge": -0.011,
     "avg_model_p": 0.941,
-    "brier_model": 0.0477,
-    "brier_market": 0.0476
+    "brier_model": 0.0473,
+    "brier_market": 0.0472
    }
   }
  },
  "calibration": [
   {
    "bucket": "90-100%",
-   "n": 234,
+   "n": 236,
    "predicted": 0.941,
    "actual": 0.949
   }
@@ -399,20 +392,20 @@
    "series": "KXHIGHDEN",
    "city": "Denver",
    "days_ahead": 0,
-   "n": 23,
-   "bias": 0.57,
-   "mae": 1.26,
-   "stdev": 1.72,
+   "n": 24,
+   "bias": 0.58,
+   "mae": 1.25,
+   "stdev": 1.68,
    "sigma_used": 1.5
   },
   {
    "series": "KXHIGHDEN",
    "city": "Denver",
    "days_ahead": 1,
-   "n": 23,
-   "bias": 0.91,
-   "mae": 1.96,
-   "stdev": 2.7,
+   "n": 24,
+   "bias": 0.92,
+   "mae": 1.92,
+   "stdev": 2.64,
    "sigma_used": 2.0
   },
   {
@@ -499,7 +492,7 @@
  "suggestions": [
   {
    "priority": 3,
-   "text": "Market prices beat the model (Brier 0.0476 vs 0.0477). Raise MIN_EDGE or tighten sigma before trusting it."
+   "text": "Market prices beat the model (Brier 0.0472 vs 0.0473). Raise MIN_EDGE or tighten sigma before trusting it."
   },
   {
    "priority": 2,
@@ -511,7 +504,7 @@
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Denver (1 day(s) ahead) is 2.7F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Denver (1 day(s) ahead) is 2.64F but the model assumes 2.0F."
   },
   {
    "priority": 1,
@@ -1454,6 +1447,14 @@
   {
    "t": "2026-12-01T13:18+00:00",
    "bankroll": 991.97
+  },
+  {
+   "t": "2026-12-01T14:18+00:00",
+   "bankroll": 992.71
+  },
+  {
+   "t": "2026-12-01T14:18+00:00",
+   "bankroll": 992.98
   }
  ]
 }
