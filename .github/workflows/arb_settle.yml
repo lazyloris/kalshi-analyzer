@@ -13,3 +13,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m kalshi_analyzer.arb_settle
+        env:
+          ARB_SINCE: "2026-11-25"

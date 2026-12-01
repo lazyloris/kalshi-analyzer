@@ -1,6 +1,7 @@
 """Did any locked Kalshi/Polymarket pair from the scanner lose on both legs? Read-only."""
 import collections
 import glob
+import os
 import json
 
 from . import config as C
@@ -11,7 +12,10 @@ GAMMA = "https://gamma-api.polymarket.com"
 
 def main():
     real = []
+    since = os.environ.get("ARB_SINCE", "")
     for f in sorted(glob.glob("data/arb/*.jsonl")):
+        if os.path.basename(f) < since:
+            continue
         for l in open(f):
             r = json.loads(l)
             if r["kind"] == "pair" and r["edge"] > 0 and (r.get("yes_depth") or 0) >= 1 and (r.get("no_depth") or 0) >= 1:
