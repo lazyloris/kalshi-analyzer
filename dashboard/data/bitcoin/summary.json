@@ -5,7 +5,7 @@
  "kind": "crypto",
  "unit": "$",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-01T20:18+00:00",
+ "generated_at": "2026-12-01T21:19+00:00",
  "strategy_version": "crypto-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -26,7 +26,7 @@
   "KXBTCD"
  ],
  "bankroll": 1046.67,
- "open_exposure": 39.11,
+ "open_exposure": 58.78,
  "totals": {
   "n": 44,
   "wins": 37,
@@ -39,10 +39,10 @@
   "brier_model": 0.142,
   "brier_market": 0.1523
  },
- "open_count": 4,
- "open_mark_pnl": -6.76,
- "open_marked": 4,
- "open_expected_pnl": 8.46,
+ "open_count": 6,
+ "open_mark_pnl": -6.92,
+ "open_marked": 6,
+ "open_expected_pnl": 11.58,
  "upcoming": [
   {
    "results_by": "2026-12-01T23:00+00:00",
@@ -50,6 +50,13 @@
    "n": 2,
    "at_risk": 19.44,
    "expected_pnl": 4.07
+  },
+  {
+   "results_by": "2026-12-02T23:00+00:00",
+   "closes_at": "2026-12-02T22:00:00Z",
+   "n": 2,
+   "at_risk": 19.67,
+   "expected_pnl": 3.12
   },
   {
    "results_by": "2026-12-04T23:00+00:00",
