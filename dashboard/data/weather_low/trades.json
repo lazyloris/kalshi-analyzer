@@ -45,7 +45,7 @@
   "expected_pnl": "-0.14",
   "mark_price": 0.98,
   "mark_pnl": 0.36,
-  "marked_at": "2026-12-02T14:18+00:00",
+  "marked_at": "2026-12-02T15:18+00:00",
   "cap_key": ""
  },
  {
@@ -94,7 +94,7 @@
   "expected_pnl": "-0.08",
   "mark_price": 0.99,
   "mark_pnl": 0.17,
-  "marked_at": "2026-12-02T14:18+00:00",
+  "marked_at": "2026-12-02T15:18+00:00",
   "cap_key": ""
  },
  {
@@ -141,9 +141,9 @@
   "closes_at": "2026-12-03T08:00:00Z",
   "results_by": "2026-12-03T16:00+00:00",
   "expected_pnl": "-0.08",
-  "mark_price": 0.96,
-  "mark_pnl": -0.13,
-  "marked_at": "2026-12-02T14:18+00:00",
+  "mark_price": 0.99,
+  "mark_pnl": 0.17,
+  "marked_at": "2026-12-02T15:18+00:00",
   "cap_key": ""
  },
  {
@@ -192,7 +192,7 @@
   "expected_pnl": "-0.19",
   "mark_price": 0.99,
   "mark_pnl": 0.36,
-  "marked_at": "2026-12-02T14:18+00:00",
+  "marked_at": "2026-12-02T15:18+00:00",
   "cap_key": ""
  },
  {
@@ -239,9 +239,9 @@
   "closes_at": "2026-12-03T08:00:00Z",
   "results_by": "2026-12-03T16:00+00:00",
   "expected_pnl": "-0.24",
-  "mark_price": 0.85,
-  "mark_pnl": -1.04,
-  "marked_at": "2026-12-02T14:18+00:00",
+  "mark_price": 0.94,
+  "mark_pnl": -0.14,
+  "marked_at": "2026-12-02T15:18+00:00",
   "cap_key": ""
  },
  {
@@ -290,7 +290,7 @@
   "expected_pnl": "-0.09",
   "mark_price": 0.99,
   "mark_pnl": 0.36,
-  "marked_at": "2026-12-02T14:18+00:00",
+  "marked_at": "2026-12-02T15:18+00:00",
   "cap_key": ""
  },
  {
@@ -339,7 +339,7 @@
   "expected_pnl": "-0.18",
   "mark_price": 0.99,
   "mark_pnl": 0.27,
-  "marked_at": "2026-12-02T14:18+00:00",
+  "marked_at": "2026-12-02T15:18+00:00",
   "cap_key": ""
  },
  {
@@ -388,7 +388,7 @@
   "expected_pnl": "-0.23",
   "mark_price": 0.99,
   "mark_pnl": 0.27,
-  "marked_at": "2026-12-02T14:18+00:00",
+  "marked_at": "2026-12-02T15:18+00:00",
   "cap_key": ""
  },
  {
@@ -437,7 +437,7 @@
   "expected_pnl": "-0.08",
   "mark_price": 0.99,
   "mark_pnl": 0.17,
-  "marked_at": "2026-12-02T14:18+00:00",
+  "marked_at": "2026-12-02T15:18+00:00",
   "cap_key": ""
  },
  {
@@ -486,7 +486,7 @@
   "expected_pnl": "-0.23",
   "mark_price": 0.99,
   "mark_pnl": 0.27,
-  "marked_at": "2026-12-02T14:18+00:00",
+  "marked_at": "2026-12-02T15:18+00:00",
   "cap_key": ""
  },
  {
@@ -524,8 +524,8 @@
   "result": "no",
   "actual": "",
   "won": "1",
-  "payout": 10.0,
-  "pnl": 0.46,
+  "payout": "10.0",
+  "pnl": "0.46",
   "forecast_error": "",
   "cause": "longshot_held",
   "why": "Won NO on 26\u00b0 to 27\u00b0. Model 92% vs price 95%. The long shot missed, as the rule expects.",
@@ -533,8 +533,8 @@
   "closes_at": "2026-12-02T08:00:00Z",
   "results_by": "2026-12-02T16:00+00:00",
   "expected_pnl": "-0.29",
-  "mark_price": 0.0,
-  "mark_pnl": -9.54,
+  "mark_price": "0.0",
+  "mark_pnl": "-9.54",
   "marked_at": "2026-12-02T14:18+00:00",
   "cap_key": ""
  },
@@ -618,22 +618,22 @@
   "distance": "",
   "spread": "0.01",
   "volume": "108.0",
-  "status": "open",
-  "result": "",
+  "status": "settled",
+  "result": "no",
   "actual": "",
-  "won": "",
-  "payout": "",
-  "pnl": "",
+  "won": "1",
+  "payout": 10.0,
+  "pnl": 0.56,
   "forecast_error": "",
-  "cause": "",
-  "why": "",
-  "closed_at": "",
+  "cause": "longshot_held",
+  "why": "Won NO on 53\u00b0 to 54\u00b0. Model 94% vs price 94%. The long shot missed, as the rule expects.",
+  "closed_at": "2026-12-02T15:18+00:00",
   "closes_at": "2026-12-02T09:00:00Z",
   "results_by": "2026-12-02T17:00+00:00",
   "expected_pnl": "-0.09",
   "mark_price": 0.0,
   "mark_pnl": -9.44,
-  "marked_at": "2026-12-02T14:18+00:00",
+  "marked_at": "2026-12-02T15:18+00:00",
   "cap_key": ""
  },
  {
@@ -814,22 +814,22 @@
   "distance": "",
   "spread": "0.03",
   "volume": "0",
-  "status": "open",
-  "result": "",
+  "status": "settled",
+  "result": "no",
   "actual": "",
-  "won": "",
-  "payout": "",
-  "pnl": "",
+  "won": "1",
+  "payout": 10.0,
+  "pnl": 0.46,
   "forecast_error": "",
-  "cause": "",
-  "why": "",
-  "closed_at": "",
+  "cause": "longshot_held",
+  "why": "Won NO on 52\u00b0 or below. Model 94% vs price 95%. The long shot missed, as the rule expects.",
+  "closed_at": "2026-12-02T15:18+00:00",
   "closes_at": "2026-12-02T09:00:00Z",
   "results_by": "2026-12-02T17:00+00:00",
   "expected_pnl": "-0.19",
   "mark_price": 0.0,
   "mark_pnl": -9.54,
-  "marked_at": "2026-12-02T14:18+00:00",
+  "marked_at": "2026-12-02T15:18+00:00",
   "cap_key": ""
  },
  {
