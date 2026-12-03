@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-03T13:18+00:00",
+ "generated_at": "2026-12-03T14:19+00:00",
  "strategy_version": "weather-low-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -36,32 +36,25 @@
   "KXLOWTDEN",
   "KXLOWTLAX"
  ],
- "bankroll": 970.57,
- "open_exposure": 66.49,
+ "bankroll": 971.3,
+ "open_exposure": 47.22,
  "totals": {
-  "n": 156,
-  "wins": 147,
-  "win_rate": 0.942,
-  "pnl": -29.43,
-  "roi": -0.02,
-  "fees": 5.33,
+  "n": 158,
+  "wins": 149,
+  "win_rate": 0.943,
+  "pnl": -28.7,
+  "roi": -0.019,
+  "fees": 5.4,
   "avg_edge": -0.017,
   "avg_model_p": 0.944,
-  "brier_model": 0.0532,
-  "brier_market": 0.054
+  "brier_model": 0.0525,
+  "brier_market": 0.0534
  },
- "open_count": 7,
- "open_mark_pnl": -19.59,
- "open_marked": 7,
- "open_expected_pnl": -1.14,
+ "open_count": 5,
+ "open_mark_pnl": 1.98,
+ "open_marked": 5,
+ "open_expected_pnl": -0.82,
  "upcoming": [
-  {
-   "results_by": "2026-12-03T16:00+00:00",
-   "closes_at": "2026-12-03T08:00:00Z",
-   "n": 2,
-   "at_risk": 19.27,
-   "expected_pnl": -0.32
-  },
   {
    "results_by": "2026-12-04T14:00+00:00",
    "closes_at": "2026-12-04T06:00:00Z",
@@ -111,16 +104,16 @@
     "brier_market": 0.0022
    },
    "Denver": {
-    "n": 27,
-    "wins": 25,
-    "win_rate": 0.926,
-    "pnl": -8.64,
-    "roi": -0.033,
-    "fees": 0.94,
+    "n": 29,
+    "wins": 27,
+    "win_rate": 0.931,
+    "pnl": -7.91,
+    "roi": -0.028,
+    "fees": 1.01,
     "avg_edge": -0.018,
-    "avg_model_p": 0.939,
-    "brier_model": 0.0709,
-    "brier_market": 0.0711
+    "avg_model_p": 0.94,
+    "brier_model": 0.0662,
+    "brier_market": 0.0663
    },
    "Los Angeles": {
     "n": 17,
@@ -173,44 +166,44 @@
   },
   "side": {
    "NO": {
-    "n": 156,
-    "wins": 147,
-    "win_rate": 0.942,
-    "pnl": -29.43,
-    "roi": -0.02,
-    "fees": 5.33,
+    "n": 158,
+    "wins": 149,
+    "win_rate": 0.943,
+    "pnl": -28.7,
+    "roi": -0.019,
+    "fees": 5.4,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0532,
-    "brier_market": 0.054
+    "brier_model": 0.0525,
+    "brier_market": 0.0534
    }
   },
   "edge": {
    "8-12c": {
-    "n": 156,
-    "wins": 147,
-    "win_rate": 0.942,
-    "pnl": -29.43,
-    "roi": -0.02,
-    "fees": 5.33,
+    "n": 158,
+    "wins": 149,
+    "win_rate": 0.943,
+    "pnl": -28.7,
+    "roi": -0.019,
+    "fees": 5.4,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0532,
-    "brier_market": 0.054
+    "brier_model": 0.0525,
+    "brier_market": 0.0534
    }
   },
   "price": {
    "75-90c": {
-    "n": 156,
-    "wins": 147,
-    "win_rate": 0.942,
-    "pnl": -29.43,
-    "roi": -0.02,
-    "fees": 5.33,
+    "n": 158,
+    "wins": 149,
+    "win_rate": 0.943,
+    "pnl": -28.7,
+    "roi": -0.019,
+    "fees": 5.4,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0532,
-    "brier_market": 0.054
+    "brier_model": 0.0525,
+    "brier_market": 0.0534
    }
   },
   "days_ahead": {
@@ -227,44 +220,44 @@
     "brier_market": 0.0016
    },
    "1 day(s)": {
-    "n": 144,
-    "wins": 135,
+    "n": 146,
+    "wins": 137,
     "win_rate": 0.938,
-    "pnl": -33.64,
-    "roi": -0.024,
-    "fees": 4.94,
+    "pnl": -32.91,
+    "roi": -0.023,
+    "fees": 5.01,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0573,
-    "brier_market": 0.0584
+    "brier_model": 0.0566,
+    "brier_market": 0.0576
    }
   },
   "bracket_distance": {
    "n/a": {
-    "n": 156,
-    "wins": 147,
-    "win_rate": 0.942,
-    "pnl": -29.43,
-    "roi": -0.02,
-    "fees": 5.33,
+    "n": 158,
+    "wins": 149,
+    "win_rate": 0.943,
+    "pnl": -28.7,
+    "roi": -0.019,
+    "fees": 5.4,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0532,
-    "brier_market": 0.054
+    "brier_model": 0.0525,
+    "brier_market": 0.0534
    }
   },
   "bracket_type": {
    "between": {
-    "n": 110,
-    "wins": 103,
-    "win_rate": 0.936,
-    "pnl": -26.57,
-    "roi": -0.025,
-    "fees": 3.77,
+    "n": 112,
+    "wins": 105,
+    "win_rate": 0.938,
+    "pnl": -25.84,
+    "roi": -0.024,
+    "fees": 3.84,
     "avg_edge": -0.017,
     "avg_model_p": 0.943,
-    "brier_model": 0.0587,
-    "brier_market": 0.0597
+    "brier_model": 0.0577,
+    "brier_market": 0.0586
    },
    "greater": {
     "n": 31,
@@ -293,12 +286,12 @@
   },
   "cause": {
    "longshot_held": {
-    "n": 147,
-    "wins": 147,
+    "n": 149,
+    "wins": 149,
     "win_rate": 1.0,
-    "pnl": 56.5,
+    "pnl": 57.23,
     "roi": 0.04,
-    "fees": 5.0,
+    "fees": 5.07,
     "avg_edge": -0.017,
     "avg_model_p": 0.945,
     "brier_model": 0.0033,
@@ -319,25 +312,25 @@
   },
   "version": {
    "weather-low-fade-v2": {
-    "n": 156,
-    "wins": 147,
-    "win_rate": 0.942,
-    "pnl": -29.43,
-    "roi": -0.02,
-    "fees": 5.33,
+    "n": 158,
+    "wins": 149,
+    "win_rate": 0.943,
+    "pnl": -28.7,
+    "roi": -0.019,
+    "fees": 5.4,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
-    "brier_model": 0.0532,
-    "brier_market": 0.054
+    "brier_model": 0.0525,
+    "brier_market": 0.0534
    }
   }
  },
  "calibration": [
   {
    "bucket": "90-100%",
-   "n": 156,
+   "n": 158,
    "predicted": 0.944,
-   "actual": 0.942
+   "actual": 0.943
   }
  ],
  "forecast_accuracy": [
@@ -385,20 +378,20 @@
    "series": "KXLOWTDEN",
    "city": "Denver",
    "days_ahead": 0,
-   "n": 19,
-   "bias": -2.16,
-   "mae": 3.21,
-   "stdev": 4.09,
+   "n": 20,
+   "bias": -2.15,
+   "mae": 3.15,
+   "stdev": 3.99,
    "sigma_used": 1.5
   },
   {
    "series": "KXLOWTDEN",
    "city": "Denver",
    "days_ahead": 1,
-   "n": 25,
-   "bias": -2.72,
-   "mae": 3.6,
-   "stdev": 4.36,
+   "n": 26,
+   "bias": -2.69,
+   "mae": 3.54,
+   "stdev": 4.28,
    "sigma_used": 2.0
   },
   {
@@ -501,11 +494,11 @@
   },
   {
    "priority": 2,
-   "text": "NWS runs warm in Denver (0 day(s) ahead, avg error -2.2F over 19 days). Try bias['KXLOWTDEN'] = -2.2 in this book's config."
+   "text": "NWS runs warm in Denver (0 day(s) ahead, avg error -2.1F over 20 days). Try bias['KXLOWTDEN'] = -2.1 in this book's config."
   },
   {
    "priority": 2,
-   "text": "NWS runs warm in Denver (1 day(s) ahead, avg error -2.7F over 25 days). Try bias['KXLOWTDEN'] = -2.7 in this book's config."
+   "text": "NWS runs warm in Denver (1 day(s) ahead, avg error -2.7F over 26 days). Try bias['KXLOWTDEN'] = -2.7 in this book's config."
   },
   {
    "priority": 2,
@@ -529,11 +522,11 @@
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Denver (0 day(s) ahead) is 4.09F but the model assumes 1.5F."
+   "text": "Measured forecast spread in Denver (0 day(s) ahead) is 3.99F but the model assumes 1.5F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Denver (1 day(s) ahead) is 4.36F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Denver (1 day(s) ahead) is 4.28F but the model assumes 2.0F."
   },
   {
    "priority": 1,
@@ -1184,6 +1177,14 @@
   {
    "t": "2026-12-03T13:18+00:00",
    "bankroll": 970.57
+  },
+  {
+   "t": "2026-12-03T14:19+00:00",
+   "bankroll": 971.03
+  },
+  {
+   "t": "2026-12-03T14:19+00:00",
+   "bankroll": 971.3
   }
  ]
 }
