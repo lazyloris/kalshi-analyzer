@@ -5,7 +5,7 @@
  "kind": "crypto",
  "unit": "$",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-04T17:18+00:00",
+ "generated_at": "2026-12-04T18:00+00:00",
  "strategy_version": "crypto-upside-v1",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -26,7 +26,7 @@
   "KXETHD"
  ],
  "bankroll": 1017.98,
- "open_exposure": 0,
+ "open_exposure": 19.08,
  "totals": {
   "n": 46,
   "wins": 45,
@@ -39,11 +39,19 @@
   "brier_model": 0.0213,
   "brier_market": 0.0226
  },
- "open_count": 0,
- "open_mark_pnl": 0,
- "open_marked": 0,
- "open_expected_pnl": 0,
- "upcoming": [],
+ "open_count": 2,
+ "open_mark_pnl": -0.18,
+ "open_marked": 2,
+ "open_expected_pnl": 0.52,
+ "upcoming": [
+  {
+   "results_by": "2026-12-04T23:00+00:00",
+   "closes_at": "2026-12-04T22:00:00Z",
+   "n": 2,
+   "at_risk": 19.08,
+   "expected_pnl": 0.52
+  }
+ ],
  "breakdowns": {
   "city": {
    "Bitcoin": {
