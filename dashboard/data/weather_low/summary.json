@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-04T14:18+00:00",
+ "generated_at": "2026-12-04T15:18+00:00",
  "strategy_version": "weather-low-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -37,7 +37,7 @@
   "KXLOWTLAX"
  ],
  "bankroll": 974.08,
- "open_exposure": 95.75,
+ "open_exposure": 105.19,
  "totals": {
   "n": 163,
   "wins": 154,
@@ -50,10 +50,10 @@
   "brier_model": 0.0511,
   "brier_market": 0.0518
  },
- "open_count": 10,
- "open_mark_pnl": 1.25,
- "open_marked": 10,
- "open_expected_pnl": -2.1,
+ "open_count": 11,
+ "open_mark_pnl": 1.11,
+ "open_marked": 11,
+ "open_expected_pnl": -2.29,
  "upcoming": [
   {
    "results_by": "2026-12-05T14:00+00:00",
@@ -82,6 +82,13 @@
    "n": 1,
    "at_risk": 9.63,
    "expected_pnl": -0.28
+  },
+  {
+   "results_by": "2026-12-06T14:00+00:00",
+   "closes_at": "2026-12-06T06:00:00Z",
+   "n": 1,
+   "at_risk": 9.44,
+   "expected_pnl": -0.19
   }
  ],
  "breakdowns": {
@@ -405,20 +412,20 @@
    "series": "KXLOWTLAX",
    "city": "Los Angeles",
    "days_ahead": 0,
-   "n": 23,
-   "bias": -0.52,
-   "mae": 2.26,
-   "stdev": 2.75,
+   "n": 24,
+   "bias": -0.5,
+   "mae": 2.17,
+   "stdev": 2.69,
    "sigma_used": 1.5
   },
   {
    "series": "KXLOWTLAX",
    "city": "Los Angeles",
    "days_ahead": 1,
-   "n": 26,
-   "bias": -0.31,
-   "mae": 2.23,
-   "stdev": 2.76,
+   "n": 27,
+   "bias": -0.3,
+   "mae": 2.15,
+   "stdev": 2.71,
    "sigma_used": 2.0
   },
   {
@@ -537,11 +544,11 @@
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Los Angeles (0 day(s) ahead) is 2.75F but the model assumes 1.5F."
+   "text": "Measured forecast spread in Los Angeles (0 day(s) ahead) is 2.69F but the model assumes 1.5F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Los Angeles (1 day(s) ahead) is 2.76F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Los Angeles (1 day(s) ahead) is 2.71F but the model assumes 2.0F."
   },
   {
    "priority": 1,
