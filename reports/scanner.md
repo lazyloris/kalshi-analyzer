@@ -1,77 +1,78 @@
-# Market scanner (2026-11-30)
+# Market scanner (2026-12-04)
 
-94 series, 84672 price snapshots. Returns per $ staked after fees, (trades) [90% range]. Price-correction rule is learned on older events and scored only on events from 2026-11-03 on.
+93 series, 51490 price snapshots. Returns per $ staked after fees, (trades) [90% range]. Price-correction rule is learned on older events and scored only on events from 2026-11-03 on.
 
 ## By category (6h before close)
 
 | Category | Series | Long-shot fade | Favorite buy | Price-correction (holdout) |
 |---|---|---|---|---|
-| Sports | 55 | -1.4% (4243) [-2..-1] | -2.4% (1313) [-4..-1] | -8.0% (1058) [-15..-0] |
-| Commodities | 5 | -0.0% (154) [-3..+3] | -5.1% (202) [-9..-1] | +8.0% (25) [-9..+23] |
-| Climate and Weather | 6 | +2.5% (88) [-0..+5] | -4.7% (20) [-16..+7] | – |
-| Economics | 8 | +3.5% (71) [+1..+5] | +1.9% (92) [-2..+5] | -27.1% (10) [-63..+8] |
-| Politics | 4 | +0.7% (24) [-8..+6] | -0.0% (44) [-7..+5] | – |
-| Entertainment | 5 | +3.6% (6) | +5.1% (16) [+4..+6] | – |
-| Science and Technology | 4 | +5.9% (1) | – | – |
-| Mentions | 2 | +7.0% (2) | +7.5% (8) | – |
-| Financials | 3 | +3.8% (1) | – | – |
-| Crypto | 1 | – | +12.8% (3) | – |
+| Sports | 50 | -0.5% (2658) [-1..+0] | +0.0% (486) [-2..+2] | -4.9% (567) [-14..+5] |
+| Commodities | 5 | -1.4% (101) [-6..+3] | -5.1% (137) [-10..-0] | +13.9% (5) |
+| Climate and Weather | 5 | +2.5% (86) [-1..+5] | +6.4% (15) [+5..+8] | – |
+| Politics | 4 | +1.1% (29) [-6..+5] | +0.6% (48) [-7..+6] | – |
+| Entertainment | 6 | +3.6% (6) | +5.2% (15) [+4..+6] | – |
+| Economics | 10 | -4.6% (11) [-23..+5] | +8.6% (20) [+7..+10] | – |
+| Science and Technology | 3 | +3.8% (1) | – | – |
+| Elections | 1 | +4.5% (2) | +6.9% (3) | – |
+| Mentions | 3 | +5.3% (7) | -13.0% (6) | – |
+| Crypto | 4 | – | +11.6% (4) | – |
+| Financials | 1 | – | +13.9% (1) | – |
 | Companies | 1 | – | +2.8% (1) | – |
 
 ## Entry timing (all scanned series)
 
 | Hours before close | Snapshots | Median spread | Fade | Favorite |
 |---|---|---|---|---|
-| 24 | 25508 | 0.02 | -0.5% (3455) [-1..+0] | -3.1% (1299) [-5..-2] |
-| 6 | 31122 | 0.01 | -1.1% (4590) [-2..-1] | -2.3% (1699) [-4..-1] |
-| 1 | 28042 | 0.02 | -1.1% (3941) [-2..-1] | +0.1% (1552) [-1..+1] |
+| 24 | 18249 | 0.02 | -0.1% (2762) [-1..+1] | -0.7% (771) [-2..+1] |
+| 6 | 17669 | 0.01 | -0.4% (2901) [-1..+0] | -0.4% (736) [-2..+1] |
+| 1 | 15572 | 0.01 | -0.9% (2775) [-2..-0] | -1.7% (876) [-3..-0] |
 
 ## Bracket-sum arbitrage
 
-1 opportunities in 493 one-winner ladders checked.
+1 opportunities in 584 one-winner ladders checked.
 - KXGAMEAWARDS-BMOB 24h before: all YES, +$0.65 per set (6 markets)
 
 ## Top series
 
 | Series | Category | 24h volume | Spread | Fade | Favorite | Correction (holdout) |
 |---|---|---|---|---|---|---|
-| NBA Total (KXNBATOTAL) | Sports | 1435259 | 0.02 | -5.7% (84) [-12..+1] | -2.7% (214) [-7..+1] | +51.3% (45) [+7..+89] |
-| NHL Goalscorer (KXNHLGOAL) | Sports | 79438 | 0.01 | -3.3% (243) [-6..-0] | – | +44.9% (23) [-22..+121] |
-| Pro Football Spread (KXNFLSPREAD) | Sports | 2016228 | 0.03 | +1.8% (232) [-1..+4] | – | +30.4% (55) [-14..+78] |
-| Pro Football Rushing Yards (KXNFLRSHYDS) | Sports | 243891 | 0.01 | -0.7% (299) [-3..+1] | +7.8% (25) [-1..+12] | +25.1% (52) [-10..+56] |
-| Pro Football Total Points (KXNFLTOTAL) | Sports | 622334 | 0.03 | +1.3% (105) [-3..+4] | -3.3% (181) [-7..+0] | +16.9% (31) [-33..+79] |
-| Pro Football player Passing Touchdowns (KXNFLPASSTDS) | Sports | 66655 | 0.01 | +0.6% (69) [-4..+4] | +11.0% (16) [+10..+12] | -23.1% (8) |
-| NBA Player Points + Rebounds + Assists (KXNBAPRA) | Sports | 147259 | 0.02 | – | -27.6% (3) | +10.4% (30) [-41..+63] |
-| Pro Football Player Receptions (KXNFLREC) | Sports | 98816 | 0.01 | -5.6% (307) [-9..-3] | -10.5% (53) [-21..-2] | +9.5% (39) [-41..+66] |
-| College Football Spread (KXNCAAFSPREAD) | Sports | 191749 | 0.05 | +5.3% (110) [+4..+6] | +9.4% (20) [+8..+11] | -39.5% (36) [-69..-6] |
-| Women's College Basketball Game (KXNCAAWBGAME) | Sports | 781575 | 0.07 | +6.1% (11) [+5..+7] | +7.4% (16) [+6..+9] | +11.4% (8) |
-| Traffic through the Bab el-Mandeb Strait (KXBABELMANDEBWEEKLY) | Politics | 102315 | 0.01 | -6.2% (10) [-27..+5] | +7.0% (15) [+5..+9] | – |
-| US gas price up (KXAAAGASD) | Economics | 833672 | 0.01 | +5.1% (41) [+5..+6] | +0.5% (56) [-5..+5] | -53.5% (5) |
-| Pro Football 1st Half Spread (KXNFL1HSPREAD) | Sports | 69730 | 0.01 | +4.7% (60) [+1..+7] | – | -28.6% (31) [-63..+9] |
-| Daily Diesel Price (KXDIESELD) | Economics | 42677 | 0.01 | +4.5% (22) [+4..+5] | +1.1% (22) [-9..+6] | +23.8% (4) |
-| Pro Football 1st Half Winner (KXNFL1H) | Sports | 69635 | 0.01 | +4.0% (27) [-4..+8] | – | -6.6% (2) |
-| Gold Daily (KXGOLDD) | Commodities | 4458 | 0.02 | +3.2% (71) [+0..+5] | -4.4% (88) [-10..+1] | +16.7% (10) [-10..+37] |
-| Where will it rain daily (KXRAIN) | Climate and Weather | 509166 | 0.01 | +2.5% (84) [-0..+5] | +6.7% (14) [+5..+8] | – |
-| NBA Player Assists (KXNBAAST) | Sports | 142845 | 0.01 | -0.6% (69) [-5..+4] | +2.5% (35) [-4..+9] | -34.1% (46) [-68..+4] |
-| Men's College Basketball Game (KXNCAAMBGAME) | Sports | 1033200 | 0.03 | +5.5% (10) [+4..+6] | +2.4% (17) [-10..+10] | -51.3% (15) [-100..-3] |
-| NHL Total Goals (KXNHLTOTAL) | Sports | 117000 | 0.03 | -7.8% (22) [-22..+2] | +2.3% (37) [-4..+8] | +38.9% (7) |
-| Pro Football Touchdowns Protected (KXNFLTDPROT) | Sports | 300970 | 0.02 | +2.0% (232) [+0..+4] | – | -31.1% (30) [-66..+11] |
-| Men's College Basketball Spread (KXNCAAMBSPREAD) | Sports | 534938 | 0.07 | +1.9% (61) [-1..+4] | +1.7% (21) [-8..+8] | -27.5% (61) [-53..+5] |
-| Pro Football 1st  Half Total Points (KXNFL1HTOTAL) | Sports | 48812 | 0.01 | +1.9% (71) [-2..+5] | -1.5% (77) [-7..+4] | -38.5% (13) [-86..+18] |
-| Men's College Basketball Total Points (KXNCAAMBTOTAL) | Sports | 395271 | 0.08 | +1.7% (30) [-5..+6] | -1.2% (75) [-8..+4] | -17.6% (78) [-36..+8] |
-| Pro Football Passing Yards (KXNFLPASSYDS) | Sports | 77753 | 0.01 | +1.7% (166) [-1..+4] | -13.4% (72) [-23..-5] | -9.6% (32) [-52..+43] |
-| College Football Game (KXNCAAFGAME) | Sports | 501700 | 0.015 | +5.5% (8) | +1.3% (15) [-13..+10] | -52.6% (11) [-100..-5] |
-| Pro Football First Touchdown (KXNFLFIRSTTD) | Sports | 844156 | 0.01 | -0.2% (538) [-2..+1] | – | +36.3% (7) |
-| NBA Player Threes (KXNBA3PT) | Sports | 95437 | 0.01 | -0.5% (55) [-6..+3] | -10.9% (28) [-23..+1] | -9.9% (37) [-47..+27] |
-| 1st Half Fulltime Result (KXNFL1HFT) | Sports | 53084 | 0.01 | -0.7% (40) [-8..+5] | – | -100.0% (3) |
-| Pro Football Team Total Points (KXNFLTEAMTOTAL) | Sports | 69898 | 0.06 | -1.3% (174) [-4..+2] | -0.8% (223) [-4..+2] | -6.0% (42) [-41..+32] |
-| Pro Football Touchdowns (KXNFLTD) | Sports | 2121902 | 0.01 | -1.1% (448) [-3..+1] | – | -52.3% (23) [-92..-5] |
-| Gold Weekly price  (KXGOLDW) | Commodities | 4254 | 0.03 | +5.1% (9) | -2.0% (15) [-16..+6] | +19.1% (1) |
-| NBA Player Points (KXNBAPTS) | Sports | 386469 | 0.01 | -6.4% (78) [-13..-1] | -7.2% (51) [-16..+2] | -4.3% (69) [-36..+26] |
-| WTI oil on day (KXWTI) | Commodities | 6863 | 0.01 | -4.4% (68) [-10..+2] | -6.2% (90) [-13..-0] | +1.2% (14) [-28..+25] |
-| Pro Football Rushing Attempts (KXNFLRSHATT) | Sports | 72251 | 0.01 | -100.0% (1) | -4.5% (15) [-20..+10] | +48.5% (8) |
-| NBA Player Rebounds (KXNBAREB) | Sports | 129213 | 0.01 | -4.9% (31) [-15..+5] | -6.0% (38) [-16..+3] | -27.0% (34) [-63..+5] |
-| NBA Spread (KXNBASPREAD) | Sports | 1453914 | 0.01 | -5.9% (245) [-10..-3] | -10.8% (5) | -7.8% (67) [-39..+23] |
-| Pro Football Receiving Yards (KXNFLRECYDS) | Sports | 260348 | 0.01 | -6.8% (326) [-10..-4] | -6.1% (17) [-26..+8] | -21.4% (42) [-57..+25] |
-| Rushing Yards Protected (KXNFLRSHYDSPROT) | Sports | 48683 | 0.05 | -6.6% (19) [-18..+4] | +12.6% (1) | -100.0% (4) |
-| Traffic through the Suez Canal (KXSUEZWEEKLY) | Politics | 67473 | 0.01 | +6.5% (5) | -7.0% (16) [-21..+6] | – |
+| Pro Football Spread (KXNFLSPREAD) | Sports | 560935 | 0.02 | +2.3% (256) [+0..+4] | – | +40.1% (60) [+5..+81] |
+| Pro Football Rushing Yards (KXNFLRSHYDS) | Sports | 41731 | 0.02 | -0.8% (335) [-3..+1] | +8.0% (26) [-0..+12] | +30.3% (66) [+0..+64] |
+| Men's College Basketball Game (KXNCAAMBGAME) | Sports | 462566 | 0.06 | +5.8% (12) [+5..+7] | +2.9% (19) [-8..+10] | +22.3% (15) [-29..+78] |
+| College Football Spread (KXNCAAFSPREAD) | Sports | 1390462 | 0.02 | +5.4% (140) [+4..+6] | +9.4% (20) [+8..+11] | -25.8% (54) [-51..-1] |
+| Traffic through the Bab el-Mandeb Strait (KXBABELMANDEBWEEKLY) | Politics | 47229 | 0.01 | -4.0% (13) [-20..+4] | +6.8% (16) [+5..+8] | – |
+| Women's College Basketball Game (KXNCAAWBGAME) | Sports | 47644 | 0.05 | +5.6% (14) [+5..+7] | +6.7% (19) [+5..+8] | +12.1% (11) [-47..+63] |
+| College Football Game (KXNCAAFGAME) | Sports | 1439689 | 0.01 | +5.7% (9) | +3.0% (18) [-10..+10] | -20.9% (9) |
+| Men's College Basketball Spread (KXNCAAMBSPREAD) | Sports | 62470 | 0.04 | +2.1% (70) [-1..+4] | +2.5% (25) [-6..+8] | -6.7% (73) [-31..+17] |
+| Where will it rain daily (KXRAIN) | Climate and Weather | 438044 | 0.01 | +2.5% (85) [-0..+5] | +6.7% (14) [+5..+8] | – |
+| ITF Women's Match (KXITFWMATCH) | Sports | 279927 | 0.02 | -2.1% (14) [-16..+6] | +1.7% (18) [-10..+8] | -7.0% (2) |
+| College Football Total Points (KXNCAAFTOTAL) | Sports | 309069 | 0.03 | +1.2% (39) [-7..+7] | -3.9% (58) [-13..+4] | -54.7% (31) [-80..-27] |
+| Pro Football Total Points (KXNFLTOTAL) | Sports | 934046 | 0.02 | -0.8% (119) [-4..+3] | -2.5% (195) [-6..+1] | +1.1% (42) [-35..+35] |
+| Pro Football First Touchdown (KXNFLFIRSTTD) | Sports | 57655 | 0.02 | -0.1% (592) [-2..+1] | – | +58.9% (6) |
+| ITF Men's Match (KXITFMATCH) | Sports | 4938175 | 0.02 | -2.7% (14) [-18..+5] | -0.3% (16) [-13..+7] | -100.0% (5) |
+| Pro Football Touchdowns (KXNFLTD) | Sports | 372936 | 0.01 | -0.7% (493) [-3..+1] | – | -63.1% (21) [-100..-6] |
+| College Football 1st Half Spread (KXNCAAF1HSPREAD) | Sports | 40570 | 0.07 | -1.1% (65) [-6..+4] | – | -43.3% (16) [-76..-9] |
+| Gold Weekly price  (KXGOLDW) | Commodities | 66207 | 0.02 | +5.1% (9) | -2.0% (15) [-16..+6] | – |
+| UFC Method of Victory (KXUFCMOV) | Sports | 93262 | 0.01 | -2.5% (54) [-8..+3] | – | -11.3% (7) |
+| WTI oil on day (KXWTI) | Commodities | 33521 | 0.04 | -2.9% (81) [-8..+2] | -6.4% (105) [-12..-1] | +13.9% (5) |
+| Traffic through the Suez Canal (KXSUEZWEEKLY) | Politics | 41666 | 0.01 | +5.9% (6) | -5.3% (18) [-18..+6] | – |
+| Pro Football Receiving Yards (KXNFLRECYDS) | Sports | 162741 | 0.02 | -6.1% (353) [-9..-3] | -6.1% (17) [-26..+8] | -12.6% (48) [-42..+23] |
+| PGA Tour (KXPGATOUR) | Sports | 9542318 | 0.002 | +5.6% (7) | +11.5% (1) | -100.0% (1) |
+| Fed meeting (KXFEDDECISION) | Economics | 2388755 | 0.02 | +3.8% (1) | +8.9% (2) | – |
+| Counter-Strike 2 Game (KXCS2GAME) | Sports | 2200164 | 0.04 | +6.2% (4) | +8.0% (6) | -53.2% (4) |
+| DP World Tour Tournament Winner (KXDPWORLDTOUR) | Sports | 1909999 | 0.002 | +4.8% (8) | +4.9% (1) | – |
+| NFL Game (KXNFLGAME) | Sports | 1131453 | 0.01 | +8.0% (1) | +8.0% (1) | -4.3% (8) |
+| How low will Bitcoin fall this year? (KXBTCMINY) | Crypto | 846143 | 0.01 | – | – | – |
+| Men's ODI Cricket Match (KXODIMATCH) | Sports | 605208 | 0.125 | +3.8% (1) | +9.4% (2) | -100.0% (1) |
+| Rotten Tomatoes Scores (KXRT) | Entertainment | 601748 | 0.01 | +2.8% (1) | +5.3% (8) | – |
+| NBA Game (KXNBAGAME) | Sports | 560797 | 0.02 | +6.4% (2) | -18.9% (4) | -35.1% (12) [-80..+11] |
+| Men's T20 Cricket Match (KXT20MATCH) | Sports | 355792 | 0.045 | +4.2% (3) | +8.6% (5) | -4.5% (2) |
+| PGA Top 10 Finisher (KXPGATOP10) | Sports | 335836 | 0.02 | +2.8% (1) | – | – |
+| US gas price up (KXAAAGASW) | Economics | 312149 | 0.01 | +4.2% (3) | +8.7% (5) | – |
+| Boxing Match Champion (KXBOXING) | Sports | 271227 | 0.44 | -3.3% (11) [-22..+7] | -3.3% (11) [-24..+8] | -100.0% (1) |
+| CS2 Spread (KXCS2SPREAD) | Sports | 255648 | 0.175 | – | – | – |
+| 1st Half Spread (KXLIGUE11HSPREAD) | Sports | 245047 | 0.04 | +6.0% (8) | – | – |
+| UFC Fight (KXUFCFIGHT) | Sports | 223489 | 0.01 | – | +15.1% (2) | -100.0% (5) |
+| who will be featured on album (KXFEATURE) | Entertainment | 223344 | 0.01 | – | – | – |
+| PGA Top 5 Finisher (KXPGATOP5) | Sports | 219517 | 0.02 | +4.8% (2) | +4.3% (2) | – |
+| Jobs numbers (KXPAYROLLS) | Economics | 212116 | 0.04 | – | +7.8% (3) | – |
