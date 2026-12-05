@@ -1,5 +1,6 @@
 [
  {
+  "trade_id": "KXHIGHPHIL-26DEC06-B60.5-no",
   "book": "weather_high",
   "strategy_version": "weather-fade-v2",
   "opened_at": "2026-12-05T20:18+00:00",
@@ -10,32 +11,42 @@
   "target_date": "2026-12-06",
   "bracket": "60\u00b0 to 61\u00b0",
   "strike_type": "between",
-  "floor": 60,
-  "cap": 61,
+  "floor": "60",
+  "cap": "61",
   "side": "no",
-  "contracts": 10,
-  "price": 0.92,
-  "fee": 0.06,
-  "cost": 9.26,
-  "model_p": 0.91,
-  "market_p": 0.92,
-  "edge": -0.016,
+  "contracts": "10",
+  "price": "0.92",
+  "fee": "0.06",
+  "cost": "9.26",
+  "model_p": "0.91",
+  "raw_model_p": "",
+  "market_p": "0.92",
+  "edge": "-0.016",
   "forecast": "",
   "sigma": "",
-  "unit": "",
-  "lead_hours": 33.7,
-  "lead_days": 1,
+  "unit": "F",
+  "lead_hours": "33.7",
+  "lead_days": "1",
   "distance": "",
-  "spread": 0.02,
-  "volume": 55.0,
+  "spread": "0.02",
+  "volume": "55.0",
   "status": "open",
+  "result": "",
+  "actual": "",
+  "won": "",
+  "payout": "",
+  "pnl": "",
+  "forecast_error": "",
+  "cause": "",
+  "why": "",
+  "closed_at": "",
   "closes_at": "2026-12-07T06:00:00Z",
   "results_by": "2026-12-07T14:00+00:00",
-  "expected_pnl": -0.16,
-  "trade_id": "KXHIGHPHIL-26DEC06-B60.5-no",
-  "mark_price": 0.9,
-  "mark_pnl": -0.26,
-  "marked_at": "2026-12-05T20:18+00:00"
+  "expected_pnl": "-0.16",
+  "mark_price": 0.87,
+  "mark_pnl": -0.56,
+  "marked_at": "2026-12-05T21:18+00:00",
+  "cap_key": ""
  },
  {
   "trade_id": "KXHIGHNY-26DEC06-B56.5-no",
@@ -81,9 +92,9 @@
   "closes_at": "2026-12-07T06:00:00Z",
   "results_by": "2026-12-07T14:00+00:00",
   "expected_pnl": "-0.11",
-  "mark_price": 0.92,
-  "mark_pnl": -0.06,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "mark_price": 0.91,
+  "mark_pnl": -0.16,
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -130,9 +141,9 @@
   "closes_at": "2026-12-07T06:00:00Z",
   "results_by": "2026-12-07T14:00+00:00",
   "expected_pnl": "-0.18",
-  "mark_price": 0.88,
-  "mark_pnl": -0.83,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "mark_price": 0.89,
+  "mark_pnl": -0.73,
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -179,9 +190,9 @@
   "closes_at": "2026-12-07T09:00:00Z",
   "results_by": "2026-12-07T17:00+00:00",
   "expected_pnl": "-0.08",
-  "mark_price": 0.97,
-  "mark_pnl": 0.07,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "mark_price": 0.98,
+  "mark_pnl": 0.17,
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -230,7 +241,7 @@
   "expected_pnl": "-0.28",
   "mark_price": 0.98,
   "mark_pnl": 0.17,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -279,7 +290,7 @@
   "expected_pnl": "-0.08",
   "mark_price": 0.96,
   "mark_pnl": -0.13,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -328,7 +339,7 @@
   "expected_pnl": "-0.08",
   "mark_price": 0.98,
   "mark_pnl": 0.07,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -377,7 +388,7 @@
   "expected_pnl": "-0.18",
   "mark_price": 0.97,
   "mark_pnl": 0.07,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -424,9 +435,9 @@
   "closes_at": "2026-12-06T07:00:00Z",
   "results_by": "2026-12-06T15:00+00:00",
   "expected_pnl": "-0.11",
-  "mark_price": 0.27,
-  "mark_pnl": -6.46,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "mark_price": 0.83,
+  "mark_pnl": -0.86,
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -475,7 +486,7 @@
   "expected_pnl": "-0.11",
   "mark_price": 0.99,
   "mark_pnl": 0.64,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -524,7 +535,7 @@
   "expected_pnl": "-0.11",
   "mark_price": 0.99,
   "mark_pnl": 0.64,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -573,7 +584,7 @@
   "expected_pnl": "-0.08",
   "mark_price": 0.99,
   "mark_pnl": 0.17,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -622,7 +633,7 @@
   "expected_pnl": "-0.08",
   "mark_price": 0.99,
   "mark_pnl": 0.27,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -669,9 +680,9 @@
   "closes_at": "2026-12-06T08:00:00Z",
   "results_by": "2026-12-06T16:00+00:00",
   "expected_pnl": "-0.11",
-  "mark_price": 0.17,
-  "mark_pnl": -7.46,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "mark_price": 0.03,
+  "mark_pnl": -8.86,
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -718,9 +729,9 @@
   "closes_at": "2026-12-06T09:00:00Z",
   "results_by": "2026-12-06T17:00+00:00",
   "expected_pnl": "-0.08",
-  "mark_price": 0.98,
-  "mark_pnl": 0.07,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "mark_price": 0.99,
+  "mark_pnl": 0.17,
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -769,7 +780,7 @@
   "expected_pnl": "-0.11",
   "mark_price": 0.99,
   "mark_pnl": 0.64,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -867,7 +878,7 @@
   "expected_pnl": "-0.16",
   "mark_price": 0.99,
   "mark_pnl": 0.64,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -916,7 +927,7 @@
   "expected_pnl": "-0.08",
   "mark_price": 0.99,
   "mark_pnl": 0.17,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
@@ -1014,7 +1025,7 @@
   "expected_pnl": "-0.08",
   "mark_price": 0.99,
   "mark_pnl": 0.27,
-  "marked_at": "2026-12-05T20:18+00:00",
+  "marked_at": "2026-12-05T21:18+00:00",
   "cap_key": ""
  },
  {
