@@ -5,7 +5,7 @@
  "kind": "crypto",
  "unit": "$",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-07T20:18+00:00",
+ "generated_at": "2026-12-07T21:18+00:00",
  "strategy_version": "btc-tod-v1",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -26,7 +26,7 @@
   "KXBTCD"
  ],
  "bankroll": 1034.2,
- "open_exposure": 38.98,
+ "open_exposure": 58.58,
  "totals": {
   "n": 55,
   "wins": 45,
@@ -39,10 +39,10 @@
   "brier_model": 0.1582,
   "brier_market": 0.1514
  },
- "open_count": 4,
- "open_mark_pnl": 9.47,
- "open_marked": 4,
- "open_expected_pnl": 12.12,
+ "open_count": 6,
+ "open_mark_pnl": 8.98,
+ "open_marked": 6,
+ "open_expected_pnl": 16.41,
  "upcoming": [
   {
    "results_by": "2026-12-07T23:00+00:00",
@@ -50,6 +50,13 @@
    "n": 2,
    "at_risk": 19.42,
    "expected_pnl": 6.65
+  },
+  {
+   "results_by": "2026-12-08T23:00+00:00",
+   "closes_at": "2026-12-08T22:00:00Z",
+   "n": 2,
+   "at_risk": 19.6,
+   "expected_pnl": 4.29
   },
   {
    "results_by": "2026-12-11T23:00+00:00",
