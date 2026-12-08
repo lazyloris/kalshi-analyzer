@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-01T14:18+00:00",
+ "generated_at": "2026-12-08T14:18+00:00",
  "strategy_version": "weather-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -36,315 +36,315 @@
   "KXHIGHDEN",
   "KXHIGHLAX"
  ],
- "bankroll": 992.98,
- "open_exposure": 152.92,
+ "bankroll": 986.37,
+ "open_exposure": 123.81,
  "totals": {
-  "n": 236,
-  "wins": 224,
-  "win_rate": 0.949,
-  "pnl": -7.02,
-  "roi": -0.003,
-  "fees": 9.32,
-  "avg_edge": -0.011,
-  "avg_model_p": 0.941,
-  "brier_model": 0.0473,
-  "brier_market": 0.0472
+  "n": 324,
+  "wins": 307,
+  "win_rate": 0.948,
+  "pnl": -13.63,
+  "roi": -0.004,
+  "fees": 12.93,
+  "avg_edge": -0.012,
+  "avg_model_p": 0.94,
+  "brier_model": 0.0487,
+  "brier_market": 0.0486
  },
- "open_count": 16,
- "open_mark_pnl": -19.32,
- "open_marked": 16,
- "open_expected_pnl": -2.22,
+ "open_count": 13,
+ "open_mark_pnl": -20.81,
+ "open_marked": 13,
+ "open_expected_pnl": -1.46,
  "upcoming": [
   {
-   "results_by": "2026-12-01T17:00+00:00",
-   "closes_at": "2026-12-01T09:00:00Z",
+   "results_by": "2026-12-08T17:00+00:00",
+   "closes_at": "2026-12-08T09:00:00Z",
    "n": 2,
-   "at_risk": 18.89,
-   "expected_pnl": -0.29
+   "at_risk": 19.08,
+   "expected_pnl": -0.28
   },
   {
-   "results_by": "2026-12-02T14:00+00:00",
-   "closes_at": "2026-12-02T06:00:00Z",
-   "n": 6,
-   "at_risk": 57.62,
-   "expected_pnl": -0.92
+   "results_by": "2026-12-09T14:00+00:00",
+   "closes_at": "2026-12-09T06:00:00Z",
+   "n": 5,
+   "at_risk": 47.4,
+   "expected_pnl": -0.6
   },
   {
-   "results_by": "2026-12-02T15:00+00:00",
-   "closes_at": "2026-12-02T07:00:00Z",
+   "results_by": "2026-12-09T15:00+00:00",
+   "closes_at": "2026-12-09T07:00:00Z",
    "n": 4,
-   "at_risk": 37.49,
-   "expected_pnl": -0.59
+   "at_risk": 37.97,
+   "expected_pnl": -0.42
   },
   {
-   "results_by": "2026-12-02T16:00+00:00",
-   "closes_at": "2026-12-02T08:00:00Z",
-   "n": 2,
-   "at_risk": 19.46,
-   "expected_pnl": -0.26
+   "results_by": "2026-12-09T16:00+00:00",
+   "closes_at": "2026-12-09T08:00:00Z",
+   "n": 1,
+   "at_risk": 9.73,
+   "expected_pnl": -0.08
   },
   {
-   "results_by": "2026-12-02T17:00+00:00",
-   "closes_at": "2026-12-02T09:00:00Z",
-   "n": 2,
-   "at_risk": 19.46,
-   "expected_pnl": -0.16
+   "results_by": "2026-12-09T17:00+00:00",
+   "closes_at": "2026-12-09T09:00:00Z",
+   "n": 1,
+   "at_risk": 9.63,
+   "expected_pnl": -0.08
   }
  ],
  "breakdowns": {
   "city": {
    "Austin": {
-    "n": 38,
-    "wins": 38,
-    "win_rate": 1.0,
-    "pnl": 17.01,
-    "roi": 0.047,
-    "fees": 1.39,
-    "avg_edge": -0.01,
-    "avg_model_p": 0.945,
-    "brier_model": 0.0032,
-    "brier_market": 0.0026
+    "n": 52,
+    "wins": 49,
+    "win_rate": 0.942,
+    "pnl": -5.86,
+    "roi": -0.012,
+    "fees": 1.96,
+    "avg_edge": -0.011,
+    "avg_model_p": 0.943,
+    "brier_model": 0.0536,
+    "brier_market": 0.054
    },
    "Chicago": {
-    "n": 35,
-    "wins": 34,
-    "win_rate": 0.971,
-    "pnl": 6.62,
-    "roi": 0.02,
-    "fees": 1.38,
+    "n": 47,
+    "wins": 46,
+    "win_rate": 0.979,
+    "pnl": 13.29,
+    "roi": 0.03,
+    "fees": 1.91,
     "avg_edge": -0.011,
-    "avg_model_p": 0.941,
-    "brier_model": 0.0269,
-    "brier_market": 0.0264
+    "avg_model_p": 0.939,
+    "brier_model": 0.0213,
+    "brier_market": 0.0207
    },
    "Denver": {
-    "n": 28,
-    "wins": 26,
+    "n": 42,
+    "wins": 39,
     "win_rate": 0.929,
-    "pnl": -6.04,
+    "pnl": -9.04,
     "roi": -0.023,
-    "fees": 1.14,
-    "avg_edge": -0.012,
-    "avg_model_p": 0.939,
-    "brier_model": 0.0665,
-    "brier_market": 0.0668
-   },
-   "Los Angeles": {
-    "n": 30,
-    "wins": 29,
-    "win_rate": 0.967,
-    "pnl": 4.68,
-    "roi": 0.016,
-    "fees": 1.22,
-    "avg_edge": -0.011,
-    "avg_model_p": 0.94,
-    "brier_model": 0.0336,
-    "brier_market": 0.0331
-   },
-   "Miami": {
-    "n": 38,
-    "wins": 35,
-    "win_rate": 0.921,
-    "pnl": -12.1,
-    "roi": -0.033,
-    "fees": 1.5,
-    "avg_edge": -0.011,
-    "avg_model_p": 0.941,
-    "brier_model": 0.0693,
-    "brier_market": 0.0692
-   },
-   "New York": {
-    "n": 31,
-    "wins": 30,
-    "win_rate": 0.968,
-    "pnl": 4.86,
-    "roi": 0.016,
-    "fees": 1.24,
-    "avg_edge": -0.01,
-    "avg_model_p": 0.942,
-    "brier_model": 0.0339,
-    "brier_market": 0.0335
-   },
-   "Philadelphia": {
-    "n": 36,
-    "wins": 32,
-    "win_rate": 0.889,
-    "pnl": -22.05,
-    "roi": -0.064,
-    "fees": 1.45,
+    "fees": 1.74,
     "avg_edge": -0.013,
     "avg_model_p": 0.937,
-    "brier_model": 0.0987,
-    "brier_market": 0.0999
+    "brier_model": 0.0652,
+    "brier_market": 0.0652
+   },
+   "Los Angeles": {
+    "n": 44,
+    "wins": 42,
+    "win_rate": 0.955,
+    "pnl": 0.48,
+    "roi": 0.001,
+    "fees": 1.72,
+    "avg_edge": -0.011,
+    "avg_model_p": 0.943,
+    "brier_model": 0.0423,
+    "brier_market": 0.042
+   },
+   "Miami": {
+    "n": 48,
+    "wins": 45,
+    "win_rate": 0.938,
+    "pnl": -7.78,
+    "roi": -0.017,
+    "fees": 1.88,
+    "avg_edge": -0.011,
+    "avg_model_p": 0.943,
+    "brier_model": 0.0555,
+    "brier_market": 0.0554
+   },
+   "New York": {
+    "n": 43,
+    "wins": 42,
+    "win_rate": 0.977,
+    "pnl": 11.23,
+    "roi": 0.027,
+    "fees": 1.77,
+    "avg_edge": -0.011,
+    "avg_model_p": 0.94,
+    "brier_model": 0.0257,
+    "brier_market": 0.0252
+   },
+   "Philadelphia": {
+    "n": 48,
+    "wins": 44,
+    "win_rate": 0.917,
+    "pnl": -15.95,
+    "roi": -0.035,
+    "fees": 1.95,
+    "avg_edge": -0.015,
+    "avg_model_p": 0.935,
+    "brier_model": 0.0753,
+    "brier_market": 0.0757
    }
   },
   "side": {
    "NO": {
-    "n": 236,
-    "wins": 224,
-    "win_rate": 0.949,
-    "pnl": -7.02,
-    "roi": -0.003,
-    "fees": 9.32,
-    "avg_edge": -0.011,
-    "avg_model_p": 0.941,
-    "brier_model": 0.0473,
-    "brier_market": 0.0472
+    "n": 324,
+    "wins": 307,
+    "win_rate": 0.948,
+    "pnl": -13.63,
+    "roi": -0.004,
+    "fees": 12.93,
+    "avg_edge": -0.012,
+    "avg_model_p": 0.94,
+    "brier_model": 0.0487,
+    "brier_market": 0.0486
    }
   },
   "edge": {
    "8-12c": {
-    "n": 236,
-    "wins": 224,
-    "win_rate": 0.949,
-    "pnl": -7.02,
-    "roi": -0.003,
-    "fees": 9.32,
-    "avg_edge": -0.011,
-    "avg_model_p": 0.941,
-    "brier_model": 0.0473,
-    "brier_market": 0.0472
+    "n": 324,
+    "wins": 307,
+    "win_rate": 0.948,
+    "pnl": -13.63,
+    "roi": -0.004,
+    "fees": 12.93,
+    "avg_edge": -0.012,
+    "avg_model_p": 0.94,
+    "brier_model": 0.0487,
+    "brier_market": 0.0486
    }
   },
   "price": {
    "75-90c": {
-    "n": 236,
-    "wins": 224,
-    "win_rate": 0.949,
-    "pnl": -7.02,
-    "roi": -0.003,
-    "fees": 9.32,
-    "avg_edge": -0.011,
-    "avg_model_p": 0.941,
-    "brier_model": 0.0473,
-    "brier_market": 0.0472
+    "n": 324,
+    "wins": 307,
+    "win_rate": 0.948,
+    "pnl": -13.63,
+    "roi": -0.004,
+    "fees": 12.93,
+    "avg_edge": -0.012,
+    "avg_model_p": 0.94,
+    "brier_model": 0.0487,
+    "brier_market": 0.0486
    }
   },
   "days_ahead": {
    "0 day(s)": {
-    "n": 60,
-    "wins": 59,
-    "win_rate": 0.983,
-    "pnl": 18.75,
-    "roi": 0.033,
-    "fees": 2.35,
+    "n": 77,
+    "wins": 73,
+    "win_rate": 0.948,
+    "pnl": -2.37,
+    "roi": -0.003,
+    "fees": 3.07,
     "avg_edge": -0.012,
-    "avg_model_p": 0.94,
-    "brier_model": 0.0174,
-    "brier_market": 0.0167
+    "avg_model_p": 0.939,
+    "brier_model": 0.0477,
+    "brier_market": 0.0473
    },
    "1 day(s)": {
-    "n": 176,
-    "wins": 165,
-    "win_rate": 0.938,
-    "pnl": -25.77,
-    "roi": -0.015,
-    "fees": 6.97,
-    "avg_edge": -0.011,
-    "avg_model_p": 0.941,
-    "brier_model": 0.0575,
-    "brier_market": 0.0577
+    "n": 247,
+    "wins": 234,
+    "win_rate": 0.947,
+    "pnl": -11.26,
+    "roi": -0.005,
+    "fees": 9.86,
+    "avg_edge": -0.012,
+    "avg_model_p": 0.94,
+    "brier_model": 0.049,
+    "brier_market": 0.049
    }
   },
   "bracket_distance": {
    "n/a": {
-    "n": 236,
-    "wins": 224,
-    "win_rate": 0.949,
-    "pnl": -7.02,
-    "roi": -0.003,
-    "fees": 9.32,
-    "avg_edge": -0.011,
-    "avg_model_p": 0.941,
-    "brier_model": 0.0473,
-    "brier_market": 0.0472
+    "n": 324,
+    "wins": 307,
+    "win_rate": 0.948,
+    "pnl": -13.63,
+    "roi": -0.004,
+    "fees": 12.93,
+    "avg_edge": -0.012,
+    "avg_model_p": 0.94,
+    "brier_model": 0.0487,
+    "brier_market": 0.0486
    }
   },
   "bracket_type": {
    "between": {
-    "n": 193,
-    "wins": 181,
-    "win_rate": 0.938,
-    "pnl": -27.7,
-    "roi": -0.015,
-    "fees": 7.6,
-    "avg_edge": -0.011,
-    "avg_model_p": 0.941,
-    "brier_model": 0.057,
-    "brier_market": 0.0571
+    "n": 257,
+    "wins": 242,
+    "win_rate": 0.942,
+    "pnl": -25.56,
+    "roi": -0.01,
+    "fees": 10.26,
+    "avg_edge": -0.012,
+    "avg_model_p": 0.94,
+    "brier_model": 0.0536,
+    "brier_market": 0.0536
    },
    "greater": {
-    "n": 19,
-    "wins": 19,
-    "win_rate": 1.0,
-    "pnl": 9.7,
-    "roi": 0.054,
-    "fees": 0.8,
-    "avg_edge": -0.012,
-    "avg_model_p": 0.937,
-    "brier_model": 0.0043,
-    "brier_market": 0.0034
-   },
-   "less": {
     "n": 24,
     "wins": 24,
     "win_rate": 1.0,
-    "pnl": 10.98,
-    "roi": 0.048,
-    "fees": 0.92,
-    "avg_edge": -0.01,
-    "avg_model_p": 0.944,
-    "brier_model": 0.0036,
-    "brier_market": 0.0028
+    "pnl": 11.25,
+    "roi": 0.049,
+    "fees": 0.95,
+    "avg_edge": -0.012,
+    "avg_model_p": 0.941,
+    "brier_model": 0.0038,
+    "brier_market": 0.0029
+   },
+   "less": {
+    "n": 43,
+    "wins": 41,
+    "win_rate": 0.953,
+    "pnl": 0.68,
+    "roi": 0.002,
+    "fees": 1.72,
+    "avg_edge": -0.011,
+    "avg_model_p": 0.941,
+    "brier_model": 0.0443,
+    "brier_market": 0.044
    }
   },
   "cause": {
    "longshot_held": {
-    "n": 224,
-    "wins": 224,
+    "n": 307,
+    "wins": 307,
     "win_rate": 1.0,
-    "pnl": 105.73,
+    "pnl": 145.87,
     "roi": 0.05,
-    "fees": 8.77,
-    "avg_edge": -0.011,
-    "avg_model_p": 0.942,
-    "brier_model": 0.0037,
-    "brier_market": 0.0029
+    "fees": 12.13,
+    "avg_edge": -0.012,
+    "avg_model_p": 0.941,
+    "brier_model": 0.0038,
+    "brier_market": 0.003
    },
    "longshot_hit": {
-    "n": 12,
+    "n": 17,
     "wins": 0,
     "win_rate": 0.0,
-    "pnl": -112.75,
+    "pnl": -159.5,
     "roi": -1.0,
-    "fees": 0.55,
+    "fees": 0.8,
     "avg_edge": -0.012,
-    "avg_model_p": 0.928,
-    "brier_model": 0.8614,
-    "brier_market": 0.8747
+    "avg_model_p": 0.926,
+    "brier_model": 0.8582,
+    "brier_market": 0.872
    }
   },
   "version": {
    "weather-fade-v2": {
-    "n": 236,
-    "wins": 224,
-    "win_rate": 0.949,
-    "pnl": -7.02,
-    "roi": -0.003,
-    "fees": 9.32,
-    "avg_edge": -0.011,
-    "avg_model_p": 0.941,
-    "brier_model": 0.0473,
-    "brier_market": 0.0472
+    "n": 324,
+    "wins": 307,
+    "win_rate": 0.948,
+    "pnl": -13.63,
+    "roi": -0.004,
+    "fees": 12.93,
+    "avg_edge": -0.012,
+    "avg_model_p": 0.94,
+    "brier_model": 0.0487,
+    "brier_market": 0.0486
    }
   }
  },
  "calibration": [
   {
    "bucket": "90-100%",
-   "n": 236,
-   "predicted": 0.941,
-   "actual": 0.949
+   "n": 324,
+   "predicted": 0.94,
+   "actual": 0.948
   }
  ],
  "forecast_accuracy": [
@@ -352,99 +352,99 @@
    "series": "KXHIGHAUS",
    "city": "Austin",
    "days_ahead": 0,
-   "n": 24,
-   "bias": -0.29,
+   "n": 31,
+   "bias": -0.32,
    "mae": 1.29,
-   "stdev": 1.67,
+   "stdev": 1.73,
    "sigma_used": 1.5
   },
   {
    "series": "KXHIGHAUS",
    "city": "Austin",
    "days_ahead": 1,
-   "n": 24,
-   "bias": 0.54,
-   "mae": 1.79,
-   "stdev": 2.41,
+   "n": 31,
+   "bias": 0.77,
+   "mae": 1.94,
+   "stdev": 2.55,
    "sigma_used": 2.0
   },
   {
    "series": "KXHIGHCHI",
    "city": "Chicago",
    "days_ahead": 0,
-   "n": 24,
-   "bias": 0.83,
-   "mae": 1.25,
-   "stdev": 1.43,
+   "n": 31,
+   "bias": 0.81,
+   "mae": 1.19,
+   "stdev": 1.38,
    "sigma_used": 1.5
   },
   {
    "series": "KXHIGHCHI",
    "city": "Chicago",
    "days_ahead": 1,
-   "n": 24,
-   "bias": 1.33,
-   "mae": 1.42,
-   "stdev": 1.4,
+   "n": 31,
+   "bias": 1.19,
+   "mae": 1.45,
+   "stdev": 1.49,
    "sigma_used": 2.0
   },
   {
    "series": "KXHIGHDEN",
    "city": "Denver",
    "days_ahead": 0,
-   "n": 24,
-   "bias": 0.58,
-   "mae": 1.25,
+   "n": 31,
+   "bias": 0.55,
+   "mae": 1.39,
+   "stdev": 1.81,
+   "sigma_used": 1.5
+  },
+  {
+   "series": "KXHIGHDEN",
+   "city": "Denver",
+   "days_ahead": 1,
+   "n": 31,
+   "bias": 0.84,
+   "mae": 1.94,
+   "stdev": 2.58,
+   "sigma_used": 2.0
+  },
+  {
+   "series": "KXHIGHLAX",
+   "city": "Los Angeles",
+   "days_ahead": 0,
+   "n": 30,
+   "bias": -0.2,
+   "mae": 1.33,
    "stdev": 1.68,
    "sigma_used": 1.5
   },
   {
-   "series": "KXHIGHDEN",
-   "city": "Denver",
-   "days_ahead": 1,
-   "n": 24,
-   "bias": 0.92,
-   "mae": 1.92,
-   "stdev": 2.64,
-   "sigma_used": 2.0
-  },
-  {
-   "series": "KXHIGHLAX",
-   "city": "Los Angeles",
-   "days_ahead": 0,
-   "n": 23,
-   "bias": -0.43,
-   "mae": 1.39,
-   "stdev": 1.69,
-   "sigma_used": 1.5
-  },
-  {
    "series": "KXHIGHLAX",
    "city": "Los Angeles",
    "days_ahead": 1,
-   "n": 23,
-   "bias": -0.48,
-   "mae": 1.61,
-   "stdev": 2.0,
+   "n": 30,
+   "bias": -0.23,
+   "mae": 1.5,
+   "stdev": 1.93,
    "sigma_used": 2.0
   },
   {
    "series": "KXHIGHMIA",
    "city": "Miami",
    "days_ahead": 0,
-   "n": 24,
-   "bias": -0.62,
-   "mae": 1.04,
-   "stdev": 1.25,
-   "sigma_used": 1.5
-  },
-  {
-   "series": "KXHIGHMIA",
-   "city": "Miami",
-   "days_ahead": 1,
-   "n": 24,
-   "bias": -0.67,
+   "n": 31,
+   "bias": -0.35,
    "mae": 1.0,
+   "stdev": 1.28,
+   "sigma_used": 1.5
+  },
+  {
+   "series": "KXHIGHMIA",
+   "city": "Miami",
+   "days_ahead": 1,
+   "n": 31,
+   "bias": -0.42,
+   "mae": 0.94,
    "stdev": 1.34,
    "sigma_used": 2.0
   },
@@ -452,9 +452,9 @@
    "series": "KXHIGHNY",
    "city": "New York",
    "days_ahead": 0,
-   "n": 24,
-   "bias": 0.25,
-   "mae": 1.0,
+   "n": 31,
+   "bias": 0.48,
+   "mae": 1.06,
    "stdev": 1.36,
    "sigma_used": 1.5
   },
@@ -462,49 +462,53 @@
    "series": "KXHIGHNY",
    "city": "New York",
    "days_ahead": 1,
-   "n": 24,
-   "bias": 0.29,
-   "mae": 1.71,
-   "stdev": 2.13,
+   "n": 31,
+   "bias": 0.39,
+   "mae": 1.61,
+   "stdev": 2.03,
    "sigma_used": 2.0
   },
   {
    "series": "KXHIGHPHIL",
    "city": "Philadelphia",
    "days_ahead": 0,
-   "n": 24,
-   "bias": 0.71,
-   "mae": 1.38,
-   "stdev": 1.97,
+   "n": 31,
+   "bias": 0.61,
+   "mae": 1.26,
+   "stdev": 1.84,
    "sigma_used": 1.5
   },
   {
    "series": "KXHIGHPHIL",
    "city": "Philadelphia",
    "days_ahead": 1,
-   "n": 24,
-   "bias": 0.88,
-   "mae": 1.62,
-   "stdev": 1.94,
+   "n": 31,
+   "bias": 0.71,
+   "mae": 1.55,
+   "stdev": 1.87,
    "sigma_used": 2.0
   }
  ],
  "suggestions": [
   {
    "priority": 3,
-   "text": "Market prices beat the model (Brier 0.0472 vs 0.0473). Raise MIN_EDGE or tighten sigma before trusting it."
+   "text": "Market prices beat the model (Brier 0.0486 vs 0.0487). Raise MIN_EDGE or tighten sigma before trusting it."
   },
   {
    "priority": 2,
-   "text": "NWS runs cold in Chicago (1 day(s) ahead, avg error +1.3F over 24 days). Try bias['KXHIGHCHI'] = +1.3 in this book's config."
+   "text": "NWS runs cold in Chicago (1 day(s) ahead, avg error +1.2F over 31 days). Try bias['KXHIGHCHI'] = +1.2 in this book's config."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Chicago (1 day(s) ahead) is 1.4F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Austin (1 day(s) ahead) is 2.55F but the model assumes 2.0F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Denver (1 day(s) ahead) is 2.64F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Chicago (1 day(s) ahead) is 1.49F but the model assumes 2.0F."
+  },
+  {
+   "priority": 1,
+   "text": "Measured forecast spread in Denver (1 day(s) ahead) is 2.58F but the model assumes 2.0F."
   },
   {
    "priority": 1,
@@ -1455,6 +1459,358 @@
   {
    "t": "2026-12-01T14:18+00:00",
    "bankroll": 992.98
+  },
+  {
+   "t": "2026-12-01T15:18+00:00",
+   "bankroll": 993.63
+  },
+  {
+   "t": "2026-12-01T15:18+00:00",
+   "bankroll": 994.09
+  },
+  {
+   "t": "2026-12-02T13:18+00:00",
+   "bankroll": 994.36
+  },
+  {
+   "t": "2026-12-02T13:18+00:00",
+   "bankroll": 994.82
+  },
+  {
+   "t": "2026-12-02T13:18+00:00",
+   "bankroll": 995.19
+  },
+  {
+   "t": "2026-12-02T13:18+00:00",
+   "bankroll": 995.65
+  },
+  {
+   "t": "2026-12-02T13:18+00:00",
+   "bankroll": 995.92
+  },
+  {
+   "t": "2026-12-02T13:18+00:00",
+   "bankroll": 996.29
+  },
+  {
+   "t": "2026-12-02T13:18+00:00",
+   "bankroll": 997.13
+  },
+  {
+   "t": "2026-12-02T13:18+00:00",
+   "bankroll": 997.97
+  },
+  {
+   "t": "2026-12-02T13:18+00:00",
+   "bankroll": 998.24
+  },
+  {
+   "t": "2026-12-02T13:18+00:00",
+   "bankroll": 998.98
+  },
+  {
+   "t": "2026-12-02T14:18+00:00",
+   "bankroll": 999.25
+  },
+  {
+   "t": "2026-12-02T14:18+00:00",
+   "bankroll": 999.52
+  },
+  {
+   "t": "2026-12-02T15:18+00:00",
+   "bankroll": 999.79
+  },
+  {
+   "t": "2026-12-02T15:18+00:00",
+   "bankroll": 1000.06
+  },
+  {
+   "t": "2026-12-03T13:18+00:00",
+   "bankroll": 1000.33
+  },
+  {
+   "t": "2026-12-03T13:18+00:00",
+   "bankroll": 1000.7
+  },
+  {
+   "t": "2026-12-03T13:18+00:00",
+   "bankroll": 1001.16
+  },
+  {
+   "t": "2026-12-03T13:18+00:00",
+   "bankroll": 1001.62
+  },
+  {
+   "t": "2026-12-03T13:18+00:00",
+   "bankroll": 1002.27
+  },
+  {
+   "t": "2026-12-03T13:18+00:00",
+   "bankroll": 1002.92
+  },
+  {
+   "t": "2026-12-03T13:18+00:00",
+   "bankroll": 1003.57
+  },
+  {
+   "t": "2026-12-03T13:18+00:00",
+   "bankroll": 1004.13
+  },
+  {
+   "t": "2026-12-03T13:18+00:00",
+   "bankroll": 1004.78
+  },
+  {
+   "t": "2026-12-03T13:18+00:00",
+   "bankroll": 1005.24
+  },
+  {
+   "t": "2026-12-03T14:19+00:00",
+   "bankroll": 1005.98
+  },
+  {
+   "t": "2026-12-03T14:19+00:00",
+   "bankroll": 1006.72
+  },
+  {
+   "t": "2026-12-03T15:18+00:00",
+   "bankroll": 1006.99
+  },
+  {
+   "t": "2026-12-03T15:18+00:00",
+   "bankroll": 1007.55
+  },
+  {
+   "t": "2026-12-04T13:18+00:00",
+   "bankroll": 1008.11
+  },
+  {
+   "t": "2026-12-04T13:18+00:00",
+   "bankroll": 1008.76
+  },
+  {
+   "t": "2026-12-04T13:18+00:00",
+   "bankroll": 1009.13
+  },
+  {
+   "t": "2026-12-04T13:18+00:00",
+   "bankroll": 1009.59
+  },
+  {
+   "t": "2026-12-04T13:18+00:00",
+   "bankroll": 1000.05
+  },
+  {
+   "t": "2026-12-04T13:18+00:00",
+   "bankroll": 1000.7
+  },
+  {
+   "t": "2026-12-04T13:18+00:00",
+   "bankroll": 1001.35
+  },
+  {
+   "t": "2026-12-04T13:18+00:00",
+   "bankroll": 1002.09
+  },
+  {
+   "t": "2026-12-04T13:18+00:00",
+   "bankroll": 1002.55
+  },
+  {
+   "t": "2026-12-04T14:18+00:00",
+   "bankroll": 1003.29
+  },
+  {
+   "t": "2026-12-04T14:18+00:00",
+   "bankroll": 1003.94
+  },
+  {
+   "t": "2026-12-04T15:18+00:00",
+   "bankroll": 1004.21
+  },
+  {
+   "t": "2026-12-04T15:18+00:00",
+   "bankroll": 995.05
+  },
+  {
+   "t": "2026-12-05T13:18+00:00",
+   "bankroll": 995.42
+  },
+  {
+   "t": "2026-12-05T13:18+00:00",
+   "bankroll": 996.07
+  },
+  {
+   "t": "2026-12-05T13:18+00:00",
+   "bankroll": 996.53
+  },
+  {
+   "t": "2026-12-05T13:18+00:00",
+   "bankroll": 996.9
+  },
+  {
+   "t": "2026-12-05T13:18+00:00",
+   "bankroll": 997.46
+  },
+  {
+   "t": "2026-12-05T13:18+00:00",
+   "bankroll": 997.92
+  },
+  {
+   "t": "2026-12-05T13:18+00:00",
+   "bankroll": 998.57
+  },
+  {
+   "t": "2026-12-05T13:18+00:00",
+   "bankroll": 999.22
+  },
+  {
+   "t": "2026-12-05T13:18+00:00",
+   "bankroll": 999.49
+  },
+  {
+   "t": "2026-12-05T13:18+00:00",
+   "bankroll": 1000.14
+  },
+  {
+   "t": "2026-12-05T14:18+00:00",
+   "bankroll": 1000.41
+  },
+  {
+   "t": "2026-12-05T14:18+00:00",
+   "bankroll": 1000.87
+  },
+  {
+   "t": "2026-12-05T15:18+00:00",
+   "bankroll": 1001.24
+  },
+  {
+   "t": "2026-12-05T15:18+00:00",
+   "bankroll": 1001.8
+  },
+  {
+   "t": "2026-12-06T13:18+00:00",
+   "bankroll": 1002.07
+  },
+  {
+   "t": "2026-12-06T13:18+00:00",
+   "bankroll": 1002.44
+  },
+  {
+   "t": "2026-12-06T13:18+00:00",
+   "bankroll": 1003.18
+  },
+  {
+   "t": "2026-12-06T13:18+00:00",
+   "bankroll": 1003.92
+  },
+  {
+   "t": "2026-12-06T13:18+00:00",
+   "bankroll": 1004.19
+  },
+  {
+   "t": "2026-12-06T13:18+00:00",
+   "bankroll": 1004.93
+  },
+  {
+   "t": "2026-12-06T13:18+00:00",
+   "bankroll": 995.77
+  },
+  {
+   "t": "2026-12-06T14:19+00:00",
+   "bankroll": 986.61
+  },
+  {
+   "t": "2026-12-06T14:19+00:00",
+   "bankroll": 987.35
+  },
+  {
+   "t": "2026-12-06T15:18+00:00",
+   "bankroll": 987.62
+  },
+  {
+   "t": "2026-12-06T15:18+00:00",
+   "bankroll": 987.99
+  },
+  {
+   "t": "2026-12-07T13:18+00:00",
+   "bankroll": 988.26
+  },
+  {
+   "t": "2026-12-07T13:18+00:00",
+   "bankroll": 988.63
+  },
+  {
+   "t": "2026-12-07T13:18+00:00",
+   "bankroll": 989.37
+  },
+  {
+   "t": "2026-12-07T13:18+00:00",
+   "bankroll": 989.74
+  },
+  {
+   "t": "2026-12-07T13:18+00:00",
+   "bankroll": 990.48
+  },
+  {
+   "t": "2026-12-07T13:18+00:00",
+   "bankroll": 990.85
+  },
+  {
+   "t": "2026-12-07T13:18+00:00",
+   "bankroll": 991.22
+  },
+  {
+   "t": "2026-12-07T14:19+00:00",
+   "bankroll": 991.59
+  },
+  {
+   "t": "2026-12-07T14:19+00:00",
+   "bankroll": 991.86
+  },
+  {
+   "t": "2026-12-07T15:19+00:00",
+   "bankroll": 992.13
+  },
+  {
+   "t": "2026-12-07T15:19+00:00",
+   "bankroll": 992.5
+  },
+  {
+   "t": "2026-12-08T13:19+00:00",
+   "bankroll": 992.77
+  },
+  {
+   "t": "2026-12-08T13:19+00:00",
+   "bankroll": 993.14
+  },
+  {
+   "t": "2026-12-08T13:19+00:00",
+   "bankroll": 993.51
+  },
+  {
+   "t": "2026-12-08T13:19+00:00",
+   "bankroll": 994.25
+  },
+  {
+   "t": "2026-12-08T13:19+00:00",
+   "bankroll": 994.62
+  },
+  {
+   "t": "2026-12-08T13:19+00:00",
+   "bankroll": 995.46
+  },
+  {
+   "t": "2026-12-08T13:19+00:00",
+   "bankroll": 985.73
+  },
+  {
+   "t": "2026-12-08T14:18+00:00",
+   "bankroll": 986.1
+  },
+  {
+   "t": "2026-12-08T14:18+00:00",
+   "bankroll": 986.37
   }
  ]
 }
