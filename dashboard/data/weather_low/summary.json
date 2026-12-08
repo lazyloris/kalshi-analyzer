@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-08T20:18+00:00",
+ "generated_at": "2026-12-08T21:18+00:00",
  "strategy_version": "weather-low-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -37,7 +37,7 @@
   "KXLOWTLAX"
  ],
  "bankroll": 969.33,
- "open_exposure": 153.58,
+ "open_exposure": 172.66,
  "totals": {
   "n": 201,
   "wins": 190,
@@ -50,10 +50,10 @@
   "brier_model": 0.0507,
   "brier_market": 0.0511
  },
- "open_count": 16,
- "open_mark_pnl": -22.38,
- "open_marked": 16,
- "open_expected_pnl": -2.58,
+ "open_count": 18,
+ "open_mark_pnl": -23.66,
+ "open_marked": 18,
+ "open_expected_pnl": -2.86,
  "upcoming": [
   {
    "results_by": "2026-12-09T14:00+00:00",
@@ -86,9 +86,9 @@
   {
    "results_by": "2026-12-10T14:00+00:00",
    "closes_at": "2026-12-10T06:00:00Z",
-   "n": 1,
-   "at_risk": 9.73,
-   "expected_pnl": -0.13
+   "n": 2,
+   "at_risk": 19.27,
+   "expected_pnl": -0.27
   },
   {
    "results_by": "2026-12-10T15:00+00:00",
@@ -103,6 +103,13 @@
    "n": 1,
    "at_risk": 9.63,
    "expected_pnl": -0.13
+  },
+  {
+   "results_by": "2026-12-10T17:00+00:00",
+   "closes_at": "2026-12-10T09:00:00Z",
+   "n": 1,
+   "at_risk": 9.54,
+   "expected_pnl": -0.14
   }
  ],
  "breakdowns": {
