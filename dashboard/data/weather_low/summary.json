@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-10T14:18+00:00",
+ "generated_at": "2026-12-10T15:19+00:00",
  "strategy_version": "weather-low-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -36,32 +36,25 @@
   "KXLOWTDEN",
   "KXLOWTLAX"
  ],
- "bankroll": 947.41,
- "open_exposure": 85.85,
+ "bankroll": 947.87,
+ "open_exposure": 76.31,
  "totals": {
-  "n": 221,
-  "wins": 207,
+  "n": 222,
+  "wins": 208,
   "win_rate": 0.937,
-  "pnl": -52.59,
-  "roi": -0.025,
-  "fees": 7.69,
+  "pnl": -52.13,
+  "roi": -0.024,
+  "fees": 7.73,
   "avg_edge": -0.018,
   "avg_model_p": 0.943,
-  "brier_model": 0.0583,
-  "brier_market": 0.059
+  "brier_model": 0.058,
+  "brier_market": 0.0587
  },
- "open_count": 9,
- "open_mark_pnl": -9.55,
- "open_marked": 9,
- "open_expected_pnl": -1.2,
+ "open_count": 8,
+ "open_mark_pnl": -0.91,
+ "open_marked": 8,
+ "open_expected_pnl": -1.06,
  "upcoming": [
-  {
-   "results_by": "2026-12-10T17:00+00:00",
-   "closes_at": "2026-12-10T09:00:00Z",
-   "n": 1,
-   "at_risk": 9.54,
-   "expected_pnl": -0.14
-  },
   {
    "results_by": "2026-12-11T14:00+00:00",
    "closes_at": "2026-12-11T06:00:00Z",
@@ -130,16 +123,16 @@
     "brier_market": 0.0671
    },
    "Los Angeles": {
-    "n": 23,
-    "wins": 21,
-    "win_rate": 0.913,
-    "pnl": -9.78,
-    "roi": -0.044,
-    "fees": 0.88,
+    "n": 24,
+    "wins": 22,
+    "win_rate": 0.917,
+    "pnl": -9.32,
+    "roi": -0.041,
+    "fees": 0.92,
     "avg_edge": -0.017,
-    "avg_model_p": 0.938,
-    "brier_model": 0.0762,
-    "brier_market": 0.0766
+    "avg_model_p": 0.939,
+    "brier_model": 0.0732,
+    "brier_market": 0.0735
    },
    "Miami": {
     "n": 22,
@@ -180,44 +173,44 @@
   },
   "side": {
    "NO": {
-    "n": 221,
-    "wins": 207,
+    "n": 222,
+    "wins": 208,
     "win_rate": 0.937,
-    "pnl": -52.59,
-    "roi": -0.025,
-    "fees": 7.69,
+    "pnl": -52.13,
+    "roi": -0.024,
+    "fees": 7.73,
     "avg_edge": -0.018,
     "avg_model_p": 0.943,
-    "brier_model": 0.0583,
-    "brier_market": 0.059
+    "brier_model": 0.058,
+    "brier_market": 0.0587
    }
   },
   "edge": {
    "8-12c": {
-    "n": 221,
-    "wins": 207,
+    "n": 222,
+    "wins": 208,
     "win_rate": 0.937,
-    "pnl": -52.59,
-    "roi": -0.025,
-    "fees": 7.69,
+    "pnl": -52.13,
+    "roi": -0.024,
+    "fees": 7.73,
     "avg_edge": -0.018,
     "avg_model_p": 0.943,
-    "brier_model": 0.0583,
-    "brier_market": 0.059
+    "brier_model": 0.058,
+    "brier_market": 0.0587
    }
   },
   "price": {
    "75-90c": {
-    "n": 221,
-    "wins": 207,
+    "n": 222,
+    "wins": 208,
     "win_rate": 0.937,
-    "pnl": -52.59,
-    "roi": -0.025,
-    "fees": 7.69,
+    "pnl": -52.13,
+    "roi": -0.024,
+    "fees": 7.73,
     "avg_edge": -0.018,
     "avg_model_p": 0.943,
-    "brier_model": 0.0583,
-    "brier_market": 0.059
+    "brier_model": 0.058,
+    "brier_market": 0.0587
    }
   },
   "days_ahead": {
@@ -234,44 +227,44 @@
     "brier_market": 0.0976
    },
    "1 day(s)": {
-    "n": 202,
-    "wins": 190,
+    "n": 203,
+    "wins": 191,
     "win_rate": 0.941,
-    "pnl": -39.75,
+    "pnl": -39.29,
     "roi": -0.02,
-    "fees": 7.05,
+    "fees": 7.09,
     "avg_edge": -0.017,
     "avg_model_p": 0.943,
-    "brier_model": 0.0546,
-    "brier_market": 0.0553
+    "brier_model": 0.0543,
+    "brier_market": 0.0551
    }
   },
   "bracket_distance": {
    "n/a": {
-    "n": 221,
-    "wins": 207,
+    "n": 222,
+    "wins": 208,
     "win_rate": 0.937,
-    "pnl": -52.59,
-    "roi": -0.025,
-    "fees": 7.69,
+    "pnl": -52.13,
+    "roi": -0.024,
+    "fees": 7.73,
     "avg_edge": -0.018,
     "avg_model_p": 0.943,
-    "brier_model": 0.0583,
-    "brier_market": 0.059
+    "brier_model": 0.058,
+    "brier_market": 0.0587
    }
   },
   "bracket_type": {
    "between": {
-    "n": 158,
-    "wins": 147,
-    "win_rate": 0.93,
-    "pnl": -47.56,
+    "n": 159,
+    "wins": 148,
+    "win_rate": 0.931,
+    "pnl": -47.1,
     "roi": -0.031,
-    "fees": 5.46,
+    "fees": 5.5,
     "avg_edge": -0.018,
     "avg_model_p": 0.943,
-    "brier_model": 0.0642,
-    "brier_market": 0.0651
+    "brier_model": 0.0638,
+    "brier_market": 0.0647
    },
    "greater": {
     "n": 44,
@@ -300,12 +293,12 @@
   },
   "cause": {
    "longshot_held": {
-    "n": 207,
-    "wins": 207,
+    "n": 208,
+    "wins": 208,
     "win_rate": 1.0,
-    "pnl": 80.85,
+    "pnl": 81.31,
     "roi": 0.041,
-    "fees": 7.15,
+    "fees": 7.19,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
     "brier_model": 0.0034,
@@ -326,23 +319,23 @@
   },
   "version": {
    "weather-low-fade-v2": {
-    "n": 221,
-    "wins": 207,
+    "n": 222,
+    "wins": 208,
     "win_rate": 0.937,
-    "pnl": -52.59,
-    "roi": -0.025,
-    "fees": 7.69,
+    "pnl": -52.13,
+    "roi": -0.024,
+    "fees": 7.73,
     "avg_edge": -0.018,
     "avg_model_p": 0.943,
-    "brier_model": 0.0583,
-    "brier_market": 0.059
+    "brier_model": 0.058,
+    "brier_market": 0.0587
    }
   }
  },
  "calibration": [
   {
    "bucket": "90-100%",
-   "n": 221,
+   "n": 222,
    "predicted": 0.943,
    "actual": 0.937
   }
@@ -412,20 +405,20 @@
    "series": "KXLOWTLAX",
    "city": "Los Angeles",
    "days_ahead": 0,
-   "n": 29,
-   "bias": -0.14,
-   "mae": 2.28,
-   "stdev": 2.86,
+   "n": 30,
+   "bias": -0.2,
+   "mae": 2.27,
+   "stdev": 2.83,
    "sigma_used": 1.5
   },
   {
    "series": "KXLOWTLAX",
    "city": "Los Angeles",
    "days_ahead": 1,
-   "n": 32,
-   "bias": 0.0,
-   "mae": 2.25,
-   "stdev": 2.84,
+   "n": 33,
+   "bias": -0.06,
+   "mae": 2.24,
+   "stdev": 2.82,
    "sigma_used": 2.0
   },
   {
@@ -544,11 +537,11 @@
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Los Angeles (0 day(s) ahead) is 2.86F but the model assumes 1.5F."
+   "text": "Measured forecast spread in Los Angeles (0 day(s) ahead) is 2.83F but the model assumes 1.5F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Los Angeles (1 day(s) ahead) is 2.84F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Los Angeles (1 day(s) ahead) is 2.82F but the model assumes 2.0F."
   },
   {
    "priority": 1,
@@ -1451,6 +1444,10 @@
   {
    "t": "2026-12-10T14:18+00:00",
    "bankroll": 947.41
+  },
+  {
+   "t": "2026-12-10T15:19+00:00",
+   "bankroll": 947.87
   }
  ]
 }
