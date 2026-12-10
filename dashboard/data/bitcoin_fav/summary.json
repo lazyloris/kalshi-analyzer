@@ -5,7 +5,7 @@
  "kind": "crypto",
  "unit": "$",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-10T21:18+00:00",
+ "generated_at": "2026-12-10T22:18+00:00",
  "strategy_version": "btc-fav-v1",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -24,156 +24,148 @@
  "markets": [
   "KXBTCD"
  ],
- "bankroll": 948.31,
- "open_exposure": 19.59,
+ "bankroll": 951.72,
+ "open_exposure": 0,
  "totals": {
-  "n": 45,
-  "wins": 35,
-  "win_rate": 0.778,
-  "pnl": -51.69,
-  "roi": -0.119,
-  "fees": 4.13,
+  "n": 47,
+  "wins": 37,
+  "win_rate": 0.787,
+  "pnl": -48.28,
+  "roi": -0.107,
+  "fees": 4.34,
   "avg_edge": 0.064,
   "avg_model_p": 0.942,
-  "brier_model": 0.1943,
-  "brier_market": 0.1724
+  "brier_model": 0.1863,
+  "brier_market": 0.1664
  },
- "open_count": 2,
- "open_mark_pnl": 2.01,
- "open_marked": 2,
- "open_expected_pnl": 1.96,
- "upcoming": [
-  {
-   "results_by": "2026-12-10T23:00+00:00",
-   "closes_at": "2026-12-10T22:00:00Z",
-   "n": 2,
-   "at_risk": 19.59,
-   "expected_pnl": 1.96
-  }
- ],
+ "open_count": 0,
+ "open_mark_pnl": 0,
+ "open_marked": 0,
+ "open_expected_pnl": 0,
+ "upcoming": [],
  "breakdowns": {
   "city": {
    "Bitcoin": {
-    "n": 45,
-    "wins": 35,
-    "win_rate": 0.778,
-    "pnl": -51.69,
-    "roi": -0.119,
-    "fees": 4.13,
+    "n": 47,
+    "wins": 37,
+    "win_rate": 0.787,
+    "pnl": -48.28,
+    "roi": -0.107,
+    "fees": 4.34,
     "avg_edge": 0.064,
     "avg_model_p": 0.942,
-    "brier_model": 0.1943,
-    "brier_market": 0.1724
+    "brier_model": 0.1863,
+    "brier_market": 0.1664
    }
   },
   "side": {
    "YES": {
-    "n": 45,
-    "wins": 35,
-    "win_rate": 0.778,
-    "pnl": -51.69,
-    "roi": -0.119,
-    "fees": 4.13,
+    "n": 47,
+    "wins": 37,
+    "win_rate": 0.787,
+    "pnl": -48.28,
+    "roi": -0.107,
+    "fees": 4.34,
     "avg_edge": 0.064,
     "avg_model_p": 0.942,
-    "brier_model": 0.1943,
-    "brier_market": 0.1724
+    "brier_model": 0.1863,
+    "brier_market": 0.1664
    }
   },
   "edge": {
    "12-20c": {
-    "n": 5,
-    "wins": 3,
-    "win_rate": 0.6,
-    "pnl": -10.89,
-    "roi": -0.218,
-    "fees": 0.88,
+    "n": 6,
+    "wins": 4,
+    "win_rate": 0.667,
+    "pnl": -7.94,
+    "roi": -0.132,
+    "fees": 1.05,
     "avg_edge": 0.132,
     "avg_model_p": 0.9,
-    "brier_model": 0.33,
-    "brier_market": 0.2685
+    "brier_model": 0.2767,
+    "brier_market": 0.2334
    },
    "8-12c": {
-    "n": 40,
-    "wins": 32,
-    "win_rate": 0.8,
-    "pnl": -40.8,
-    "roi": -0.106,
-    "fees": 3.25,
+    "n": 41,
+    "wins": 33,
+    "win_rate": 0.805,
+    "pnl": -40.34,
+    "roi": -0.103,
+    "fees": 3.29,
     "avg_edge": 0.055,
-    "avg_model_p": 0.947,
-    "brier_model": 0.1774,
-    "brier_market": 0.1604
+    "avg_model_p": 0.948,
+    "brier_model": 0.1731,
+    "brier_market": 0.1566
    }
   },
   "price": {
    "75-90c": {
-    "n": 45,
-    "wins": 35,
-    "win_rate": 0.778,
-    "pnl": -51.69,
-    "roi": -0.119,
-    "fees": 4.13,
+    "n": 47,
+    "wins": 37,
+    "win_rate": 0.787,
+    "pnl": -48.28,
+    "roi": -0.107,
+    "fees": 4.34,
     "avg_edge": 0.064,
     "avg_model_p": 0.942,
-    "brier_model": 0.1943,
-    "brier_market": 0.1724
+    "brier_model": 0.1863,
+    "brier_market": 0.1664
    }
   },
   "days_ahead": {
    "under 6h": {
-    "n": 45,
-    "wins": 35,
-    "win_rate": 0.778,
-    "pnl": -51.69,
-    "roi": -0.119,
-    "fees": 4.13,
+    "n": 47,
+    "wins": 37,
+    "win_rate": 0.787,
+    "pnl": -48.28,
+    "roi": -0.107,
+    "fees": 4.34,
     "avg_edge": 0.064,
     "avg_model_p": 0.942,
-    "brier_model": 0.1943,
-    "brier_market": 0.1724
+    "brier_model": 0.1863,
+    "brier_market": 0.1664
    }
   },
   "bracket_distance": {
    "n/a": {
-    "n": 45,
-    "wins": 35,
-    "win_rate": 0.778,
-    "pnl": -51.69,
-    "roi": -0.119,
-    "fees": 4.13,
+    "n": 47,
+    "wins": 37,
+    "win_rate": 0.787,
+    "pnl": -48.28,
+    "roi": -0.107,
+    "fees": 4.34,
     "avg_edge": 0.064,
     "avg_model_p": 0.942,
-    "brier_model": 0.1943,
-    "brier_market": 0.1724
+    "brier_model": 0.1863,
+    "brier_market": 0.1664
    }
   },
   "bracket_type": {
    "greater": {
-    "n": 45,
-    "wins": 35,
-    "win_rate": 0.778,
-    "pnl": -51.69,
-    "roi": -0.119,
-    "fees": 4.13,
+    "n": 47,
+    "wins": 37,
+    "win_rate": 0.787,
+    "pnl": -48.28,
+    "roi": -0.107,
+    "fees": 4.34,
     "avg_edge": 0.064,
     "avg_model_p": 0.942,
-    "brier_model": 0.1943,
-    "brier_market": 0.1724
+    "brier_model": 0.1863,
+    "brier_market": 0.1664
    }
   },
   "cause": {
    "favorite_held": {
-    "n": 35,
-    "wins": 35,
+    "n": 37,
+    "wins": 37,
     "win_rate": 1.0,
-    "pnl": 45.93,
-    "roi": 0.137,
-    "fees": 2.99,
-    "avg_edge": 0.06,
+    "pnl": 49.34,
+    "roi": 0.139,
+    "fees": 3.2,
+    "avg_edge": 0.061,
     "avg_model_p": 0.946,
     "brier_model": 0.0047,
-    "brier_market": 0.0198
+    "brier_market": 0.0204
    },
    "favorite_lost": {
     "n": 10,
@@ -190,32 +182,32 @@
   },
   "version": {
    "btc-fav-v1": {
-    "n": 45,
-    "wins": 35,
-    "win_rate": 0.778,
-    "pnl": -51.69,
-    "roi": -0.119,
-    "fees": 4.13,
+    "n": 47,
+    "wins": 37,
+    "win_rate": 0.787,
+    "pnl": -48.28,
+    "roi": -0.107,
+    "fees": 4.34,
     "avg_edge": 0.064,
     "avg_model_p": 0.942,
-    "brier_model": 0.1943,
-    "brier_market": 0.1724
+    "brier_model": 0.1863,
+    "brier_market": 0.1664
    }
   }
  },
  "calibration": [
   {
    "bucket": "90-100%",
-   "n": 45,
+   "n": 47,
    "predicted": 0.942,
-   "actual": 0.778
+   "actual": 0.787
   }
  ],
  "forecast_accuracy": [],
  "suggestions": [
   {
    "priority": 3,
-   "text": "Market prices beat the model (Brier 0.1724 vs 0.1943). Raise MIN_EDGE or tighten sigma before trusting it."
+   "text": "Market prices beat the model (Brier 0.1664 vs 0.1863). Raise MIN_EDGE or tighten sigma before trusting it."
   }
  ],
  "bankroll_curve": [
@@ -398,6 +390,14 @@
   {
    "t": "2026-12-09T22:18+00:00",
    "bankroll": 948.31
+  },
+  {
+   "t": "2026-12-10T22:18+00:00",
+   "bankroll": 951.26
+  },
+  {
+   "t": "2026-12-10T22:18+00:00",
+   "bankroll": 951.72
   }
  ]
 }
