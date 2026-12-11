@@ -44,7 +44,8 @@ DEFAULT_RULES = {
 # Each book trades separately with its own $1,000 paper bankroll, ledger, stats and scorecard.
 BOOKS = {
     "weather_high": {
-        "name": "Weather: daily highs", "short": "Highs", "kind": "weather", "extreme": "high",
+        "name": "FAILED: Weather: daily highs (retired 2026-12-11, no new trades)", "short": "Highs", "kind": "weather", "extreme": "high",
+        "retired": "2026-12-11",  # owner: FAILED, no new trades; open ones still settle. Don't revisit.
         "version": "weather-fade-v2", "bankroll": 1000.0, "unit": "F",
         # v2 (2026-11-08): the backtest (Mar-Nov 2026, ~1,700 events) found no forecast model that beats
         # the market; every version lost 17-25% per $ staked. Until we find an edge this book trades the
@@ -61,7 +62,8 @@ BOOKS = {
         "rules": {"MAX_PRICE": 0.97, "MAX_SPREAD": 0.05},
     },
     "weather_low": {
-        "name": "Weather: daily lows", "short": "Lows", "kind": "weather", "extreme": "low",
+        "name": "FAILED: Weather: daily lows (retired 2026-12-11, no new trades)", "short": "Lows", "kind": "weather", "extreme": "low",
+        "retired": "2026-12-11",  # owner: FAILED, no new trades; open ones still settle. Don't revisit.
         "version": "weather-low-fade-v2", "bankroll": 1000.0, "unit": "F",
         "strategy": "fade", "fade_min_yes": 0.03, "fade_max_yes": 0.10,  # see weather_high
         "series": {"KXLOWTNYC": "NY", "KXLOWTPHIL": "PHIL", "KXLOWTMIA": "MIA", "KXLOWTCHI": "CHI",

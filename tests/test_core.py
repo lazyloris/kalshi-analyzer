@@ -154,6 +154,7 @@ class FakeFetcher(app.Fetcher):
 
 
 def test_full_run_offline(tmp_repo, monkeypatch):
+    monkeypatch.delitem(C.BOOKS["weather_high"], "retired", raising=False)  # exercise the weather path here
     hi = [mk("NY-B53", "between", 53, 54, 0.30, 0.32), mk("NY-B55", "between", 55, 56, 0.10, 0.12),
           mk("NY-B57", "between", 57, 58, 0.30, 0.32), mk("NY-G58", "greater", 58, None, 0.05, 0.07)]
     btc = [mk("BTC-75000", "greater", 75000, None, 0.20, 0.22, day="2026-11-07", series="KXBTCD",
@@ -324,3 +325,10 @@ def test_core_cpi_nowcast_rule():
     # outside the 2.5-3.5h window: no trade, but the snapshot still logs the model chance
     snap, c = strategy.evaluate("core_cpi", m, {"nowcast": {"KXCPICORE-26NOV": 0.35}}, now - dt.timedelta(hours=5))
     assert c is None and snap["model_p"] != ""
+
+
+def test_retired_book_opens_nothing(tmp_repo):
+    assert C.BOOKS["weather_high"].get("retired") and C.BOOKS["weather_low"].get("retired")
+    hi = [mk("NY-G58", "greater", 58, None, 0.05, 0.07)]
+    app.run(now=NOW, fetcher=FakeFetcher({"KXHIGHNY": hi}), do_settle=False)
+    assert ledger.read(C.paths("weather_high")["trades"]) == []
