@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-11T12:18+00:00",
+ "generated_at": "2026-12-11T13:18+00:00",
  "strategy_version": "weather-low-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -36,39 +36,25 @@
   "KXLOWTDEN",
   "KXLOWTLAX"
  ],
- "bankroll": 947.87,
- "open_exposure": 172.46,
+ "bankroll": 949.89,
+ "open_exposure": 124.48,
  "totals": {
-  "n": 222,
-  "wins": 208,
-  "win_rate": 0.937,
-  "pnl": -52.13,
-  "roi": -0.024,
-  "fees": 7.73,
-  "avg_edge": -0.018,
+  "n": 227,
+  "wins": 213,
+  "win_rate": 0.938,
+  "pnl": -50.11,
+  "roi": -0.023,
+  "fees": 7.91,
+  "avg_edge": -0.017,
   "avg_model_p": 0.943,
-  "brier_model": 0.058,
-  "brier_market": 0.0587
+  "brier_model": 0.0568,
+  "brier_market": 0.0575
  },
- "open_count": 18,
- "open_mark_pnl": -75.66,
- "open_marked": 18,
- "open_expected_pnl": -2.81,
+ "open_count": 13,
+ "open_mark_pnl": -29.28,
+ "open_marked": 13,
+ "open_expected_pnl": -2.13,
  "upcoming": [
-  {
-   "results_by": "2026-12-11T14:00+00:00",
-   "closes_at": "2026-12-11T06:00:00Z",
-   "n": 3,
-   "at_risk": 28.81,
-   "expected_pnl": -0.36
-  },
-  {
-   "results_by": "2026-12-11T15:00+00:00",
-   "closes_at": "2026-12-11T07:00:00Z",
-   "n": 2,
-   "at_risk": 19.17,
-   "expected_pnl": -0.32
-  },
   {
    "results_by": "2026-12-11T16:00+00:00",
    "closes_at": "2026-12-11T08:00:00Z",
@@ -115,16 +101,16 @@
  "breakdowns": {
   "city": {
    "Austin": {
-    "n": 40,
-    "wins": 38,
-    "win_rate": 0.95,
-    "pnl": -5.24,
-    "roi": -0.014,
-    "fees": 1.34,
+    "n": 42,
+    "wins": 40,
+    "win_rate": 0.952,
+    "pnl": -4.41,
+    "roi": -0.011,
+    "fees": 1.41,
     "avg_edge": -0.018,
-    "avg_model_p": 0.946,
-    "brier_model": 0.0466,
-    "brier_market": 0.0478
+    "avg_model_p": 0.945,
+    "brier_model": 0.0446,
+    "brier_market": 0.0456
    },
    "Chicago": {
     "n": 29,
@@ -163,82 +149,82 @@
     "brier_market": 0.0735
    },
    "Miami": {
-    "n": 22,
-    "wins": 21,
-    "win_rate": 0.955,
-    "pnl": -2.9,
-    "roi": -0.014,
-    "fees": 0.7,
+    "n": 23,
+    "wins": 22,
+    "win_rate": 0.957,
+    "pnl": -2.25,
+    "roi": -0.01,
+    "fees": 0.75,
     "avg_edge": -0.018,
-    "avg_model_p": 0.95,
-    "brier_model": 0.0414,
-    "brier_market": 0.0423
+    "avg_model_p": 0.948,
+    "brier_model": 0.0398,
+    "brier_market": 0.0407
    },
    "New York": {
-    "n": 38,
-    "wins": 33,
-    "win_rate": 0.868,
-    "pnl": -34.72,
-    "roi": -0.095,
-    "fees": 1.32,
+    "n": 39,
+    "wins": 34,
+    "win_rate": 0.872,
+    "pnl": -34.45,
+    "roi": -0.092,
+    "fees": 1.35,
     "avg_edge": -0.016,
     "avg_model_p": 0.944,
-    "brier_model": 0.1176,
-    "brier_market": 0.1205
+    "brier_model": 0.1146,
+    "brier_market": 0.1174
    },
    "Philadelphia": {
-    "n": 27,
-    "wins": 26,
-    "win_rate": 0.963,
-    "pnl": 0.39,
+    "n": 28,
+    "wins": 27,
+    "win_rate": 0.964,
+    "pnl": 0.66,
     "roi": 0.002,
-    "fees": 0.91,
-    "avg_edge": -0.017,
-    "avg_model_p": 0.945,
-    "brier_model": 0.0358,
-    "brier_market": 0.036
+    "fees": 0.94,
+    "avg_edge": -0.016,
+    "avg_model_p": 0.946,
+    "brier_model": 0.0346,
+    "brier_market": 0.0347
    }
   },
   "side": {
    "NO": {
-    "n": 222,
-    "wins": 208,
-    "win_rate": 0.937,
-    "pnl": -52.13,
-    "roi": -0.024,
-    "fees": 7.73,
-    "avg_edge": -0.018,
+    "n": 227,
+    "wins": 213,
+    "win_rate": 0.938,
+    "pnl": -50.11,
+    "roi": -0.023,
+    "fees": 7.91,
+    "avg_edge": -0.017,
     "avg_model_p": 0.943,
-    "brier_model": 0.058,
-    "brier_market": 0.0587
+    "brier_model": 0.0568,
+    "brier_market": 0.0575
    }
   },
   "edge": {
    "8-12c": {
-    "n": 222,
-    "wins": 208,
-    "win_rate": 0.937,
-    "pnl": -52.13,
-    "roi": -0.024,
-    "fees": 7.73,
-    "avg_edge": -0.018,
+    "n": 227,
+    "wins": 213,
+    "win_rate": 0.938,
+    "pnl": -50.11,
+    "roi": -0.023,
+    "fees": 7.91,
+    "avg_edge": -0.017,
     "avg_model_p": 0.943,
-    "brier_model": 0.058,
-    "brier_market": 0.0587
+    "brier_model": 0.0568,
+    "brier_market": 0.0575
    }
   },
   "price": {
    "75-90c": {
-    "n": 222,
-    "wins": 208,
-    "win_rate": 0.937,
-    "pnl": -52.13,
-    "roi": -0.024,
-    "fees": 7.73,
-    "avg_edge": -0.018,
+    "n": 227,
+    "wins": 213,
+    "win_rate": 0.938,
+    "pnl": -50.11,
+    "roi": -0.023,
+    "fees": 7.91,
+    "avg_edge": -0.017,
     "avg_model_p": 0.943,
-    "brier_model": 0.058,
-    "brier_market": 0.0587
+    "brier_model": 0.0568,
+    "brier_market": 0.0575
    }
   },
   "days_ahead": {
@@ -255,56 +241,56 @@
     "brier_market": 0.0976
    },
    "1 day(s)": {
-    "n": 203,
-    "wins": 191,
-    "win_rate": 0.941,
-    "pnl": -39.29,
-    "roi": -0.02,
-    "fees": 7.09,
+    "n": 208,
+    "wins": 196,
+    "win_rate": 0.942,
+    "pnl": -37.27,
+    "roi": -0.019,
+    "fees": 7.27,
     "avg_edge": -0.017,
     "avg_model_p": 0.943,
-    "brier_model": 0.0543,
-    "brier_market": 0.0551
+    "brier_model": 0.0531,
+    "brier_market": 0.0538
    }
   },
   "bracket_distance": {
    "n/a": {
-    "n": 222,
-    "wins": 208,
-    "win_rate": 0.937,
-    "pnl": -52.13,
-    "roi": -0.024,
-    "fees": 7.73,
-    "avg_edge": -0.018,
+    "n": 227,
+    "wins": 213,
+    "win_rate": 0.938,
+    "pnl": -50.11,
+    "roi": -0.023,
+    "fees": 7.91,
+    "avg_edge": -0.017,
     "avg_model_p": 0.943,
-    "brier_model": 0.058,
-    "brier_market": 0.0587
+    "brier_model": 0.0568,
+    "brier_market": 0.0575
    }
   },
   "bracket_type": {
    "between": {
-    "n": 159,
-    "wins": 148,
-    "win_rate": 0.931,
-    "pnl": -47.1,
-    "roi": -0.031,
-    "fees": 5.5,
-    "avg_edge": -0.018,
-    "avg_model_p": 0.943,
-    "brier_model": 0.0638,
-    "brier_market": 0.0647
-   },
-   "greater": {
-    "n": 44,
-    "wins": 42,
-    "win_rate": 0.955,
-    "pnl": -2.46,
-    "roi": -0.006,
-    "fees": 1.56,
+    "n": 163,
+    "wins": 152,
+    "win_rate": 0.933,
+    "pnl": -45.35,
+    "roi": -0.029,
+    "fees": 5.65,
     "avg_edge": -0.017,
     "avg_model_p": 0.943,
-    "brier_model": 0.0415,
-    "brier_market": 0.0413
+    "brier_model": 0.0623,
+    "brier_market": 0.0632
+   },
+   "greater": {
+    "n": 45,
+    "wins": 43,
+    "win_rate": 0.956,
+    "pnl": -2.19,
+    "roi": -0.005,
+    "fees": 1.59,
+    "avg_edge": -0.017,
+    "avg_model_p": 0.943,
+    "brier_model": 0.0406,
+    "brier_market": 0.0404
    },
    "less": {
     "n": 19,
@@ -321,12 +307,12 @@
   },
   "cause": {
    "longshot_held": {
-    "n": 208,
-    "wins": 208,
+    "n": 213,
+    "wins": 213,
     "win_rate": 1.0,
-    "pnl": 81.31,
+    "pnl": 83.33,
     "roi": 0.041,
-    "fees": 7.19,
+    "fees": 7.37,
     "avg_edge": -0.017,
     "avg_model_p": 0.944,
     "brier_model": 0.0034,
@@ -347,25 +333,25 @@
   },
   "version": {
    "weather-low-fade-v2": {
-    "n": 222,
-    "wins": 208,
-    "win_rate": 0.937,
-    "pnl": -52.13,
-    "roi": -0.024,
-    "fees": 7.73,
-    "avg_edge": -0.018,
+    "n": 227,
+    "wins": 213,
+    "win_rate": 0.938,
+    "pnl": -50.11,
+    "roi": -0.023,
+    "fees": 7.91,
+    "avg_edge": -0.017,
     "avg_model_p": 0.943,
-    "brier_model": 0.058,
-    "brier_market": 0.0587
+    "brier_model": 0.0568,
+    "brier_market": 0.0575
    }
   }
  },
  "calibration": [
   {
    "bucket": "90-100%",
-   "n": 222,
+   "n": 227,
    "predicted": 0.943,
-   "actual": 0.937
+   "actual": 0.938
   }
  ],
  "forecast_accuracy": [
@@ -373,40 +359,40 @@
    "series": "KXLOWTAUS",
    "city": "Austin",
    "days_ahead": 0,
-   "n": 27,
-   "bias": -2.3,
-   "mae": 3.93,
-   "stdev": 4.56,
+   "n": 28,
+   "bias": -2.32,
+   "mae": 3.89,
+   "stdev": 4.48,
    "sigma_used": 1.5
   },
   {
    "series": "KXLOWTAUS",
    "city": "Austin",
    "days_ahead": 1,
-   "n": 33,
-   "bias": -2.15,
-   "mae": 3.85,
-   "stdev": 4.76,
+   "n": 34,
+   "bias": -2.24,
+   "mae": 3.88,
+   "stdev": 4.72,
    "sigma_used": 2.0
   },
   {
    "series": "KXLOWTCHI",
    "city": "Chicago",
    "days_ahead": 0,
-   "n": 26,
-   "bias": -2.0,
-   "mae": 2.62,
-   "stdev": 3.97,
+   "n": 27,
+   "bias": -1.96,
+   "mae": 2.56,
+   "stdev": 3.9,
    "sigma_used": 1.5
   },
   {
    "series": "KXLOWTCHI",
    "city": "Chicago",
    "days_ahead": 1,
-   "n": 33,
-   "bias": -1.64,
-   "mae": 2.55,
-   "stdev": 3.71,
+   "n": 34,
+   "bias": -1.62,
+   "mae": 2.5,
+   "stdev": 3.65,
    "sigma_used": 2.0
   },
   {
@@ -453,79 +439,79 @@
    "series": "KXLOWTMIA",
    "city": "Miami",
    "days_ahead": 0,
-   "n": 25,
-   "bias": -0.16,
-   "mae": 1.6,
-   "stdev": 1.99,
+   "n": 26,
+   "bias": -0.19,
+   "mae": 1.58,
+   "stdev": 1.96,
    "sigma_used": 1.5
   },
   {
    "series": "KXLOWTMIA",
    "city": "Miami",
    "days_ahead": 1,
-   "n": 32,
-   "bias": -0.44,
-   "mae": 1.5,
-   "stdev": 1.92,
+   "n": 33,
+   "bias": -0.45,
+   "mae": 1.48,
+   "stdev": 1.89,
    "sigma_used": 2.0
   },
   {
    "series": "KXLOWTNYC",
    "city": "New York",
-   "days_ahead": 0,
-   "n": 24,
-   "bias": -1.04,
-   "mae": 2.46,
-   "stdev": 3.32,
-   "sigma_used": 1.5
-  },
-  {
-   "series": "KXLOWTNYC",
-   "city": "New York",
-   "days_ahead": 1,
-   "n": 32,
-   "bias": -0.5,
-   "mae": 2.88,
-   "stdev": 3.67,
-   "sigma_used": 2.0
-  },
-  {
-   "series": "KXLOWTPHIL",
-   "city": "Philadelphia",
    "days_ahead": 0,
    "n": 25,
-   "bias": 0.52,
-   "mae": 2.44,
-   "stdev": 3.25,
+   "bias": -1.04,
+   "mae": 2.4,
+   "stdev": 3.26,
+   "sigma_used": 1.5
+  },
+  {
+   "series": "KXLOWTNYC",
+   "city": "New York",
+   "days_ahead": 1,
+   "n": 33,
+   "bias": -0.48,
+   "mae": 2.79,
+   "stdev": 3.61,
+   "sigma_used": 2.0
+  },
+  {
+   "series": "KXLOWTPHIL",
+   "city": "Philadelphia",
+   "days_ahead": 0,
+   "n": 26,
+   "bias": 0.58,
+   "mae": 2.42,
+   "stdev": 3.2,
    "sigma_used": 1.5
   },
   {
    "series": "KXLOWTPHIL",
    "city": "Philadelphia",
    "days_ahead": 1,
-   "n": 32,
-   "bias": 0.28,
+   "n": 33,
+   "bias": 0.33,
    "mae": 1.97,
-   "stdev": 3.04,
+   "stdev": 3.01,
    "sigma_used": 2.0
   }
  ],
  "suggestions": [
   {
    "priority": 2,
-   "text": "NWS runs warm in Austin (0 day(s) ahead, avg error -2.3F over 27 days). Try bias['KXLOWTAUS'] = -2.3 in this book's config."
+   "text": "NWS runs warm in Austin (0 day(s) ahead, avg error -2.3F over 28 days). Try bias['KXLOWTAUS'] = -2.3 in this book's config."
   },
   {
    "priority": 2,
-   "text": "NWS runs warm in Austin (1 day(s) ahead, avg error -2.1F over 33 days). Try bias['KXLOWTAUS'] = -2.1 in this book's config."
+   "text": "NWS runs warm in Austin (1 day(s) ahead, avg error -2.2F over 34 days). Try bias['KXLOWTAUS'] = -2.2 in this book's config."
   },
   {
    "priority": 2,
-   "text": "NWS runs warm in Chicago (0 day(s) ahead, avg error -2.0F over 26 days). Try bias['KXLOWTCHI'] = -2.0 in this book's config."
+   "text": "NWS runs warm in Chicago (0 day(s) ahead, avg error -2.0F over 27 days). Try bias['KXLOWTCHI'] = -2.0 in this book's config."
   },
   {
    "priority": 2,
-   "text": "NWS runs warm in Chicago (1 day(s) ahead, avg error -1.6F over 33 days). Try bias['KXLOWTCHI'] = -1.6 in this book's config."
+   "text": "NWS runs warm in Chicago (1 day(s) ahead, avg error -1.6F over 34 days). Try bias['KXLOWTCHI'] = -1.6 in this book's config."
   },
   {
    "priority": 2,
@@ -537,23 +523,23 @@
   },
   {
    "priority": 2,
-   "text": "NWS runs warm in New York (0 day(s) ahead, avg error -1.0F over 24 days). Try bias['KXLOWTNYC'] = -1.0 in this book's config."
+   "text": "NWS runs warm in New York (0 day(s) ahead, avg error -1.0F over 25 days). Try bias['KXLOWTNYC'] = -1.0 in this book's config."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Austin (0 day(s) ahead) is 4.56F but the model assumes 1.5F."
+   "text": "Measured forecast spread in Austin (0 day(s) ahead) is 4.48F but the model assumes 1.5F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Austin (1 day(s) ahead) is 4.76F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Austin (1 day(s) ahead) is 4.72F but the model assumes 2.0F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Chicago (0 day(s) ahead) is 3.97F but the model assumes 1.5F."
+   "text": "Measured forecast spread in Chicago (0 day(s) ahead) is 3.9F but the model assumes 1.5F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Chicago (1 day(s) ahead) is 3.71F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Chicago (1 day(s) ahead) is 3.65F but the model assumes 2.0F."
   },
   {
    "priority": 1,
@@ -573,19 +559,19 @@
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in New York (0 day(s) ahead) is 3.32F but the model assumes 1.5F."
+   "text": "Measured forecast spread in New York (0 day(s) ahead) is 3.26F but the model assumes 1.5F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in New York (1 day(s) ahead) is 3.67F but the model assumes 2.0F."
+   "text": "Measured forecast spread in New York (1 day(s) ahead) is 3.61F but the model assumes 2.0F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Philadelphia (0 day(s) ahead) is 3.25F but the model assumes 1.5F."
+   "text": "Measured forecast spread in Philadelphia (0 day(s) ahead) is 3.2F but the model assumes 1.5F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Philadelphia (1 day(s) ahead) is 3.04F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Philadelphia (1 day(s) ahead) is 3.01F but the model assumes 2.0F."
   }
  ],
  "bankroll_curve": [
@@ -1476,6 +1462,26 @@
   {
    "t": "2026-12-10T15:19+00:00",
    "bankroll": 947.87
+  },
+  {
+   "t": "2026-12-11T13:18+00:00",
+   "bankroll": 948.14
+  },
+  {
+   "t": "2026-12-11T13:18+00:00",
+   "bankroll": 948.7
+  },
+  {
+   "t": "2026-12-11T13:18+00:00",
+   "bankroll": 948.97
+  },
+  {
+   "t": "2026-12-11T13:18+00:00",
+   "bankroll": 949.24
+  },
+  {
+   "t": "2026-12-11T13:18+00:00",
+   "bankroll": 949.89
   }
  ]
 }
