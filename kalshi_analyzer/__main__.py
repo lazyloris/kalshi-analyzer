@@ -140,6 +140,8 @@ def run_book(book_id, f, now, do_settle=True):
 
     opened = 0
     stopped = strategy.kill_reason(book_id, trades, now)
+    if book.get("retired"):
+        stopped = f"retired {book['retired']}"
     if stopped:
         log(f"[{book_id}] test stopped, no new trades: {stopped}")
         candidates = []

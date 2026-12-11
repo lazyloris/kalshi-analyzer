@@ -286,3 +286,9 @@ KXFEDDECISION (hold / cut 25 / cut 50+) was matched to Polymarket's Fed decision
 - The prices nearly match: the mean gap between the Kalshi mid and the Polymarket price is 0.6-1.0c. Brier scores are equal (e.g. 1d: 0.0084 vs 0.0083).
 - Only 2 trades in all 15 cells cleared a 3c edge after fees, and both lost.
 - **Conclusion:** Kalshi already tracks Polymarket closely on Fed decisions. There's no lag to trade. Don't retry.
+
+## 2026-12-11: Weather books (highs + lows) FAILED, retired
+
+Live paper results since the v2 reset (11-08): highs 351 trades, 331 won, -$30.14; lows 222 trades, 208 won, -$52.13.
+Matches the backtest (long-shot fade about break-even, forecast models lose 17-27%/$). Owner's call: mark FAILED,
+stop new trades (config `retired`), let open trades settle, and don't revisit weather temperature markets.

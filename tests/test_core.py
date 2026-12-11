@@ -163,7 +163,7 @@ def test_full_run_offline(tmp_repo, monkeypatch):
     app.run(now=NOW, fetcher=FakeFetcher({"KXHIGHNY": hi, "KXBTCD": btc}), do_settle=False)
     t_hi = ledger.read(C.paths("weather_high")["trades"])
     t_btc = ledger.read(C.paths("bitcoin")["trades"])
-    assert [(t["ticker"], t["side"]) for t in t_hi] == [("NY-G58", "no")]  # weather books fade long shots in v2
+    assert t_hi == []  # weather books retired 2026-12-11 (FAILED): no new trades
     assert [t["ticker"] for t in t_btc] == ["BTC-75000"]  # hourly 10am contract filtered out
     assert t_btc[0]["closes_at"] == "2026-11-07T22:00:00Z" and t_btc[0]["results_by"] == "2026-11-07T23:00+00:00"
     assert float(t_btc[0]["expected_pnl"]) > 0
