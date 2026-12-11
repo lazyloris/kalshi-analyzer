@@ -5,7 +5,7 @@
  "kind": "crypto",
  "unit": "$",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-11T09:19+00:00",
+ "generated_at": "2026-12-11T10:18+00:00",
  "strategy_version": "gold-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -26,7 +26,7 @@
   "KXGOLDD"
  ],
  "bankroll": 1053.13,
- "open_exposure": 0,
+ "open_exposure": 20.02,
  "totals": {
   "n": 38,
   "wins": 28,
@@ -39,11 +39,19 @@
   "brier_model": 0.2105,
   "brier_market": 0.2095
  },
- "open_count": 0,
- "open_mark_pnl": 0,
- "open_marked": 0,
- "open_expected_pnl": 0,
- "upcoming": [],
+ "open_count": 2,
+ "open_mark_pnl": -0.82,
+ "open_marked": 2,
+ "open_expected_pnl": 5.16,
+ "upcoming": [
+  {
+   "results_by": "2026-12-14T23:00+00:00",
+   "closes_at": "2026-12-14T22:00:00Z",
+   "n": 2,
+   "at_risk": 20.02,
+   "expected_pnl": 5.16
+  }
+ ],
  "breakdowns": {
   "city": {
    "Gold": {
