@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-14T13:19+00:00",
+ "generated_at": "2026-12-14T14:18+00:00",
  "strategy_version": "weather-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -356,20 +356,20 @@
    "series": "KXHIGHDEN",
    "city": "Denver",
    "days_ahead": 0,
-   "n": 36,
-   "bias": 0.5,
-   "mae": 1.5,
-   "stdev": 1.89,
+   "n": 37,
+   "bias": 0.57,
+   "mae": 1.54,
+   "stdev": 1.91,
    "sigma_used": 1.5
   },
   {
    "series": "KXHIGHDEN",
    "city": "Denver",
    "days_ahead": 1,
-   "n": 36,
-   "bias": 1.06,
-   "mae": 2.06,
-   "stdev": 2.55,
+   "n": 37,
+   "bias": 1.11,
+   "mae": 2.08,
+   "stdev": 2.53,
    "sigma_used": 2.0
   },
   {
@@ -460,7 +460,7 @@
   },
   {
    "priority": 2,
-   "text": "NWS runs cold in Denver (1 day(s) ahead, avg error +1.1F over 36 days). Try bias['KXHIGHDEN'] = +1.1 in this book's config."
+   "text": "NWS runs cold in Denver (1 day(s) ahead, avg error +1.1F over 37 days). Try bias['KXHIGHDEN'] = +1.1 in this book's config."
   },
   {
    "priority": 1,
@@ -468,7 +468,7 @@
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Denver (1 day(s) ahead) is 2.55F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Denver (1 day(s) ahead) is 2.53F but the model assumes 2.0F."
   },
   {
    "priority": 1,
