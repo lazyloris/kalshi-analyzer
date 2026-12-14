@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-14T14:18+00:00",
+ "generated_at": "2026-12-14T15:19+00:00",
  "strategy_version": "weather-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -376,20 +376,20 @@
    "series": "KXHIGHLAX",
    "city": "Los Angeles",
    "days_ahead": 0,
-   "n": 36,
-   "bias": -0.03,
-   "mae": 1.47,
-   "stdev": 2.01,
+   "n": 37,
+   "bias": 0.0,
+   "mae": 1.46,
+   "stdev": 1.99,
    "sigma_used": 1.5
   },
   {
    "series": "KXHIGHLAX",
    "city": "Los Angeles",
    "days_ahead": 1,
-   "n": 36,
-   "bias": -0.11,
-   "mae": 1.67,
-   "stdev": 2.22,
+   "n": 37,
+   "bias": -0.08,
+   "mae": 1.65,
+   "stdev": 2.2,
    "sigma_used": 2.0
   },
   {
@@ -469,10 +469,6 @@
   {
    "priority": 1,
    "text": "Measured forecast spread in Denver (1 day(s) ahead) is 2.53F but the model assumes 2.0F."
-  },
-  {
-   "priority": 1,
-   "text": "Measured forecast spread in Los Angeles (0 day(s) ahead) is 2.01F but the model assumes 1.5F."
   },
   {
    "priority": 1,

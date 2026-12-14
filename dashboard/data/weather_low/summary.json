@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-14T14:18+00:00",
+ "generated_at": "2026-12-14T15:19+00:00",
  "strategy_version": "weather-low-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -376,20 +376,20 @@
    "series": "KXLOWTLAX",
    "city": "Los Angeles",
    "days_ahead": 0,
-   "n": 33,
-   "bias": -0.15,
-   "mae": 2.27,
-   "stdev": 2.8,
+   "n": 34,
+   "bias": -0.12,
+   "mae": 2.24,
+   "stdev": 2.76,
    "sigma_used": 1.5
   },
   {
    "series": "KXLOWTLAX",
    "city": "Los Angeles",
    "days_ahead": 1,
-   "n": 36,
-   "bias": 0.03,
-   "mae": 2.19,
-   "stdev": 2.74,
+   "n": 37,
+   "bias": 0.05,
+   "mae": 2.16,
+   "stdev": 2.71,
    "sigma_used": 2.0
   },
   {
@@ -504,11 +504,11 @@
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Los Angeles (0 day(s) ahead) is 2.8F but the model assumes 1.5F."
+   "text": "Measured forecast spread in Los Angeles (0 day(s) ahead) is 2.76F but the model assumes 1.5F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Los Angeles (1 day(s) ahead) is 2.74F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Los Angeles (1 day(s) ahead) is 2.71F but the model assumes 2.0F."
   },
   {
    "priority": 1,
