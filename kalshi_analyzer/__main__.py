@@ -204,7 +204,7 @@ def write_index(summaries, now):
              for s in summaries]
     C.DASHBOARD_DATA.mkdir(parents=True, exist_ok=True)
     (C.DASHBOARD_DATA / "books.json").write_text(
-        json.dumps({"generated_at": now.isoformat(timespec="minutes"), "books": books}, indent=1), encoding="utf-8")
+        json.dumps({"generated_at": now.isoformat(timespec="minutes"), "tax_rate": C.TAX_RATE, "books": books}, indent=1), encoding="utf-8")
 
 
 def run(now=None, fetcher=None, do_settle=True, books=None):

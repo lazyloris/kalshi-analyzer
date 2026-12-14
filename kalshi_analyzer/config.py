@@ -41,6 +41,9 @@ DEFAULT_RULES = {
     "STAKE_DOLLARS": 10.0,        # paper dollars per trade
 }
 
+# Estimated tax set-aside on net profit (federal + Arizona 2.5%), shown on the dashboard. An estimate, not tax advice.
+TAX_RATE = 0.30
+
 # Each book trades separately with its own $1,000 paper bankroll, ledger, stats and scorecard.
 BOOKS = {
     "weather_high": {
