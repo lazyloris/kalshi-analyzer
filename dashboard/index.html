@@ -71,6 +71,7 @@ footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
   <h1>Kalshi paper trader</h1>
   <p class="sub" style="margin:0"><a href="backtest" style="color:var(--series)">Backtest: which strategy would have made money? →</a></p>
   <div class="books" id="books" role="tablist" aria-label="Markets"></div>
+  <p class="sub" id="taxTotal" style="margin:4px 0 0"></p>
   <p class="sub" id="sub">Loading…</p>
 
   <div class="tiles" id="tiles"></div>
@@ -130,11 +131,18 @@ function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block";
 function hideTip() { tip.style.display = "none"; }
 
 const getJSON = u => fetch(u, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
-let current = null;
+let current = null, taxRate = 0.30;
+// Estimated tax set-aside: rate x net profit; a net loss owes nothing. Estimate only, not tax advice.
+const taxOn = pnl => Math.max(0, pnl) * taxRate;
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
 getJSON("data/books.json").then(idx => {
   const books = idx.books;
+  if (typeof idx.tax_rate === "number") taxRate = idx.tax_rate;
+  const net = books.reduce((a, b) => a + b.bankroll - b.starting_bankroll, 0);
+  $("taxTotal").innerHTML = `All books: <span class="${cls(net)}">${money(net)}</span> net · est. taxes $${taxOn(net).toFixed(2)} ` +
+    `(${(taxRate * 100).toFixed(0)}% of net profit) · after tax <span class="${cls(net - taxOn(net))}">${money(net - taxOn(net))}</span> ` +
+    `<span style="color:var(--muted)">· estimate, not tax advice</span>`;
   const saved = store("book");
   const pick = books.find(b => b.id === saved) ? saved : books[0].id;
   $("books").innerHTML = books.map(b => {
@@ -167,6 +175,8 @@ function render(s, trades) {
     ["Settled trades", t.n, `${s.open_count} open ($${s.open_exposure.toFixed(2)} at risk)`],
     ["Win rate", t.n ? pct(t.win_rate) : "–", t.n ? `${t.wins} of ${t.n}` : "no results yet"],
     ["Return on cost", t.n ? `<span class="${cls(t.roi)}">${pct(t.roi)}</span>` : "–", t.n ? `fees paid $${t.fees.toFixed(2)}` : ""],
+    [`Est. taxes (${(taxRate * 100).toFixed(0)}%)`, "$" + taxOn(pnl).toFixed(2),
+      `after tax <span class="${cls(pnl - taxOn(pnl))}">${money(pnl - taxOn(pnl))}</span> · ${pnl > 0 ? "estimate, not tax advice" : "a loss owes nothing"}`],
     ["Open trades right now", s.open_marked ? `<span class="${cls(s.open_mark_pnl)}">${money(s.open_mark_pnl)}</span>` : "–",
       !s.open_count ? "nothing open" : (s.open_marked ? "if sold at today's bids" : "valued after the next hourly run") +
         ` · model expects ${money(s.open_expected_pnl)} at settlement`],
