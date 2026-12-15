@@ -1,5 +1,44 @@
 [
  {
+  "book": "ethereum_tod",
+  "strategy_version": "eth-tod-v1",
+  "opened_at": "2026-12-15T21:19+00:00",
+  "series": "KXETHD",
+  "city": "Ethereum",
+  "ticker": "KXETHD-26DEC1617-T1349.99",
+  "event_ticker": "KXETHD-26DEC1617",
+  "target_date": "2026-12-16",
+  "bracket": ">$1,350",
+  "strike_type": "greater",
+  "floor": 1349.99,
+  "cap": null,
+  "side": "yes",
+  "contracts": 11,
+  "price": 0.86,
+  "fee": 0.1,
+  "cost": 9.56,
+  "model_p": 0.9583,
+  "raw_model_p": 0.9583,
+  "market_p": 0.86,
+  "edge": 0.0892,
+  "forecast": 1402.26,
+  "sigma": 30.57,
+  "unit": "$",
+  "lead_hours": 24.7,
+  "lead_days": 1,
+  "distance": -52.27,
+  "spread": 0.02,
+  "volume": 0,
+  "status": "open",
+  "closes_at": "2026-12-16T22:00:00Z",
+  "results_by": "2026-12-16T23:00+00:00",
+  "expected_pnl": 0.98,
+  "trade_id": "KXETHD-26DEC1617-T1349.99-yes",
+  "mark_price": 0.84,
+  "mark_pnl": -0.32,
+  "marked_at": "2026-12-15T21:19+00:00"
+ },
+ {
   "trade_id": "KXETHD-26DEC1517-T1329.99-yes",
   "book": "ethereum_tod",
   "strategy_version": "eth-tod-v1",
@@ -45,7 +84,7 @@
   "expected_pnl": "1.74",
   "mark_price": 0.99,
   "mark_pnl": 2.03,
-  "marked_at": "2026-12-15T20:19+00:00",
+  "marked_at": "2026-12-15T21:19+00:00",
   "cap_key": ""
  },
  {
@@ -94,7 +133,7 @@
   "expected_pnl": "1.06",
   "mark_price": 0.99,
   "mark_pnl": 3.2,
-  "marked_at": "2026-12-15T20:19+00:00",
+  "marked_at": "2026-12-15T21:19+00:00",
   "cap_key": ""
  },
  {
@@ -239,9 +278,9 @@
   "closes_at": "2026-12-18T22:00:00Z",
   "results_by": "2026-12-18T23:00+00:00",
   "expected_pnl": "0.96",
-  "mark_price": 0.98,
-  "mark_pnl": 2.14,
-  "marked_at": "2026-12-15T20:19+00:00",
+  "mark_price": 0.97,
+  "mark_pnl": 2.02,
+  "marked_at": "2026-12-15T21:19+00:00",
   "cap_key": ""
  },
  {
@@ -288,9 +327,9 @@
   "closes_at": "2026-12-18T22:00:00Z",
   "results_by": "2026-12-18T23:00+00:00",
   "expected_pnl": "0.9",
-  "mark_price": 0.83,
-  "mark_pnl": -0.43,
-  "marked_at": "2026-12-15T20:19+00:00",
+  "mark_price": 0.81,
+  "mark_pnl": -0.65,
+  "marked_at": "2026-12-15T21:19+00:00",
   "cap_key": ""
  },
  {
