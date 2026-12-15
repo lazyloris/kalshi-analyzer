@@ -88,7 +88,12 @@ function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block";
 function hideTip() { tip.style.display = "none"; }
 let R = null, cur = null;
 
-fetch("data/backtest.json", {cache: "no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(r => {
+Promise.all([
+  fetch("data/backtest.json", {cache: "no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }),
+  // gap research round 3 (kalshi_analyzer/backtest/gaps.py): extra tabs, optional
+  fetch("data/gaps.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null),
+]).then(([r, g]) => {
+  if (g && g.books) for (const [k, b] of Object.entries(g.books)) r.books["gap_" + k] = {...b, name: "Gap test: " + b.name, generated_at: g.generated_at};
   R = r;
   const ids = Object.keys(r.books);
   $("tabs").innerHTML = ids.map(id => `<button role="tab" data-id="${id}">${esc(r.books[id].name)}</button>`).join("");
@@ -102,7 +107,7 @@ function show(id) {
   $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.id === id));
   const b = R.books[id];
   $("sub").textContent = `${b.events} past events, ${b.first} to ${b.last} · run ${new Date(R.generated_at).toLocaleString()}`;
-  $("verdict").innerHTML = `<b>Verdict:</b> ${esc(b.verdict.text)}`;
+  $("verdict").innerHTML = `<b>Verdict:</b> ${esc(b.verdict.text)}` + (b.generated_at ? ` <span class="desc">(gap test run ${new Date(b.generated_at).toLocaleString()})</span>` : "");
   // fixed color per strategy = its position in the catalogue (never by rank)
   b.strategies.forEach((s, i) => s.color = `var(--s${(i % 7) + 1})`);
   drawChart(b.strategies);
