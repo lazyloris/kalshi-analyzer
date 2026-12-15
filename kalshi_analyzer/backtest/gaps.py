@@ -767,13 +767,16 @@ def main():
     only = [x for x in a.only.split(",") if x] or list(FETCH)
     deadline = time.time() + a.budget * 60
     if a.cmd in ("fetch", "all"):
-        for k in only:
-            if k in FETCH:
-                D.log(f"=== fetch {k}")
-                try:
-                    FETCH[k](deadline)
-                except Exception as e:
-                    D.log(f"fetch {k} failed: {e}")
+        # pass 1: each idea gets an equal share so every one gets some data early; pass 2: the rest of the time
+        share = a.budget * 60 / max(1, len(only))
+        for rnd in (1, 2):
+            for k in only:
+                if k in FETCH and time.time() < deadline:
+                    D.log(f"=== fetch {k} (pass {rnd})")
+                    try:
+                        FETCH[k](min(deadline, time.time() + share) if rnd == 1 else deadline)
+                    except Exception as e:
+                        D.log(f"fetch {k} failed: {e}")
     if a.cmd in ("score", "all"):
         books = {}
         for k in only:
