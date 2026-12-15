@@ -3,25 +3,21 @@ import json, urllib.request, urllib.parse, collections
 BASE = "https://gateway.polymarket.us"
 def get(path, **q):
     url = BASE + path + ("?" + urllib.parse.urlencode(q) if q else "")
-    req = urllib.request.Request(url, headers={"User-Agent": "research-script"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "research-script"}), timeout=30) as r:
         return json.loads(r.read())
-for q in ({"categories": "crypto", "closed": "false"}, {"closed": "false"}):
-    try:
-        d = get("/v1/markets", **q, limit=200)
-    except Exception as e:
-        print("ERR", q, e); continue
-    ms = d.get("markets", d) if isinstance(d, dict) else d
-    print(f"== {q}: {len(ms)} markets; top-level keys {list(d)[:10] if isinstance(d, dict) else 'list'}")
-    if ms: print("   sample keys:", list(ms[0])[:30])
-    kinds = collections.Counter()
-    for m in ms:
-        t = (m.get("question") or m.get("title") or m.get("slug") or "")
-        if any(w in t.lower() for w in ("bitcoin", "btc", "ethereum", "eth ")):
-            kinds[(m.get("marketType"), (m.get("endDate") or m.get("closeTime") or "")[:13])] += 1
-            if sum(kinds.values()) <= 25: print("  ", m.get("slug"), "|", t[:90], "|", m.get("marketType"), m.get("endDate") or m.get("closeTime"))
-    print("   crypto kinds:", dict(kinds))
-    if ms:
-        s = ms[0].get("slug")
-        try: print("   book sample", s, json.dumps(get(f"/v1/markets/{s}/book"))[:400])
-        except Exception as e: print("   book ERR", e)
+allm = []
+for off in range(0, 2000, 200):
+    ms = get("/v1/markets", categories="crypto", closed="false", limit=200, offset=off).get("markets", [])
+    allm += ms
+    if len(ms) < 200: break
+print("crypto open markets:", len(allm), "unique slugs", len({m['slug'] for m in allm}))
+groups = collections.defaultdict(list)
+for m in allm:
+    groups[((m.get("endDate") or "")[:16], m.get("marketType"), (m.get("title") or "")[:60])].append(m)
+for k, v in sorted(groups.items()):
+    print(k, len(v), "e.g.", v[0]["slug"], "| q:", (v[0].get("question") or "")[:80], "| apt:", json.dumps(v[0].get("assetPriceTerms"))[:200])
+for k, v in sorted(groups.items()):
+    if k[0].startswith("2026-12-1"):
+        s = v[len(v)//2]["slug"]
+        print("BBO", s, json.dumps(get(f"/v1/markets/{s}/bbo"))[:300])
+        break
