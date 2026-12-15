@@ -201,7 +201,7 @@ def write_index(summaries, now):
               "starting_bankroll": s["starting_bankroll"], "settled": s["totals"].get("n", 0),
               "open": s["open_count"], "version": s["strategy_version"],
               "next_results_by": next((u["results_by"] for u in s.get("upcoming", []) if u["results_by"] != "unknown"), "")}
-             for s in summaries if not C.BOOKS[s["book"]].get("retired")]  # retired books stay in data/, off the dashboard
+             for s in summaries if not (C.BOOKS[s["book"]].get("retired") or C.BOOKS[s["book"]].get("hidden"))]  # data kept; off the main dashboard
     C.DASHBOARD_DATA.mkdir(parents=True, exist_ok=True)
     (C.DASHBOARD_DATA / "books.json").write_text(
         json.dumps({"generated_at": now.isoformat(timespec="minutes"), "tax_rate": C.TAX_RATE, "books": books}, indent=1), encoding="utf-8")
