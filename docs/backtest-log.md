@@ -298,3 +298,6 @@ stop new trades (config `retired`), let open trades settle, and don't revisit we
 1 year, typical end / 1-in-20 bad luck / chance of a 20%+ dip: flat $10 $1,169 / $1,091 / 0%; 2% $1,398 / $1,201 / 0%;
 3% $1,646 / $1,309 / 0.9%; 4% $1,948 / $1,420 / 5%; 5% $2,266 / $1,521 / 14%; quarter Kelly $12,521 / $2,702 / 92%.
 Verdict: 2-4% of bankroll; Kelly far too aggressive. Assumes the past win rate holds (best case). Shown on the backtest page.
+Follow-up (same day): live plan = flat $25 for 40 trades, then monthly 1/16 Kelly from real win rate, cap 5%. 1 yr from $1,000:
+edge holds: typical $1,803, bad-luck $1,115, 20%+ dip 4.8% (plain 4%: $1,904 / $1,409 / 5.0%).
+edge gone (win rate at break-even 94.6%): typical $978, bad-luck $897, 20%+ dip 2.7% (plain 4%: $991 / $641 / 58.7%; flat $25: $1,009 / $757 / 24%).

@@ -54,7 +54,7 @@ footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
 <main>
   <p class="sub"><a href="./">← Live paper trader</a></p>
   <h1>Backtest: which strategy would have made money?</h1>
-  <p class="sub" style="margin:0 0 4px"><a href="#upside">Jump to ★ Crypto upside NO backtest + bet sizing ↓</a></p>
+  <p class="sub" style="margin:0 0 4px"><a href="#upside">Jump to ★ Crypto upside NO backtest + bet sizing ↓</a> · <a href="#plan">Our live plan ↓</a></p>
   <p class="sub" id="sub">Loading…</p>
   <h2 id="upside" style="margin-top:20px">★ Crypto upside NO: backtest and bet sizing</h2>
   <div class="card scroll">
@@ -66,6 +66,20 @@ footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
     <p class="desc" style="margin:8px 0 0">The older year made money too, but less (+2.5% per $) and had the deepest dip ($45). Real Kalshi prices; fees included.</p>
   </div>
 
+  <h2 id="plan">Our live plan: flat to learn, then capped Kelly</h2>
+  <div class="card scroll">
+    <p style="margin:0 0 10px"><b>The plan:</b> bet a flat $25 for the first 40 real trades. After that, once a month, work out Kelly from the
+    <i>real</i> win rate so far and bet 1/16 of it, never more than 5% of the bankroll (about 4% today). If losses pick up, bets shrink on their own.
+    One year from $1,000, 5,000 simulated runs each.</p>
+    <p class="desc" style="margin:0 0 4px">If the past win rate holds (98%)</p><table><tr><th>Plan</th><th class="num">Typical end</th><th class="num">Bad luck (1 in 20)</th><th class="num">Bad-luck worst dip</th><th class="num">Chance of a 20%+ dip</th></tr><tr><td>Flat $25 all year</td><td class="num">$1,424</td><td class="num">$1,231</td><td class="num">11%</td><td class="num">0.1%</td></tr><tr><td>4% of bankroll (monthly reset)</td><td class="num">$1,904</td><td class="num">$1,409</td><td class="num">20%</td><td class="num">5.0%</td></tr><tr style="font-weight:600"><td>Our plan: flat $25 for 40 trades, then capped Kelly</td><td class="num">$1,803</td><td class="num">$1,115</td><td class="num">20%</td><td class="num">4.8%</td></tr></table>
+    <p class="desc" style="margin:14px 0 4px">If the edge disappears (win rate drops to break-even, about 94.6%)</p><table><tr><th>Plan</th><th class="num">Typical end</th><th class="num">Bad luck (1 in 20)</th><th class="num">Bad-luck worst dip</th><th class="num">Chance of a 20%+ dip</th></tr><tr><td>Flat $25 all year</td><td class="num">$1,009</td><td class="num">$757</td><td class="num">31%</td><td class="num">24.0%</td></tr><tr><td>4% of bankroll (monthly reset)</td><td class="num">$991</td><td class="num">$641</td><td class="num">44%</td><td class="num">58.7%</td></tr><tr style="font-weight:600"><td>Our plan: flat $25 for 40 trades, then capped Kelly</td><td class="num">$978</td><td class="num">$897</td><td class="num">17%</td><td class="num">2.7%</td></tr></table>
+    <div id="planChart" style="margin-top:12px"></div>
+    <div class="legend"><span><span class="sw" style="background:var(--s1)"></span>Our plan, edge holds</span><span><span class="sw" style="background:var(--s1);opacity:.45"></span>Our plan, edge gone</span><span><span class="sw" style="background:var(--s2)"></span>4%, edge holds</span><span><span class="sw" style="background:var(--s2);opacity:.45"></span>4%, edge gone</span><span><span class="sw" style="background:var(--s4)"></span>Flat $25, edge holds</span></div>
+    <p style="margin:10px 0 0"><b>Takeaway:</b> when the edge holds, our plan ends close to plain 4% (typical $1,803 vs $1,904). When the edge is gone,
+    it protects you best: bad-luck end $897 vs $641 for plain 4%, and only a 3% chance of a 20%+ dip vs 59%. Chart shows the typical (median) bankroll path.</p>
+  </div>
+
+  <script>const PLAN={"holds_flat25": [1000, 1024, 1045, 1056, 1075, 1092, 1106, 1125, 1139, 1155, 1172, 1189, 1205, 1221, 1237, 1252, 1267, 1285, 1302, 1319, 1334, 1349, 1366, 1381, 1397, 1415], "holds_pct4": [1000, 1038, 1072, 1091, 1121, 1150, 1176, 1210, 1238, 1268, 1300, 1331, 1364, 1401, 1441, 1481, 1512, 1551, 1590, 1627, 1667, 1711, 1758, 1797, 1845, 1888], "holds_hybrid": [1000, 1024, 1045, 1061, 1092, 1124, 1143, 1170, 1193, 1224, 1257, 1285, 1310, 1337, 1369, 1404, 1432, 1469, 1497, 1532, 1564, 1602, 1637, 1679, 1722, 1757], "gone_flat25": [1000, 1001, 1003, 1002, 1004, 1004, 1004, 1005, 1006, 1006, 1002, 1003, 1004, 1007, 1007, 1005, 1007, 1005, 1008, 1006, 1005, 1003, 1005, 1006, 1006, 1011], "gone_pct4": [1000, 1002, 1003, 1008, 1004, 1005, 1007, 1002, 1000, 997, 1000, 999, 999, 998, 995, 998, 1000, 995, 997, 996, 991, 993, 988, 994, 993, 991], "gone_hybrid": [1000, 1002, 1003, 1001, 998, 992, 990, 988, 987, 985, 985, 983, 983, 982, 982, 981, 981, 980, 980, 979, 979, 979, 979, 979, 979, 978]};</script>
   <h2 id="sizing">Bet sizing projections, starting with $1,000</h2>
   <div class="card scroll">
     <p style="margin:0 0 10px">How different bet sizes would grow $1,000, from 5,000 simulated runs that replay real days from this rule's history
@@ -197,6 +211,18 @@ addEventListener("resize", () => { if (cur) drawChart(R.books[cur].strategies); 
  for(let v=Math.ceil(y0/step)*step;v<=y1;v+=step) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">$${v}</text>`;
  [["2025-04-01","Apr 2025"],["2025-10-01","Oct 2025"],["2026-04-01","Apr 2026"],["2026-10-01","Oct 2026"]].forEach(([d,l])=>{g+=`<text x="${X(d)}" y="${H-6}" text-anchor="middle">${l}</text>`;});
  el.innerHTML=`<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Crypto upside NO cumulative profit">${g}<path d="${path(UP.bt)}" fill="none" stroke="var(--s1)" stroke-width="2"/><path d="${path(UP.live)}" fill="none" stroke="var(--s3)" stroke-width="2.5"/></svg>`;
+})();
+</script>
+<script>
+(function(){const el=document.getElementById("planChart"); if(!el) return;
+ const W=Math.max(320,el.clientWidth||700),H=220,m={l:50,r:10,t:10,b:24};
+ const L=[["holds_hybrid","var(--s1)",1],["gone_hybrid","var(--s1)",.45],["holds_pct4","var(--s2)",1],["gone_pct4","var(--s2)",.45],["holds_flat25","var(--s4)",1]];
+ const n=PLAN.holds_hybrid.length, all=L.flatMap(l=>PLAN[l[0]]), y0=Math.min(900,...all), y1=Math.max(...all);
+ const X=i=>m.l+i/(n-1)*(W-m.l-m.r), Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+ let g=""; for(let v=Math.ceil(y0/250)*250;v<=y1;v+=250) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">$${v.toLocaleString()}</text>`;
+ [[0,"Start"],[(n-1)/2,"6 months"],[n-1,"1 year"]].forEach(([i,l])=>{g+=`<text x="${X(i)}" y="${H-6}" text-anchor="${i?i==n-1?"end":"middle":"start"}">${l}</text>`;});
+ L.forEach(([k,c,o])=>{g+=`<path d="${PLAN[k].map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("")}" fill="none" stroke="${c}" stroke-opacity="${o}" stroke-width="${k=="holds_hybrid"?2.5:1.8}"/>`;});
+ el.innerHTML=`<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Typical bankroll path by plan">${g}</svg>`;
 })();
 </script>
 </body>
