@@ -306,7 +306,10 @@ def test_upside_kill_rules():
     assert "drop from peak" in strategy.kill_reason("crypto_upside", ok + [t("2026-11-25", -9.5)] * 5, now)
     sev = ok + [t("2026-11-25", -1)] * 7
     assert "7 losses" in strategy.kill_reason("crypto_upside", sev, now)
-    assert "finished" in strategy.kill_reason("crypto_upside", ok, dt.datetime(2027, 1, 17, tzinfo=dt.timezone.utc))
+    after = dt.datetime(2027, 1, 17, tzinfo=dt.timezone.utc)
+    assert strategy.kill_reason("crypto_upside", ok, after) is None            # keeps paper trading after the test
+    assert strategy.kill_reason("crypto_upside", sev, after) is None
+    assert "7 losses" in strategy.kill_reason("crypto_upside", sev, dt.datetime(2027, 1, 15, tzinfo=dt.timezone.utc))
 
 
 def test_core_cpi_nowcast_rule():
