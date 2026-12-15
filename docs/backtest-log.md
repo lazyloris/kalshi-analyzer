@@ -292,3 +292,9 @@ KXFEDDECISION (hold / cut 25 / cut 50+) was matched to Polymarket's Fed decision
 Live paper results since the v2 reset (11-08): highs 351 trades, 331 won, -$30.14; lows 222 trades, 208 won, -$52.13.
 Matches the backtest (long-shot fade about break-even, forecast models lose 17-27%/$). Owner's call: mark FAILED,
 stop new trades (config `retired`), let open trades settle, and don't revisit weather temperature markets.
+
+## 2026-12-15: Crypto upside NO bet sizing (Monte Carlo)
+875 trades (781 backtest + 94 live), 98.2% won, +3.8% per $. 5,000 runs resampling real days, max 3 bets/day, $1,000 start.
+1 year, typical end / 1-in-20 bad luck / chance of a 20%+ dip: flat $10 $1,169 / $1,091 / 0%; 2% $1,398 / $1,201 / 0%;
+3% $1,646 / $1,309 / 0.9%; 4% $1,948 / $1,420 / 5%; 5% $2,266 / $1,521 / 14%; quarter Kelly $12,521 / $2,702 / 92%.
+Verdict: 2-4% of bankroll; Kelly far too aggressive. Assumes the past win rate holds (best case). Shown on the backtest page.
