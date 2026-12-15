@@ -1,0 +1,12 @@
+name: Polymarket US probe (read-only)
+on:
+  push:
+    branches: [pmus-probe]
+    paths: [.github/scripts/pmus_probe.py, .github/workflows/pmus_probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python .github/scripts/pmus_probe.py
