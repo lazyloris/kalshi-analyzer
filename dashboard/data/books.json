@@ -1,101 +1,102 @@
 {
- "generated_at": "2026-12-08T14:18+00:00",
+ "generated_at": "2026-12-15T14:18+00:00",
+ "tax_rate": 0.3,
  "books": [
   {
    "id": "weather_high",
-   "name": "Weather: daily highs",
+   "name": "FAILED: Weather: daily highs (retired 2026-12-11, no new trades)",
    "short": "Highs",
-   "bankroll": 986.37,
+   "bankroll": 964.44,
    "starting_bankroll": 1000.0,
-   "settled": 324,
-   "open": 13,
+   "settled": 382,
+   "open": 0,
    "version": "weather-fade-v2",
-   "next_results_by": "2026-12-08T17:00+00:00"
+   "next_results_by": ""
   },
   {
    "id": "weather_low",
-   "name": "Weather: daily lows",
+   "name": "FAILED: Weather: daily lows (retired 2026-12-11, no new trades)",
    "short": "Lows",
-   "bankroll": 969.06,
+   "bankroll": 957.05,
    "starting_bankroll": 1000.0,
-   "settled": 200,
-   "open": 13,
+   "settled": 245,
+   "open": 0,
    "version": "weather-low-fade-v2",
-   "next_results_by": "2026-12-08T17:00+00:00"
+   "next_results_by": ""
   },
   {
    "id": "bitcoin",
    "name": "Crypto: Bitcoin 5pm price",
    "short": "Bitcoin",
-   "bankroll": 1050.74,
+   "bankroll": 1054.42,
    "starting_bankroll": 1000.0,
-   "settled": 58,
+   "settled": 68,
    "open": 4,
    "version": "crypto-v2",
-   "next_results_by": "2026-12-08T23:00+00:00"
+   "next_results_by": "2026-12-15T23:00+00:00"
   },
   {
    "id": "gold",
    "name": "Commodity: gold 5pm price",
    "short": "Gold",
-   "bankroll": 1046.28,
+   "bankroll": 1064.11,
    "starting_bankroll": 1000.0,
-   "settled": 32,
+   "settled": 40,
    "open": 4,
    "version": "gold-v2",
-   "next_results_by": "2026-12-08T23:00+00:00"
+   "next_results_by": "2026-12-15T23:00+00:00"
   },
   {
    "id": "trending",
    "name": "Trending: Spotify, Netflix, apps, YouTube, Steam",
    "short": "Trending",
-   "bankroll": 990.56,
+   "bankroll": 990.93,
    "starting_bankroll": 1000.0,
-   "settled": 1,
-   "open": 1,
+   "settled": 2,
+   "open": 0,
    "version": "fade-v1",
-   "next_results_by": "2026-12-07T16:59+00:00"
+   "next_results_by": ""
   },
   {
    "id": "ethereum",
    "name": "Crypto: Ethereum 5pm price",
    "short": "Ethereum",
-   "bankroll": 1027.98,
+   "bankroll": 1030.25,
    "starting_bankroll": 1000.0,
-   "settled": 56,
+   "settled": 66,
    "open": 4,
    "version": "eth-v1",
-   "next_results_by": "2026-12-08T23:00+00:00"
+   "next_results_by": "2026-12-15T23:00+00:00"
   },
   {
    "id": "bitcoin_tod",
    "name": "Crypto: Bitcoin 5pm, hour-by-hour vol",
    "short": "BTC hourly-vol",
-   "bankroll": 1041.78,
+   "bankroll": 1047.58,
    "starting_bankroll": 1000.0,
-   "settled": 57,
+   "settled": 67,
    "open": 4,
    "version": "btc-tod-v1",
-   "next_results_by": "2026-12-08T23:00+00:00"
+   "next_results_by": "2026-12-15T23:00+00:00"
   },
   {
    "id": "ethereum_tod",
    "name": "Crypto: Ethereum 5pm, hour-by-hour vol",
    "short": "ETH hourly-vol",
-   "bankroll": 1011.74,
+   "bankroll": 1002.55,
    "starting_bankroll": 1000.0,
-   "settled": 56,
+   "settled": 67,
    "open": 4,
    "version": "eth-tod-v1",
-   "next_results_by": "2026-12-08T23:00+00:00"
+   "next_results_by": "2026-12-15T23:00+00:00"
   },
   {
    "id": "bitcoin_fav",
    "name": "WATCHING: Bitcoin 5pm favorites (official test failed 11/17, kept as data)",
    "short": "\u2605 BTC favorites (watching)",
-   "bankroll": 954.92,
+   "bankroll": 957.87,
    "starting_bankroll": 1000.0,
-   "settled": 41,
+   "settled": 52,
    "open": 0,
    "version": "btc-fav-v1",
    "next_results_by": ""
@@ -104,9 +105,9 @@
    "id": "crypto_upside",
    "name": "TESTING: Crypto 5pm upside long shots, buy NO (pre-registered, from 11/17)",
    "short": "\u2605 Crypto upside NO (testing)",
-   "bankroll": 1035.37,
+   "bankroll": 1046.7,
    "starting_bankroll": 1000.0,
-   "settled": 74,
+   "settled": 94,
    "open": 0,
    "version": "crypto-upside-v1",
    "next_results_by": ""
@@ -115,9 +116,9 @@
    "id": "core_cpi",
    "name": "SIDE TEST: Core inflation vs Cleveland Fed forecast (from 11/17)",
    "short": "\u2605 Core CPI (side test)",
-   "bankroll": 1000.0,
+   "bankroll": 1007.18,
    "starting_bankroll": 1000.0,
-   "settled": 0,
+   "settled": 1,
    "open": 0,
    "version": "core-cpi-v1",
    "next_results_by": ""

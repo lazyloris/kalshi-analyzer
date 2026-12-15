@@ -140,6 +140,8 @@ def run_book(book_id, f, now, do_settle=True):
 
     opened = 0
     stopped = strategy.kill_reason(book_id, trades, now)
+    if book.get("retired"):
+        stopped = f"retired {book['retired']}"
     if stopped:
         log(f"[{book_id}] test stopped, no new trades: {stopped}")
         candidates = []
@@ -202,7 +204,7 @@ def write_index(summaries, now):
              for s in summaries]
     C.DASHBOARD_DATA.mkdir(parents=True, exist_ok=True)
     (C.DASHBOARD_DATA / "books.json").write_text(
-        json.dumps({"generated_at": now.isoformat(timespec="minutes"), "books": books}, indent=1), encoding="utf-8")
+        json.dumps({"generated_at": now.isoformat(timespec="minutes"), "tax_rate": C.TAX_RATE, "books": books}, indent=1), encoding="utf-8")
 
 
 def run(now=None, fetcher=None, do_settle=True, books=None):
