@@ -1,29 +1,7 @@
 {
- "generated_at": "2026-12-15T17:19+00:00",
+ "generated_at": "2026-12-15T18:00+00:00",
  "tax_rate": 0.3,
  "books": [
-  {
-   "id": "weather_high",
-   "name": "FAILED: Weather: daily highs (retired 2026-12-11, no new trades)",
-   "short": "Highs",
-   "bankroll": 964.44,
-   "starting_bankroll": 1000.0,
-   "settled": 382,
-   "open": 0,
-   "version": "weather-fade-v2",
-   "next_results_by": ""
-  },
-  {
-   "id": "weather_low",
-   "name": "FAILED: Weather: daily lows (retired 2026-12-11, no new trades)",
-   "short": "Lows",
-   "bankroll": 957.05,
-   "starting_bankroll": 1000.0,
-   "settled": 245,
-   "open": 0,
-   "version": "weather-low-fade-v2",
-   "next_results_by": ""
-  },
   {
    "id": "bitcoin",
    "name": "Crypto: Bitcoin 5pm price",
@@ -45,17 +23,6 @@
    "open": 4,
    "version": "gold-v2",
    "next_results_by": "2026-12-15T23:00+00:00"
-  },
-  {
-   "id": "trending",
-   "name": "Trending: Spotify, Netflix, apps, YouTube, Steam",
-   "short": "Trending",
-   "bankroll": 990.93,
-   "starting_bankroll": 1000.0,
-   "settled": 2,
-   "open": 0,
-   "version": "fade-v1",
-   "next_results_by": ""
   },
   {
    "id": "ethereum",
@@ -91,26 +58,15 @@
    "next_results_by": "2026-12-15T23:00+00:00"
   },
   {
-   "id": "bitcoin_fav",
-   "name": "WATCHING: Bitcoin 5pm favorites (official test failed 11/17, kept as data)",
-   "short": "\u2605 BTC favorites (watching)",
-   "bankroll": 957.87,
-   "starting_bankroll": 1000.0,
-   "settled": 52,
-   "open": 0,
-   "version": "btc-fav-v1",
-   "next_results_by": ""
-  },
-  {
    "id": "crypto_upside",
    "name": "TESTING: Crypto 5pm upside long shots, buy NO (pre-registered, from 11/17)",
    "short": "\u2605 Crypto upside NO (testing)",
    "bankroll": 1046.7,
    "starting_bankroll": 1000.0,
    "settled": 94,
-   "open": 0,
+   "open": 2,
    "version": "crypto-upside-v1",
-   "next_results_by": ""
+   "next_results_by": "2026-12-15T23:00+00:00"
   },
   {
    "id": "core_cpi",
