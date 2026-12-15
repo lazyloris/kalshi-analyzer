@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-15T12:18+00:00",
+ "generated_at": "2026-12-15T13:18+00:00",
  "strategy_version": "weather-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -316,40 +316,40 @@
    "series": "KXHIGHAUS",
    "city": "Austin",
    "days_ahead": 0,
-   "n": 37,
-   "bias": -0.46,
-   "mae": 1.38,
-   "stdev": 1.84,
+   "n": 38,
+   "bias": -0.5,
+   "mae": 1.39,
+   "stdev": 1.83,
    "sigma_used": 1.5
   },
   {
    "series": "KXHIGHAUS",
    "city": "Austin",
    "days_ahead": 1,
-   "n": 37,
-   "bias": 0.65,
-   "mae": 2.0,
-   "stdev": 2.66,
+   "n": 38,
+   "bias": 0.63,
+   "mae": 1.95,
+   "stdev": 2.63,
    "sigma_used": 2.0
   },
   {
    "series": "KXHIGHCHI",
    "city": "Chicago",
    "days_ahead": 0,
-   "n": 37,
-   "bias": 0.73,
+   "n": 38,
+   "bias": 0.74,
    "mae": 1.16,
-   "stdev": 1.35,
+   "stdev": 1.33,
    "sigma_used": 1.5
   },
   {
    "series": "KXHIGHCHI",
    "city": "Chicago",
    "days_ahead": 1,
-   "n": 37,
-   "bias": 1.0,
-   "mae": 1.49,
-   "stdev": 1.66,
+   "n": 38,
+   "bias": 0.92,
+   "mae": 1.5,
+   "stdev": 1.71,
    "sigma_used": 2.0
   },
   {
@@ -396,29 +396,29 @@
    "series": "KXHIGHMIA",
    "city": "Miami",
    "days_ahead": 0,
-   "n": 37,
-   "bias": -0.27,
-   "mae": 0.92,
-   "stdev": 1.22,
+   "n": 38,
+   "bias": -0.26,
+   "mae": 0.89,
+   "stdev": 1.21,
    "sigma_used": 1.5
   },
   {
    "series": "KXHIGHMIA",
    "city": "Miami",
    "days_ahead": 1,
-   "n": 37,
+   "n": 38,
    "bias": -0.24,
-   "mae": 0.95,
-   "stdev": 1.36,
+   "mae": 0.92,
+   "stdev": 1.35,
    "sigma_used": 2.0
   },
   {
    "series": "KXHIGHNY",
    "city": "New York",
    "days_ahead": 0,
-   "n": 37,
-   "bias": 0.49,
-   "mae": 1.08,
+   "n": 38,
+   "bias": 0.53,
+   "mae": 1.11,
    "stdev": 1.35,
    "sigma_used": 1.5
   },
@@ -426,45 +426,41 @@
    "series": "KXHIGHNY",
    "city": "New York",
    "days_ahead": 1,
-   "n": 37,
-   "bias": 0.43,
-   "mae": 1.51,
-   "stdev": 1.9,
+   "n": 38,
+   "bias": 0.45,
+   "mae": 1.5,
+   "stdev": 1.87,
    "sigma_used": 2.0
   },
   {
    "series": "KXHIGHPHIL",
    "city": "Philadelphia",
    "days_ahead": 0,
-   "n": 37,
-   "bias": 0.51,
-   "mae": 1.22,
-   "stdev": 1.78,
+   "n": 38,
+   "bias": 0.5,
+   "mae": 1.18,
+   "stdev": 1.76,
    "sigma_used": 1.5
   },
   {
    "series": "KXHIGHPHIL",
    "city": "Philadelphia",
    "days_ahead": 1,
-   "n": 37,
-   "bias": 0.62,
-   "mae": 1.54,
-   "stdev": 1.84,
+   "n": 38,
+   "bias": 0.58,
+   "mae": 1.53,
+   "stdev": 1.83,
    "sigma_used": 2.0
   }
  ],
  "suggestions": [
   {
    "priority": 2,
-   "text": "NWS runs cold in Chicago (1 day(s) ahead, avg error +1.0F over 37 days). Try bias['KXHIGHCHI'] = +1.0 in this book's config."
-  },
-  {
-   "priority": 2,
    "text": "NWS runs cold in Denver (1 day(s) ahead, avg error +1.1F over 37 days). Try bias['KXHIGHDEN'] = +1.1 in this book's config."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Austin (1 day(s) ahead) is 2.66F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Austin (1 day(s) ahead) is 2.63F but the model assumes 2.0F."
   },
   {
    "priority": 1,
@@ -472,7 +468,7 @@
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Miami (1 day(s) ahead) is 1.36F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Miami (1 day(s) ahead) is 1.35F but the model assumes 2.0F."
   }
  ],
  "bankroll_curve": [
