@@ -169,7 +169,7 @@ def test_full_run_offline(tmp_repo, monkeypatch):
     assert t_btc[0]["closes_at"] == "2026-11-07T22:00:00Z" and t_btc[0]["results_by"] == "2026-11-07T23:00+00:00"
     assert float(t_btc[0]["expected_pnl"]) > 0
     idx = json.loads((C.DASHBOARD_DATA / "books.json").read_text())
-    assert [b["id"] for b in idx["books"]] == list(C.BOOKS)
+    assert [b["id"] for b in idx["books"]] == [k for k in C.BOOKS if not (C.BOOKS[k].get("retired") or C.BOOKS[k].get("hidden"))]
     assert all(b["bankroll"] == 1000 for b in idx["books"])
 
     def fake_event(event, series):
@@ -188,7 +188,7 @@ def test_full_run_offline(tmp_repo, monkeypatch):
     assert float(b["mark_pnl"]) == round(45 * 0.30 - float(b["cost"]), 2)
     s = json.loads((C.paths("bitcoin")["dash"] / "summary.json").read_text())
     assert s["upcoming"][0]["n"] == 1 and s["open_mark_pnl"] == float(b["mark_pnl"])
-    assert json.loads((C.DASHBOARD_DATA / "books.json").read_text())["books"][2]["next_results_by"] == "2026-11-07T23:00+00:00"
+    assert next(b for b in json.loads((C.DASHBOARD_DATA / "books.json").read_text())["books"] if b["id"] == "bitcoin")["next_results_by"] == "2026-11-07T23:00+00:00"
 
     monkeypatch.setattr(settle, "event_markets", fake_event)
     app.run(now=NOW + dt.timedelta(days=1, hours=12), fetcher=FakeFetcher({}), do_settle=True)
@@ -282,7 +282,7 @@ def test_favorite_run_one_per_band_and_only_its_book(tmp_repo):
     app.run(now=at4h + dt.timedelta(minutes=15), fetcher=FakeFetcher({"KXBTCD": ms}), do_settle=False, books=["bitcoin_fav"])
     assert len(ledger.read(C.paths("bitcoin_fav")["trades"])) == 2  # cap survives a second look
     idx = json.loads((C.DASHBOARD_DATA / "books.json").read_text())
-    assert [b["id"] for b in idx["books"]] == list(C.BOOKS)
+    assert [b["id"] for b in idx["books"]] == [k for k in C.BOOKS if not (C.BOOKS[k].get("retired") or C.BOOKS[k].get("hidden"))]
 
 
 def test_upside_no_rule():
@@ -332,3 +332,9 @@ def test_retired_book_opens_nothing(tmp_repo):
     hi = [mk("NY-G58", "greater", 58, None, 0.05, 0.07)]
     app.run(now=NOW, fetcher=FakeFetcher({"KXHIGHNY": hi}), do_settle=False)
     assert ledger.read(C.paths("weather_high")["trades"]) == []
+
+
+def test_retired_books_hidden_from_dashboard(tmp_repo):
+    app.run(now=NOW, fetcher=FakeFetcher({}), do_settle=False)
+    ids = [b["id"] for b in json.loads((C.DASHBOARD_DATA / "books.json").read_text())["books"]]
+    assert not {"weather_high", "weather_low", "trending", "bitcoin_fav"} & set(ids) and "crypto_upside" in ids

@@ -100,6 +100,7 @@ BOOKS = {
     },
     "trending": {
         "name": "Trending: Spotify, Netflix, apps, YouTube, Steam", "short": "Trending", "kind": "fade",
+        "hidden": True,  # owner 2026-12-15: off the main dashboard; still trades and logs data
         "version": "fade-v1", "bankroll": 1000.0, "unit": "",
         # No forecast exists for these, so this book tests a different rule: cheap long shots
         # (YES at 3-10c) tend to be overpriced, so buy NO on them.
@@ -150,7 +151,8 @@ BOOKS = {
     #   - 3 losing days within any 10 trading days
     "bitcoin_fav": {
         "name": "WATCHING: Bitcoin 5pm favorites (official test failed 11/17, kept as data)", "short": "★ BTC favorites (watching)",
-        "kind": "crypto", "asset": "BTC-USD", "version": "btc-fav-v1", "bankroll": 1000.0, "unit": "$",
+        "kind": "crypto", "asset": "BTC-USD", "hidden": True,  # owner 2026-12-15: off the main dashboard; still trades and logs data
+        "version": "btc-fav-v1", "bankroll": 1000.0, "unit": "$",
         "strategy": "favorite",
         # (low, high, backtest win rate): the win rate is only logged as the "model" chance.
         "fav_bands": ((0.75, 0.88, 0.90), (0.93, 0.96, 0.985)),
