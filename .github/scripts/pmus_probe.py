@@ -1,4 +1,3 @@
-"""Read-only probe: which crypto markets does Polymarket US list in production right now? (public API, no key)"""
 import json, urllib.request, urllib.parse, collections
 BASE = "https://gateway.polymarket.us"
 def get(path, **q):
@@ -6,18 +5,15 @@ def get(path, **q):
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "research-script"}), timeout=30) as r:
         return json.loads(r.read())
 allm = []
-for off in range(0, 2000, 200):
+for off in range(0, 3000, 200):
     ms = get("/v1/markets", categories="crypto", closed="false", limit=200, offset=off).get("markets", [])
     allm += ms
     if len(ms) < 200: break
-print("crypto open markets:", len(allm), "unique slugs", len({m['slug'] for m in allm}))
-groups = collections.defaultdict(list)
-for m in allm:
-    groups[((m.get("endDate") or "")[:16], m.get("marketType"), (m.get("title") or "")[:60])].append(m)
-for k, v in sorted(groups.items()):
-    print(k, len(v), "e.g.", v[0]["slug"], "| q:", (v[0].get("question") or "")[:80], "| apt:", json.dumps(v[0].get("assetPriceTerms"))[:200])
-for k, v in sorted(groups.items()):
-    if k[0].startswith("2026-12-1"):
-        s = v[len(v)//2]["slug"]
-        print("BBO", s, json.dumps(get(f"/v1/markets/{s}/bbo"))[:300])
-        break
+ab = [m for m in allm if (m.get("assetPriceTerms") or {}).get("marketType") == "ASSET_PRICE_MARKET_TYPE_ABOVE_BELOW"]
+c = collections.Counter(((m["assetPriceTerms"]["asset"]["symbol"]), m["assetPriceTerms"].get("horizon"), m["assetPriceTerms"].get("windowEnd")) for m in ab)
+for k, v in sorted(c.items()): print("AB", k, v)
+btc = [m for m in ab if m["assetPriceTerms"]["asset"]["symbol"] == "btc"]
+m = btc[len(btc)//2]
+print("FULL", json.dumps({k: m[k] for k in m if k not in ("description",)})[:2500])
+print("BOOK", json.dumps(get(f"/v1/markets/{m['slug']}/book"))[:1200])
+print("BBO", json.dumps(get(f"/v1/markets/{m['slug']}/bbo"))[:800])
