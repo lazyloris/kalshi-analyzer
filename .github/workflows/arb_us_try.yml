@@ -1,0 +1,15 @@
+name: Arb US one-shot (branch test)
+on:
+  push:
+    branches: [arb-us]
+    paths: [kalshi_analyzer/arb_us.py, .github/workflows/arb_us_try.yml]
+jobs:
+  once:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m kalshi_analyzer.arb_us

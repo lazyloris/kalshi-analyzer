@@ -268,6 +268,15 @@ def main(minutes=345, every=30):
         with path.open("a") as f:
             for r in rows:
                 f.write(json.dumps({"t": now.isoformat(timespec="seconds"), **r}) + "\n")
+        if n % 2 == 0:  # Polymarket US check every other loop (about once a minute)
+            try:
+                from . import arb_us
+                urows = arb_us.loop_once(now)
+            except Exception as e:
+                urows = [{"kind": "error", "where": "arb_us", "err": str(e)[:200]}]
+            arb_us.write(now, urows)
+            ug = [r for r in urows if r.get("kind") == "pair" and r["edge"] > 0]
+            print(f"   US: {sum(r.get('kind') == 'loop' for r in urows)} matched closes, {len(ug)} positive-edge pairs", flush=True)
         n += 1
         good = [r for r in rows if r.get("kind") == "pair" and r["edge"] > 0]
         loops = [r for r in rows if r.get("kind") == "loop"]
