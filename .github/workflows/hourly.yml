@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # bot alerts (email) via GitHub issues
 
 concurrency:
   group: paper-trader
@@ -26,6 +27,14 @@ jobs:
       - name: Log order book depth for new paper trades (read-only, never blocks)
         continue-on-error: true
         run: python -m kalshi_analyzer.depth --books crypto_upside
+      - name: Live plan dry run (decides what real money WOULD buy; sends nothing)
+        continue-on-error: true
+        run: python -m kalshi_analyzer.live
+      - name: Email alert if the live plan needs a look
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m kalshi_analyzer.alerts status
       - name: Save results to the repo
         run: |
           git config user.name "kalshi-paper-bot"

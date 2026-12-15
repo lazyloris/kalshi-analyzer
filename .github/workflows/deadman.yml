@@ -1,0 +1,28 @@
+name: Dead-man alert
+
+# Independent of clock.yml on purpose: if the clock or GitHub stalls and no hourly paper run succeeds for
+# alert_if_no_run_hours (live/settings.json), open a bot-alert issue (GitHub emails the owner).
+# GitHub's cron here can run hours late; that only delays the alert, it never hides it.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Alert if no recent successful run
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m kalshi_analyzer.alerts deadman
