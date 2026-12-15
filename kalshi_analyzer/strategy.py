@@ -312,6 +312,8 @@ def kill_reason(book_id, trades, now):
     if not k:
         return None
     end = dt.date.fromisoformat(book["test_start"]) + dt.timedelta(days=book["test_days"])
+    if book.get("keep_running_after_test") and now.date() >= end:
+        return None  # owner 2026-12-15: after the test, keep paper trading indefinitely as live data
     settled = [t for t in trades if t["status"] == "settled"]
     days = {}
     for t in settled:

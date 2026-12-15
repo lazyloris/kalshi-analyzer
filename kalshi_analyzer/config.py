@@ -178,6 +178,7 @@ BOOKS = {
         "strategy": "upside_no", "lead_hours": (3.5, 4.5), "yes_bid_band": (0.03, 0.12), "backtest_win_rate": 0.98,
         "test_start": "2026-11-17", "test_days": 60,
         "kill": {"max_drawdown": 45.0, "max_losses": 7, "loss_window_trades": 130},
+        "keep_running_after_test": True,   # owner 2026-12-15: keep paper trading after 2027-01-16 (kill rules off then)
         "series": {"KXBTCD": "BTC", "KXETHD": "ETH"}, "event_suffix": "17", "fallback_vol": 0.50,
         "rules": {"MAX_SPREAD": 0.03, "MAX_POSITIONS_PER_EVENT": 20, "MAX_PRICE": 0.97, "MIN_PRICE": 0.88},
     },
