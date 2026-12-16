@@ -95,19 +95,31 @@ def _row(m, source):  # keep the scheduled close so early-closed markets can be 
 D._market_row = _row
 
 
-def closed_early(m):
-    exp = m.get("expected") or ""
-    if not exp or not m.get("close_time"):
+def closed_early(m, ev_close=None):
+    if not m.get("close_time"):
         return False
-    return D._ts(m["close_time"]) < D._ts(exp) - 6 * 3600
-
-
-def entry_ts(m, h):
-    """Entry h hours before the SCHEDULED close (expected expiration if Kalshi gives one), so a market that
-    later closed early still counts. Returns None if the market had already closed by then (not tradeable)."""
     close = D._ts(m["close_time"])
-    sched = D._ts(m["expected"]) if m.get("expected") else close
-    sched = max(sched, close)
+    if ev_close and m["event_ticker"] in ev_close:
+        return close < ev_close[m["event_ticker"]] - 3600
+    exp = m.get("expected") or ""
+    return bool(exp) and close < D._ts(exp) - 6 * 3600
+
+
+def event_close(markets):
+    """{event: scheduled close} = the latest close of any market in the event (the ones that ran to the end).
+    Kalshi's expected_expiration is often a loose placeholder, so the event's own markets are the better clock."""
+    out = {}
+    for m in markets.values():
+        if m.get("close_time"):
+            out[m["event_ticker"]] = max(out.get(m["event_ticker"], 0), D._ts(m["close_time"]))
+    return out
+
+
+def entry_ts(m, h, ev_close=None):
+    """Entry h hours before the event's SCHEDULED close, so a market that later closed early (mostly YES)
+    still counts. Returns None if the market had already closed by then (it wasn't tradeable)."""
+    close = D._ts(m["close_time"])
+    sched = max(close, (ev_close or {}).get(m["event_ticker"], close))
     e = sched - h * 3600
     return e if e < close else None
 
@@ -367,16 +379,17 @@ def score_fav():
         data = D._load(f"gapsfav_{s}", None)
         if not data:
             continue
+        evc = event_close(data["markets"])
         for t, cs in data["candles"].items():
             m = data["markets"].get(t)
             if not m or m["result"] not in ("yes", "no") or not m.get("close_time"):
                 continue
             close = D._ts(m["close_time"])
-            early += closed_early(m)
+            early += closed_early(m, evc)
             for h in by_entry:
-                e = entry_ts(m, h)
+                e = entry_ts(m, h, evc)
                 q = E.quote(cs, e, max_age_h=3) if e else None
-                if h == 72 and closed_early(m) and q:
+                if h == 72 and closed_early(m, evc) and q:
                     early_priced += 1
                 if not q or q[1] - q[0] > 0.05 + 1e-9:
                     continue
@@ -687,16 +700,17 @@ def score_mentions():
         data = D._load(f"gapsmen_{s}", None)
         if not data:
             continue
+        evc = event_close(data["markets"])
         for t, cs in data["candles"].items():
             m = data["markets"].get(t)
             if not m or m["result"] not in ("yes", "no") or not m.get("close_time"):
                 continue
             close = D._ts(m["close_time"])
-            early += closed_early(m)
+            early += closed_early(m, evc)
             for h in out:
-                e = entry_ts(m, h)
+                e = entry_ts(m, h, evc)
                 q = E.quote(cs, e, max_age_h=2) if e else None
-                if h == 6 and closed_early(m) and q:
+                if h == 6 and closed_early(m, evc) and q:
                     early_priced += 1
                 if not q or q[1] - q[0] > 0.05 + 1e-9:
                     continue
