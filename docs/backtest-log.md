@@ -336,3 +336,6 @@ Taker fills at the hourly quote, Kalshi taker fee, $10 a trade. **Nothing passed
   That is the cherry-picked number; it did not carry over to fresh markets.
 - Verdict: stays on the backtest page only (owner rule: failures don't become paper books). The only honest test left
   for headline CPI/unemployment tails would be forward paper trading (~5 trades a month, ~8 months to 40 trades).
+## 2026-12-16: SOL/XRP upside NO promoted to an official paper test
+
+Owner asked to start testing the near miss. Same fixed rule as Crypto upside NO, on the main dashboard as TESTING. Pre-registered before live data: kill on a drop from peak over $45 or 7 losses in the first 130 trades; 60 days (ends 2027-02-14); pass = not killed and +1.5%/$ or better. Now also enters at the 1pm ET run like the parent book.
