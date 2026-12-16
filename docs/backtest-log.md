@@ -301,3 +301,22 @@ Verdict: 2-4% of bankroll; Kelly far too aggressive. Assumes the past win rate h
 Follow-up (same day): live plan = flat $25 for 40 trades, then monthly 1/16 Kelly from real win rate, cap 5%. 1 yr from $1,000:
 edge holds: typical $1,803, bad-luck $1,115, 20%+ dip 4.8% (plain 4%: $1,904 / $1,409 / 5.0%).
 edge gone (win rate at break-even 94.6%): typical $978, bad-luck $897, 20%+ dip 2.7% (plain 4%: $991 / $641 / 58.7%; flat $25: $1,009 / $757 / 24%).
+
+## 2026-12-16: gap research round 3 (backtest/gaps.py, reports/gaps.md)
+Six ideas from the round 3 web research, rules and pass bars fixed in the file before any data was fetched.
+Taker fills at the hourly quote, Kalshi taker fee, $10 a trade. **Nothing passed.**
+- **Crypto upside NO on new coins** (rule unchanged): SOL +3.6%/$ (107 trades), XRP +1.5% (61), pooled +2.8%,
+  98% won, both halves positive, but day t 2.56 vs the bar of 3 (Kalshi's SOL/XRP dailies only go back to 2026).
+  BTC/ETH control reproduced +3.7% (873 trades). DOGE/SHIB only list range markets. **Near miss** →
+  `crypto_upside_alts` WATCHING data book (no kill rule, not an official test).
+- **Sell scary macro tails** (5-30c bad-news side, 1 day before): -2.0%/$ on 297 trades, 163 releases.
+  Payrolls -19%, GDP -28%; CPI/core CPI/unemployment positive on small samples (14-29 trades). Fail.
+- **AAA gas model** (data lag): -41%/$ on 1,019 trades. The market already knows today's pump prices. Fail.
+- **TSA weekly model** (known days + last week's pattern): -48%/$ on 576 trades. Fail.
+- **Politics/company favorites 60-95c, 3 days before:** -3.9%/$ on 345 trades (204 events). Fail.
+- **Mentions, buy NO 10-80c:** 6h before +3.0%/$ (t 1.4) on 5,061 trades; 24h +5.3% (t 3.1) but the second half lost
+  and 2026 is +3.2% vs 2025 +16%. The 2025 YES bias is fading, as the articles said. Fail.
+- **Bug caught before reporting:** the first scoring dropped markets that closed early. Those mostly settle YES,
+  which flattered buying NO (mentions showed +21%). Re-scored with entries timed from each event's scheduled
+  close (the latest close in the event); a market already closed at entry is skipped.
+- Next: weekly cadence. Untested ideas left: parlay RFQ maker (access unclear), resting orders for crypto upside after 01-16.
