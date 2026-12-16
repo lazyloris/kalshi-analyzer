@@ -1,6 +1,6 @@
 # Gap research round 3: backtests
 
-Run 2026-12-16 03:03 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
+Run 2026-12-16 03:29 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
 fixed before the data was looked at. Taker fills at the hourly quote, Kalshi taker fee, $10 a trade.
 
 ## New coins: crypto upside NO
@@ -65,28 +65,29 @@ By year (first row): 2024 −$469.46 (-35.4%, 128 tr), 2025 −$973.09 (-48.2%, 
 
 ## Favorites: politics & companies
 
-**Verdict:** FAIL: 3 days before, 262 trades in 149 events, -1.4% per $, t -0.12, 2025 +$6.56, 2026 −$45.67. 3007 early-closed markets left out.
+**Verdict:** FAIL: 3 days before, 305 trades in 173 events, -2.4% per $, t -0.43, 2025 +$6.56, 2026 −$82.34. 3007 markets closed early (752 had a price at entry).
 
 | Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
 |---|---|---|---|---|---|---|---|---|
-| Buy YES 60-95c, 3 days before (main) | 262 | 81% | −$34.44 | -1.4% | -0.12 | −$76.69 | +$42.25 | +$100.81 |
-| Buy YES 60-95c, 7 days before | 260 | 77% | −$217.12 | -8.6% | -1.59 | −$111.96 | −$105.16 | +$234.33 |
-| Buy YES 60-95c, 1 day before | 204 | 77% | −$169.03 | -8.6% | -1.96 | −$140.95 | −$28.08 | +$180.61 |
-| 3 days before: Entertainment | 53 | 87% | +$22.49 | +4.4% | 1.27 | −$16.28 | +$38.77 | +$42.27 |
-| 3 days before: Politics | 182 | 80% | −$40.44 | -2.3% | -0.48 | −$35.78 | −$4.66 | +$77.78 |
-| 3 days before: 60-80c only | 121 | 76% | +$51.42 | +4.3% | 1.14 | +$15.67 | +$35.75 | +$39.95 |
-| 3 days before: 80-95c only | 162 | 85% | −$98.68 | -6.3% | -1.32 | −$89.04 | −$9.64 | +$101.83 |
+| Buy YES 60-95c, 3 days before (main) | 305 | 81% | −$70.46 | -2.4% | -0.43 | −$38.01 | −$32.45 | +$101.31 |
+| Buy YES 60-95c, 7 days before | 265 | 80% | −$132.18 | -5.2% | -0.65 | −$98.09 | −$34.09 | +$166.72 |
+| Buy YES 60-95c, 1 day before | 204 | 77% | −$166.90 | -8.5% | -2.14 | −$141.14 | −$25.76 | +$170.28 |
+| 3 days before: Entertainment | 54 | 87% | +$24.19 | +4.6% | 1.35 | −$16.13 | +$40.32 | +$42.12 |
+| 3 days before: Politics | 182 | 80% | −$37.52 | -2.1% | -0.21 | −$26.23 | −$11.29 | +$73.94 |
+| 3 days before: Science and Technology | 69 | 78% | −$57.13 | -8.6% | -1.63 | −$42.37 | −$14.76 | +$78.64 |
+| 3 days before: 60-80c only | 135 | 76% | +$50.29 | +3.8% | 0.66 | +$33.39 | +$16.90 | +$44.41 |
+| 3 days before: 80-95c only | 188 | 84% | −$128.12 | -7.1% | -1.89 | −$86.10 | −$42.02 | +$137.71 |
 
-By year (first row): 2021 +$3.33 (+34.4%, 1 tr), 2022 +$1.34 (+13.9%, 1 tr), 2025 +$6.56 (+33.7%, 2 tr), 2026 −$45.67 (-1.8%, 258 tr)
+By year (first row): 2021 +$3.33 (+34.4%, 1 tr), 2022 +$1.34 (+13.9%, 1 tr), 2024 +$0.65 (+7.0%, 1 tr), 2025 +$6.56 (+33.7%, 2 tr), 2026 −$82.34 (-2.8%, 300 tr)
 
 ## Mentions: buy NO (trend check)
 
-**Verdict:** FAIL: 6h before, 430 trades, +9.3% per $, t 0.59. By quarter: 2025-Q1 +15.7%, 2025-Q2 +38.2%, 2025-Q3 +3.8%, 2025-Q4 +14.7%, 2026-Q1 -3.3%, 2026-Q2 +19.1%, 2026-Q3 +36.8%, 2026-Q4 +8.3%. 19905 early-closed markets left out.
+**Verdict:** FAIL: 6h before, 421 trades, +9.2% per $, t 0.5. By quarter: 2025-Q1 +15.7%, 2025-Q2 +38.2%, 2025-Q3 +3.8%, 2025-Q4 +9.3%, 2026-Q1 -3.3%, 2026-Q2 +19.1%, 2026-Q3 +36.8%, 2026-Q4 +15.3%. 19905 markets closed early (0 had a price at entry).
 
 | Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
 |---|---|---|---|---|---|---|---|---|
-| Buy NO 10-80c, 24h before close | 762 | 70% | +$1567.71 | +20.6% | 3.39 | +$718.07 | +$849.64 | +$80.64 |
-| Buy NO 10-80c, 6h before close | 430 | 70% | +$395.40 | +9.3% | 0.59 | +$258.73 | +$136.67 | +$119.91 |
-| Buy NO 10-80c, 1h before close | 103 | 70% | +$70.26 | +6.9% | 0.63 | +$44.83 | +$25.43 | +$39.87 |
+| Buy NO 10-80c, 24h before close | 1756 | 65% | +$2356.43 | +13.4% | 3.97 | +$1762.26 | +$594.17 | +$211.10 |
+| Buy NO 10-80c, 6h before close | 421 | 70% | +$382.57 | +9.2% | 0.5 | +$237.94 | +$144.63 | +$119.91 |
+| Buy NO 10-80c, 1h before close | 101 | 69% | +$58.10 | +5.8% | -0.14 | +$44.83 | +$13.27 | +$44.23 |
 
-By year (first row): 2025 +$718.07 (+19.8%, 363 tr), 2026 +$849.64 (+21.3%, 399 tr)
+By year (first row): 2025 +$1106.88 (+21.1%, 524 tr), 2026 +$1249.55 (+10.1%, 1232 tr)
