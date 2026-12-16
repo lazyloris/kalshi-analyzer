@@ -1,0 +1,50 @@
+name: Macro tails round 2 (CPI + unemployment, unseen data)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-g5xij5]
+    paths: [kalshi_analyzer/backtest/macro_tails.py, .github/workflows/macro_tails.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macro-tails
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore earlier downloads (round 3's cache tells which markets were already scored)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/backtest_cache
+          key: macro2-${{ github.run_id }}
+          restore-keys: |
+            macro2-
+            gaps-
+      - name: Download and score
+        run: python -m kalshi_analyzer.backtest.macro_tails --budget 150
+      - name: Save downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/backtest_cache
+          key: macro2-${{ github.run_id }}
+      - name: Save results to the repo
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "kalshi-paper-bot"
+          git config user.email "kalshi-paper-bot@users.noreply.github.com"
+          git add reports/macro_tails.md reports/gaps.md dashboard/data/gaps.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "macro tails round 2 results $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
