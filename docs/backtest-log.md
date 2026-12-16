@@ -357,4 +357,5 @@ Owner asked for a fresh round with new paths; Robinhood (stocks, other crypto) a
   (<= 48%) was missed. Fail, narrowly. Robinhood's ~1% each-way spread is the main drag.
 - **SPY/QQQ overnight drift** (2021+): +1.4 bp a night after costs, t 0.7; Sharpe 0.31 vs buy-and-hold 0.66. Fail.
 - **SPY turn of month** (2021+): window days +7.9 bp vs +3.3 bp, t 0.8. Fail; the effect has faded, as reported.
-- Batch 2 (pre-registered before fetching): crypto hourly one-touch long shots (KX*MAXH/MINH).
+- Batch 2 (pre-registered before fetching): crypto hourly one-touch long shots (KX*MAXH/MINH). UNTESTABLE: the series are
+  new (about 20 settled events each, 0 trades met the rule). Recheck in a few months.
