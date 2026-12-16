@@ -320,3 +320,7 @@ Taker fills at the hourly quote, Kalshi taker fee, $10 a trade. **Nothing passed
   which flattered buying NO (mentions showed +21%). Re-scored with entries timed from each event's scheduled
   close (the latest close in the event); a market already closed at entry is skipped.
 - Next: weekly cadence. Untested ideas left: parlay RFQ maker (access unclear), resting orders for crypto upside after 01-16.
+
+## 2026-12-16: SOL/XRP upside NO promoted to an official paper test
+
+Owner asked to start testing the near miss. Same fixed rule as Crypto upside NO, on the main dashboard as TESTING. Pre-registered before live data: kill on a drop from peak over $45 or 7 losses in the first 130 trades; 60 days (ends 2027-02-14); pass = not killed and +1.5%/$ or better. Now also enters at the 1pm ET run like the parent book.
