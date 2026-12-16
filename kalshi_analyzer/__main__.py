@@ -100,6 +100,12 @@ def run_book(book_id, f, now, do_settle=True):
         key = t.get("cap_key") or t["event_ticker"]
         per_event[key] = per_event.get(key, 0) + 1
 
+    if book.get("retired") and not any(t.get("status") == "open" for t in trades):
+        # Retired and every trade settled: no Kalshi or weather-service calls at all, just keep its
+        # dashboard files current. Remove "retired" in config.py to bring the book back.
+        log(f"[{book_id}] retired {book['retired']}, nothing open: skipped (no outside calls)")
+        return write_outputs(book_id, trades, forecasts_all, actuals, now)
+
     snaps, new_fc, candidates, today_by_series = [], [], [], {}
     for series, key in book["series"].items():
         ctx = {}
