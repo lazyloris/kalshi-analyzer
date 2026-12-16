@@ -340,3 +340,21 @@ Taker fills at the hourly quote, Kalshi taker fee, $10 a trade. **Nothing passed
 ## 2026-12-16: SOL/XRP upside NO promoted to an official paper test
 
 Owner asked to start testing the near miss. Same fixed rule as Crypto upside NO, on the main dashboard as TESTING. Pre-registered before live data: kill on a drop from peak over $45 or 7 losses in the first 130 trades; 60 days (ends 2027-02-14); pass = not killed and +1.5%/$ or better. Now also enters at the 1pm ET run like the parent book.
+
+## 2026-12-16: research round 4, batch 1 (new paths: more Kalshi crypto shapes + Robinhood stocks/crypto)
+
+Owner asked for a fresh round with new paths; Robinhood (stocks, other crypto) allowed. Rules and pass bars fixed in
+`kalshi_analyzer/backtest/round4.py` before scoring. Results: `reports/round4.md`, "Gap test" tabs. Nothing passed.
+- **Crypto range brackets** (upside-NO rule on "between X and Y" brackets, 5pm ET, YES bid 3-12c, 4h before):
+  +0.4%/$ on 1,207 trades, t 1.3. Bitcoin -0.1% (944 trades); ETH +2.4%, XRP +2.9% on small samples. Fail. The
+  bias lives in the "above" ladder, not the bracket ladder (matches Whelan et al.: weaker bias in mutually
+  exclusive numeric markets).
+- **Weekly/monthly one-touch long shots** (NO at YES 3-15c, 3 days before): 72 trades, -2.7%/$. Not enough data
+  (needs 100). Downside "how low" touches lost (-23% BTC): crash fear is priced fairly. Context only: 7 days before
+  +4.3% on 124 trades, t 2.2 (not the pre-set entry, so not counted).
+- **Robinhood crypto trend** (hold BTC/ETH/SOL above 50-day average, 1% per side, 2022+): CAGR +9.1% vs
+  buy-and-hold -9.5%, max drop 49% vs 80%, Sharpe 0.42 vs 0.18, but the second half lost 4.9% and the drop bar
+  (<= 48%) was missed. Fail, narrowly. Robinhood's ~1% each-way spread is the main drag.
+- **SPY/QQQ overnight drift** (2021+): +1.4 bp a night after costs, t 0.7; Sharpe 0.31 vs buy-and-hold 0.66. Fail.
+- **SPY turn of month** (2021+): window days +7.9 bp vs +3.3 bp, t 0.8. Fail; the effect has faded, as reported.
+- Batch 2 (pre-registered before fetching): crypto hourly one-touch long shots (KX*MAXH/MINH).
