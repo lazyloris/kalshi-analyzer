@@ -337,6 +337,14 @@ def test_retired_book_opens_nothing(tmp_repo):
     assert ledger.read(C.paths("weather_high")["trades"]) == []
 
 
+def test_retired_settled_book_makes_no_outside_calls(tmp_repo):
+    calls = []
+    f = app.Fetcher(markets=lambda s: calls.append(s) or [], extremes=lambda la, lo: calls.append("nws") or {},
+                    spot=lambda p: 75500.0, vol=lambda p: 0.5, hourly=lambda p: None, mid_before=lambda s, t, h: None)
+    app.run(now=NOW, fetcher=f, do_settle=False)
+    assert "nws" not in calls and not {s for s in calls if s.startswith("KXHIGH") or s.startswith("KXLOWT")}
+
+
 def test_retired_books_hidden_from_dashboard(tmp_repo):
     app.run(now=NOW, fetcher=FakeFetcher({}), do_settle=False)
     ids = [b["id"] for b in json.loads((C.DASHBOARD_DATA / "books.json").read_text())["books"]]
