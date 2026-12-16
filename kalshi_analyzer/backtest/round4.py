@@ -32,6 +32,12 @@ R4  Robinhood stocks, overnight drift: buy SPY and QQQ at the close, sell at the
 R5  Robinhood stocks, turn of month: hold SPY from the close 4 trading days before month end to the close of
     the 3rd trading day of the new month, else cash. Cost 0.02% per round trip. Judged on 2021-01-01 onward.
     Pass: window days beat other days (difference of mean daily return > 0, t >= 2), both halves positive.
+
+R6  (batch 2, written 2026-12-16 ~10:00Z after batch 1 results, before any hourly data was fetched or looked at)
+    Crypto HOURLY one-touch markets ("how high/low will BTC get this hour"): KX{BTC,ETH,SOL,XRP}{MAXH,MINH}.
+    Sample: up to 600 events per series spread evenly over its history, up to 6 strikes per event.
+    Rule: at the top of the hour (event's scheduled close - 1h), YES mid 3-12c and spread <= 3c: buy NO, taker, $10.
+    Context (not judged): 2h before. Pass: >= 200 trades, >= +1.5%/$, t (by day) >= 3, both halves positive.
 """
 import bisect
 import datetime as dt
@@ -360,6 +366,69 @@ def score_stocks(lines):
     return out
 
 
+# ---------------------------------------------------------------- R6 hourly one-touch
+
+HOURLY = [f"KX{c}{k}" for c in ("BTC", "ETH", "SOL", "XRP") for k in ("MAXH", "MINH")]
+
+
+def fetch_hourly(deadline):
+    share = max(60, (deadline - time.time()) / len(HOURLY))
+    for s in HOURLY:
+        if time.time() > deadline:
+            return
+        G.fetch_series(f"r4hourly_{s}", s, min(deadline, time.time() + share), 4, 600, 6)
+
+
+def score_hourly():
+    by_h = {1: [], 2: []}
+    per = defaultdict(list)
+    for s in HOURLY:
+        data = D._load(f"r4hourly_{s}", None)
+        if not data or not data["candles"]:
+            continue
+        evc = G.event_close(data["markets"])
+        for t, cs in data["candles"].items():
+            m = data["markets"].get(t)
+            if not cs or not m or m["result"] not in ("yes", "no") or not m.get("close_time"):
+                continue
+            for h in by_h:
+                e = G.entry_ts(m, h, evc)
+                q = E.quote(cs, e, max_age_h=1) if e else None
+                if not q or q[1] - q[0] > 0.03 + 1e-9:
+                    continue
+                if not (0.03 <= (q[0] + q[1]) / 2 <= 0.12):
+                    continue
+                b = G.bet("no", q[0], q[1], m["result"] == "yes")
+                if b:
+                    tr = {**b, "date": G.iso(e), "group": G.iso(e), "series": s}
+                    by_h[h].append(tr)
+                    if h == 1:
+                        per[s].append(tr)
+    m0 = G.summarize("Hourly one-touch long shots: buy NO at YES 3-12c, top of the hour (judged)", "4 coins, highs and lows", by_h[1])
+    strategies = [m0, G.summarize("Context: 2h before close", "Not judged", by_h[2])]
+    strategies += [G.summarize(f"Top of hour: {s}", "One series", per[s]) for s in sorted(per)]
+    if m0["trades"] < 200:
+        return G.book("Round 4: crypto hourly one-touch", strategies, f"NOT ENOUGH DATA: {m0['trades']} trades (need 200).", by_h[1], False)
+    ok = (m0["roi"] or -1) >= 0.015 and (m0["t"] or 0) >= 3 and m0["first_half"] > 0 and m0["second_half"] > 0
+    v = ("PASS" if ok else "FAIL") + (f": {m0['trades']} trades, {G.pct(m0['roi'])} per $, t {m0['t']}, "
+                                      f"halves {G.money(m0['first_half'])} / {G.money(m0['second_half'])}.")
+    return G.book("Round 4: crypto hourly one-touch", strategies, v, by_h[1], ok)
+
+
+def run_hourly(budget_min=200):
+    fetch_hourly(time.time() + budget_min * 60)
+    b = score_hourly()
+    lines = [f"## {b['name']} (batch 2)", "", f"**Verdict:** {b['verdict']['text']}", "",
+             "| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half |", "|---|---|---|---|---|---|---|---|"]
+    for s in b["strategies"]:
+        if s["trades"]:
+            lines.append(f"| {s['name']} | {s['trades']} | {s['win_rate']:.0%} | {G.money(s['pnl'])} | {G.pct(s['roi'])} | "
+                         f"{s['t']} | {G.money(s['first_half'])} | {G.money(s['second_half'])} |")
+    (C.ROOT / "reports" / "round4_hourly.md").write_text("\n".join(lines) + "\n")
+    G.write({"r4hourly": b})
+    D.log("\n".join(lines))
+
+
 # ---------------------------------------------------------------- main
 
 def run(budget_min=280):
@@ -405,3 +474,5 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "run"
     if cmd == "run":
         run()
+    elif cmd == "hourly":
+        run_hourly()
