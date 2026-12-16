@@ -182,6 +182,20 @@ BOOKS = {
         "series": {"KXBTCD": "BTC", "KXETHD": "ETH"}, "event_suffix": "17", "fallback_vol": 0.50,
         "rules": {"MAX_SPREAD": 0.03, "MAX_POSITIONS_PER_EVENT": 20, "MAX_PRICE": 0.97, "MIN_PRICE": 0.88},
     },
+    # 2026-12-16 gap research round 3 (reports/gaps.md): the crypto upside NO rule, UNCHANGED, on coins it
+    # never saw. Backtest: SOL +3.6%/$ (107 trades), XRP +1.5% (61), pooled +2.8%, both halves positive,
+    # but day t 2.6 missed the pre-set bar of 3 (data only from 2026). Near miss, so this is a WATCHING
+    # data book (not an official test): it collects out-of-sample trades. No kill rule. DOGE/SHIB only
+    # list range markets, so the rule doesn't apply there.
+    "crypto_upside_alts": {
+        "name": "WATCHING: SOL/XRP 5pm upside long shots, buy NO (same rule, near-miss backtest, from 12/16)",
+        "short": "SOL/XRP upside NO (watching)", "kind": "crypto", "asset": "SOL-USD", "hidden": True,
+        "version": "crypto-upside-alts-v1", "bankroll": 1000.0, "unit": "$",
+        "strategy": "upside_no", "lead_hours": (3.5, 4.5), "yes_bid_band": (0.03, 0.12), "backtest_win_rate": 0.98,
+        "test_start": "2026-12-16", "kill": None,
+        "series": {"KXSOLD": "SOL", "KXXRPD": "XRP"}, "event_suffix": "17", "fallback_vol": 0.70,
+        "rules": {"MAX_SPREAD": 0.03, "MAX_POSITIONS_PER_EVENT": 20, "MAX_PRICE": 0.97, "MIN_PRICE": 0.88},
+    },
     # 2026-11-17: core CPI vs the Cleveland Fed nowcast (backtest PR #29, docs/backtest-log.md). Walk-forward on
     # 35 releases, 3h before the 8:30am ET release with a 5c edge: +18.7%/$ on 60 trades, both halves positive,
     # but t 1.2, so far from proven. Owner chose to paper-trade it as a slow side test. FIXED rules:
@@ -197,7 +211,7 @@ BOOKS = {
         "rules": {"MIN_EDGE": 0.05, "MIN_PRICE": 0.01, "MAX_PRICE": 0.99, "MAX_SPREAD": 0.10, "MAX_POSITIONS_PER_EVENT": 20},
     },
 }
-ASSET_NAMES = {"BTC": "Bitcoin", "ETH": "Ethereum", "GOLD": "Gold", "CORE": "Core CPI"}
+ASSET_NAMES = {"BTC": "Bitcoin", "ETH": "Ethereum", "SOL": "Solana", "XRP": "XRP", "GOLD": "Gold", "CORE": "Core CPI"}
 
 
 def rules(book_id):

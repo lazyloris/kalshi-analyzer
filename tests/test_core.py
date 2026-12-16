@@ -349,3 +349,11 @@ def test_retired_books_hidden_from_dashboard(tmp_repo):
     app.run(now=NOW, fetcher=FakeFetcher({}), do_settle=False)
     ids = [b["id"] for b in json.loads((C.DASHBOARD_DATA / "books.json").read_text())["books"]]
     assert not {"weather_high", "weather_low", "trending", "bitcoin_fav"} & set(ids) and "crypto_upside" in ids
+
+
+def test_crypto_upside_alts_uses_same_rule(tmp_repo):
+    b = C.BOOKS["crypto_upside_alts"]
+    assert b["strategy"] == "upside_no" and b["kill"] is None and b["name"].startswith("WATCHING")
+    assert set(b["series"]) == {"KXSOLD", "KXXRPD"}
+    for k in ("lead_hours", "yes_bid_band", "rules"):
+        assert b[k] == C.BOOKS["crypto_upside"][k]
