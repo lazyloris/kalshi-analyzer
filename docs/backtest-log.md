@@ -320,3 +320,19 @@ Taker fills at the hourly quote, Kalshi taker fee, $10 a trade. **Nothing passed
   which flattered buying NO (mentions showed +21%). Re-scored with entries timed from each event's scheduled
   close (the latest close in the event); a market already closed at entry is skipped.
 - Next: weekly cadence. Untested ideas left: parlay RFQ maker (access unclear), resting orders for crypto upside after 01-16.
+
+## 2026-12-16: scary economic tails, round 2 (CPI + unemployment only)
+
+- Owner asked to keep digging on macro tails. Round 3's CPI/unemployment rows looked good, but picking them after
+  seeing them is cherry-picking, so round 2 judged the same rule ONLY on markets round 3 never scored. Rule and
+  pass bar fixed in `kalshi_analyzer/backtest/macro_tails.py` before the run (>= 40 trades, >= +3%/$, t >= 2,
+  both halves positive). Results: `reports/macro_tails.md`.
+- Finding: round 3 already had the full history of the main series (KXCPI, KXCPICORE, KXCPIYOY, KXCPICOREYOY, KXU3
+  back to 2021-23); there is no older unseen headline data. The unseen markets are side series (monthly
+  unemployment KXUE, CPI sub-indexes, newer "econstat" copies).
+- **Unseen: 60 trades on 39 releases, -0.7%/$, t -0.44. FAIL.** 11 of the trades were UK/South Africa markets
+  the country filter missed; without them it is 49 trades and about -1.6%/$, still a fail.
+- Context only (not judged): the same rule on round 3's own CPI/unemployment markets, +8.8%/$ on 111 trades, t 3.2.
+  That is the cherry-picked number; it did not carry over to fresh markets.
+- Verdict: stays on the backtest page only (owner rule: failures don't become paper books). The only honest test left
+  for headline CPI/unemployment tails would be forward paper trading (~5 trades a month, ~8 months to 40 trades).
