@@ -359,3 +359,21 @@ Owner asked for a fresh round with new paths; Robinhood (stocks, other crypto) a
 - **SPY turn of month** (2021+): window days +7.9 bp vs +3.3 bp, t 0.8. Fail; the effect has faded, as reported.
 - Batch 2 (pre-registered before fetching): crypto hourly one-touch long shots (KX*MAXH/MINH). UNTESTABLE: the series are
   new (about 20 settled events each, 0 trades met the rule). Recheck in a few months.
+
+## 2026-12-16: research round 5
+
+Rules fixed in `kalshi_analyzer/backtest/round5.py` before fetching. Results: `reports/round5.md`.
+- **Resting orders for Crypto upside NO: PASS.** Same 873 BTC/ETH candidates as the live rule. Rest a NO bid at
+  1 - YES ask from 4h to 2h before close, filled only after 500 contracts trade at our price (last in line).
+  55% filled; filled orders +5.0%/$ (t 6.8, both halves positive) vs +3.7% for the taker rule. BTC/ETH dailies
+  are taker-fee-only ("quadratic"), so resting orders pay no fee. 100-contract queue +5.1%, 2,000 +4.5%.
+  Total dollars are lower ($229 vs $312) because 45% never fill; "maker, else taker at 2h" +3.6% (no better).
+  Adverse selection is real but smaller than the spread + fee saved. Next: forward shadow test
+  (`kalshi_analyzer/maker_shadow.py`, daily, read-only) replays every settled paper trade as a resting order.
+  Candidate for the live engine after the pilot's plumbing check, owner's call.
+- **Crypto "after economic events" ladders** (KXBTC/ETH/SOLEVENT, unchanged upside-NO rule): 0 trades. The
+  markets have no two-sided quotes 1-4h before their short closes. Untestable.
+- **Daily breakout / high-of-day long shots** (KXBTCRALLY*, KX*MAXD): no settled markets. Untestable.
+- **Polymarket US lock arbitrage** (scanner data/arb_us, 2 days, 48 closes): 5 closes had a true lock after fees,
+  ~$19 total if each close's best pair is taken once; mostly 1c Kalshi YES + 98c Polymarket US NO with very thin
+  Polymarket US depth. Too small to act on yet; keep collecting and recheck after a few weeks.
