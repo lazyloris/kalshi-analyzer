@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T08:35:23+00:00",
+ "generated_at": "2026-12-16T09:55:52+00:00",
  "stake": 10.0,
  "books": {
   "coins": {
@@ -24294,6 +24294,54 @@
        "trades": 1
       }
      }
+    }
+   ],
+   "sweeps": {},
+   "market_calibration": []
+  },
+  "r4hourly": {
+   "name": "Round 4: crypto hourly one-touch",
+   "events": 0,
+   "first": "\u2013",
+   "last": "\u2013",
+   "verdict": {
+    "text": "NOT ENOUGH DATA: 0 trades (need 200).",
+    "pass": false
+   },
+   "strategies": [
+    {
+     "name": "Hourly one-touch long shots: buy NO at YES 3-12c, top of the hour (judged)",
+     "desc": "4 coins, highs and lows",
+     "trades": 0,
+     "win_rate": null,
+     "pnl": 0,
+     "roi": null,
+     "first_half": 0,
+     "second_half": 0,
+     "max_drawdown": 0,
+     "avg_claimed": null,
+     "avg_price": null,
+     "curve": [],
+     "t": null,
+     "groups": 0,
+     "by_year": {}
+    },
+    {
+     "name": "Context: 2h before close",
+     "desc": "Not judged",
+     "trades": 0,
+     "win_rate": null,
+     "pnl": 0,
+     "roi": null,
+     "first_half": 0,
+     "second_half": 0,
+     "max_drawdown": 0,
+     "avg_claimed": null,
+     "avg_price": null,
+     "curve": [],
+     "t": null,
+     "groups": 0,
+     "by_year": {}
     }
    ],
    "sweeps": {},

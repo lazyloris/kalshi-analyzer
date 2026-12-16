@@ -1,6 +1,6 @@
 # Gap research round 3: backtests
 
-Run 2026-12-16 08:35 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
+Run 2026-12-16 09:55 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
 fixed before the data was looked at. Taker fills at the hourly quote, Kalshi taker fee, $10 a trade.
 
 ## New coins: crypto upside NO
@@ -145,3 +145,10 @@ By year (first row): 2025 +$23.20 (+0.8%, 295 tr), 2026 +$26.26 (+0.3%, 912 tr)
 | 3 days before: KXXRPMINMON | 8 | 100% | +$3.98 | +5.2% | 4.93 | +$2.04 | +$1.94 | +$0.00 |
 
 By year (first row): 2025 +$0.83 (+4.3%, 2 tr), 2026 −$19.58 (-2.9%, 70 tr)
+
+## Round 4: crypto hourly one-touch
+
+**Verdict:** NOT ENOUGH DATA: 0 trades (need 200).
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
