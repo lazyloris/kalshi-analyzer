@@ -1,0 +1,37 @@
+{
+ "live_enabled": false,
+ "book": "crypto_upside",
+ "start_date": "2026-12-16",
+ "bankroll_start": 1000,
+ "learn_trades": 40,
+ "flat_bet": 25,
+ "percent_of_bankroll": 0.04,
+ "max_bets_per_day": 3,
+ "max_open_bets": 3,
+ "max_extra_price": 0.0,
+ "hard_cap_per_bet": 60,
+ "hard_cap_per_day": 180,
+ "hard_cap_per_week": 600,
+ "pause_drawdown_pct": 0.2,
+ "stop_drawdown_pct": 0.3,
+ "pause_losses_in_7_days": 3,
+ "pause_days_after_losses": 7,
+ "ignore_pause_until": "",
+ "edge_yellow": [
+  [
+   4,
+   50
+  ]
+ ],
+ "edge_red": [
+  [
+   5,
+   100
+  ],
+  [
+   8,
+   200
+  ]
+ ],
+ "alert_if_no_run_hours": 3
+}
