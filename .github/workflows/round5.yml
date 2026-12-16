@@ -1,0 +1,58 @@
+name: Research round 5 (backtests)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-g5xij5]
+    paths: [kalshi_analyzer/backtest/round5.py, .github/workflows/round5.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: round5
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore earlier downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: data/backtest_cache
+          key: round5-${{ github.run_id }}
+          restore-keys: |
+            round5-
+            round4-
+      - name: Fill in Bitcoin/Ethereum data from the permanent copy (release "backtest-data")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data/backtest_cache
+          gh release download backtest-data -p backtest_cache.tar -D /tmp
+          tar -xf /tmp/backtest_cache.tar --skip-old-files -C data
+          rm /tmp/backtest_cache.tar
+      - name: Download and score
+        run: python -m kalshi_analyzer.backtest.round5
+      - name: Save downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/backtest_cache
+          key: round5-${{ github.run_id }}
+      - name: Save results to the repo
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "kalshi-paper-bot"
+          git config user.email "kalshi-paper-bot@users.noreply.github.com"
+          git add reports/round5.md reports/gaps.md dashboard/data/gaps.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "round 5 results $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
