@@ -184,15 +184,18 @@ BOOKS = {
     },
     # 2026-12-16 gap research round 3 (reports/gaps.md): the crypto upside NO rule, UNCHANGED, on coins it
     # never saw. Backtest: SOL +3.6%/$ (107 trades), XRP +1.5% (61), pooled +2.8%, both halves positive,
-    # but day t 2.6 missed the pre-set bar of 3 (data only from 2026). Near miss, so this is a WATCHING
-    # data book (not an official test): it collects out-of-sample trades. No kill rule. DOGE/SHIB only
-    # list range markets, so the rule doesn't apply there.
+    # but day t 2.6 missed the pre-set bar of 3 (data only from 2026). DOGE/SHIB only list range markets.
+    # Owner 2026-12-16: promote to an official 60-day paper TEST (on the main dashboard), same FIXED rules.
+    # Pre-registered before any live data, copied from the parent test: kill on a drop from peak over $45
+    # or 7 losses in the first 130 trades. Pass at the end (2027-02-14): not killed and +1.5%/$ or better.
     "crypto_upside_alts": {
-        "name": "WATCHING: SOL/XRP 5pm upside long shots, buy NO (same rule, near-miss backtest, from 12/16)",
-        "short": "SOL/XRP upside NO (watching)", "kind": "crypto", "asset": "SOL-USD", "hidden": True,
+        "name": "TESTING: SOL/XRP 5pm upside long shots, buy NO (same rule, pre-registered, from 12/16)",
+        "short": "SOL/XRP upside NO (testing)", "kind": "crypto", "asset": "SOL-USD",
         "version": "crypto-upside-alts-v1", "bankroll": 1000.0, "unit": "$",
         "strategy": "upside_no", "lead_hours": (3.5, 4.5), "yes_bid_band": (0.03, 0.12), "backtest_win_rate": 0.98,
-        "test_start": "2026-12-16", "kill": None,
+        "test_start": "2026-12-16", "test_days": 60,
+        "kill": {"max_drawdown": 45.0, "max_losses": 7, "loss_window_trades": 130},
+        "keep_running_after_test": True,
         "series": {"KXSOLD": "SOL", "KXXRPD": "XRP"}, "event_suffix": "17", "fallback_vol": 0.70,
         "rules": {"MAX_SPREAD": 0.03, "MAX_POSITIONS_PER_EVENT": 20, "MAX_PRICE": 0.97, "MIN_PRICE": 0.88},
     },
