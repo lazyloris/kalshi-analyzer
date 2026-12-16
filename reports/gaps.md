@@ -1,6 +1,6 @@
 # Gap research round 3: backtests
 
-Run 2026-12-16 04:33 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
+Run 2026-12-16 08:35 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
 fixed before the data was looked at. Taker fills at the hourly quote, Kalshi taker fee, $10 a trade.
 
 ## New coins: crypto upside NO
@@ -110,3 +110,38 @@ By year (first row): 2025 +$1372.99 (+16.3%, 839 tr), 2026 +$1381.81 (+3.2%, 431
 | Unseen: US gasoline CPI in [month] (KXUSGASCPI) | 2 | 100% | +$2.38 | +12.1% | None | +$0.00 | +$2.38 | +$0.00 |
 
 By year (first row): 2026 −$4.06 (-0.7%, 60 tr)
+
+## Round 4: crypto range brackets
+
+**Verdict:** FAIL: 1207 trades, +0.4% per $, t 1.32, halves +$33.28 / +$16.18.
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+| Range brackets: buy NO at YES bid 3-12c, 4h before 5pm (judged) | 1207 | 95% | +$49.46 | +0.4% | 1.32 | +$33.28 | +$16.18 | +$77.18 |
+| Range brackets: Bitcoin | 944 | 94% | −$8.53 | -0.1% | 0.31 | −$1.04 | −$7.49 | +$69.06 |
+| Range brackets: Ethereum | 172 | 97% | +$40.19 | +2.4% | 2.47 | +$15.14 | +$25.05 | +$12.81 |
+| Range brackets: Solana | 16 | 94% | −$2.80 | -1.8% | -0.31 | +$3.99 | −$6.79 | +$9.26 |
+| Range brackets: XRP | 75 | 99% | +$20.60 | +2.9% | 1.82 | +$15.63 | +$4.97 | +$9.73 |
+
+By year (first row): 2025 +$23.20 (+0.8%, 295 tr), 2026 +$26.26 (+0.3%, 912 tr)
+
+## Round 4: crypto one-touch long shots
+
+**Verdict:** NOT ENOUGH DATA: 72 trades (need 100).
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+| One-touch long shots: buy NO at YES 3-15c, 3 days before close (judged) | 72 | 93% | −$18.75 | -2.7% | -0.55 | −$7.31 | −$11.44 | +$28.17 |
+| Context: 1 day before | 20 | 90% | −$10.86 | -5.6% | -0.18 | −$16.52 | +$5.66 | +$19.27 |
+| Context: 7 days before | 124 | 99% | +$51.14 | +4.3% | 2.21 | +$20.59 | +$30.55 | +$5.84 |
+| 3 days before: KXBTCMAXM | 2 | 100% | +$0.83 | +4.3% | None | +$0.56 | +$0.27 | +$0.00 |
+| 3 days before: KXBTCMAXMON | 5 | 100% | +$2.69 | +5.7% | 4.42 | +$1.11 | +$1.58 | +$0.00 |
+| 3 days before: KXBTCMINMON | 15 | 73% | −$32.92 | -22.9% | -1.19 | −$6.77 | −$26.15 | +$32.92 |
+| 3 days before: KXETHMAXMON | 3 | 100% | +$1.00 | +3.5% | 5.07 | +$0.27 | +$0.73 | +$0.00 |
+| 3 days before: KXETHMINMON | 6 | 83% | −$7.79 | -13.2% | -0.82 | −$9.18 | +$1.39 | +$9.82 |
+| 3 days before: KXSOLMAXMON | 11 | 100% | +$5.19 | +4.9% | 4.12 | +$1.38 | +$3.81 | +$0.00 |
+| 3 days before: KXSOLMINMON | 8 | 100% | +$3.13 | +4.1% | 5.88 | +$1.95 | +$1.18 | +$0.00 |
+| 3 days before: KXXRPMAXMON | 14 | 100% | +$5.14 | +3.8% | 15.17 | +$2.57 | +$2.57 | +$0.00 |
+| 3 days before: KXXRPMINMON | 8 | 100% | +$3.98 | +5.2% | 4.93 | +$2.04 | +$1.94 | +$0.00 |
+
+By year (first row): 2025 +$0.83 (+4.3%, 2 tr), 2026 −$19.58 (-2.9%, 70 tr)
