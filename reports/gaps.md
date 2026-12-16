@@ -1,6 +1,6 @@
 # Gap research round 3: backtests
 
-Run 2026-12-16 03:33 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
+Run 2026-12-16 04:33 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
 fixed before the data was looked at. Taker fills at the hourly quote, Kalshi taker fee, $10 a trade.
 
 ## New coins: crypto upside NO
@@ -91,3 +91,22 @@ By year (first row): 2021 +$3.33 (+34.4%, 1 tr), 2022 +$1.34 (+13.9%, 1 tr), 202
 | Buy NO 10-80c, 1h before close | 1413 | 65% | +$547.06 | +3.9% | 1.85 | +$488.72 | +$58.34 | +$425.61 |
 
 By year (first row): 2025 +$1372.99 (+16.3%, 839 tr), 2026 +$1381.81 (+3.2%, 4317 tr)
+
+## Macro tails round 2: CPI + unemployment, unseen data
+
+**Verdict:** FAIL: unseen 60 trades on 39 releases, -0.7% per $, t -0.44, halves −$37.08 / +$33.02.
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+| UNSEEN markets: bet against CPI/unemployment tails 5-30c, 1 day before (judged) | 60 | 87% | −$4.06 | -0.7% | -0.44 | −$37.08 | +$33.02 | +$40.83 |
+| Seen markets (round 3 again, context only) | 111 | 96% | +$93.99 | +8.8% | 3.2 | +$35.25 | +$58.74 | +$27.62 |
+| Unseen: US airline fares CPI in [month] (KXAIRFARECPI) | 3 | 100% | +$5.23 | +18.2% | None | +$0.00 | +$5.23 | +$0.00 |
+| Unseen: CPI-U index in [month] (KXCPINDEX) | 4 | 100% | +$5.78 | +15.1% | None | +$1.97 | +$3.81 | +$0.00 |
+| Unseen: South Africa MoM inflation (KXSAMOMINF) | 8 | 88% | +$0.22 | +0.3% | -0.24 | +$5.90 | −$5.68 | +$9.09 |
+| Unseen: US shelter CPI in [month] (KXSHELTERCPI) | 3 | 67% | −$7.09 | -24.4% | None | +$0.00 | −$7.09 | +$9.70 |
+| Unseen: Monthly Unemployment (KXUE) | 34 | 82% | −$17.11 | -5.2% | -0.87 | −$40.88 | +$23.77 | +$42.43 |
+| Unseen: United Kingdom Inflation Rate YoY (KXUKCPIYOY) | 3 | 100% | +$3.50 | +12.3% | None | +$0.00 | +$3.50 | +$0.00 |
+| Unseen: US used cars and trucks CPI in [month] (KXUSEDCARCPI) | 3 | 100% | +$3.03 | +10.5% | 2.32 | +$0.65 | +$2.38 | +$0.00 |
+| Unseen: US gasoline CPI in [month] (KXUSGASCPI) | 2 | 100% | +$2.38 | +12.1% | None | +$0.00 | +$2.38 | +$0.00 |
+
+By year (first row): 2026 −$4.06 (-0.7%, 60 tr)
