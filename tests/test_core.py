@@ -353,7 +353,8 @@ def test_retired_books_hidden_from_dashboard(tmp_repo):
 
 def test_crypto_upside_alts_uses_same_rule(tmp_repo):
     b = C.BOOKS["crypto_upside_alts"]
-    assert b["strategy"] == "upside_no" and b["kill"] is None and b["name"].startswith("WATCHING")
+    assert b["strategy"] == "upside_no" and b["name"].startswith("TESTING") and not b.get("hidden")
+    assert b["kill"] == {"max_drawdown": 60.0, "max_losses": 8, "loss_window_trades": 100} and b["test_days"] == 90
     assert set(b["series"]) == {"KXSOLD", "KXXRPD"}
     for k in ("lead_hours", "yes_bid_band", "rules"):
         assert b[k] == C.BOOKS["crypto_upside"][k]
