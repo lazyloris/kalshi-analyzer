@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # bot alerts (email) via GitHub issues
 
 concurrency:
   group: favorites-window
@@ -52,6 +53,16 @@ jobs:
         if: steps.wait.outputs.go == 'true'
         continue-on-error: true
         run: python -m kalshi_analyzer.depth --books crypto_upside
+      - name: Live plan dry run (decides what real money WOULD buy; sends nothing)
+        if: steps.wait.outputs.go == 'true'
+        continue-on-error: true
+        run: python -m kalshi_analyzer.live
+      - name: Email alert if the live plan needs a look
+        if: steps.wait.outputs.go == 'true'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m kalshi_analyzer.alerts status
       - name: Save results to the repo
         if: steps.wait.outputs.go == 'true'
         run: |
