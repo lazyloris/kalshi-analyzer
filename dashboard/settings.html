@@ -75,7 +75,7 @@ th { color: var(--ink-2); font-weight: 500; } td.num { text-align: right; white-
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const HELP = {
-  live_enabled: ["Real money on", "Off = dry run only. Real orders also need the private repo and key (not set up yet)."],
+  live_enabled: ["Real money on", "Off = this page is a paper dry run of the full $1,000 plan. Real orders run from the private liveKalshi repo ($10 pilot with $1 bets until the Jan 16 review)."],
   book: ["Strategy followed", "Which paper book's picks to copy."],
   start_date: ["Start date", "Only picks from this date on count."],
   bankroll_start: ["Starting bankroll", "$"],
