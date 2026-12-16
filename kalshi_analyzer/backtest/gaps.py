@@ -9,9 +9,9 @@ coins     Crypto upside NO, unchanged, on coins it never saw (SOL, XRP, DOGE, ..
           close, buy NO on "greater" strikes with YES bid 3-12c and spread <= 3c. BTC/ETH are re-run as a
           control. Pass: new coins pooled >= +1.5%/$, day t >= 3, both halves positive, control >= +2%.
 fav       Favorites in politics / company / culture markets: buy YES when the mid is 60-95c, spread <= 5c,
-          at 7d, 3d and 1d before close (3d is the pre-chosen main entry). Markets that closed early
-          (close more than 6h before the scheduled time) are left out, since "x days before close" would
-          then depend on the result. Pass (3d): >= +3%/$, event t >= 3, positive in 2025 and in 2026.
+          at 7d, 3d and 1d before close (3d is the pre-chosen main entry). Entry is timed from the
+          SCHEDULED close, so markets that closed early still count (fix 2026-12-16: the first run left
+          them out, which biases results because early closes are mostly YES). Pass (3d): >= +3%/$, event t >= 3, positive in 2025 and in 2026.
 macro     Sell the scary tail: on unemployment, CPI, payrolls, GDP and jobless-claims ladders, bet against
           the bad-news side of a strike when that side costs 5-30c (mid), spread <= 5c, 1 day before the
           release (7 days also shown). Bad news = higher unemployment / inflation / claims, lower payrolls
@@ -100,6 +100,16 @@ def closed_early(m):
     if not exp or not m.get("close_time"):
         return False
     return D._ts(m["close_time"]) < D._ts(exp) - 6 * 3600
+
+
+def entry_ts(m, h):
+    """Entry h hours before the SCHEDULED close (expected expiration if Kalshi gives one), so a market that
+    later closed early still counts. Returns None if the market had already closed by then (not tradeable)."""
+    close = D._ts(m["close_time"])
+    sched = D._ts(m["expected"]) if m.get("expected") else close
+    sched = max(sched, close)
+    e = sched - h * 3600
+    return e if e < close else None
 
 
 def fill(series, cached, name, hours_before, keep=None, deadline=None, workers=4):
@@ -352,7 +362,7 @@ def fetch_fav(deadline):
 def score_fav():
     pick, meta = fav_series()
     by_entry = {h: [] for h in (168, 72, 24)}
-    cal, early = [], 0
+    cal, early, early_priced = [], 0, 0
     for s in pick:
         data = D._load(f"gapsfav_{s}", None)
         if not data:
@@ -361,12 +371,13 @@ def score_fav():
             m = data["markets"].get(t)
             if not m or m["result"] not in ("yes", "no") or not m.get("close_time"):
                 continue
-            if closed_early(m):
-                early += 1
-                continue
             close = D._ts(m["close_time"])
+            early += closed_early(m)
             for h in by_entry:
-                q = E.quote(cs, close - h * 3600, max_age_h=3)
+                e = entry_ts(m, h)
+                q = E.quote(cs, e, max_age_h=3) if e else None
+                if h == 72 and closed_early(m) and q:
+                    early_priced += 1
                 if not q or q[1] - q[0] > 0.05 + 1e-9:
                     continue
                 mid = (q[0] + q[1]) / 2
@@ -394,7 +405,7 @@ def score_fav():
     y26 = (s0["by_year"].get("2026") or {}).get("pnl", 0)
     ok = s0["trades"] >= 150 and (s0["roi"] or -1) >= 0.03 and (s0["t"] or 0) >= 3 and y25 > 0 and y26 > 0
     verdict = ("PASS" if ok else "FAIL") + (f": 3 days before, {s0['trades']} trades in {s0['groups']} events, {pct(s0['roi'])} per $, "
-                                            f"t {s0['t']}, 2025 {money(y25)}, 2026 {money(y26)}. {early} early-closed markets left out.")
+                                            f"t {s0['t']}, 2025 {money(y25)}, 2026 {money(y26)}. {early} markets closed early ({early_priced} had a price at entry).")
     if s0["trades"] < 150:
         verdict = f"NOT ENOUGH DATA: {s0['trades']} trades at 3 days before. " + verdict
     return book("Favorites: politics & companies", strategies, verdict, main, ok, cal)
@@ -671,7 +682,7 @@ def fetch_mentions(deadline):
 
 def score_mentions():
     out = {24: [], 6: [], 1: []}
-    cal, early = [], 0
+    cal, early, early_priced = [], 0, 0
     for s in mention_series():
         data = D._load(f"gapsmen_{s}", None)
         if not data:
@@ -680,12 +691,13 @@ def score_mentions():
             m = data["markets"].get(t)
             if not m or m["result"] not in ("yes", "no") or not m.get("close_time"):
                 continue
-            if closed_early(m):
-                early += 1
-                continue
             close = D._ts(m["close_time"])
+            early += closed_early(m)
             for h in out:
-                q = E.quote(cs, close - h * 3600, max_age_h=2)
+                e = entry_ts(m, h)
+                q = E.quote(cs, e, max_age_h=2) if e else None
+                if h == 6 and closed_early(m) and q:
+                    early_priced += 1
                 if not q or q[1] - q[0] > 0.05 + 1e-9:
                     continue
                 mid = (q[0] + q[1]) / 2
@@ -701,7 +713,7 @@ def score_mentions():
     last2 = qs[-2:] if len(qs) >= 2 else []
     ok = (s0["roi"] or -1) >= 0.03 and (s0["t"] or 0) >= 3 and len(last2) == 2 and all(v["pnl"] > 0 for v in last2)
     trend = ", ".join(f"{q} {pct(v['roi'])}" for q, v in s0.get("by_quarter", {}).items())
-    verdict = ("PASS" if ok else "FAIL") + f": 6h before, {s0['trades']} trades, {pct(s0['roi'])} per $, t {s0['t']}. By quarter: {trend}. {early} early-closed markets left out."
+    verdict = ("PASS" if ok else "FAIL") + f": 6h before, {s0['trades']} trades, {pct(s0['roi'])} per $, t {s0['t']}. By quarter: {trend}. {early} markets closed early ({early_priced} had a price at entry)."
     return book("Mentions: buy NO (trend check)", strategies, verdict, out[6], ok, cal)
 
 
