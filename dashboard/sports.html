@@ -101,7 +101,7 @@ const usd = x => x == null ? "–" : (x >= 0 ? "+$" : "−$") + Math.abs(x).toFi
 const cls = x => x == null ? "" : x >= 0 ? "up" : "down";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const RULES = {"in-play": "Price moved into the range during the game", "early": "Already in the range before the game (\"too early\")", "late": "In the range near the very end (rough, a bit optimistic)"};
-function pill(v) { const t = v.text.split(":")[0]; const c = v.pass ? "p-pass" : t.startsWith("NOT") ? "p-na" : "p-fail"; return `<span class="pill ${c}">${t.startsWith("NOT") ? "TOO FEW" : t}</span>`; }
+function pill(v) { if (v.text.startsWith("Context")) return `<span class="pill p-na">CONTEXT</span>`; const t = v.text.split(":")[0]; const c = v.pass ? "p-pass" : t.startsWith("NOT") ? "p-na" : "p-fail"; return `<span class="pill ${c}">${t.startsWith("NOT") ? "TOO FEW" : t}</span>`; }
 function table(rows, cols) {
   const wide = `<div class="tbl-wide"><table><tr>${cols.map(c => `<th class="${c[2]||""}">${c[0]}</th>`).join("")}</tr>` +
     rows.map(r => `<tr${r.judged ? ' style="font-weight:600"' : ""}>${cols.map(c => `<td class="${c[2]||""}">${c[1](r)}</td>`).join("")}</tr>`).join("") + "</table></div>";
@@ -109,7 +109,7 @@ function table(rows, cols) {
   return wide + cards;
 }
 const COLS = [
-  ["Rule", r => `${esc(r.band)} · ${esc(r.rule)}${r.judged ? " ★" : ""}<div class="desc">${esc(RULES[r.rule] || "")}</div>`],
+  ["Rule", r => `${esc(r.band)} · ${esc(r.rule)}${r.judged ? " ★" : ""}<div class="desc">${esc(RULES[r.rule] || r.desc || "")}</div>`],
   ["Bets", r => r.trades, "num"], ["Won", r => r.win_rate == null ? "–" : (r.win_rate * 100).toFixed(1) + "%", "num"],
   ["Avg price", r => r.avg_price == null ? "–" : Math.round(r.avg_price * 100) + "¢", "num"],
   ["Return per $", r => `<span class="${cls(r.roi)}">${pct(r.roi)}</span>`, "num"],
@@ -127,8 +127,8 @@ fetch("data/sports_test.json", {cache: "no-store"}).then(r => r.ok ? r.json() : 
   ★ marks the rule being judged. It passes only with 200+ bets, +1.5% per $ or better, still positive at 1¢ worse, and profit in both halves of the period.</span></div>`;
   for (const s of d.sections) {
     h += `<details class="sec" open><summary><span>${esc(s.name)}</span>${pill(s.verdict)}</summary><div class="card scroll">
-      <p class="verdict">${esc(s.verdict.text)}</p>${table(s.rows.filter(r => r.rule === "in-play"), COLS)}
-      <details class="grp"><summary><b>Compare: betting too early vs near the very end</b></summary>${table(s.rows.filter(r => r.rule !== "in-play"), COLS)}</details></div></details>`;
+      <p class="verdict">${esc(s.verdict.text)}</p>${RULES[s.rows[0] && s.rows[0].rule] ? table(s.rows.filter(r => r.rule === "in-play"), COLS) +
+      `<details class="grp"><summary><b>Compare: betting too early vs near the very end</b></summary>${table(s.rows.filter(r => r.rule !== "in-play"), COLS)}</details>` : table(s.rows, COLS)}</div></details>`;
   }
   h += `<details class="sec" open><summary><span>Parlays vs separate bets</span></summary><div class="card scroll">
     <p class="note">The ★ bets from all sports that started within 30 minutes of each other, in different games, combined into parlays. Kalshi doesn't publish past parlay prices, so the parlay price is estimated from the legs, plus a 0%, 3% or 6% markup for the house.</p>`;
