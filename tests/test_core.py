@@ -358,3 +358,14 @@ def test_crypto_upside_alts_uses_same_rule(tmp_repo):
     assert set(b["series"]) == {"KXSOLD", "KXXRPD"}
     for k in ("lead_hours", "yes_bid_band", "rules"):
         assert b[k] == C.BOOKS["crypto_upside"][k]
+
+
+def test_maker_shadow_replay_fills_only_after_queue():
+    from kalshi_analyzer import maker_shadow as M
+    t = {"price": "0.89", "spread": "0.01", "opened_at": "2026-12-01T18:00+00:00", "closes_at": "2026-12-01T22:00:00Z", "won": "1"}
+    e = M.ts(t["opened_at"])
+    assert M.replay(t, [[e + 60, 0.12, 400, "yes"]]) == {"filled": False}
+    r = M.replay(t, [[e + 60, 0.12, 400, "yes"], [e + 120, 0.11, 999, "yes"], [e + 180, 0.13, 100, "yes"]])
+    assert r["filled"] and r["price"] == 0.88 and r["contracts"] == 11 and r["pnl"] == round(11 - 11 * 0.88, 2)
+    late = M.ts(t["closes_at"]) - 3600  # inside the last 2h: the order was already cancelled
+    assert M.replay(t, [[late, 0.2, 5000, "yes"]]) == {"filled": False}
