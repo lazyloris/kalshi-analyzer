@@ -309,5 +309,7 @@ fetch("data/maker_shadow.json", {cache: "no-store"}).then(r => r.ok ? r.json() :
  el.innerHTML=`<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Typical bankroll path by plan">${g}</svg>`;
 })();
 </script>
+<a href="" class="refresh-fab" onclick="location.reload();return false" aria-label="Refresh">&#x21bb;</a>
+<style>.refresh-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;background:#2563eb;color:#fff;font-size:28px;line-height:52px;text-align:center;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);z-index:50}</style>
 </body>
 </html>
