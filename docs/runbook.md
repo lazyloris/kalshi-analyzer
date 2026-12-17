@@ -3,7 +3,8 @@
 For the owner, from a phone. Nothing here needs Claude.
 
 ## Where to look
-- **Live plan status + settings:** https://kalshi-analyzer-dashboard.vercel.app/settings
+- **Real money (private):** the password-protected live dashboard (Cloudflare `kalshi-live-dashboard`), or liveKalshi → `data/REPORT.md`
+- **$1,000 plan dry run + settings (paper):** https://kalshi-analyzer-dashboard.vercel.app/settings
 - **Paper books:** https://kalshi-analyzer-dashboard.vercel.app/
 - **Alerts:** GitHub emails you when the bot opens an issue labeled `bot-alert`.
 
@@ -15,8 +16,16 @@ For the owner, from a phone. Nothing here needs Claude.
 If the file gets broken (a missing comma, a bad value), the bot will **not trade**. The status turns red and says what's wrong. Fix the file or undo the change from Change history.
 
 ## Stop everything right now
-- Set `"max_bets_per_day": 0` in the settings. No new bets are placed, and open bets still settle.
-- Once real money is on: also set `"live_enabled": false`.
+- **Real money:** in the private repo liveKalshi, edit `live/pilot.json` and set `"halt": true` (or `"mode": "off"`). Takes effect on its next run. Open orders still settle.
+- **Paper dry run:** set `"max_bets_per_day": 0` in `live/settings.json`.
+
+## Real-money alerts (liveKalshi issues)
+| Alert | Meaning | What to do |
+|---|---|---|
+| **Live pilot orders ...** | Orders were placed | Nothing. Check the dashboard if curious. |
+| **Live pilot RED: ledger does not match Kalshi** | A BTC/ETH position the bot didn't make, or a fill it missed | Look at Kalshi. If it's yours, tell Claude; to override for a day set `mismatch_ok_until` to today's date. |
+| **Live pilot RED: error ...** | Login or API problem | Tell Claude. If it says the key is missing, re-add the Secrets. |
+| **Live pilot PAUSED: halt is on** | You set `halt: true` | Set it back to `false` to resume. |
 
 ## What each alert means
 | Alert | Meaning | What to do |
@@ -35,4 +44,4 @@ Close the issue on GitHub once it's handled. A new one opens if the problem come
 The bot, the pause rules and the alerts all run on GitHub by themselves. Use this page to pause or stop. Nothing needs Claude to stay safe.
 
 ## Current mode
-**Dry run.** The live engine follows the Crypto upside NO paper picks and logs what the real-money plan would buy (`data/live_dry/`). It cannot send orders. Real orders come later from a separate private repo with the Kalshi key in its Secrets.
+**$10 live pilot (from 2026-12-17).** This public repo runs the paper books and the $1,000-plan dry run (`data/live_dry/`); it cannot send orders. After each paper run it starts the private **liveKalshi** bot (secret `LIVE_DISPATCH_TOKEN`), which reads today's picks and places $1 limit orders with the Kalshi key from its own Secrets. Full launch decision on Jan 16.
