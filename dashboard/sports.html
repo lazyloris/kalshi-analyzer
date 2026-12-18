@@ -121,13 +121,15 @@ const PCOLS = [["Way to bet", r => esc(r.name)], ["Bets", r => r.trades, "num"],
   ["Return per $", r => `<span class="${cls(r.roi)}">${pct(r.roi)}</span>`, "num"],
   ["Profit", r => `<span class="${cls(r.pnl)}">${usd(r.pnl)}</span>`, "num"],
   ["Biggest drop", r => "$" + (r.max_drawdown || 0).toFixed(2), "num"]];
-fetch("data/sports_test.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(d => {
+Promise.all([fetch("data/sports_test.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null),
+             fetch("data/sports_odds.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, o]) => {
   if (!d) return;
+  if (o) d.sections = o.sections.concat(d.sections);
   let h = `<div class="card"><b>How to read this.</b> <span class="note">A 90¢ bet wins 10¢ and loses 90¢, so it only makes money if it wins more than about 91% of the time after fees.
   ★ marks the rule being judged. It passes only with 200+ bets, +1.5% per $ or better, still positive at 1¢ worse, and profit in both halves of the period.</span></div>`;
   for (const s of d.sections) {
     h += `<details class="sec" open><summary><span>${esc(s.name)}</span>${pill(s.verdict)}</summary><div class="card scroll">
-      <p class="verdict">${esc(s.verdict.text)}</p>${RULES[s.rows[0] && s.rows[0].rule] ? table(s.rows.filter(r => r.rule === "in-play"), COLS) +
+      <p class="verdict">${esc(s.verdict.text)}</p>${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}${RULES[s.rows[0] && s.rows[0].rule] ? table(s.rows.filter(r => r.rule === "in-play"), COLS) +
       `<details class="grp"><summary><b>Compare: betting too early vs near the very end</b></summary>${table(s.rows.filter(r => r.rule !== "in-play"), COLS)}</details>` : table(s.rows, COLS)}</div></details>`;
   }
   h += `<details class="sec" open><summary><span>Parlays vs separate bets</span></summary><div class="card scroll">
