@@ -1,6 +1,6 @@
 # Sports late-game favorites test
 
-Run 2026-12-18T16:05:24+00:00 UTC. Last 150 days of Kalshi markets, 1-minute quotes, $10 bets, taker fee.
+Run 2026-12-18T21:59:06+00:00 UTC. Last 150 days of Kalshi markets, 1-minute quotes, $10 bets, taker fee.
 Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate from the crypto books.
 
 ## Tennis: match winner
@@ -79,81 +79,119 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | late 90-96c | 13 | 92.3% | 0.93 | -1.2% | -2.4% | $-1.53 | 0.79 | $8.33 | 13 |
 | late 96-99.5c | 45 | 100.0% | 0.98 | +1.7% | +1.1% | $+7.40 | 10.82 | $0.00 | 12 |
 
-## Soccer: half totals
+## Soccer: both teams score
 
-**FAIL: 1058 bets, win rate 91.5%, +0.2% per $ (-0.9% at 1c worse), t 1.0, halves $-52.88 / $+76.40.**
+**FAIL: 297 bets, win rate 93.6%, +1.7% per $ (+0.6% at 1c worse), t 2.2, halves $+24.76 / $+22.66.**
 
 | Rule | Bets | Win rate | Avg price | Per $ | Per $ at 1c worse | Profit | t | Max drop | Avg min left |
 |---|---|---|---|---|---|---|---|---|---|
-| in-play 70-80c | 1111 | 75.2% | 0.72 | +2.7% | +1.3% | $+293.70 | 0.51 | $115.49 | 47 |
-| in-play 80-90c | 1077 | 83.4% | 0.81 | +1.3% | +0.2% | $+139.77 | -0.59 | $92.13 | 43 |
-| in-play 90-96c (JUDGED) | 1058 | 91.5% | 0.91 | +0.2% | -0.9% | $+23.52 | 1.0 | $127.11 | 39 |
-| in-play 96-99.5c | 1010 | 96.7% | 0.97 | -0.1% | -1.0% | $-7.83 | 0.57 | $65.52 | 31 |
-| early 70-80c | 1143 | 70.4% | 0.75 | -7.4% | -8.5% | $-824.21 | -2.62 | $843.22 | 174 |
-| early 80-90c | 922 | 85.2% | 0.85 | -0.4% | -1.5% | $-37.03 | -0.09 | $139.94 | 174 |
-| early 90-96c | 312 | 89.4% | 0.92 | -3.0% | -4.0% | $-88.57 | -0.92 | $93.50 | 172 |
-| early 96-99.5c | 67 | 100.0% | 0.97 | +2.4% | +1.6% | $+15.89 | 10.31 | $0.00 | 174 |
-| late 70-80c | 975 | 74.1% | 0.72 | +0.2% | -1.1% | $+20.16 | -0.97 | $197.99 | 16 |
-| late 80-90c | 998 | 87.0% | 0.84 | +2.3% | +1.1% | $+222.03 | 1.51 | $120.34 | 20 |
-| late 90-96c | 995 | 93.0% | 0.92 | +1.0% | -0.1% | $+93.60 | 2.39 | $64.04 | 20 |
-| late 96-99.5c | 912 | 98.0% | 0.97 | +0.6% | -0.2% | $+50.90 | 2.33 | $26.66 | 19 |
+| in-play 70-80c | 515 | 70.9% | 0.73 | -4.0% | -5.2% | $-206.24 | -1.98 | $267.99 | 67 |
+| in-play 80-90c | 448 | 82.1% | 0.82 | -0.8% | -1.9% | $-35.59 | 0.5 | $110.74 | 45 |
+| in-play 90-96c (JUDGED) | 297 | 93.6% | 0.92 | +1.7% | +0.6% | $+47.42 | 2.2 | $23.81 | 26 |
+| in-play 96-99.5c | 194 | 98.5% | 0.97 | +1.3% | +0.4% | $+23.85 | 0.96 | $17.53 | 16 |
+| early 70-80c | 120 | 70.8% | 0.75 | -6.8% | -7.9% | $-78.75 | -0.74 | $139.49 | 172 |
+| early 80-90c | 15 | 80.0% | 0.80 | -2.0% | -3.2% | $-2.88 | -0.08 | $15.88 | 173 |
+| early 90-96c | 0 | – | – | – | – | $+0.00 | – | $0.00 | – |
+| early 96-99.5c | 0 | – | – | – | – | $+0.00 | – | $0.00 | – |
+| late 70-80c | 245 | 74.3% | 0.74 | -1.1% | -2.4% | $-25.19 | -1.29 | $97.81 | 21 |
+| late 80-90c | 273 | 83.9% | 0.83 | -0.1% | -1.2% | $-1.32 | 0.15 | $48.51 | 18 |
+| late 90-96c | 229 | 94.8% | 0.92 | +2.3% | +1.3% | $+50.13 | 2.57 | $20.83 | 15 |
+| late 96-99.5c | 166 | 98.2% | 0.97 | +0.9% | +0.1% | $+14.89 | 0.67 | $17.53 | 12 |
+
+## Soccer: half totals
+
+**FAIL: 1264 bets, win rate 91.7%, +0.5% per $ (-0.7% at 1c worse), t 0.71, halves $-8.09 / $+66.00.**
+
+| Rule | Bets | Win rate | Avg price | Per $ | Per $ at 1c worse | Profit | t | Max drop | Avg min left |
+|---|---|---|---|---|---|---|---|---|---|
+| in-play 70-80c | 1302 | 74.8% | 0.72 | +2.2% | +0.8% | $+279.07 | 0.23 | $154.75 | 47 |
+| in-play 80-90c | 1279 | 82.8% | 0.81 | +0.7% | -0.4% | $+85.34 | 0.08 | $140.67 | 43 |
+| in-play 90-96c (JUDGED) | 1264 | 91.7% | 0.91 | +0.5% | -0.7% | $+57.91 | 0.71 | $117.59 | 39 |
+| in-play 96-99.5c | 1226 | 96.5% | 0.97 | -0.3% | -1.2% | $-37.85 | -0.13 | $79.12 | 32 |
+| early 70-80c | 1370 | 70.4% | 0.74 | -7.2% | -8.3% | $-962.47 | -2.08 | $998.92 | 174 |
+| early 80-90c | 1062 | 85.4% | 0.85 | -0.4% | -1.4% | $-38.03 | -0.71 | $147.99 | 174 |
+| early 90-96c | 423 | 89.1% | 0.92 | -3.4% | -4.4% | $-136.39 | -1.01 | $142.16 | 173 |
+| early 96-99.5c | 81 | 98.8% | 0.97 | +1.2% | +0.4% | $+9.52 | 1.86 | $8.10 | 175 |
+| late 70-80c | 1173 | 74.0% | 0.72 | +0.2% | -1.1% | $+22.63 | -0.19 | $262.71 | 16 |
+| late 80-90c | 1197 | 86.6% | 0.84 | +1.9% | +0.8% | $+220.05 | 0.68 | $130.06 | 19 |
+| late 90-96c | 1191 | 92.4% | 0.92 | +0.4% | -0.6% | $+50.04 | 0.37 | $68.45 | 20 |
+| late 96-99.5c | 1100 | 98.0% | 0.97 | +0.5% | -0.2% | $+54.35 | 0.88 | $24.16 | 19 |
 
 ## Soccer: half totals - overs only
 
-**NOT ENOUGH DATA: 102 bets (need 200).**
+**NOT ENOUGH DATA: 126 bets (need 200).**
 
 | Rule | Bets | Win rate | Avg price | Per $ | Per $ at 1c worse | Profit | t | Max drop | Avg min left |
 |---|---|---|---|---|---|---|---|---|---|
-| in-play 70-80c | 307 | 72.3% | 0.74 | -4.0% | -5.3% | $-120.47 | -0.2 | $186.95 | 52 |
-| in-play 80-90c | 176 | 81.2% | 0.82 | -1.7% | -2.7% | $-28.54 | 0.71 | $46.57 | 65 |
-| in-play 90-96c (JUDGED) | 102 | 91.2% | 0.93 | -2.9% | -3.7% | $-27.59 | -0.41 | $36.88 | 31 |
-| in-play 96-99.5c | 209 | 99.5% | 0.98 | +1.3% | +0.8% | $+26.88 | 3.99 | $9.64 | 31 |
-| early 70-80c | 749 | 72.0% | 0.75 | -5.5% | -6.6% | $-404.15 | -1.27 | $425.92 | 174 |
-| early 80-90c | 285 | 80.7% | 0.82 | -3.1% | -4.2% | $-86.40 | -0.29 | $142.59 | 175 |
-| early 90-96c | 11 | 90.9% | 0.91 | -1.6% | -2.0% | $-1.67 | 0.56 | $9.13 | 177 |
+| in-play 70-80c | 355 | 73.2% | 0.74 | -2.8% | -4.1% | $-98.00 | -0.2 | $156.13 | 53 |
+| in-play 80-90c | 199 | 81.9% | 0.82 | -1.0% | -2.1% | $-18.84 | 0.68 | $50.21 | 64 |
+| in-play 90-96c (JUDGED) | 126 | 92.9% | 0.93 | -0.9% | -1.8% | $-10.38 | 0.5 | $33.08 | 34 |
+| in-play 96-99.5c | 274 | 98.9% | 0.98 | +0.7% | +0.2% | $+18.74 | 1.91 | $13.33 | 32 |
+| early 70-80c | 862 | 71.8% | 0.75 | -5.6% | -6.7% | $-470.12 | -1.07 | $515.67 | 174 |
+| early 80-90c | 325 | 81.2% | 0.82 | -2.8% | -3.9% | $-87.67 | -0.19 | $136.98 | 175 |
+| early 90-96c | 16 | 81.2% | 0.92 | -12.6% | -12.7% | $-18.94 | -0.95 | $24.99 | 177 |
 | early 96-99.5c | 3 | 100.0% | 0.99 | +0.9% | +0.9% | $+0.27 | – | $0.00 | 170 |
-| late 70-80c | 10 | 90.0% | 0.74 | +20.0% | +18.3% | $+19.69 | 2.87 | $6.35 | 20 |
-| late 80-90c | 13 | 100.0% | 0.84 | +17.2% | +15.9% | $+21.91 | 13.61 | $0.00 | 13 |
-| late 90-96c | 52 | 94.2% | 0.94 | +0.1% | -0.9% | $+0.34 | -0.3 | $18.80 | 15 |
-| late 96-99.5c | 100 | 100.0% | 0.98 | +1.7% | +1.2% | $+16.64 | 14.82 | $0.00 | 15 |
+| late 70-80c | 15 | 66.7% | 0.75 | -11.6% | -12.3% | $-17.03 | -0.82 | $30.53 | 19 |
+| late 80-90c | 14 | 100.0% | 0.85 | +16.9% | +15.6% | $+23.14 | 13.82 | $0.00 | 13 |
+| late 90-96c | 59 | 94.9% | 0.94 | +0.9% | -0.1% | $+4.89 | -0.05 | $17.31 | 16 |
+| late 96-99.5c | 138 | 100.0% | 0.98 | +1.7% | +1.2% | $+23.05 | 17.43 | $0.00 | 15 |
+
+## Soccer: spread (win by X)
+
+**FAIL: 956 bets, win rate 91.1%, -0.6% per $ (-1.7% at 1c worse), t -0.95, halves $-44.78 / $-14.07.**
+
+| Rule | Bets | Win rate | Avg price | Per $ | Per $ at 1c worse | Profit | t | Max drop | Avg min left |
+|---|---|---|---|---|---|---|---|---|---|
+| in-play 70-80c | 415 | 73.7% | 0.72 | -0.0% | -1.3% | $-0.96 | -0.72 | $149.12 | 78 |
+| in-play 80-90c | 701 | 82.5% | 0.82 | -0.6% | -1.6% | $-39.41 | -0.76 | $178.24 | 83 |
+| in-play 90-96c (JUDGED) | 956 | 91.1% | 0.91 | -0.6% | -1.7% | $-58.85 | -0.95 | $141.35 | 87 |
+| in-play 96-99.5c | 1031 | 96.2% | 0.97 | -0.8% | -1.7% | $-81.00 | -0.05 | $107.64 | 88 |
+| early 70-80c | 449 | 77.3% | 0.75 | +0.7% | -0.5% | $+31.33 | -0.09 | $180.72 | 178 |
+| early 80-90c | 755 | 85.8% | 0.85 | -0.4% | -1.5% | $-27.05 | -0.32 | $121.15 | 177 |
+| early 90-96c | 796 | 92.1% | 0.93 | -1.2% | -2.2% | $-90.58 | 0.89 | $110.60 | 177 |
+| early 96-99.5c | 651 | 96.9% | 0.97 | -0.7% | -1.5% | $-43.87 | -0.27 | $54.02 | 175 |
+| late 70-80c | 341 | 77.7% | 0.74 | +2.9% | +1.6% | $+96.93 | -0.91 | $59.35 | 22 |
+| late 80-90c | 573 | 81.2% | 0.83 | -3.6% | -4.7% | $-203.17 | -1.56 | $279.32 | 21 |
+| late 90-96c | 634 | 94.5% | 0.92 | +2.0% | +0.9% | $+120.00 | 2.2 | $17.29 | 18 |
+| late 96-99.5c | 777 | 97.8% | 0.98 | -0.1% | -0.7% | $-11.52 | -0.35 | $38.03 | 22 |
 
 ## Soccer: team totals
 
-**FAIL: 791 bets, win rate 90.4%, -1.7% per $ (-2.8% at 1c worse), t -1.16, halves $-95.46 / $-36.38.**
+**FAIL: 815 bets, win rate 90.4%, -1.7% per $ (-2.8% at 1c worse), t -1.16, halves $-90.61 / $-43.76.**
 
 | Rule | Bets | Win rate | Avg price | Per $ | Per $ at 1c worse | Profit | t | Max drop | Avg min left |
 |---|---|---|---|---|---|---|---|---|---|
-| in-play 70-80c | 921 | 73.0% | 0.73 | -1.6% | -2.9% | $-144.22 | 1.11 | $251.78 | 86 |
-| in-play 80-90c | 932 | 80.0% | 0.82 | -4.1% | -5.1% | $-369.23 | -1.51 | $392.21 | 82 |
-| in-play 90-96c (JUDGED) | 791 | 90.4% | 0.91 | -1.7% | -2.8% | $-131.84 | -1.16 | $181.57 | 66 |
-| in-play 96-99.5c | 825 | 96.2% | 0.97 | -1.2% | -2.0% | $-95.98 | -0.97 | $118.27 | 51 |
-| early 70-80c | 1148 | 74.5% | 0.75 | -2.1% | -3.4% | $-240.17 | -0.93 | $344.82 | 176 |
-| early 80-90c | 997 | 86.2% | 0.85 | +0.6% | -0.4% | $+60.28 | 0.82 | $157.48 | 175 |
-| early 90-96c | 510 | 91.2% | 0.92 | -1.7% | -2.8% | $-81.29 | -0.17 | $118.60 | 175 |
-| early 96-99.5c | 161 | 97.5% | 0.97 | +0.1% | -0.7% | $+1.80 | -0.1 | $16.01 | 176 |
-| late 70-80c | 599 | 75.0% | 0.74 | -0.7% | -2.0% | $-42.75 | 0.35 | $167.10 | 20 |
-| late 80-90c | 720 | 82.9% | 0.84 | -2.1% | -3.3% | $-149.28 | -0.72 | $226.95 | 17 |
-| late 90-96c | 654 | 92.5% | 0.92 | -0.4% | -1.4% | $-25.11 | 0.14 | $112.90 | 16 |
-| late 96-99.5c | 745 | 98.3% | 0.98 | +0.4% | -0.3% | $+28.95 | 3.32 | $47.92 | 18 |
+| in-play 70-80c | 949 | 73.1% | 0.73 | -1.4% | -2.7% | $-132.99 | 1.14 | $240.55 | 86 |
+| in-play 80-90c | 962 | 80.2% | 0.82 | -3.8% | -4.9% | $-360.13 | -1.57 | $383.11 | 82 |
+| in-play 90-96c (JUDGED) | 815 | 90.4% | 0.91 | -1.7% | -2.8% | $-134.37 | -1.16 | $184.10 | 66 |
+| in-play 96-99.5c | 859 | 96.4% | 0.97 | -1.0% | -1.8% | $-87.27 | -0.99 | $109.56 | 50 |
+| early 70-80c | 1177 | 74.3% | 0.75 | -2.4% | -3.7% | $-279.12 | -0.97 | $383.77 | 176 |
+| early 80-90c | 1036 | 86.3% | 0.85 | +0.8% | -0.3% | $+76.33 | 0.89 | $153.69 | 175 |
+| early 90-96c | 533 | 90.6% | 0.92 | -2.3% | -3.4% | $-116.58 | -0.36 | $153.89 | 175 |
+| early 96-99.5c | 174 | 97.1% | 0.97 | -0.3% | -1.1% | $-5.29 | -0.25 | $15.27 | 176 |
+| late 70-80c | 608 | 75.2% | 0.74 | -0.5% | -1.7% | $-28.31 | 0.3 | $167.10 | 20 |
+| late 80-90c | 729 | 83.0% | 0.84 | -2.1% | -3.2% | $-147.08 | -0.77 | $219.68 | 17 |
+| late 90-96c | 669 | 92.5% | 0.92 | -0.4% | -1.4% | $-25.08 | 0.06 | $107.88 | 16 |
+| late 96-99.5c | 772 | 98.3% | 0.98 | +0.5% | -0.2% | $+34.52 | 3.31 | $47.92 | 18 |
 
 ## Soccer: team totals - overs only
 
-**NOT ENOUGH DATA: 155 bets (need 200).**
+**NOT ENOUGH DATA: 162 bets (need 200).**
 
 | Rule | Bets | Win rate | Avg price | Per $ | Per $ at 1c worse | Profit | t | Max drop | Avg min left |
 |---|---|---|---|---|---|---|---|---|---|
-| in-play 70-80c | 401 | 74.8% | 0.74 | -0.8% | -2.1% | $-32.84 | -0.47 | $134.11 | 90 |
-| in-play 80-90c | 289 | 84.8% | 0.83 | +1.0% | -0.1% | $+27.78 | -0.04 | $80.04 | 97 |
-| in-play 90-96c (JUDGED) | 155 | 91.6% | 0.92 | -0.5% | -1.6% | $-8.28 | 0.89 | $67.29 | 87 |
-| in-play 96-99.5c | 298 | 98.3% | 0.98 | +0.2% | -0.4% | $+5.38 | -0.06 | $23.57 | 50 |
-| early 70-80c | 762 | 74.4% | 0.75 | -2.4% | -3.5% | $-174.27 | -0.97 | $225.08 | 176 |
-| early 80-90c | 749 | 84.5% | 0.84 | -1.0% | -2.1% | $-73.59 | -1.27 | $205.16 | 175 |
-| early 90-96c | 285 | 89.5% | 0.92 | -3.5% | -4.5% | $-95.02 | -0.46 | $134.52 | 173 |
-| early 96-99.5c | 66 | 97.0% | 0.97 | -0.4% | -1.2% | $-2.54 | 0.01 | $19.45 | 175 |
-| late 70-80c | 65 | 100.0% | 0.76 | +30.4% | +28.7% | $+191.89 | 43.34 | $0.00 | 22 |
-| late 80-90c | 86 | 100.0% | 0.85 | +16.9% | +15.6% | $+141.40 | 34.59 | $0.00 | 21 |
-| late 90-96c | 65 | 100.0% | 0.93 | +6.9% | +5.8% | $+42.63 | 29.27 | $0.00 | 19 |
-| late 96-99.5c | 152 | 100.0% | 0.98 | +1.7% | +1.2% | $+25.34 | 19.46 | $0.00 | 14 |
+| in-play 70-80c | 413 | 74.3% | 0.74 | -1.5% | -2.8% | $-62.01 | -0.56 | $159.24 | 90 |
+| in-play 80-90c | 296 | 85.1% | 0.83 | +1.4% | +0.3% | $+40.67 | 0.06 | $80.04 | 97 |
+| in-play 90-96c (JUDGED) | 162 | 91.4% | 0.92 | -0.8% | -1.8% | $-13.06 | 0.62 | $65.23 | 88 |
+| in-play 96-99.5c | 314 | 98.4% | 0.98 | +0.3% | -0.3% | $+8.38 | -0.08 | $21.83 | 50 |
+| early 70-80c | 775 | 74.3% | 0.75 | -2.4% | -3.6% | $-184.27 | -0.88 | $235.08 | 176 |
+| early 80-90c | 776 | 84.4% | 0.84 | -1.1% | -2.2% | $-86.13 | -1.33 | $200.93 | 175 |
+| early 90-96c | 290 | 89.3% | 0.92 | -3.7% | -4.7% | $-101.57 | -0.64 | $141.07 | 173 |
+| early 96-99.5c | 67 | 97.0% | 0.97 | -0.4% | -1.1% | $-2.27 | 0.03 | $19.45 | 175 |
+| late 70-80c | 69 | 100.0% | 0.76 | +30.2% | +28.5% | $+202.67 | 45.26 | $0.00 | 22 |
+| late 80-90c | 88 | 100.0% | 0.85 | +16.9% | +15.6% | $+144.66 | 34.85 | $0.00 | 21 |
+| late 90-96c | 66 | 100.0% | 0.93 | +6.9% | +5.8% | $+43.09 | 29.16 | $0.00 | 19 |
+| late 96-99.5c | 166 | 100.0% | 0.98 | +1.7% | +1.2% | $+27.80 | 20.89 | $0.00 | 14 |
 
 ## Soccer: totals - overs only
 
@@ -193,9 +231,9 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 
 | Rule | Bets | Win rate | Avg price | Per $ | Per $ at 1c worse | Profit | t | Max drop | Avg min left |
 |---|---|---|---|---|---|---|---|---|---|
-| up-by-2 93c+ | 1577 | 96.8% | 0.97 | -0.5% | -1.1% | $-70.55 | -0.35 | $91.16 | 20 |
-| up-by-2 95c+ | 1321 | 97.7% | 0.98 | -0.2% | -0.8% | $-23.67 | -0.23 | $47.96 | 20 |
-| up-by-2 97c+ | 1014 | 97.8% | 0.98 | -0.6% | -1.1% | $-60.80 | -1.06 | $75.11 | 20 |
+| up-by-2 93c+ | 1624 | 96.9% | 0.97 | -0.4% | -1.1% | $-62.20 | -0.32 | $83.17 | 20 |
+| up-by-2 95c+ | 1368 | 97.7% | 0.98 | -0.1% | -0.7% | $-15.32 | -0.2 | $44.22 | 20 |
+| up-by-2 97c+ | 1054 | 97.9% | 0.98 | -0.5% | -1.0% | $-55.22 | -1.03 | $70.26 | 20 |
 
 ## Soccer: high- vs low-scoring games
 
@@ -215,35 +253,35 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | Not 2 more goals (cushion 2): high-scoring (over 2.5 at 60c+) | 2014 | 83.5% | 0.82 | +0.2% | -1.0% | $+41.76 | 0.26 | $140.91 | 20 |
 | Not 2 more goals (cushion 2): middle | 3084 | 87.1% | 0.86 | +0.5% | -0.6% | $+142.16 | 0.42 | $219.32 | 20 |
 | Not 2 more goals (cushion 2): low-scoring (over 2.5 at 45c or less) | 1208 | 89.5% | 0.89 | +0.2% | -0.8% | $+28.39 | -0.04 | $118.83 | 20 |
-| Up by 2 (95c+ late): high-scoring (over 2.5 at 60c+) | 382 | 97.6% | 0.98 | -0.2% | -0.8% | $-7.40 | 0.46 | $24.15 | 20 |
-| Up by 2 (95c+ late): middle | 477 | 97.7% | 0.98 | -0.1% | -0.7% | $-5.83 | 1.48 | $32.51 | 20 |
-| Up by 2 (95c+ late): low-scoring (over 2.5 at 45c or less) | 164 | 96.3% | 0.98 | -1.6% | -2.2% | $-25.29 | -1.04 | $32.15 | 20 |
+| Up by 2 (95c+ late): high-scoring (over 2.5 at 60c+) | 403 | 97.8% | 0.98 | -0.1% | -0.7% | $-3.40 | 0.51 | $22.78 | 20 |
+| Up by 2 (95c+ late): middle | 492 | 97.8% | 0.98 | -0.1% | -0.7% | $-3.11 | 1.67 | $31.33 | 20 |
+| Up by 2 (95c+ late): low-scoring (over 2.5 at 45c or less) | 166 | 96.4% | 0.98 | -1.5% | -2.1% | $-25.02 | -1.03 | $32.06 | 20 |
 
 ## Parlays vs separate bets (judged rule, games within 30 min)
 
-### 2-leg: 14340 groups
+### 2-leg: 15122 groups
 
 | Way | Bets | Win rate | Per $ | Profit | Max drop |
 |---|---|---|---|---|---|
-| Separate bets, $10 each leg (2 legs) | 14340 | 83.4% | -0.8% | $-2113.06 | $2243.61 |
-| 2-leg parlay, $10, 0% markup | 14340 | 83.4% | -1.5% | $-2054.82 | $2175.55 |
-| 2-leg parlay, $20 (same money), 0% markup | 14340 | 83.4% | -1.4% | $-4063.60 | $4306.81 |
-| 2-leg parlay, $10, 3% markup | 14340 | 83.4% | -4.2% | $-5708.61 | $5735.89 |
-| 2-leg parlay, $20 (same money), 3% markup | 14340 | 83.4% | -4.2% | $-11709.66 | $11767.26 |
-| 2-leg parlay, $10, 6% markup | 14340 | 83.4% | -6.7% | $-9356.80 | $9377.39 |
-| 2-leg parlay, $20 (same money), 6% markup | 14340 | 83.4% | -6.7% | $-19078.90 | $19122.00 |
+| Separate bets, $10 each leg (2 legs) | 15122 | 83.5% | -0.7% | $-2087.40 | $2261.47 |
+| 2-leg parlay, $10, 0% markup | 15122 | 83.5% | -1.3% | $-1965.59 | $2112.84 |
+| 2-leg parlay, $20 (same money), 0% markup | 15122 | 83.5% | -1.3% | $-3866.81 | $4175.53 |
+| 2-leg parlay, $10, 3% markup | 15122 | 83.5% | -4.0% | $-5825.08 | $5853.68 |
+| 2-leg parlay, $20 (same money), 3% markup | 15122 | 83.5% | -4.0% | $-11947.69 | $12007.94 |
+| 2-leg parlay, $10, 6% markup | 15122 | 83.5% | -6.6% | $-9663.92 | $9685.57 |
+| 2-leg parlay, $20 (same money), 6% markup | 15122 | 83.5% | -6.6% | $-19711.92 | $19757.13 |
 
-### 3-leg: 8212 groups
+### 3-leg: 8749 groups
 
 | Way | Bets | Win rate | Per $ | Profit | Max drop |
 |---|---|---|---|---|---|
-| Separate bets, $10 each leg (3 legs) | 8212 | 75.9% | -0.8% | $-1999.17 | $2062.86 |
-| 3-leg parlay, $10, 0% markup | 8212 | 75.9% | -2.2% | $-1768.73 | $1830.33 |
-| 3-leg parlay, $30 (same money), 0% markup | 8212 | 75.9% | -2.2% | $-5429.19 | $5615.30 |
-| 3-leg parlay, $10, 3% markup | 8212 | 75.9% | -4.9% | $-3974.03 | $4007.96 |
-| 3-leg parlay, $30 (same money), 3% markup | 8212 | 75.9% | -4.9% | $-12084.54 | $12189.67 |
-| 3-leg parlay, $10, 6% markup | 8212 | 75.9% | -7.5% | $-5930.03 | $5944.32 |
-| 3-leg parlay, $30 (same money), 6% markup | 8212 | 75.9% | -7.4% | $-18263.53 | $18308.50 |
+| Separate bets, $10 each leg (3 legs) | 8749 | 76.5% | -0.7% | $-1752.86 | $1833.26 |
+| 3-leg parlay, $10, 0% markup | 8749 | 76.5% | -1.4% | $-1229.07 | $1298.33 |
+| 3-leg parlay, $30 (same money), 0% markup | 8749 | 76.5% | -1.4% | $-3747.38 | $3958.68 |
+| 3-leg parlay, $10, 3% markup | 8749 | 76.5% | -4.2% | $-3576.08 | $3615.95 |
+| 3-leg parlay, $30 (same money), 3% markup | 8749 | 76.5% | -4.2% | $-10898.42 | $11021.20 |
+| 3-leg parlay, $10, 6% markup | 8749 | 76.5% | -6.8% | $-5703.57 | $5719.58 |
+| 3-leg parlay, $30 (same money), 6% markup | 8749 | 76.5% | -6.7% | $-17542.96 | $17593.41 |
 
 ## Data used
 
@@ -251,6 +289,7 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 |---|---|---|---|---|
 | KXCOPADELREYTOTAL | soccer | totals | 642 | 641 |
 | KXINTLFRIENDLYTEAMTOTAL | soccer | team totals | 0 | 0 |
+| KXALEAGUEWBTTS | soccer | btts | 14 | 14 |
 | KXCONCACAFNLTOTAL | soccer | totals | 636 | 633 |
 | KXTFF1LIGTOTAL | soccer | totals | 1015 | 1015 |
 | KXTWEEDEDIVGAME | soccer | winner | 441 | 440 |
@@ -261,12 +300,14 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXLIGAEXPTOTAL | soccer | totals | 804 | 801 |
 | KXLIGUE1TOTAL | soccer | totals | 756 | 756 |
 | KXARGNACBTOTAL | soccer | totals | 1802 | 1783 |
+| KXKLEAGUEBTTS | soccer | btts | 120 | 120 |
 | KXVLEAGUE1TOTAL | soccer | totals | 486 | 485 |
 | KXLIGUE1GAME | soccer | winner | 378 | 378 |
 | KXINDSLGAME | soccer | winner | 153 | 153 |
 | KXECULPTOTAL | soccer | totals | 912 | 912 |
 | KXLEAGUESCUPGAME | soccer | winner | 186 | 185 |
 | KXCAFCLWTOTAL | soccer | totals | 0 | 0 |
+| KXVLEAGUE1SPREAD | soccer | spread | 357 | 357 |
 | KXLIGAMXTEAMTOTAL | soccer | team totals | 948 | 944 |
 | KXAFCCL2GAME | soccer | winner | 63 | 63 |
 | KXWTAMATCH | tennis | winner | 1400 | 1399 |
@@ -277,16 +318,21 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXENGWLEAGUECUPTOTAL | soccer | totals | 108 | 108 |
 | KXUSOPENCUPTOTAL | soccer | totals | 18 | 18 |
 | KXSRBCUPTOTAL | soccer | totals | 36 | 36 |
+| KXEREDIVISIE1HBTTS | soccer | btts | 142 | 142 |
+| KXWNBATOTAL | basketball | totals | 978 | 0 |
 | KXTFF1LIGGAME | soccer | winner | 507 | 507 |
 | KXSCOCUPTOTAL | soccer | totals | 282 | 282 |
+| KXNHLGAME | hockey | winner | 800 | 0 |
 | KXENGCSGAME | soccer | winner | 3 | 3 |
 | KXKLEAGUETEAMTOTAL | soccer | team totals | 0 | 0 |
+| KXUAEPLSPREAD | soccer | spread | 343 | 343 |
 | KXK2LEAGUETOTAL | soccer | totals | 618 | 616 |
 | KXFRASUPERCUPTEAMTOTAL | soccer | team totals | 6 | 6 |
 | KXSERIECSCUPGAME | soccer | winner | 0 | 0 |
 | KXLIGAPROMATCH | tennis | winner | 1400 | 1397 |
 | KXMYSLTOTAL | soccer | totals | 328 | 325 |
 | KXWCTOTAL | soccer | totals | 0 | 0 |
+| KXMLSASTSPREAD | soccer | spread | 6 | 6 |
 | KXPRYCUPGAME | soccer | winner | 6 | 6 |
 | KXETTANTOTAL | soccer | totals | 1344 | 1342 |
 | KXHUNNB1TOTAL | soccer | totals | 294 | 294 |
@@ -310,10 +356,13 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXTHAIL1TOTAL | soccer | totals | 546 | 546 |
 | KXALEAGUETOTAL | soccer | totals | 240 | 240 |
 | KXPRYLIGA1GAME | soccer | winner | 0 | 0 |
+| KXMLBSERIESGAMETOTAL | baseball | totals | 0 | 0 |
 | KXARGCUPTOTAL | soccer | totals | 6 | 6 |
 | KXUSLCUPGAME | soccer | winner | 21 | 21 |
 | KXUCLTEAMTOTAL | soccer | team totals | 648 | 647 |
 | KXCONCACAFCCUPGAME | soccer | winner | 0 | 0 |
+| KXDBBFGAME | basketball | winner | 30 | 0 |
+| KXLIGAMX1HSPREAD | soccer | spread | 316 | 316 |
 | KXTHAIL1GAME | soccer | winner | 273 | 273 |
 | KXSERIEBGAME | soccer | winner | 510 | 510 |
 | KXUEFANLTOTAL | soccer | totals | 936 | 934 |
@@ -342,7 +391,9 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXUEFASC1HTOTAL | soccer | half totals | 3 | 3 |
 | KXDFBPOKALTOTAL | soccer | totals | 336 | 336 |
 | KXDANISHSUPERLIGAGAME | soccer | winner | 0 | 0 |
+| KXFACUPSPREAD | soccer | spread | 130 | 102 |
 | KXBRASILEIROBTOTAL | soccer | totals | 1193 | 1193 |
+| KXENGCS1HBTTS | soccer | btts | 1 | 1 |
 | KXHNLGAME | soccer | winner | 249 | 249 |
 | KXWDBBLGAME | basketball | winner | 58 | 58 |
 | KXUCL2HTOTAL | soccer | half totals | 324 | 324 |
@@ -365,7 +416,9 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXEFLL1TOTAL | soccer | totals | 1314 | 1311 |
 | KXITASUPERCUPTEAMTOTAL | soccer | team totals | 0 | 0 |
 | KXGERSCTOTAL | soccer | totals | 6 | 6 |
+| KXURYPDBTTS | soccer | btts | 136 | 136 |
 | KXNWSLGAME | soccer | winner | 384 | 384 |
+| KXKMLGAME | basketball | winner | 0 | 0 |
 | KXTACAPORTGAME | soccer | winner | 402 | 401 |
 | KXUEFANLTEAMTOTAL | soccer | team totals | 936 | 936 |
 | KXFIFAWTOTAL | soccer | totals | 246 | 246 |
@@ -392,6 +445,7 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXNWSLTOTAL | soccer | totals | 768 | 768 |
 | KXFIFAWGAME | soccer | winner | 144 | 144 |
 | KXUSLL1GAME | soccer | winner | 3 | 3 |
+| KXCONCACAFNLBTTS | soccer | btts | 106 | 106 |
 | KXFINALISSIMAGAME | soccer | winner | 0 | 0 |
 | KXTACAPORTTEAMTOTAL | soccer | team totals | 0 | 0 |
 | KXALEAGUEWGAME | soccer | winner | 42 | 42 |
@@ -419,6 +473,7 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXLPLMATCH | soccer | winner | 26 | 26 |
 | KXBELCHALLGAME | tennis | winner | 81 | 81 |
 | KXJLEAGUECUPTOTAL | soccer | totals | 24 | 16 |
+| KXEFLL1SPREAD | soccer | spread | 1011 | 1011 |
 | KXNCAAMSOCCERGAME | soccer | winner | 1092 | 1082 |
 | KXEFLCUPTOTAL | soccer | totals | 528 | 528 |
 | KXARGCUPGAME | soccer | winner | 3 | 3 |
@@ -432,6 +487,7 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXFINCUPTOTAL | soccer | totals | 6 | 6 |
 | KXIDNSLGAME | soccer | winner | 384 | 384 |
 | KXUKRPLGAME | soccer | winner | 87 | 87 |
+| KXAFCONTEAMTOTAL | soccer | team totals | 540 | 536 |
 | KXLIGAMXWTOTAL | soccer | totals | 30 | 30 |
 | KXSVNCUPGAME | soccer | winner | 15 | 15 |
 | KXURYPDGAME | soccer | winner | 411 | 411 |
@@ -446,10 +502,12 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXISRSUPCUPTOTAL | soccer | totals | 0 | 0 |
 | KXUEFASC2HTOTAL | soccer | half totals | 3 | 3 |
 | KXATPGAME | tennis | winner | 0 | 0 |
+| KXISLTOTAL | basketball | totals | 246 | 0 |
 | KXEREDIVISIETEAMTOTAL | soccer | team totals | 0 | 0 |
 | KXLIGAPORTUGAL2TOTAL | soccer | totals | 180 | 180 |
 | KXAFCCLGAME | soccer | winner | 297 | 296 |
 | KXCONMEBOLSUDTOTAL | soccer | totals | 264 | 264 |
+| KXMLSSPREAD | soccer | spread | 1467 | 1467 |
 | KXWTAGAME | tennis | winner | 0 | 0 |
 | KXENGCS2HTOTAL | soccer | half totals | 0 | 0 |
 | KXCOPPAITALIATEAMTOTAL | soccer | team totals | 198 | 198 |
@@ -458,6 +516,7 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXSUPERLIGTOTAL | soccer | totals | 810 | 810 |
 | KXCHNL1GAME | soccer | winner | 288 | 288 |
 | KXBUNDESLIGA1HTOTAL | soccer | half totals | 369 | 369 |
+| KXNHLTOTAL | hockey | totals | 2400 | 0 |
 | KXUCLWGAME | soccer | winner | 348 | 339 |
 | KXSERIEBTOTAL | soccer | totals | 1020 | 1019 |
 | KXCONCACAFCCUPTOTAL | soccer | totals | 0 | 0 |
@@ -476,6 +535,8 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXITFMATCH | tennis | winner | 1400 | 1398 |
 | KXFRASUPERCUPGAME | soccer | winner | 3 | 3 |
 | KXDAVISCUPMATCH | tennis | winner | 154 | 154 |
+| KXLIGUE1BTTS | soccer | btts | 126 | 126 |
+| KXSAFFBTTS | soccer | btts | 5 | 5 |
 | KXJ3LEAGUEGAME | soccer | winner | 0 | 0 |
 | KXLIGUE2TOTAL | soccer | totals | 756 | 756 |
 | KXKNVBCUPGAME | soccer | winner | 279 | 256 |
@@ -489,6 +550,7 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXCOUPEDEFRANCEGAME | soccer | winner | 180 | 176 |
 | KXFACUP1HTOTAL | soccer | half totals | 15 | 15 |
 | KXDFBPOKAL1HTOTAL | soccer | half totals | 170 | 170 |
+| KXCEBLGAME | basketball | winner | 36 | 0 |
 | KXUSL1HTOTAL | soccer | half totals | 600 | 600 |
 | KXTACAPORTTOTAL | soccer | totals | 804 | 767 |
 | KXJ3LEAGUETOTAL | soccer | totals | 0 | 0 |
@@ -499,9 +561,12 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXCLUBWC1HTOTAL | soccer | half totals | 0 | 0 |
 | KXWPLGAME | soccer | winner | 0 | 0 |
 | KXMLS1HTOTAL | soccer | half totals | 948 | 948 |
+| KXCHLLDPBTTS | soccer | btts | 119 | 119 |
 | KXFRASUPERCUPTOTAL | soccer | totals | 6 | 6 |
 | KXSCOCHAMPGAME | soccer | winner | 60 | 60 |
 | KXHKFACUPTOTAL | soccer | totals | 0 | 0 |
+| KXBUNDESLIGA2SPREAD | soccer | spread | 633 | 633 |
+| KXSVNCUPBTTS | soccer | btts | 5 | 5 |
 | KXFRAPLWGAME | soccer | winner | 123 | 123 |
 | KXJ2LEAGUEGAME | soccer | winner | 603 | 603 |
 | KXCONMEBOLLIBGAME | soccer | winner | 84 | 84 |
@@ -512,6 +577,7 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXISRNLCUPGAME | soccer | winner | 3 | 3 |
 | KXCHNSLTOTAL | soccer | totals | 552 | 552 |
 | KXCHALLENGERMATCH | tennis | winner | 0 | 0 |
+| KXBUNDESLIGA1HSPREAD | soccer | spread | 234 | 234 |
 | KXEGYPLGAME | soccer | winner | 330 | 329 |
 | KXAFCONTOTAL | soccer | totals | 552 | 551 |
 | KXENGCSTOTAL | soccer | totals | 6 | 6 |
@@ -555,6 +621,8 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXFINCUPGAME | soccer | winner | 3 | 3 |
 | KXUKRPLTOTAL | soccer | totals | 173 | 171 |
 | KXUECWTOTAL | soccer | totals | 6 | 6 |
+| KXLALIGA1HTOTAL | soccer | half totals | 506 | 506 |
+| KXTWEEDEDIVBTTS | soccer | btts | 147 | 147 |
 | KXSVNPLGAME | soccer | winner | 213 | 213 |
 | KXFRAPLWTOTAL | soccer | totals | 246 | 246 |
 | KXSAPSLGAME | soccer | winner | 102 | 102 |
@@ -567,6 +635,7 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXTWEEDEDIVTOTAL | soccer | totals | 884 | 882 |
 | KXUEFASCTOTAL | soccer | totals | 6 | 6 |
 | KXFACUP2HTOTAL | soccer | half totals | 0 | 0 |
+| KXENGWLEAGUECUPBTTS | soccer | btts | 18 | 18 |
 | KXPERLEAGUECUPTOTAL | soccer | totals | 6 | 6 |
 | KXUSOPENCUPGAME | soccer | winner | 9 | 9 |
 | KXFROCUPTOTAL | soccer | totals | 6 | 1 |
@@ -576,23 +645,29 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | KXSAFFGAME | soccer | winner | 15 | 15 |
 | KXRUGBYESLMATCH | soccer | winner | 181 | 181 |
 | KXLALIGAGAME | soccer | winner | 486 | 486 |
+| KXITASUPERCUP1HSPREAD | soccer | spread | 0 | 0 |
 | KXLIGUE1TEAMTOTAL | soccer | team totals | 756 | 751 |
 | KXLALIGATOTAL | soccer | totals | 972 | 969 |
 | KXCHLLDPGAME | soccer | winner | 357 | 357 |
 | KXSVK2LGAME | soccer | winner | 336 | 335 |
 | KXSERIECCUPTOTAL | soccer | totals | 336 | 335 |
+| KXBRASILEIROBTEAMTOTAL | soccer | team totals | 0 | 0 |
+| KXCOPADELREY1HBTTS | soccer | btts | 10 | 6 |
 | KXBUNDESLIGA2GAME | soccer | winner | 405 | 405 |
 | KXLVAVIRGAME | soccer | winner | 159 | 159 |
 | KXSCOCHAMPTOTAL | soccer | totals | 120 | 120 |
 | KXURYPDTOTAL | soccer | totals | 815 | 812 |
+| KXINTLFRIENDLY1HTOTAL | soccer | half totals | 311 | 310 |
 | KXWCTEAMTOTAL | soccer | team totals | 0 | 0 |
 | KXARGPREMDIVGAME | soccer | winner | 765 | 765 |
 | KXARGPREMDIVTOTAL | soccer | totals | 1530 | 1528 |
+| KXMLBASGAME | baseball | winner | 0 | 0 |
 | KXPERLEAGUECUPGAME | soccer | winner | 3 | 3 |
 | KXUSLGAME | soccer | winner | 600 | 600 |
 | KXUSLTOTAL | soccer | totals | 1195 | 1193 |
 | KXBRASILEIROGAME | soccer | winner | 594 | 594 |
 | KXJLEAGUE1HTOTAL | soccer | half totals | 589 | 589 |
+| KXLIDOMSPREAD | baseball | spread | 12 | 12 |
 | KXJ2LEAGUETOTAL | soccer | totals | 1206 | 1205 |
 | KXITASUPERCUPTOTAL | soccer | totals | 0 | 0 |
 | KXISRPLCUPGAME | soccer | winner | 24 | 24 |
