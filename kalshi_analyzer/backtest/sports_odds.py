@@ -1,4 +1,4 @@
-"""Kalshi vs Pinnacle, soccer (2026-12-18). Owner: "historical data before the games to relate our odds to".
+"""Kalshi vs Pinnacle (or Betfair Exchange closing when Pinnacle is missing), soccer (2026-12-18). Owner: "historical data before the games to relate our odds to".
 python -m kalshi_analyzer.backtest.sports_odds
 
 PRE-REGISTERED before any of this data was fetched or looked at:
@@ -74,7 +74,7 @@ def fetch_csv(url):
 
 
 def pinnacle_games():
-    cached = D._load("fd_games", None)
+    cached = D._load("fd_games2", None)
     if cached and cached.get("day") == dt.date.today().isoformat():
         return cached["games"]
     games, cols_seen = [], set()
@@ -96,16 +96,29 @@ def pinnacle_games():
                 continue
             if day < dt.date.today() - dt.timedelta(days=S.DAYS + 5):
                 continue
-            h, d, a = fnum(r, "PSCH", "PCH"), fnum(r, "PSCD", "PCD"), fnum(r, "PSCA", "PCA")
-            if not (h and d and a):
+            # Sharp source order (fixed 2026-12-18 after run 1 found no Pinnacle columns in the files, before any
+            # result): Pinnacle closing, else Betfair Exchange closing, else the market-average closing price.
+            src = None
+            for tag, cols in (("pinnacle", ("PSCH", "PSCD", "PSCA")), ("betfair", ("BFECH", "BFECD", "BFECA")),
+                              ("average", ("AvgCH", "AvgCD", "AvgCA"))):
+                h, d, a = (fnum(r, c) for c in cols)
+                if h and d and a:
+                    src = tag
+                    break
+            if not src:
                 continue
+            ou = [fnum(r, "PC>2.5"), fnum(r, "PC<2.5")]
+            if not (ou[0] and ou[1]):
+                ou = [fnum(r, "BFEC>2.5"), fnum(r, "BFEC<2.5")]
+            if not (ou[0] and ou[1]):
+                ou = [fnum(r, "AvgC>2.5"), fnum(r, "AvgC<2.5")]
             g = {"day": day.isoformat(), "home": r.get("HomeTeam") or r.get("Home"), "away": r.get("AwayTeam") or r.get("Away"),
-                 "odds": [h, d, a], "ou": [fnum(r, "PC>2.5"), fnum(r, "PC<2.5")], "src": u.rsplit("/", 1)[-1]}
+                 "odds": [h, d, a], "ou": ou, "src": u.rsplit("/", 1)[-1], "book": src}
             games.append(g)
             n += 1
-        D.log(f"  {u}: {n} games with Pinnacle closing odds")
+        D.log(f"  {u}: {n} games with closing odds")
     D.log(f"football-data columns seen: {sorted(cols_seen)[:80]}")
-    D._save("fd_games", {"day": dt.date.today().isoformat(), "games": games})
+    D._save("fd_games2", {"day": dt.date.today().isoformat(), "games": games})
     return games
 
 
@@ -211,6 +224,7 @@ def run():
                 continue
             g, flip = hit
             matched[s["kind"]] += 1
+            matched["book " + g.get("book", "?")] += 1
             if s["kind"] == "winner":
                 f = fair3(g["odds"])
                 fh, fd, fa = (f[2], f[1], f[0]) if flip else (f[0], f[1], f[2])
@@ -268,6 +282,7 @@ def run():
     else:
         note = "No prices compared."
     note += f" Games matched: winner {matched['winner']}/{tried['winner']}, totals {matched['totals']}/{tried['totals']}."
+    note += " Sharp price from: " + ", ".join(f"{k[5:]} {v}" for k, v in matched.items() if k.startswith("book ")) + "."
     sec = {"key": "soccer_pinnacle", "name": "Soccer: Kalshi vs Pinnacle (before kick-off)", "verdict": {"text": text, "pass": ok},
            "note": note, "rows": [main] + rows, "main_curve": []}
     OUT_JSON.write_text(json.dumps({"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "sections": [sec]}, indent=1))
