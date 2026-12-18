@@ -64,8 +64,8 @@ STAKE = 10.0
 DAYS = 150
 OUT_MD = C.ROOT / "reports" / "sports_test.md"
 OUT_JSON = C.DASHBOARD_DATA / "sports_test.json"
-WINDOW_H = {"tennis": 5, "soccer": 3}
-LATE_MIN = {"tennis": 45, "soccer": 25}
+WINDOW_H = {"tennis": 5, "soccer": 3, "basketball": 3.5, "football": 4, "hockey": 3.5, "baseball": 4}
+LATE_MIN = {"tennis": 45, "soccer": 25, "basketball": 15, "football": 15, "hockey": 15, "baseball": 25}
 MAIN_BAND = (0.90, 0.96)
 BANDS = [(0.70, 0.80), (0.80, 0.90), MAIN_BAND, (0.96, 0.995)]
 MAX_SPREAD = 0.04
@@ -76,7 +76,13 @@ MARKUPS = (0.0, 0.03, 0.06)
 
 # Cleanup 2026-12-18 after the first run listed series (no results were tuned on): drop half-time and team totals,
 # e-sports soccer, table tennis, basketball and cricket that the keyword match let in.
-EXCLUDE_RE = re.compile(r"1H|2H|TEAMTOTAL|ESOCCER|TABLETENNIS|ITTF|WTT|TTELITE|BBSERIEA|IPLGAME|SIXKINGS")
+EXCLUDE_RE = re.compile(r"1Q|2Q|3Q|4Q|QUARTER|PERIOD|INNING|F5|ESOCCER|TABLETENNIS|ITTF|WTT|TTELITE|IPLGAME|SIXKINGS")
+# Round 2 (2026-12-18, owner picked "other bet types"; same rules and pass bar, judged per sport + bet type):
+# soccer both-teams-score and spreads; basketball, American football, hockey, baseball winners, totals, spreads.
+US_RE = {"basketball": re.compile(r"basketball|\bNBA\b|WNBA|NCAAB|EUROLEAGUE|BBSERIEA", re.I),
+         "football": re.compile(r"\bNFL\b|NCAAF|college football|american football", re.I),
+         "hockey": re.compile(r"hockey|\bNHL\b|\bKHL\b|\bAHL\b", re.I),
+         "baseball": re.compile(r"baseball|\bMLB\b|\bKBO\b|\bNPB\b", re.I)}
 TENNIS_RE = re.compile(r"tennis|\bATP\b|\bWTA\b|\bITF\b|challenger", re.I)
 SOCCER_RE = re.compile(r"soccer|football club|premier league|la liga|serie a|bundesliga|ligue 1|\bMLS\b|champions league|"
                        r"europa|liga mx|eredivisie|super league|dimayor|primeira|copa|fifa|uefa", re.I)
@@ -112,13 +118,25 @@ def discover():
         text = " ".join([t, s.get("title") or "", " ".join(s.get("tags") or [])])
         if "MVE" in t or "PARLAY" in t.upper() or EXCLUDE_RE.search(t):
             continue
-        sport = "tennis" if TENNIS_RE.search(text) else "soccer" if SOCCER_RE.search(text) else None
+        sport = next((k for k, r in US_RE.items() if r.search(text)), None)
         if not sport:
+            sport = "tennis" if TENNIS_RE.search(text) else "soccer" if SOCCER_RE.search(text) else None
+        if not sport:
+            continue
+        if sport != "soccer" and re.search(r"1H|2H|HALF|TEAMTOTAL", t):
             continue
         if t.endswith("MATCH") or t.endswith("GAME"):
             kind = "winner"
-        elif "TOTAL" in t and sport == "soccer":
+        elif "TEAMTOTAL" in t:
+            kind = "team totals"
+        elif re.search(r"1H|2H", t) and t.endswith("TOTAL"):
+            kind = "half totals"
+        elif t.endswith("TOTAL") and sport != "tennis":
             kind = "totals"
+        elif t.endswith("SPREAD") and sport != "tennis":
+            kind = "spread"
+        elif t.endswith("BTTS") and sport == "soccer":
+            kind = "btts"
         else:
             continue
         out.append({"ticker": t, "title": s.get("title") or "", "sport": sport, "kind": kind})
@@ -162,12 +180,13 @@ def fetch_one(s, deadline):
             if r.get("close_time"):
                 by_ev[r["event_ticker"]].append(r)
         evs = sorted(by_ev, key=lambda e: max(m["close_time"] for m in by_ev[e]))
-        if len(evs) > EVENTS_CAP:
-            step = len(evs) / EVENTS_CAP
-            evs = [evs[int(k * step)] for k in range(EVENTS_CAP)]
+        cap = EVENTS_CAP if (s["sport"], s["kind"]) in (("tennis", "winner"), ("soccer", "winner"), ("soccer", "totals")) else 400
+        if len(evs) > cap:
+            step = len(evs) / cap
+            evs = [evs[int(k * step)] for k in range(cap)]
         for ev in evs:
             ms = sorted(by_ev[ev], key=lambda m: m["ticker"])
-            if s["kind"] == "totals" and len(ms) > TOTALS_PER_EVENT:
+            if s["kind"] != "winner" and len(ms) > TOTALS_PER_EVENT:
                 ms = ms[:TOTALS_PER_EVENT]
             for m in ms:
                 cached["markets"][m["ticker"]] = m
@@ -282,8 +301,12 @@ def collect():
                     continue
                 key = (s["sport"], s["kind"], rule, band_name(b))
                 ev = m["event_ticker"]
-                old = groups[key].get(ev)
-                if old is None or ts < old["ts"]:
+                keys = [key]
+                if side == "yes" and "total" in s["kind"]:  # owner 12-18: "will score" bets = YES on the over only
+                    keys.append((s["sport"], s["kind"] + " - overs only", rule, band_name(b)))
+                for key in keys:
+                  old = groups[key].get(ev)
+                  if old is None or ts < old["ts"]:
                     groups[key][ev] = {**tr, "ts": ts, "date": G.iso(ts), "group": G.iso(ts), "event": ev,
                                        "pnl1": tr1["pnl"] if tr1 else tr["pnl"], "cost1": tr1["cost"] if tr1 else tr["cost"],
                                        "mins_left": round((D._ts(m["close_time"]) - ts) / 60)}
@@ -496,8 +519,11 @@ def score():
     groups, coverage = collect()
     sections = []
     judged_all = []
-    for sport, kind, label in (("tennis", "winner", "Tennis: match winner"), ("soccer", "winner", "Soccer: game winner (incl. tie)"),
-                               ("soccer", "totals", "Soccer: total goals")):
+    KIND = {"winner": "winner", "totals": "total points/goals", "spread": "spread (win by X)", "btts": "both teams score"}
+    base = [("tennis", "winner", "Tennis: match winner"), ("soccer", "winner", "Soccer: game winner (incl. tie)"),
+            ("soccer", "totals", "Soccer: total goals")]
+    extra = sorted({(k[0], k[1]) for k in groups} - {(a, b) for a, b, _ in base})
+    for sport, kind, label in base + [(a, b, f"{a.capitalize()}: {KIND.get(b, b)}") for a, b in extra]:
         rows = []
         main = None
         for rule in ("in-play", "early", "late"):

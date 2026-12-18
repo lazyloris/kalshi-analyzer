@@ -27,10 +27,10 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: data/backtest_cache
-          key: sports-${{ github.run_id }}
+          key: sports2-${{ github.run_id }}
           restore-keys: |
+            sports2-
             sports-50187874857
-            sports-
       - name: Download and score
         run: python -m kalshi_analyzer.backtest.sports ${{ github.event.inputs.cmd || 'all' }} --budget 290
       - name: Save downloads
@@ -38,7 +38,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: data/backtest_cache
-          key: sports-${{ github.run_id }}
+          key: sports2-${{ github.run_id }}
       - name: Save results to the repo
         if: ${{ !cancelled() }}
         run: |
