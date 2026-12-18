@@ -1,18 +1,18 @@
 # Soccer: Kalshi vs Pinnacle
 
-**FAIL: 458 bets, win rate 19.0%, -12.5% per $ (-17.6% at 1c worse), t -0.28, halves $-602.47 / $+4.57.**
+**NOT ENOUGH DATA: 45 bets (need 200).**
 
-4211 prices compared. Average gap Kalshi vs Pinnacle 5.1c. Accuracy score (lower is better): Kalshi 0.1942, Pinnacle 0.2143. Games matched: winner 1043/2740, totals 2041/4060. Sharp price from: betfair 3084.
+3756 prices compared. Average gap Kalshi vs Pinnacle 0.8c. Accuracy score (lower is better): Kalshi 0.2005, Pinnacle 0.2015. Games matched: winner 1043/2740, totals 1033/2554. Sharp price from: betfair 2076.
 
 | Rule | Bets | Win rate | Avg price | Per $ | Per $ at 1c worse | Profit | t |
 |---|---|---|---|---|---|---|---|
-| Pooled, edge >= 3c (JUDGED) | 458 | 19.0% | 0.2136 | -12.5% | -17.6% | $-597.90 | -0.28 |
+| Pooled, edge >= 3c (JUDGED) | 45 | 35.6% | 0.3827 | -30.4% | -32.3% | $-140.24 | -1.49 |
 | winner, edge >= 1c | 215 | 36.3% | 0.4292 | -26.8% | -28.6% | $-586.01 | -3.6 |
-| totals, edge >= 1c | 457 | 19.5% | 0.2216 | -11.4% | -16.6% | $-543.48 | 0.14 |
+| totals, edge >= 1c | 44 | 40.9% | 0.4691 | -19.2% | -21.3% | $-85.82 | -1.48 |
 | winner, edge >= 3c | 39 | 30.8% | 0.3764 | -40.2% | -41.8% | $-160.67 | -2.36 |
-| totals, edge >= 3c | 419 | 17.9% | 0.1985 | -10.0% | -15.4% | $-437.23 | -0.08 |
+| totals, edge >= 3c | 6 | 66.7% | 0.4233 | +33.2% | +30.7% | $+20.43 | 0.34 |
 | winner, edge >= 5c | 31 | 22.6% | 0.3577 | -59.8% | -60.8% | $-190.65 | -3.27 |
-| totals, edge >= 5c | 418 | 17.7% | 0.1976 | -10.2% | -15.6% | $-444.08 | -0.09 |
+| totals, edge >= 5c | 5 | 60.0% | 0.392 | +26.4% | +24.2% | $+13.58 | 0.06 |
 
 ## Check: accuracy by source file (Brier, lower = better)
 
@@ -27,19 +27,16 @@
 | MEX.csv | 231 | 0.2131 | 0.2144 | 0.6c |
 | D2.csv | 225 | 0.1979 | 0.1982 | 0.5c |
 | POL.csv | 207 | 0.2006 | 0.2005 | 0.8c |
-| I1.csv | 199 | 0.2033 | 0.2573 | 19.8c |
 | G1.csv | 193 | 0.1496 | 0.1540 | 1.0c |
-| E0.csv | 185 | 0.1942 | 0.2732 | 16.7c |
 | SWE.csv | 180 | 0.2044 | 0.2047 | 0.7c |
 | SWZ.csv | 135 | 0.1898 | 0.1962 | 1.7c |
-| D1.csv | 134 | 0.1687 | 0.3782 | 42.4c |
 | E2.csv | 119 | 0.2520 | 0.2579 | 0.9c |
-| F1.csv | 86 | 0.1136 | 0.2875 | 37.5c |
+| I1.csv | 109 | 0.2362 | 0.2381 | 1.4c |
+| E0.csv | 95 | 0.2498 | 0.2511 | 0.7c |
 | CHN.csv | 81 | 0.1576 | 0.1626 | 1.9c |
 | N1.csv | 67 | 0.2020 | 0.2040 | 1.1c |
-| P1.csv | 38 | 0.1016 | 0.2845 | 39.4c |
-| SC0.csv | 28 | 0.1401 | 0.3329 | 45.6c |
 | SC1.csv | 15 | 0.2554 | 0.2473 | 2.1c |
+| F1.csv | 11 | 0.1991 | 0.1804 | 6.2c |
 | JPN.csv | 3 | 0.3138 | 0.2701 | 4.2c |
 | I2.csv | 2 | 0.3336 | 0.4876 | 11.8c |
 
@@ -48,42 +45,42 @@
 | Kind | File | Day | Kalshi title | Market | FD home | FD away | Book fair | Kalshi mid | Result |
 |---|---|---|---|---|---|---|---|---|---|
 | winner | SWZ.csv | 2026-10-11 | Grasshopper vs Young Boys | Grasshopper | Grasshoppers | Young Boys | 0.16 | 0.155 | no |
-| winner | SWZ.csv | 2026-12-05 | Thun vs Luzern | Luzern | Thun | Luzern | 0.363 | 0.005 | no |
-| totals | I1.csv | 2026-12-06 | Genoa vs Torino: First Half Total | KXSERIEA1HTOTAL-26DEC06GENTOR-3 | Genoa | Torino | 0.399 | 0.075 | no |
-| totals | E0.csv | 2026-12-12 | Manchester City vs Chelsea: Total Goals | KXEPLTOTAL-26DEC12MCICFC-3 | Man City | Chelsea | 0.653 | 0.645 | yes |
-| winner | ARG.csv | 2026-10-14 | Junin vs River Plate | River Plate | Sarmiento Junin | River Plate | 0.638 | 0.635 | no |
-| winner | ARG.csv | 2026-10-31 | Riestra vs Talleres Cordoba | Riestra | Dep. Riestra | Talleres Cordoba | 0.361 | 0.375 | no |
-| winner | ARG.csv | 2026-11-28 | Instituto Cordoba vs River Plate | River Plate | Instituto | River Plate | 0.476 | 0.48 | yes |
-| winner | BRA.csv | 2026-10-24 | Internacional vs Botafogo | Internacional | Internacional | Botafogo RJ | 0.432 | 0.427 | yes |
-| winner | BRA.csv | 2026-11-21 | Palmeiras vs Flamengo | Palmeiras | Palmeiras | Flamengo RJ | 0.345 | 0.347 | no |
-| winner | SWE.csv | 2026-10-18 | Orgryte vs GAIS | Orgryte | Orgryte | GAIS | 0.168 | 0.165 | yes |
-| winner | SWE.csv | 2026-11-08 | AIK vs BK Hacken | BK Hacken | AIK | Hacken | 0.648 | 0.65 | no |
-| winner | MEX.csv | 2026-10-20 | San Luis vs Queretaro | Queretaro | Atl. San Luis | Queretaro | 0.325 | 0.325 | no |
-| winner | MEX.csv | 2026-11-08 | Leon vs Guadalajara | Leon | Club Leon | Guadalajara Chivas | 0.242 | 0.245 | no |
-| totals | D1.csv | 2026-11-07 | Leipzig vs Augsburg: Team Total | KXBUNDESLIGATEAMTOTAL-26NOV07RBLFCA-FCA3 | RB Leipzig | Augsburg | 0.79 | 0.145 | no |
-| totals | E0.csv | 2026-12-02 | Manchester City vs Leeds United: Second Half Total | KXEPL2HTOTAL-26DEC02MCILEE-3 | Man City | Leeds | 0.578 | 0.25 | no |
-| winner | EC.csv | 2026-10-31 | Tamworth vs Woking | Tamworth | Tamworth | Woking | 0.406 | 0.41 | no |
-| winner | EC.csv | 2026-11-24 | Altrincham vs Wealdstone | Altrincham | Altrincham | Wealdstone | 0.46 | 0.475 | yes |
-| winner | EC.csv | 2026-12-09 | Barrow vs Tamworth | Barrow | Barrow | Tamworth | 0.634 | 0.625 | yes |
-| winner | POL.csv | 2026-10-12 | Katowice vs Wieczysta Krakow | Wieczysta Krakow | GKS Katowice | Wieczysta Krakow | 0.295 | 0.295 | no |
-| winner | POL.csv | 2026-11-21 | Cracovia Krakow vs Jagiellonia | Tie | Cracovia | Jagiellonia | 0.263 | 0.255 | no |
-| winner | SP1.csv | 2026-10-16 | Deportivo De La Coruna vs Levante | Tie | La Coruna | Levante | 0.276 | 0.275 | yes |
-| winner | SP1.csv | 2026-11-08 | Villarreal vs Getafe | Villarreal | Villarreal | Getafe | 0.633 | 0.645 | yes |
-| winner | SP1.csv | 2026-12-13 | Deportivo De La Coruna vs Bilbao | Tie | La Coruna | Ath Bilbao | 0.296 | 0.285 | yes |
-| winner | G1.csv | 2026-11-08 | POT Iraklis vs Panathinaikos | Panathinaikos | Iraklis | Panathinaikos | 0.758 | 0.765 | yes |
-| totals | F1.csv | 2026-10-23 | Stade Brest 29 vs Nice: Team Total | KXLIGUE1TEAMTOTAL-26OCT23STBNIC-NIC3 | Brest | Nice | 0.552 | 0.15 | no |
-| totals | SC1.csv | 2026-11-21 | Arbroath vs Stenhousemuir: Total Goals | KXSCOCHAMPTOTAL-26NOV21ARBSTE-3 | Arbroath | Stenhousemuir | 0.433 | 0.43 | yes |
-| winner | D2.csv | 2026-11-06 | Dresden vs Greuther Furth | Greuther Furth | Dresden | Greuther Furth | 0.25 | 0.255 | no |
-| winner | D2.csv | 2026-12-11 | Magdeburg vs Nuremberg | Nuremberg | Magdeburg | Nurnberg | 0.195 | 0.195 | no |
-| winner | USA.csv | 2026-10-14 | Los Angeles G vs Portland | Portland | Los Angeles Galaxy | Portland Timbers | 0.305 | 0.315 | no |
-| winner | USA.csv | 2026-10-28 | New England vs New York RB | Tie | New England Revolution | New York Red Bulls | 0.248 | 0.235 | no |
-| winner | USA.csv | 2026-11-07 | Austin vs Portland | Tie | Austin FC | Portland Timbers | 0.216 | 0.205 | no |
-| winner | CHN.csv | 2026-10-11 | Liaoning Tieren vs Wuhan Three Towns FC | Wuhan Three Towns FC | Liaoning Tieren | Wuhan Three Towns | 0.262 | 0.265 | no |
-| totals | E2.csv | 2026-10-24 | Doncaster vs Sheffield Wednesday: Total Goals | KXEFLL1TOTAL-26OCT24DRSHW-3 | Doncaster | Sheffield Weds | 0.562 | 0.565 | no |
-| winner | E1.csv | 2026-10-13 | Bristol City vs Blackburn | Tie | Bristol City | Blackburn | 0.288 | 0.275 | no |
-| winner | E1.csv | 2026-10-24 | Cardiff vs Birmingham | Tie | Cardiff | Birmingham | 0.256 | 0.255 | no |
-| winner | E1.csv | 2026-11-07 | Birmingham vs Swansea | Tie | Birmingham | Swansea | 0.262 | 0.265 | no |
-| winner | E1.csv | 2026-11-28 | Birmingham vs Bolton | Tie | Birmingham | Bolton | 0.208 | 0.205 | no |
-| winner | E1.csv | 2026-12-12 | Cardiff vs Southampton | Tie | Cardiff | Southampton | 0.237 | 0.235 | no |
-| totals | I1.csv | 2026-12-14 | Atalanta vs Genoa: Total Goals | KXSERIEATOTAL-26DEC14ATAGEN-3 | Atalanta | Genoa | 0.575 | 0.575 | yes |
-| totals | E1.csv | 2026-10-31 | Middlesbrough vs Charlton: Total Goals | KXEFLCHAMPIONSHIPTOTAL-26OCT31MIDCHA-3 | Middlesbrough | Charlton | 0.696 | 0.695 | yes |
+| winner | SWZ.csv | 2026-11-29 | Sion vs Young Boys | Sion | Sion | Young Boys | 0.401 | 0.395 | no |
+| totals | E0.csv | 2026-11-21 | Coventry vs Crystal Palace: Total Goals | KXEPLTOTAL-26NOV21COVCRY-3 | Coventry | Crystal Palace | 0.567 | 0.565 | yes |
+| totals | N1.csv | 2026-11-28 | Cambuur vs Sparta: Total Goals | KXEREDIVISIETOTAL-26NOV28CAMSPA-3 | Cambuur | Sparta Rotterdam | 0.685 | 0.685 | yes |
+| winner | ARG.csv | 2026-10-19 | Junin vs Barracas | Junin | Sarmiento Junin | Barracas Central | 0.406 | 0.415 | no |
+| winner | ARG.csv | 2026-11-02 | Rivadavia vs Banfield | Rivadavia | Ind. Rivadavia | Banfield | 0.59 | 0.595 | yes |
+| winner | E2.csv | 2026-10-30 | Newcastle Eagles vs Leicester Riders | Newcastle Eagles | Leicester | Stevenage | 0.165 | 0.545 | yes |
+| winner | BRA.csv | 2026-10-28 | Bahia vs Sao Paulo | Tie | Bahia | Sao Paulo | 0.258 | 0.258 | no |
+| winner | BRA.csv | 2026-11-23 | Santos vs Gremio | Tie | Santos | Gremio | 0.23 | 0.223 | no |
+| winner | SWE.csv | 2026-10-19 | Degerfors vs Kalmar | Tie | Degerfors | Kalmar | 0.301 | 0.305 | no |
+| winner | SWE.csv | 2026-11-08 | Kalmar vs Sirius | Tie | Kalmar | Sirius | 0.261 | 0.255 | no |
+| winner | MEX.csv | 2026-10-17 | Toluca vs San Luis | Toluca | Toluca | Atl. San Luis | 0.756 | 0.755 | no |
+| winner | MEX.csv | 2026-11-01 | Cruz Azul vs Leon | Tie | Cruz Azul | Club Leon | 0.234 | 0.235 | no |
+| winner | MEX.csv | 2026-12-06 | Guadalajara vs Monterrey: Regulation Time Moneyline | Reg Time: Tie | Guadalajara Chivas | Monterrey | 0.242 | 0.245 | yes |
+| winner | EC.csv | 2026-10-31 | Wealdstone vs Southend | Southend | Wealdstone | Southend | 0.499 | 0.505 | no |
+| winner | EC.csv | 2026-11-24 | Scunthorpe vs Gateshead | Gateshead | Scunthorpe | Gateshead | 0.167 | 0.165 | yes |
+| winner | EC.csv | 2026-12-08 | Harrogate vs Woking | Harrogate | Harrogate | Woking | 0.613 | 0.625 | no |
+| totals | SP1.csv | 2026-12-06 | Osasuna vs Elche: Total Goals | KXLALIGATOTAL-26DEC06OSAELC-3 | Osasuna | Elche | 0.466 | 0.465 | no |
+| winner | POL.csv | 2026-10-31 | Katowice vs Widzew Lodz | Widzew Lodz | GKS Katowice | Widzew Lodz | 0.284 | 0.285 | no |
+| winner | POL.csv | 2026-12-05 | Katowice vs Legia Warszawa | Tie | GKS Katowice | Legia | 0.275 | 0.275 | yes |
+| winner | SP1.csv | 2026-10-25 | Bilbao vs Getafe | Tie | Ath Bilbao | Getafe | 0.242 | 0.235 | no |
+| winner | SP1.csv | 2026-11-23 | Levante vs Elche | Tie | Levante | Elche | 0.268 | 0.265 | yes |
+| winner | G1.csv | 2026-10-11 | POT Iraklis vs Levadiakos | Levadiakos | Iraklis | Levadeiakos | 0.264 | 0.265 | no |
+| winner | G1.csv | 2026-11-08 | Olympiacos vs PAOK | Olympiacos | Olympiakos | PAOK | 0.623 | 0.625 | no |
+| totals | SC1.csv | 2026-12-01 | Dunfermline vs Arbroath: Total Goals | KXSCOCHAMPTOTAL-26DEC01DUNARB-3 | Dunfermline | Arbroath | 0.538 | 0.535 | no |
+| winner | D2.csv | 2026-11-01 | St. Pauli vs Nuremberg | Nuremberg | St Pauli | Nurnberg | 0.273 | 0.285 | yes |
+| winner | D2.csv | 2026-12-05 | Nuremberg vs Bochum | Bochum | Nurnberg | Bochum | 0.272 | 0.285 | yes |
+| winner | USA.csv | 2026-10-14 | Columbus vs Charlotte | Columbus | Columbus Crew | Charlotte | 0.547 | 0.555 | yes |
+| winner | USA.csv | 2026-10-24 | New York RB vs Miami | Miami | New York Red Bulls | Inter Miami | 0.482 | 0.495 | no |
+| winner | USA.csv | 2026-10-31 | Kansas City vs Dallas | Kansas City | Sporting Kansas City | FC Dallas | 0.287 | 0.285 | no |
+| winner | USA.csv | 2026-11-22 | Chicago Fire vs Charlotte | Charlotte | Chicago Fire | Charlotte | 0.176 | 0.175 | yes |
+| winner | CHN.csv | 2026-10-18 | Shanghai Port vs Chengdu Rongcheng | Shanghai Port | Shanghai Port | Chengdu Rongcheng | 0.517 | 0.525 | yes |
+| totals | E2.csv | 2026-10-31 | Plymouth vs Reading: Total Goals | KXEFLL1TOTAL-26OCT31PAREA-3 | Plymouth | Reading | 0.585 | 0.585 | no |
+| winner | E1.csv | 2026-10-13 | Bristol City vs Blackburn | Bristol City | Bristol City | Blackburn | 0.428 | 0.445 | no |
+| winner | E1.csv | 2026-10-24 | Wolverhampton vs Watford | Watford | Wolves | Watford | 0.134 | 0.135 | no |
+| winner | E1.csv | 2026-11-07 | Wrexham vs Wolverhampton | Wolverhampton | Wrexham | Wolves | 0.463 | 0.465 | no |
+| winner | E1.csv | 2026-11-25 | Watford vs Blackburn | Tie | Watford | Blackburn | 0.281 | 0.285 | no |
+| winner | E1.csv | 2026-12-08 | Millwall vs Sheffield United | Sheffield United | Millwall | Sheffield United | 0.32 | 0.325 | no |
+| totals | I1.csv | 2026-10-28 | Monza vs Napoli: Total Goals | KXSERIEATOTAL-26OCT28MONNAP-3 | Monza | Napoli | 0.599 | 0.595 | yes |
+| totals | E1.csv | 2026-10-24 | Stoke vs Bristol City: Total Goals | KXEFLCHAMPIONSHIPTOTAL-26OCT24STKBRC-3 | Stoke | Bristol City | 0.451 | 0.455 | no |
