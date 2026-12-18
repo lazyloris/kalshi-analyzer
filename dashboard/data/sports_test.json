@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T05:02:59+00:00",
+ "generated_at": "2026-12-18T05:46:54+00:00",
  "stake": 10.0,
  "days": 150,
  "sections": [
@@ -6609,6 +6609,617 @@
      "avg_mins_left": 20,
      "rule": "up-by-2 97c+",
      "band": "up by 2 (from price)",
+     "judged": false
+    }
+   ],
+   "main_curve": []
+  },
+  {
+   "key": "soccer_scoring",
+   "name": "Soccer: high- vs low-scoring games",
+   "verdict": {
+    "text": "FAIL: no slice passed the stricter bar (4563 games had a pregame price).",
+    "pass": false
+   },
+   "rows": [
+    {
+     "name": "Winner, in-play 90-96c: high-scoring (over 2.5 at 60c+)",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 657,
+     "win_rate": 0.9254,
+     "pnl": 39.05,
+     "roi": 0.0062,
+     "first_half": 8.73,
+     "second_half": 30.32,
+     "max_drawdown": 47.63,
+     "avg_claimed": null,
+     "avg_price": 0.915,
+     "t": 0.2,
+     "groups": 109,
+     "worst_group": -22.91,
+     "by_year": {
+      "2026": {
+       "pnl": 39.05,
+       "roi": 0.0062,
+       "trades": 657
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": 20.23,
+       "roi": 0.009,
+       "trades": 234
+      },
+      "2026-Q4": {
+       "pnl": 18.82,
+       "roi": 0.0047,
+       "trades": 423
+      }
+     },
+     "roi_1c": -0.0052,
+     "avg_mins_left": 42,
+     "rule": "Winner, in-play 90-96c",
+     "band": "high-scoring",
+     "judged": false
+    },
+    {
+     "name": "Winner, in-play 90-96c: middle",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 802,
+     "win_rate": 0.9227,
+     "pnl": 13.25,
+     "roi": 0.0017,
+     "first_half": -23.67,
+     "second_half": 36.92,
+     "max_drawdown": 64.44,
+     "avg_claimed": null,
+     "avg_price": 0.9155,
+     "t": 0.31,
+     "groups": 121,
+     "worst_group": -37.58,
+     "by_year": {
+      "2026": {
+       "pnl": 13.25,
+       "roi": 0.0017,
+       "trades": 802
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": -1.66,
+       "roi": -0.0005,
+       "trades": 325
+      },
+      "2026-Q4": {
+       "pnl": 14.91,
+       "roi": 0.0033,
+       "trades": 477
+      }
+     },
+     "roi_1c": -0.0086,
+     "avg_mins_left": 31,
+     "rule": "Winner, in-play 90-96c",
+     "band": "middle",
+     "judged": false
+    },
+    {
+     "name": "Winner, in-play 90-96c: low-scoring (over 2.5 at 45c or less)",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 370,
+     "win_rate": 0.9054,
+     "pnl": -52.06,
+     "roi": -0.0147,
+     "first_half": 29.34,
+     "second_half": -81.4,
+     "max_drawdown": 122.79,
+     "avg_claimed": null,
+     "avg_price": 0.9132,
+     "t": -1.0,
+     "groups": 101,
+     "worst_group": -25.46,
+     "by_year": {
+      "2026": {
+       "pnl": -52.06,
+       "roi": -0.0147,
+       "trades": 370
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": 8.64,
+       "roi": 0.0043,
+       "trades": 210
+      },
+      "2026-Q4": {
+       "pnl": -60.7,
+       "roi": -0.0397,
+       "trades": 160
+      }
+     },
+     "roi_1c": -0.025,
+     "avg_mins_left": 29,
+     "rule": "Winner, in-play 90-96c",
+     "band": "low-scoring",
+     "judged": false
+    },
+    {
+     "name": "Totals, in-play 90-96c: high-scoring (over 2.5 at 60c+)",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 1594,
+     "win_rate": 0.9322,
+     "pnl": 214.83,
+     "roi": 0.0138,
+     "first_half": 104.77,
+     "second_half": 110.06,
+     "max_drawdown": 39.33,
+     "avg_claimed": null,
+     "avg_price": 0.9142,
+     "t": 0.65,
+     "groups": 131,
+     "worst_group": -31.43,
+     "by_year": {
+      "2026": {
+       "pnl": 214.83,
+       "roi": 0.0138,
+       "trades": 1594
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": 99.81,
+       "roi": 0.0172,
+       "trades": 597
+      },
+      "2026-Q4": {
+       "pnl": 115.02,
+       "roi": 0.0118,
+       "trades": 997
+      }
+     },
+     "roi_1c": 0.0031,
+     "avg_mins_left": 95,
+     "rule": "Totals, in-play 90-96c",
+     "band": "high-scoring",
+     "judged": false
+    },
+    {
+     "name": "Totals, in-play 90-96c: middle",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 1963,
+     "win_rate": 0.9037,
+     "pnl": -259.34,
+     "roi": -0.0135,
+     "first_half": -163.75,
+     "second_half": -95.59,
+     "max_drawdown": 310.02,
+     "avg_claimed": null,
+     "avg_price": 0.9104,
+     "t": -1.97,
+     "groups": 143,
+     "worst_group": -52.23,
+     "by_year": {
+      "2026": {
+       "pnl": -259.34,
+       "roi": -0.0135,
+       "trades": 1963
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": -111.78,
+       "roi": -0.0146,
+       "trades": 787
+      },
+      "2026-Q4": {
+       "pnl": -147.56,
+       "roi": -0.0128,
+       "trades": 1176
+      }
+     },
+     "roi_1c": -0.0239,
+     "avg_mins_left": 99,
+     "rule": "Totals, in-play 90-96c",
+     "band": "middle",
+     "judged": false
+    },
+    {
+     "name": "Totals, in-play 90-96c: low-scoring (over 2.5 at 45c or less)",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 768,
+     "win_rate": 0.8893,
+     "pnl": -177.23,
+     "roi": -0.0235,
+     "first_half": -111.91,
+     "second_half": -65.32,
+     "max_drawdown": 178.26,
+     "avg_claimed": null,
+     "avg_price": 0.9037,
+     "t": -1.31,
+     "groups": 132,
+     "worst_group": -42.02,
+     "by_year": {
+      "2026": {
+       "pnl": -177.23,
+       "roi": -0.0235,
+       "trades": 768
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": -108.71,
+       "roi": -0.0237,
+       "trades": 467
+      },
+      "2026-Q4": {
+       "pnl": -68.52,
+       "roi": -0.0232,
+       "trades": 301
+      }
+     },
+     "roi_1c": -0.0329,
+     "avg_mins_left": 93,
+     "rule": "Totals, in-play 90-96c",
+     "band": "low-scoring",
+     "judged": false
+    },
+    {
+     "name": "No more goals (cushion 1): high-scoring (over 2.5 at 60c+)",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 960,
+     "win_rate": 0.5177,
+     "pnl": -384.89,
+     "roi": -0.0398,
+     "first_half": -249.44,
+     "second_half": -135.45,
+     "max_drawdown": 480.97,
+     "avg_claimed": null,
+     "avg_price": 0.5163,
+     "t": -1.72,
+     "groups": 124,
+     "worst_group": -83.24,
+     "by_year": {
+      "2026": {
+       "pnl": -384.89,
+       "roi": -0.0398,
+       "trades": 960
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": -18.23,
+       "roi": -0.0071,
+       "trades": 258
+      },
+      "2026-Q4": {
+       "pnl": -366.66,
+       "roi": -0.0517,
+       "trades": 702
+      }
+     },
+     "roi_1c": -0.0579,
+     "avg_mins_left": 20,
+     "rule": "No more goals (cushion 1)",
+     "band": "high-scoring",
+     "judged": false
+    },
+    {
+     "name": "No more goals (cushion 1): middle",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 1190,
+     "win_rate": 0.6118,
+     "pnl": 253.77,
+     "roi": 0.0214,
+     "first_half": -261.57,
+     "second_half": 515.34,
+     "max_drawdown": 309.19,
+     "avg_claimed": null,
+     "avg_price": 0.5833,
+     "t": -0.16,
+     "groups": 138,
+     "worst_group": -76.61,
+     "by_year": {
+      "2026": {
+       "pnl": 253.77,
+       "roi": 0.0214,
+       "trades": 1190
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": 1.42,
+       "roi": 0.0004,
+       "trades": 346
+      },
+      "2026-Q4": {
+       "pnl": 252.35,
+       "roi": 0.0299,
+       "trades": 844
+      }
+     },
+     "roi_1c": 0.0038,
+     "avg_mins_left": 20,
+     "rule": "No more goals (cushion 1)",
+     "band": "middle",
+     "judged": false
+    },
+    {
+     "name": "No more goals (cushion 1): low-scoring (over 2.5 at 45c or less)",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 444,
+     "win_rate": 0.6104,
+     "pnl": -349.23,
+     "roi": -0.0793,
+     "first_half": -159.18,
+     "second_half": -190.05,
+     "max_drawdown": 383.47,
+     "avg_claimed": null,
+     "avg_price": 0.6383,
+     "t": -1.03,
+     "groups": 124,
+     "worst_group": -35.06,
+     "by_year": {
+      "2026": {
+       "pnl": -349.23,
+       "roi": -0.0793,
+       "trades": 444
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": -173.76,
+       "roi": -0.0785,
+       "trades": 224
+      },
+      "2026-Q4": {
+       "pnl": -175.47,
+       "roi": -0.0803,
+       "trades": 220
+      }
+     },
+     "roi_1c": -0.0921,
+     "avg_mins_left": 20,
+     "rule": "No more goals (cushion 1)",
+     "band": "low-scoring",
+     "judged": false
+    },
+    {
+     "name": "Not 2 more goals (cushion 2): high-scoring (over 2.5 at 60c+)",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 961,
+     "win_rate": 0.8283,
+     "pnl": -103.89,
+     "roi": -0.0111,
+     "first_half": -55.55,
+     "second_half": -48.34,
+     "max_drawdown": 181.53,
+     "avg_claimed": null,
+     "avg_price": 0.8274,
+     "t": -0.9,
+     "groups": 125,
+     "worst_group": -38.58,
+     "by_year": {
+      "2026": {
+       "pnl": -103.89,
+       "roi": -0.0111,
+       "trades": 961
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": -64.08,
+       "roi": -0.0243,
+       "trades": 272
+      },
+      "2026-Q4": {
+       "pnl": -39.81,
+       "roi": -0.0059,
+       "trades": 689
+      }
+     },
+     "roi_1c": -0.0226,
+     "avg_mins_left": 20,
+     "rule": "Not 2 more goals (cushion 2)",
+     "band": "high-scoring",
+     "judged": false
+    },
+    {
+     "name": "Not 2 more goals (cushion 2): middle",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 1232,
+     "win_rate": 0.8823,
+     "pnl": 106.93,
+     "roi": 0.009,
+     "first_half": -25.71,
+     "second_half": 132.64,
+     "max_drawdown": 82.47,
+     "avg_claimed": null,
+     "avg_price": 0.8694,
+     "t": 1.83,
+     "groups": 141,
+     "worst_group": -37.03,
+     "by_year": {
+      "2026": {
+       "pnl": 106.93,
+       "roi": 0.009,
+       "trades": 1232
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": -20.13,
+       "roi": -0.0054,
+       "trades": 388
+      },
+      "2026-Q4": {
+       "pnl": 127.06,
+       "roi": 0.0156,
+       "trades": 844
+      }
+     },
+     "roi_1c": -0.0019,
+     "avg_mins_left": 20,
+     "rule": "Not 2 more goals (cushion 2)",
+     "band": "middle",
+     "judged": false
+    },
+    {
+     "name": "Not 2 more goals (cushion 2): low-scoring (over 2.5 at 45c or less)",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 483,
+     "win_rate": 0.9027,
+     "pnl": -1.19,
+     "roi": -0.0003,
+     "first_half": -12.78,
+     "second_half": 11.59,
+     "max_drawdown": 64.08,
+     "avg_claimed": null,
+     "avg_price": 0.9003,
+     "t": 0.31,
+     "groups": 122,
+     "worst_group": -27.34,
+     "by_year": {
+      "2026": {
+       "pnl": -1.19,
+       "roi": -0.0003,
+       "trades": 483
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": -18.87,
+       "roi": -0.0079,
+       "trades": 247
+      },
+      "2026-Q4": {
+       "pnl": 17.68,
+       "roi": 0.0078,
+       "trades": 236
+      }
+     },
+     "roi_1c": -0.01,
+     "avg_mins_left": 20,
+     "rule": "Not 2 more goals (cushion 2)",
+     "band": "low-scoring",
+     "judged": false
+    },
+    {
+     "name": "Up by 2 (95c+ late): high-scoring (over 2.5 at 60c+)",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 95,
+     "win_rate": 0.9789,
+     "pnl": -0.5,
+     "roi": -0.0005,
+     "first_half": -0.8,
+     "second_half": 0.3,
+     "max_drawdown": 9.18,
+     "avg_claimed": null,
+     "avg_price": 0.9775,
+     "t": 1.14,
+     "groups": 51,
+     "worst_group": -9.18,
+     "by_year": {
+      "2026": {
+       "pnl": -0.5,
+       "roi": -0.0005,
+       "trades": 95
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": -5.18,
+       "roi": -0.0211,
+       "trades": 25
+      },
+      "2026-Q4": {
+       "pnl": 4.68,
+       "roi": 0.0068,
+       "trades": 70
+      }
+     },
+     "roi_1c": -0.0056,
+     "avg_mins_left": 20,
+     "rule": "Up by 2 (95c+ late)",
+     "band": "high-scoring",
+     "judged": false
+    },
+    {
+     "name": "Up by 2 (95c+ late): middle",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 112,
+     "win_rate": 0.9821,
+     "pnl": 5.0,
+     "roi": 0.0046,
+     "first_half": 13.02,
+     "second_half": -8.02,
+     "max_drawdown": 18.91,
+     "avg_claimed": null,
+     "avg_price": 0.9754,
+     "t": 0.11,
+     "groups": 61,
+     "worst_group": -9.73,
+     "by_year": {
+      "2026": {
+       "pnl": 5.0,
+       "roi": 0.0046,
+       "trades": 112
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": 9.29,
+       "roi": 0.0244,
+       "trades": 39
+      },
+      "2026-Q4": {
+       "pnl": -4.29,
+       "roi": -0.006,
+       "trades": 73
+      }
+     },
+     "roi_1c": -0.0017,
+     "avg_mins_left": 20,
+     "rule": "Up by 2 (95c+ late)",
+     "band": "middle",
+     "judged": false
+    },
+    {
+     "name": "Up by 2 (95c+ late): low-scoring (over 2.5 at 45c or less)",
+     "desc": "Split by pregame over-2.5 price",
+     "trades": 45,
+     "win_rate": 0.9333,
+     "pnl": -20.63,
+     "roi": -0.0468,
+     "first_half": 4.64,
+     "second_half": -25.27,
+     "max_drawdown": 26.72,
+     "avg_claimed": null,
+     "avg_price": 0.9771,
+     "t": -1.21,
+     "groups": 38,
+     "worst_group": -9.82,
+     "by_year": {
+      "2026": {
+       "pnl": -20.63,
+       "roi": -0.0468,
+       "trades": 45
+      }
+     },
+     "by_quarter": {
+      "2026-Q3": {
+       "pnl": 4.55,
+       "roi": 0.0221,
+       "trades": 21
+      },
+      "2026-Q4": {
+       "pnl": -25.18,
+       "roi": -0.1071,
+       "trades": 24
+      }
+     },
+     "roi_1c": -0.0521,
+     "avg_mins_left": 20,
+     "rule": "Up by 2 (95c+ late)",
+     "band": "low-scoring",
      "judged": false
     }
    ],

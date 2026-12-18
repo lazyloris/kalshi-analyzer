@@ -1,6 +1,6 @@
 # Sports late-game favorites test
 
-Run 2026-12-18T05:02:59+00:00 UTC. Last 150 days of Kalshi markets, 1-minute quotes, $10 bets, taker fee.
+Run 2026-12-18T05:46:54+00:00 UTC. Last 150 days of Kalshi markets, 1-minute quotes, $10 bets, taker fee.
 Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate from the crypto books.
 
 ## Tennis: match winner
@@ -82,6 +82,28 @@ Rules and pass bars are fixed in `kalshi_analyzer/backtest/sports.py`. Separate 
 | up-by-2 93c+ | 813 | 96.8% | 0.97 | -0.4% | -1.1% | $-35.74 | 0.03 | $56.03 | 20 |
 | up-by-2 95c+ | 685 | 97.5% | 0.98 | -0.4% | -0.9% | $-23.13 | 0.2 | $44.11 | 20 |
 | up-by-2 97c+ | 527 | 97.9% | 0.98 | -0.5% | -1.0% | $-28.20 | -0.46 | $38.89 | 20 |
+
+## Soccer: high- vs low-scoring games
+
+**FAIL: no slice passed the stricter bar (4563 games had a pregame price).**
+
+| Rule | Bets | Win rate | Avg price | Per $ | Per $ at 1c worse | Profit | t | Max drop | Avg min left |
+|---|---|---|---|---|---|---|---|---|---|
+| Winner, in-play 90-96c: high-scoring (over 2.5 at 60c+) | 657 | 92.5% | 0.92 | +0.6% | -0.5% | $+39.05 | 0.2 | $47.63 | 42 |
+| Winner, in-play 90-96c: middle | 802 | 92.3% | 0.92 | +0.2% | -0.9% | $+13.25 | 0.31 | $64.44 | 31 |
+| Winner, in-play 90-96c: low-scoring (over 2.5 at 45c or less) | 370 | 90.5% | 0.91 | -1.5% | -2.5% | $-52.06 | -1.0 | $122.79 | 29 |
+| Totals, in-play 90-96c: high-scoring (over 2.5 at 60c+) | 1594 | 93.2% | 0.91 | +1.4% | +0.3% | $+214.83 | 0.65 | $39.33 | 95 |
+| Totals, in-play 90-96c: middle | 1963 | 90.4% | 0.91 | -1.4% | -2.4% | $-259.34 | -1.97 | $310.02 | 99 |
+| Totals, in-play 90-96c: low-scoring (over 2.5 at 45c or less) | 768 | 88.9% | 0.90 | -2.4% | -3.3% | $-177.23 | -1.31 | $178.26 | 93 |
+| No more goals (cushion 1): high-scoring (over 2.5 at 60c+) | 960 | 51.8% | 0.52 | -4.0% | -5.8% | $-384.89 | -1.72 | $480.97 | 20 |
+| No more goals (cushion 1): middle | 1190 | 61.2% | 0.58 | +2.1% | +0.4% | $+253.77 | -0.16 | $309.19 | 20 |
+| No more goals (cushion 1): low-scoring (over 2.5 at 45c or less) | 444 | 61.0% | 0.64 | -7.9% | -9.2% | $-349.23 | -1.03 | $383.47 | 20 |
+| Not 2 more goals (cushion 2): high-scoring (over 2.5 at 60c+) | 961 | 82.8% | 0.83 | -1.1% | -2.3% | $-103.89 | -0.9 | $181.53 | 20 |
+| Not 2 more goals (cushion 2): middle | 1232 | 88.2% | 0.87 | +0.9% | -0.2% | $+106.93 | 1.83 | $82.47 | 20 |
+| Not 2 more goals (cushion 2): low-scoring (over 2.5 at 45c or less) | 483 | 90.3% | 0.90 | -0.0% | -1.0% | $-1.19 | 0.31 | $64.08 | 20 |
+| Up by 2 (95c+ late): high-scoring (over 2.5 at 60c+) | 95 | 97.9% | 0.98 | -0.1% | -0.6% | $-0.50 | 1.14 | $9.18 | 20 |
+| Up by 2 (95c+ late): middle | 112 | 98.2% | 0.98 | +0.5% | -0.2% | $+5.00 | 0.11 | $18.91 | 20 |
+| Up by 2 (95c+ late): low-scoring (over 2.5 at 45c or less) | 45 | 93.3% | 0.98 | -4.7% | -5.2% | $-20.63 | -1.21 | $26.72 | 20 |
 
 ## Parlays vs separate bets (judged rule, games within 30 min)
 
