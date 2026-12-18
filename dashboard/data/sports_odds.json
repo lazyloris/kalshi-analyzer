@@ -262,10 +262,10 @@
    "key": "soccer_scores",
    "name": "Soccer: real score states (up by 1 or 2+)",
    "verdict": {
-    "text": "PASS: 215 bets, won 96.7% at an average 92c, +7.1% per $ (+6.0% at 1c worse), t 2.8.",
-    "pass": true
+    "text": "NOT ENOUGH DATA: 108 bets (need 200).",
+    "pass": false
    },
-   "note": "Real scores from ESPN: 5296 games, 1089/2635 Kalshi games matched. Clock check: the scoring team's price moved +14.2c on average around 3225 goals (should be clearly positive).",
+   "note": "Real scores from ESPN: 5301 games, 1089/2635 Kalshi games matched. Clock check: the scoring team's price moved +14.2c on average around 3225 goals (should be clearly positive). Price move after 2nd-half goals vs our clock (minutes after estimate): -6m +0.0c, -4m -0.0c, -2m +0.2c, +0m +3.2c, +2m +9.8c, +4m +15.0c, +6m +17.8c, +8m +18.7c, +10m +19.6c, +12m +20.3c, +14m +21.8c.",
    "rows": [
     {
      "name": "Up by 1 at minute 60",
@@ -305,6 +305,43 @@
      "state_win": 0.66
     },
     {
+     "name": "Up by 1 at minute 60, no goal in last 15 min",
+     "desc": "Buy the leading team at the Kalshi ask",
+     "trades": 243,
+     "win_rate": 0.6379,
+     "pnl": -174.14,
+     "roi": -0.0724,
+     "first_half": -143.29,
+     "second_half": -30.85,
+     "max_drawdown": 201.11,
+     "avg_claimed": null,
+     "avg_price": 0.6605,
+     "t": -0.65,
+     "groups": 55,
+     "worst_group": -48.57,
+     "by_year": {
+      "2026": {
+       "pnl": -174.14,
+       "roi": -0.0724,
+       "trades": 243
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": -174.14,
+       "roi": -0.0724,
+       "trades": 243
+      }
+     },
+     "roi_1c": -0.0867,
+     "avg_mins_left": 30,
+     "rule": "minute 60",
+     "band": "up 1",
+     "judged": false,
+     "state_price": 0.66,
+     "state_win": 0.638
+    },
+    {
      "name": "Up by 2+ at minute 60",
      "desc": "Buy the leading team at the Kalshi ask",
      "trades": 213,
@@ -340,6 +377,43 @@
      "judged": false,
      "state_price": 0.924,
      "state_win": 0.935
+    },
+    {
+     "name": "Up by 2+ at minute 60, no goal in last 15 min",
+     "desc": "Buy the leading team at the Kalshi ask",
+     "trades": 86,
+     "win_rate": 0.9302,
+     "pnl": -5.66,
+     "roi": -0.0068,
+     "first_half": -5.41,
+     "second_half": -0.24,
+     "max_drawdown": 18.67,
+     "avg_claimed": null,
+     "avg_price": 0.9338,
+     "t": -0.33,
+     "groups": 39,
+     "worst_group": -9.54,
+     "by_year": {
+      "2026": {
+       "pnl": -5.66,
+       "roi": -0.0068,
+       "trades": 86
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": -5.66,
+       "roi": -0.0068,
+       "trades": 86
+      }
+     },
+     "roi_1c": -0.0154,
+     "avg_mins_left": 30,
+     "rule": "minute 60",
+     "band": "up 2+",
+     "judged": false,
+     "state_price": 0.942,
+     "state_win": 0.939
     },
     {
      "name": "Up by 1 at minute 70",
@@ -379,6 +453,43 @@
      "state_win": 0.715
     },
     {
+     "name": "Up by 1 at minute 70, no goal in last 15 min",
+     "desc": "Buy the leading team at the Kalshi ask",
+     "trades": 254,
+     "win_rate": 0.7283,
+     "pnl": -1.21,
+     "roi": -0.0005,
+     "first_half": -10.17,
+     "second_half": 8.96,
+     "max_drawdown": 60.54,
+     "avg_claimed": null,
+     "avg_price": 0.7101,
+     "t": -0.34,
+     "groups": 54,
+     "worst_group": -35.72,
+     "by_year": {
+      "2026": {
+       "pnl": -1.2,
+       "roi": -0.0005,
+       "trades": 254
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": -1.2,
+       "roi": -0.0005,
+       "trades": 254
+      }
+     },
+     "roi_1c": -0.0129,
+     "avg_mins_left": 20,
+     "rule": "minute 70",
+     "band": "up 1",
+     "judged": false,
+     "state_price": 0.71,
+     "state_win": 0.728
+    },
+    {
      "name": "Up by 2+ at minute 70",
      "desc": "Buy the leading team at the Kalshi ask",
      "trades": 215,
@@ -414,6 +525,43 @@
      "judged": false,
      "state_price": 0.947,
      "state_win": 0.971
+    },
+    {
+     "name": "Up by 2+ at minute 70, no goal in last 15 min",
+     "desc": "Buy the leading team at the Kalshi ask",
+     "trades": 106,
+     "win_rate": 0.9434,
+     "pnl": -0.58,
+     "roi": -0.0006,
+     "first_half": 23.22,
+     "second_half": -23.8,
+     "max_drawdown": 31.3,
+     "avg_claimed": null,
+     "avg_price": 0.9408,
+     "t": -0.51,
+     "groups": 40,
+     "worst_group": -9.85,
+     "by_year": {
+      "2026": {
+       "pnl": -0.58,
+       "roi": -0.0006,
+       "trades": 106
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": -0.58,
+       "roi": -0.0006,
+       "trades": 106
+      }
+     },
+     "roi_1c": -0.0095,
+     "avg_mins_left": 20,
+     "rule": "minute 70",
+     "band": "up 2+",
+     "judged": false,
+     "state_price": 0.958,
+     "state_win": 0.959
     },
     {
      "name": "Up by 1 at minute 75",
@@ -453,7 +601,44 @@
      "state_win": 0.75
     },
     {
-     "name": "Up by 2+ at minute 75 (JUDGED)",
+     "name": "Up by 1 at minute 75, no goal in last 15 min",
+     "desc": "Buy the leading team at the Kalshi ask",
+     "trades": 256,
+     "win_rate": 0.7461,
+     "pnl": -5.45,
+     "roi": -0.0022,
+     "first_half": -59.85,
+     "second_half": 54.4,
+     "max_drawdown": 78.39,
+     "avg_claimed": null,
+     "avg_price": 0.7391,
+     "t": -0.36,
+     "groups": 54,
+     "worst_group": -38.16,
+     "by_year": {
+      "2026": {
+       "pnl": -5.44,
+       "roi": -0.0022,
+       "trades": 256
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": -5.44,
+       "roi": -0.0022,
+       "trades": 256
+      }
+     },
+     "roi_1c": -0.0146,
+     "avg_mins_left": 15,
+     "rule": "minute 75",
+     "band": "up 1",
+     "judged": false,
+     "state_price": 0.739,
+     "state_win": 0.746
+    },
+    {
+     "name": "Up by 2+ at minute 75",
      "desc": "Buy the leading team at the Kalshi ask",
      "trades": 215,
      "win_rate": 0.9674,
@@ -485,9 +670,46 @@
      "avg_mins_left": 15,
      "rule": "minute 75",
      "band": "up 2+",
-     "judged": true,
+     "judged": false,
      "state_price": 0.951,
      "state_win": 0.979
+    },
+    {
+     "name": "Up by 2+ at minute 75, no goal in last 15 min (JUDGED)",
+     "desc": "Buy the leading team at the Kalshi ask",
+     "trades": 108,
+     "win_rate": 0.963,
+     "pnl": 8.28,
+     "roi": 0.0079,
+     "first_half": 3.74,
+     "second_half": 4.54,
+     "max_drawdown": 17.8,
+     "avg_claimed": null,
+     "avg_price": 0.9528,
+     "t": 1.03,
+     "groups": 39,
+     "worst_group": -9.22,
+     "by_year": {
+      "2026": {
+       "pnl": 8.28,
+       "roi": 0.0079,
+       "trades": 108
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": 8.28,
+       "roi": 0.0079,
+       "trades": 108
+      }
+     },
+     "roi_1c": 0.0005,
+     "avg_mins_left": 15,
+     "rule": "minute 75",
+     "band": "up 2+",
+     "judged": true,
+     "state_price": 0.969,
+     "state_win": 0.975
     },
     {
      "name": "Up by 1 at minute 80",
@@ -527,6 +749,43 @@
      "state_win": 0.782
     },
     {
+     "name": "Up by 1 at minute 80, no goal in last 15 min",
+     "desc": "Buy the leading team at the Kalshi ask",
+     "trades": 255,
+     "win_rate": 0.7765,
+     "pnl": -1.94,
+     "roi": -0.0008,
+     "first_half": -10.93,
+     "second_half": 8.99,
+     "max_drawdown": 79.83,
+     "avg_claimed": null,
+     "avg_price": 0.7749,
+     "t": -0.39,
+     "groups": 56,
+     "worst_group": -35.51,
+     "by_year": {
+      "2026": {
+       "pnl": -1.93,
+       "roi": -0.0008,
+       "trades": 255
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": -1.93,
+       "roi": -0.0008,
+       "trades": 255
+      }
+     },
+     "roi_1c": -0.0125,
+     "avg_mins_left": 10,
+     "rule": "minute 80",
+     "band": "up 1",
+     "judged": false,
+     "state_price": 0.775,
+     "state_win": 0.776
+    },
+    {
      "name": "Up by 2+ at minute 80",
      "desc": "Buy the leading team at the Kalshi ask",
      "trades": 214,
@@ -562,6 +821,43 @@
      "judged": false,
      "state_price": 0.966,
      "state_win": 0.986
+    },
+    {
+     "name": "Up by 2+ at minute 80, no goal in last 15 min",
+     "desc": "Buy the leading team at the Kalshi ask",
+     "trades": 110,
+     "win_rate": 0.9818,
+     "pnl": 14.5,
+     "roi": 0.0136,
+     "first_half": -2.06,
+     "second_half": 16.56,
+     "max_drawdown": 8.9,
+     "avg_claimed": null,
+     "avg_price": 0.9662,
+     "t": 2.65,
+     "groups": 43,
+     "worst_group": -8.9,
+     "by_year": {
+      "2026": {
+       "pnl": 14.5,
+       "roi": 0.0136,
+       "trades": 110
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": 14.5,
+       "roi": 0.0136,
+       "trades": 110
+      }
+     },
+     "roi_1c": 0.0067,
+     "avg_mins_left": 10,
+     "rule": "minute 80",
+     "band": "up 2+",
+     "judged": false,
+     "state_price": 0.98,
+     "state_win": 0.989
     },
     {
      "name": "Up by 1 at minute 85",
@@ -601,6 +897,43 @@
      "state_win": 0.831
     },
     {
+     "name": "Up by 1 at minute 85, no goal in last 15 min",
+     "desc": "Buy the leading team at the Kalshi ask",
+     "trades": 250,
+     "win_rate": 0.828,
+     "pnl": 72.54,
+     "roi": 0.0299,
+     "first_half": 25.11,
+     "second_half": 47.43,
+     "max_drawdown": 48.94,
+     "avg_claimed": null,
+     "avg_price": 0.8098,
+     "t": 1.08,
+     "groups": 54,
+     "worst_group": -26.81,
+     "by_year": {
+      "2026": {
+       "pnl": 72.55,
+       "roi": 0.0299,
+       "trades": 250
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": 72.55,
+       "roi": 0.0299,
+       "trades": 250
+      }
+     },
+     "roi_1c": 0.0179,
+     "avg_mins_left": 5,
+     "rule": "minute 85",
+     "band": "up 1",
+     "judged": false,
+     "state_price": 0.81,
+     "state_win": 0.828
+    },
+    {
      "name": "Up by 2+ at minute 85",
      "desc": "Buy the leading team at the Kalshi ask",
      "trades": 188,
@@ -636,6 +969,43 @@
      "judged": false,
      "state_price": 0.974,
      "state_win": 0.997
+    },
+    {
+     "name": "Up by 2+ at minute 85, no goal in last 15 min",
+     "desc": "Buy the leading team at the Kalshi ask",
+     "trades": 93,
+     "win_rate": 1.0,
+     "pnl": 22.16,
+     "roi": 0.0243,
+     "first_half": 11.82,
+     "second_half": 10.34,
+     "max_drawdown": 0.0,
+     "avg_claimed": null,
+     "avg_price": 0.9743,
+     "t": 8.22,
+     "groups": 43,
+     "worst_group": 0.04,
+     "by_year": {
+      "2026": {
+       "pnl": 22.16,
+       "roi": 0.0243,
+       "trades": 93
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": 22.16,
+       "roi": 0.0243,
+       "trades": 93
+      }
+     },
+     "roi_1c": 0.0187,
+     "avg_mins_left": 5,
+     "rule": "minute 85",
+     "band": "up 2+",
+     "judged": false,
+     "state_price": 0.987,
+     "state_win": 1.0
     }
    ],
    "main_curve": []
