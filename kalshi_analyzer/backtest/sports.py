@@ -24,6 +24,15 @@ Rules (taker at the 1-minute quote, Kalshi taker fee, $10 a bet, held to settlem
 PASS (in-play, 90-96c), judged separately for tennis winners, soccer winners and soccer totals:
   >= 200 bets, >= +1.5% per $ at the quote AND still > 0 at 1c worse, t (by day) >= 2.5, both halves positive.
 
+ADDED 2026-12-17 (owner, before any results were seen):
+  cushion   Soccer totals, about the 80th minute (20 min before the game's end = the latest close of the event's
+            markets). Goals so far = lines already hit (closed early as YES, or YES bid >= 97c). Buy NO on the line
+            (goals so far + cushion - 0.5), whatever its price. Cushion 1 = "no more goals", cushion 2 = "not 2 more"
+            (owner's preferred). Also shown with only NO prices of 80c+.
+            PASS (cushion 2): same bars as above (200 bets, +1.5%/$, > 0 at 1c worse, t >= 2.5, both halves).
+  up-by-2   Soccer winner, about the 80th minute: Kalshi keeps no scores, so a team up by 2+ goals is read as a winner
+            YES price of 95c+ at that time (rough stand-in). 93c+ and 97c+ shown too. Context only, not judged.
+
 Parlays vs separate bets (owner question): bets from the judged rule (all sports) that trigger within 30 min of
 each other in different games are grouped into 2- and 3-leg parlays. Compared on the SAME legs:
   separate  $10 on each leg
@@ -275,6 +284,92 @@ def collect():
     return groups, coverage
 
 
+CUSHION_MIN = 20
+
+
+def _line(m):
+    if m.get("floor") not in (None, ""):
+        return float(m["floor"])
+    tail = m["ticker"].rsplit("-", 1)[-1]
+    return int(tail) - 0.5 if tail.isdigit() else None
+
+
+def _quote_at(cs, ts, max_age=600):
+    best = None
+    for c in cs or []:
+        if c[0] <= ts and c[0] >= ts - max_age and c[1] is not None and c[2] is not None:
+            if best is None or c[0] > best[0]:
+                best = c
+    return best
+
+
+def late_soccer():
+    """Cushion (totals) and up-by-2 (winner) trades, keyed by rule name."""
+    out = defaultdict(list)
+    for s in (D._load("sports_series", None) or {}).get("series") or []:
+        if s["sport"] != "soccer":
+            continue
+        data = D._load(f"sports_{s['ticker']}", None)
+        if not data:
+            continue
+        by_ev = defaultdict(list)
+        for t, m in data["markets"].items():
+            if m.get("close_time") and m.get("result") in ("yes", "no"):
+                by_ev[m["event_ticker"]].append(m)
+        for ev, ms in by_ev.items():
+            end = max(D._ts(m["close_time"]) for m in ms)
+            entry = end - CUSHION_MIN * 60
+            if s["kind"] == "totals":
+                lines = [(m, _line(m)) for m in ms if _line(m) is not None]
+                if len(lines) < 3:
+                    continue
+                goals = 0
+                for m, ln in lines:
+                    hit = m["result"] == "yes" and D._ts(m["close_time"]) < entry - 60
+                    q = _quote_at(data["candles"].get(m["ticker"]), entry)
+                    if hit or (q and q[1] >= 0.97):
+                        goals = max(goals, math.ceil(ln))
+                for cush in (1, 2, 3):
+                    target = goals + cush - 0.5
+                    m = next((m for m, ln in lines if abs(ln - target) < 1e-6), None)
+                    if not m or D._ts(m["close_time"]) < entry:
+                        continue
+                    q = _quote_at(data["candles"].get(m["ticker"]), entry)
+                    if not q or q[2] - q[1] > 0.06:
+                        continue
+                    price = round(1 - q[1], 4)
+                    won = m["result"] == "no"
+                    tr, tr1 = make_bet("no", price, won), make_bet("no", price, won, 0.01)
+                    if not tr:
+                        continue
+                    row = {**tr, "ts": entry, "date": G.iso(entry), "group": G.iso(entry), "event": ev,
+                           "pnl1": tr1["pnl"] if tr1 else tr["pnl"], "cost1": tr1["cost"] if tr1 else tr["cost"],
+                           "mins_left": CUSHION_MIN}
+                    out[f"cushion {cush}"].append(row)
+                    if price >= 0.80:
+                        out[f"cushion {cush}, 80c+"].append(row)
+            else:
+                best = None
+                for m in ms:
+                    q = _quote_at(data["candles"].get(m["ticker"]), entry)
+                    if q and D._ts(m["close_time"]) >= entry and (best is None or q[2] > best[1][2]):
+                        best = (m, q)
+                if not best:
+                    continue
+                m, q = best
+                if q[2] - q[1] > 0.04:
+                    continue
+                won = m["result"] == "yes"
+                for lo, name in ((0.93, "93c+"), (0.95, "95c+"), (0.97, "97c+")):
+                    if lo <= q[2] < 0.995:
+                        tr, tr1 = make_bet("yes", q[2], won), make_bet("yes", q[2], won, 0.01)
+                        if tr:
+                            out[f"up-by-2 {name}"].append({**tr, "ts": entry, "date": G.iso(entry), "group": G.iso(entry),
+                                                           "event": ev, "pnl1": tr1["pnl"] if tr1 else tr["pnl"],
+                                                           "cost1": tr1["cost"] if tr1 else tr["cost"], "mins_left": CUSHION_MIN})
+    return out
+
+
 def summary(name, desc, trades):
     s = G.summarize(name, desc, trades)
     if trades and "cost1" in trades[0]:
@@ -357,6 +452,31 @@ def score():
         ok, text = verdict(main)
         sections.append({"key": f"{sport}_{kind}", "name": label, "verdict": {"text": text, "pass": ok}, "rows": rows,
                          "main_curve": main.get("curve", [])})
+    late = late_soccer()
+    rows, main = [], None
+    descs = {"cushion 1": "No more goals (NO on goals so far + 0.5), about the 80th minute",
+             "cushion 2": "Not 2 more goals (NO on goals so far + 1.5), about the 80th minute",
+             "cushion 3": "Not 3 more goals, about the 80th minute"}
+    for key in ("cushion 1", "cushion 2", "cushion 3", "cushion 1, 80c+", "cushion 2, 80c+", "cushion 3, 80c+"):
+        sm = summary(key + (" (JUDGED)" if key == "cushion 2" else ""), descs.get(key, "Same, only when the NO price is 80c+"), late.get(key, []))
+        sm["rule"], sm["band"], sm["judged"] = key, "goal cushion", key == "cushion 2"
+        if key == "cushion 2":
+            main = sm
+        else:
+            sm.pop("curve", None)
+        rows.append(sm)
+    ok, text = verdict(main)
+    sections.append({"key": "soccer_cushion", "name": "Soccer: goal cushion late (no more goals vs not 2 more)",
+                     "verdict": {"text": text, "pass": ok}, "rows": rows, "main_curve": main.get("curve", [])})
+    rows = []
+    for key in ("up-by-2 93c+", "up-by-2 95c+", "up-by-2 97c+"):
+        sm = summary(key, "Leading team priced this high about the 80th minute (stand-in for up by 2+ goals)", late.get(key, []))
+        sm["rule"], sm["band"], sm["judged"] = key, "up by 2 (from price)", False
+        sm.pop("curve", None)
+        rows.append(sm)
+    sections.append({"key": "soccer_up2", "name": "Soccer: winner when up by 2 late (read from price)",
+                     "verdict": {"text": "Context only (Kalshi keeps no scores; 95c+ late stands in for a 2-goal lead).", "pass": False},
+                     "rows": rows, "main_curve": []})
     out = {"generated_at": dt.datetime.now(UTC).isoformat(timespec="seconds"), "stake": STAKE, "days": DAYS,
            "sections": sections, "parlays": parlays(judged_all), "coverage": coverage}
     OUT_JSON.write_text(json.dumps(out, indent=1))

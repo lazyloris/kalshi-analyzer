@@ -6,9 +6,6 @@ on:
       cmd:
         description: "fetch, score or all"
         default: "all"
-  push:
-    branches: [claude/project-thread-43fmjh]
-    paths: [kalshi_analyzer/backtest/sports.py, .github/workflows/sports_test.yml]
 
 permissions:
   contents: write
