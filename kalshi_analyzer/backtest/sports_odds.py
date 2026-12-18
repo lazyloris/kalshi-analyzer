@@ -201,7 +201,7 @@ def run():
               if s["sport"] == "soccer" and s["kind"] in ("winner", "totals") and not S.EXCLUDE_RE.search(s["ticker"])]
     trades = {(k, th): [] for k in ("winner", "totals") for th in THRESH}
     matched, tried = defaultdict(int), defaultdict(int)
-    calib = []
+    calib, samples, by_src = [], [], defaultdict(list)
     for s in series:
         data = D._load(f"sports_{s['ticker']}", None)
         if not data or not data["markets"]:
@@ -240,6 +240,9 @@ def run():
                     if not q:
                         continue
                     calib.append((fair, (q[1] + q[2]) / 2, m["result"] == "yes"))
+                    samples.append(["winner", g["src"], G.iso(entry), title, sub, g["home"], g["away"], round(fair, 3),
+                                    round((q[1] + q[2]) / 2, 3), m["result"]])
+                    by_src[g["src"]].append((fair, (q[1] + q[2]) / 2, m["result"] == "yes"))
                     for th, tr in bets_for(fair, q, m["result"] == "yes", entry, ev).items():
                         trades[("winner", th)].append(tr)
             else:
@@ -254,6 +257,9 @@ def run():
                 if not q:
                     continue
                 calib.append((fair, (q[1] + q[2]) / 2, m["result"] == "yes"))
+                samples.append(["totals", g["src"], G.iso(entry), title, m["ticker"], g["home"], g["away"], round(fair, 3),
+                                round((q[1] + q[2]) / 2, 3), m["result"]])
+                by_src[g["src"]].append((fair, (q[1] + q[2]) / 2, m["result"] == "yes"))
                 for th, tr in bets_for(fair, q, m["result"] == "yes", entry, ev).items():
                     trades[("totals", th)].append(tr)
     rows = []
@@ -291,6 +297,14 @@ def run():
     for r in sec["rows"]:
         wr = "–" if r["win_rate"] is None else f"{r['win_rate']:.1%}"
         L.append(f"| {r['name']} | {r['trades']} | {wr} | {r['avg_price'] or '–'} | {S.pct(r['roi'])} | {S.pct(r['roi_1c'])} | ${r['pnl']:+.2f} | {r['t']} |")
+    L += ["", "## Check: accuracy by source file (Brier, lower = better)", "", "| File | Prices | Kalshi | Bookmaker | Avg gap |", "|---|---|---|---|---|"]
+    for src, c in sorted(by_src.items(), key=lambda x: -len(x[1])):
+        L.append(f"| {src} | {len(c)} | {sum((m - w) ** 2 for f, m, w in c) / len(c):.4f} | {sum((f - w) ** 2 for f, m, w in c) / len(c):.4f} | "
+                 f"{sum(abs(f - m) for f, m, w in c) / len(c) * 100:.1f}c |")
+    L += ["", "## Check: 40 matched examples", "", "| Kind | File | Day | Kalshi title | Market | FD home | FD away | Book fair | Kalshi mid | Result |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in samples[::max(1, len(samples) // 40)][:40]:
+        L.append("| " + " | ".join(str(x) for x in r) + " |")
     OUT_MD.write_text("\n".join(L) + "\n")
     D.log(note)
 
