@@ -29,6 +29,7 @@ jobs:
           path: data/backtest_cache
           key: sports-${{ github.run_id }}
           restore-keys: |
+            sports-50187874857
             sports-
       - name: Download and score
         run: python -m kalshi_analyzer.backtest.sports ${{ github.event.inputs.cmd || 'all' }} --budget 290
