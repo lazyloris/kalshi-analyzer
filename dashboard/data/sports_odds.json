@@ -1,32 +1,46 @@
 {
- "generated_at": "2026-12-18T05:54:52+00:00",
+ "generated_at": "2026-12-18T06:01:04+00:00",
  "sections": [
   {
    "key": "soccer_pinnacle",
    "name": "Soccer: Kalshi vs Pinnacle (before kick-off)",
    "verdict": {
-    "text": "NOT ENOUGH DATA: 0 bets (need 200).",
+    "text": "FAIL: 458 bets, win rate 19.0%, -12.5% per $ (-17.6% at 1c worse), t -0.28, halves $-602.47 / $+4.57.",
     "pass": false
    },
-   "note": "No prices compared. Games matched: winner 0/2740, totals 0/4060.",
+   "note": "4211 prices compared. Average gap Kalshi vs Pinnacle 5.1c. Accuracy score (lower is better): Kalshi 0.1942, Pinnacle 0.2143. Games matched: winner 1043/2740, totals 2041/4060. Sharp price from: betfair 3084.",
    "rows": [
     {
      "name": "Pooled, edge >= 3c (JUDGED)",
      "desc": "Winner + totals together",
-     "trades": 0,
-     "win_rate": null,
-     "pnl": 0,
-     "roi": null,
-     "first_half": 0,
-     "second_half": 0,
-     "max_drawdown": 0,
+     "trades": 458,
+     "win_rate": 0.19,
+     "pnl": -597.9,
+     "roi": -0.1249,
+     "first_half": -602.47,
+     "second_half": 4.57,
+     "max_drawdown": 791.21,
      "avg_claimed": null,
-     "avg_price": null,
-     "t": null,
-     "groups": 0,
-     "by_year": {},
-     "roi_1c": null,
-     "avg_mins_left": null,
+     "avg_price": 0.2136,
+     "t": -0.28,
+     "groups": 43,
+     "worst_group": -203.64,
+     "by_year": {
+      "2026": {
+       "pnl": -597.9,
+       "roi": -0.1249,
+       "trades": 458
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": -597.9,
+       "roi": -0.1249,
+       "trades": 458
+      }
+     },
+     "roi_1c": -0.1764,
+     "avg_mins_left": 135,
      "rule": "edge 3c",
      "band": "pooled",
      "judged": true
@@ -34,20 +48,34 @@
     {
      "name": "winner, edge >= 1c",
      "desc": "Kalshi price vs Pinnacle fair price at kick-off",
-     "trades": 0,
-     "win_rate": null,
-     "pnl": 0,
-     "roi": null,
-     "first_half": 0,
-     "second_half": 0,
-     "max_drawdown": 0,
+     "trades": 215,
+     "win_rate": 0.3628,
+     "pnl": -586.01,
+     "roi": -0.268,
+     "first_half": -91.93,
+     "second_half": -494.09,
+     "max_drawdown": 606.15,
      "avg_claimed": null,
-     "avg_price": null,
-     "t": null,
-     "groups": 0,
-     "by_year": {},
-     "roi_1c": null,
-     "avg_mins_left": null,
+     "avg_price": 0.4292,
+     "t": -3.6,
+     "groups": 48,
+     "worst_group": -87.1,
+     "by_year": {
+      "2026": {
+       "pnl": -586.02,
+       "roi": -0.268,
+       "trades": 215
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": -586.02,
+       "roi": -0.268,
+       "trades": 215
+      }
+     },
+     "roi_1c": -0.2861,
+     "avg_mins_left": 135,
      "rule": "edge 1c",
      "band": "winner",
      "judged": false
@@ -55,20 +83,34 @@
     {
      "name": "totals, edge >= 1c",
      "desc": "Kalshi price vs Pinnacle fair price at kick-off",
-     "trades": 0,
-     "win_rate": null,
-     "pnl": 0,
-     "roi": null,
-     "first_half": 0,
-     "second_half": 0,
-     "max_drawdown": 0,
+     "trades": 457,
+     "win_rate": 0.1947,
+     "pnl": -543.48,
+     "roi": -0.1139,
+     "first_half": -618.78,
+     "second_half": 75.3,
+     "max_drawdown": 789.0,
      "avg_claimed": null,
-     "avg_price": null,
-     "t": null,
-     "groups": 0,
-     "by_year": {},
-     "roi_1c": null,
-     "avg_mins_left": null,
+     "avg_price": 0.2216,
+     "t": 0.14,
+     "groups": 44,
+     "worst_group": -221.81,
+     "by_year": {
+      "2026": {
+       "pnl": -543.48,
+       "roi": -0.1139,
+       "trades": 457
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": -543.48,
+       "roi": -0.1139,
+       "trades": 457
+      }
+     },
+     "roi_1c": -0.1656,
+     "avg_mins_left": 135,
      "rule": "edge 1c",
      "band": "totals",
      "judged": false
@@ -76,20 +118,34 @@
     {
      "name": "winner, edge >= 3c",
      "desc": "Kalshi price vs Pinnacle fair price at kick-off",
-     "trades": 0,
-     "win_rate": null,
-     "pnl": 0,
-     "roi": null,
-     "first_half": 0,
-     "second_half": 0,
-     "max_drawdown": 0,
+     "trades": 39,
+     "win_rate": 0.3077,
+     "pnl": -160.67,
+     "roi": -0.402,
+     "first_half": 14.41,
+     "second_half": -175.08,
+     "max_drawdown": 217.73,
      "avg_claimed": null,
-     "avg_price": null,
-     "t": null,
-     "groups": 0,
-     "by_year": {},
-     "roi_1c": null,
-     "avg_mins_left": null,
+     "avg_price": 0.3764,
+     "t": -2.36,
+     "groups": 15,
+     "worst_group": -41.31,
+     "by_year": {
+      "2026": {
+       "pnl": -160.67,
+       "roi": -0.402,
+       "trades": 39
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": -160.67,
+       "roi": -0.402,
+       "trades": 39
+      }
+     },
+     "roi_1c": -0.4177,
+     "avg_mins_left": 135,
      "rule": "edge 3c",
      "band": "winner",
      "judged": false
@@ -97,20 +153,34 @@
     {
      "name": "totals, edge >= 3c",
      "desc": "Kalshi price vs Pinnacle fair price at kick-off",
-     "trades": 0,
-     "win_rate": null,
-     "pnl": 0,
-     "roi": null,
-     "first_half": 0,
-     "second_half": 0,
-     "max_drawdown": 0,
+     "trades": 419,
+     "win_rate": 0.179,
+     "pnl": -437.23,
+     "roi": -0.0997,
+     "first_half": -592.69,
+     "second_half": 155.46,
+     "max_drawdown": 703.19,
      "avg_claimed": null,
-     "avg_price": null,
-     "t": null,
-     "groups": 0,
-     "by_year": {},
-     "roi_1c": null,
-     "avg_mins_left": null,
+     "avg_price": 0.1985,
+     "t": -0.08,
+     "groups": 41,
+     "worst_group": -198.63,
+     "by_year": {
+      "2026": {
+       "pnl": -437.23,
+       "roi": -0.0997,
+       "trades": 419
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": -437.23,
+       "roi": -0.0997,
+       "trades": 419
+      }
+     },
+     "roi_1c": -0.1543,
+     "avg_mins_left": 135,
      "rule": "edge 3c",
      "band": "totals",
      "judged": false
@@ -118,20 +188,34 @@
     {
      "name": "winner, edge >= 5c",
      "desc": "Kalshi price vs Pinnacle fair price at kick-off",
-     "trades": 0,
-     "win_rate": null,
-     "pnl": 0,
-     "roi": null,
-     "first_half": 0,
-     "second_half": 0,
-     "max_drawdown": 0,
+     "trades": 31,
+     "win_rate": 0.2258,
+     "pnl": -190.65,
+     "roi": -0.5983,
+     "first_half": -24.67,
+     "second_half": -165.98,
+     "max_drawdown": 222.11,
      "avg_claimed": null,
-     "avg_price": null,
-     "t": null,
-     "groups": 0,
-     "by_year": {},
-     "roi_1c": null,
-     "avg_mins_left": null,
+     "avg_price": 0.3577,
+     "t": -3.27,
+     "groups": 14,
+     "worst_group": -41.31,
+     "by_year": {
+      "2026": {
+       "pnl": -190.65,
+       "roi": -0.5983,
+       "trades": 31
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": -190.65,
+       "roi": -0.5983,
+       "trades": 31
+      }
+     },
+     "roi_1c": -0.6082,
+     "avg_mins_left": 135,
      "rule": "edge 5c",
      "band": "winner",
      "judged": false
@@ -139,20 +223,34 @@
     {
      "name": "totals, edge >= 5c",
      "desc": "Kalshi price vs Pinnacle fair price at kick-off",
-     "trades": 0,
-     "win_rate": null,
-     "pnl": 0,
-     "roi": null,
-     "first_half": 0,
-     "second_half": 0,
-     "max_drawdown": 0,
+     "trades": 418,
+     "win_rate": 0.177,
+     "pnl": -444.08,
+     "roi": -0.1015,
+     "first_half": -592.69,
+     "second_half": 148.61,
+     "max_drawdown": 710.04,
      "avg_claimed": null,
-     "avg_price": null,
-     "t": null,
-     "groups": 0,
-     "by_year": {},
-     "roi_1c": null,
-     "avg_mins_left": null,
+     "avg_price": 0.1976,
+     "t": -0.09,
+     "groups": 41,
+     "worst_group": -198.63,
+     "by_year": {
+      "2026": {
+       "pnl": -444.08,
+       "roi": -0.1015,
+       "trades": 418
+      }
+     },
+     "by_quarter": {
+      "2026-Q4": {
+       "pnl": -444.08,
+       "roi": -0.1015,
+       "trades": 418
+      }
+     },
+     "roi_1c": -0.1561,
+     "avg_mins_left": 135,
      "rule": "edge 5c",
      "band": "totals",
      "judged": false
