@@ -49,7 +49,7 @@ def clock_ts(kickoff, minute):
 
 def espn_games():
     cached = D._load("espn_games", None)
-    if cached and cached.get("day") == dt.date.today().isoformat():
+    if cached and (dt.date.today() - dt.date.fromisoformat(cached.get("day", "2000-01-01"))).days <= 2:
         return cached["games"]
     games, per = [], defaultdict(int)
     start = dt.date.today() - dt.timedelta(days=S.DAYS)
@@ -103,6 +103,7 @@ def run():
     trades = defaultdict(list)            # (minute, lead) -> trades
     states = defaultdict(lambda: [0, 0.0, 0])  # (minute, lead) -> n, sum price, wins
     jumps, matched, tried = [], 0, 0
+    lag = defaultdict(list)                # minutes from our clock estimate -> price change vs 10 min before
     for s in series:
         data = D._load(f"sports_{s['ticker']}", None)
         if not data or not data["markets"]:
@@ -140,6 +141,14 @@ def run():
                 b = S._quote_at(data["candles"].get(m["ticker"]), t0 + 180, max_age=300)
                 if a and b:
                     jumps.append(((b[1] + b[2]) - (a[1] + a[2])) / 2)
+                if mnt > 46:   # second-half goals: where does the price actually jump?
+                    c = data["candles"].get(m["ticker"])
+                    base = S._quote_at(c, t0 - 600, max_age=120)
+                    if base:
+                        for k in range(-6, 16, 2):
+                            q2 = S._quote_at(c, t0 + k * 60, max_age=120)
+                            if q2:
+                                lag[k].append(((q2[1] + q2[2]) - (base[1] + base[2])) / 2)
             for minute in MINUTES:
                 score = {"home": 0, "away": 0}
                 for mnt, team in g["goals"]:
@@ -148,6 +157,8 @@ def run():
                 diff = score["home"] - score["away"]
                 if diff == 0:
                     continue
+                last = max((mnt for mnt, _ in g["goals"] if mnt < minute), default=0)
+                settled = minute - last >= 15  # no goal in the 15 minutes before entry (guards against a slow clock)
                 leader = "home" if diff > 0 else "away"
                 lead = min(abs(diff), 2)
                 m = mk[leader]
@@ -156,23 +167,30 @@ def run():
                 if not q or q[2] - q[1] > 0.05 or D._ts(m["close_time"]) < ts:
                     continue
                 won = m["result"] == "yes"
-                st = states[(minute, lead)]
+                keys = [(minute, lead, False)] + ([(minute, lead, True)] if settled else [])
+                st = states[(minute, lead, False)]
                 st[0] += 1
                 st[1] += q[2]
                 st[2] += won
                 tr, tr1 = S.make_bet("yes", q[2], won), S.make_bet("yes", q[2], won, 0.01)
-                if tr:
-                    trades[(minute, lead)].append({**tr, "ts": ts, "date": G.iso(ts), "group": G.iso(ts), "event": ev,
+                if settled:
+                    st2 = states[(minute, lead, True)]
+                    st2[0] += 1
+                    st2[1] += q[2]
+                    st2[2] += won
+                for key in (keys if tr else []):
+                    trades[key].append({**tr, "ts": ts, "date": G.iso(ts), "group": G.iso(ts), "event": ev,
                                                    "pnl1": tr1["pnl"] if tr1 else tr["pnl"],
                                                    "cost1": tr1["cost"] if tr1 else tr["cost"], "mins_left": 90 - minute})
     rows = []
     for minute in MINUTES:
-        for lead in (1, 2):
-            judged = minute == 75 and lead == 2
-            sm = S.summary(f"Up by {'2+' if lead == 2 else '1'} at minute {minute}" + (" (JUDGED)" if judged else ""),
-                           "Buy the leading team at the Kalshi ask", trades[(minute, lead)])
+        for lead, settled in ((1, False), (1, True), (2, False), (2, True)):
+            judged = minute == 75 and lead == 2 and settled
+            label = f"Up by {'2+' if lead == 2 else '1'} at minute {minute}" + (", no goal in last 15 min" if settled else "")
+            sm = S.summary(label + (" (JUDGED)" if judged else ""),
+                           "Buy the leading team at the Kalshi ask", trades[(minute, lead, settled)])
             sm.pop("curve", None)
-            n, sp, w = states[(minute, lead)]
+            n, sp, w = states[(minute, lead, settled)]
             sm["rule"], sm["band"], sm["judged"] = f"minute {minute}", f"up {'2+' if lead == 2 else 1}", judged
             sm["state_price"] = round(sp / n, 3) if n else None
             sm["state_win"] = round(w / n, 3) if n else None
@@ -186,9 +204,11 @@ def run():
         text = ("PASS" if ok else "FAIL") + f": {main['trades']} bets, won {main['win_rate']:.1%} at an average " \
                f"{main['avg_price'] * 100:.0f}c, {main['roi']:+.1%} per $ ({main['roi_1c']:+.1%} at 1c worse), t {main['t']}."
     jump = sum(jumps) / len(jumps) if jumps else None
+    prof = ", ".join(f"{k:+d}m {sum(v) / len(v) * 100:+.1f}c" for k, v in sorted(lag.items()) if v)
+    note_lag = f" Price move after 2nd-half goals vs our clock (minutes after estimate): {prof}."
     note = (f"Real scores from ESPN: {len(games)} games, {matched}/{tried} Kalshi games matched. "
             f"Clock check: the scoring team's price moved {jump * 100:+.1f}c on average around {len(jumps)} goals "
-            f"(should be clearly positive)." if jump is not None else f"{matched}/{tried} games matched; no clock check.")
+            f"(should be clearly positive)." if jump is not None else f"{matched}/{tried} games matched; no clock check.") + note_lag
     sec = {"key": "soccer_scores", "name": "Soccer: real score states (up by 1 or 2+)", "verdict": {"text": text, "pass": ok},
            "note": note, "rows": rows, "main_curve": []}
     old = json.loads(O.OUT_JSON.read_text()) if O.OUT_JSON.exists() else {"sections": []}
