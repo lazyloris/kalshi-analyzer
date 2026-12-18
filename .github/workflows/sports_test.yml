@@ -23,24 +23,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Restore the round-2a downloads (both-teams-score, spreads)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/backtest_cache
+          key: sports2-50234979589
+      - name: Put them aside
+        run: mkdir -p data/backtest_cache && mv data/backtest_cache /tmp/r2a && ls /tmp/r2a | wc -l
       - name: Restore earlier downloads
         uses: actions/cache/restore@v4
         with:
           path: data/backtest_cache
           key: sports2-${{ github.run_id }}
           restore-keys: |
+            sports2-50283200168
             sports2-
             sports-50187874857
-      - name: Also restore the round-2a downloads (both-teams-score, spreads)
-        uses: actions/cache/restore@v4
-        with:
-          path: /tmp/r2a
-          key: sports2-50234979589
       - name: Merge the two
         run: |
           mkdir -p data/backtest_cache
-          if [ -d /tmp/r2a/data/backtest_cache ]; then cp -n /tmp/r2a/data/backtest_cache/* data/backtest_cache/ || true; fi
-          if [ -d /tmp/r2a ] && ls /tmp/r2a/*.json.gz >/dev/null 2>&1; then cp -n /tmp/r2a/*.json.gz data/backtest_cache/ || true; fi
+          cp -n /tmp/r2a/* data/backtest_cache/ 2>/dev/null || true
           ls data/backtest_cache | wc -l
       - name: Download and score
         run: python -m kalshi_analyzer.backtest.sports ${{ github.event.inputs.cmd || 'all' }} --budget 290
