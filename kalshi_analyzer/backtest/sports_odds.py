@@ -198,7 +198,8 @@ def run():
     for g in games:
         by_day[g["day"]].append(g)
     series = [s for s in (D._load("sports_series", None) or {}).get("series") or []
-              if s["sport"] == "soccer" and s["kind"] in ("winner", "totals") and not S.EXCLUDE_RE.search(s["ticker"])]
+              if s["sport"] == "soccer" and s["kind"] in ("winner", "totals") and not S.EXCLUDE_RE.search(s["ticker"])
+              and not re.search(r"1H|2H|TEAMTOTAL", s["ticker"])]
     trades = {(k, th): [] for k in ("winner", "totals") for th in THRESH}
     matched, tried = defaultdict(int), defaultdict(int)
     calib, samples, by_src = [], [], defaultdict(list)
