@@ -221,11 +221,11 @@ def priority(s):
     """Round 2 had 1,200+ series and ran out of time after 36 (2026-12-18). Download order: round-1 kinds, then
     major US leagues, then full-game soccer BTTS / spreads; half-game and minor-league extras last."""
     t, k = s["ticker"], s["kind"]
-    if s["sport"] in ("tennis", "soccer") and k in ("winner", "totals"):
-        return 0
     if MAJOR_US.match(t):
-        return 1
+        return 0
     if s["sport"] == "soccer" and k in ("btts", "spread") and not re.search(r"1H|2H", t):
+        return 1
+    if s["sport"] in ("tennis", "soccer") and k in ("winner", "totals"):
         return 2
     if s["sport"] == "soccer" and k in ("half totals", "team totals"):
         return 3

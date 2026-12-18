@@ -31,6 +31,17 @@ jobs:
           restore-keys: |
             sports2-
             sports-50187874857
+      - name: Also restore the round-2a downloads (both-teams-score, spreads)
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/r2a
+          key: sports2-50234979589
+      - name: Merge the two
+        run: |
+          mkdir -p data/backtest_cache
+          if [ -d /tmp/r2a/data/backtest_cache ]; then cp -n /tmp/r2a/data/backtest_cache/* data/backtest_cache/ || true; fi
+          if [ -d /tmp/r2a ] && ls /tmp/r2a/*.json.gz >/dev/null 2>&1; then cp -n /tmp/r2a/*.json.gz data/backtest_cache/ || true; fi
+          ls data/backtest_cache | wc -l
       - name: Download and score
         run: python -m kalshi_analyzer.backtest.sports ${{ github.event.inputs.cmd || 'all' }} --budget 290
       - name: Save downloads
