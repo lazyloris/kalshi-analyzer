@@ -74,6 +74,9 @@ TOTALS_PER_EVENT = 6
 PARLAY_GAP = 30 * 60
 MARKUPS = (0.0, 0.03, 0.06)
 
+# Cleanup 2026-12-18 after the first run listed series (no results were tuned on): drop half-time and team totals,
+# e-sports soccer, table tennis, basketball and cricket that the keyword match let in.
+EXCLUDE_RE = re.compile(r"1H|2H|TEAMTOTAL|ESOCCER|TABLETENNIS|ITTF|WTT|TTELITE|BBSERIEA|IPLGAME|SIXKINGS")
 TENNIS_RE = re.compile(r"tennis|\bATP\b|\bWTA\b|\bITF\b|challenger", re.I)
 SOCCER_RE = re.compile(r"soccer|football club|premier league|la liga|serie a|bundesliga|ligue 1|\bMLS\b|champions league|"
                        r"europa|liga mx|eredivisie|super league|dimayor|primeira|copa|fifa|uefa", re.I)
@@ -107,7 +110,7 @@ def discover():
     for s in rows:
         t = s.get("ticker") or ""
         text = " ".join([t, s.get("title") or "", " ".join(s.get("tags") or [])])
-        if "MVE" in t or "PARLAY" in t.upper():
+        if "MVE" in t or "PARLAY" in t.upper() or EXCLUDE_RE.search(t):
             continue
         sport = "tennis" if TENNIS_RE.search(text) else "soccer" if SOCCER_RE.search(text) else None
         if not sport:
@@ -234,7 +237,8 @@ def triggers(m, cs, sport, kind):
         pre, _ = side_price(first[0], side) if first else (None, None)
         for b in BANDS:
             lo, hi = b
-            if pre is not None and lo <= pre < hi:
+            pre_spread = (first[0][2] - first[0][1]) if first else 1
+            if pre is not None and lo <= pre < hi and pre_spread <= MAX_SPREAD + 1e-9:
                 yield "early", b, side, first[0][0], pre
             if pre is not None and pre < lo:
                 for c in cs:
@@ -258,6 +262,8 @@ def collect():
     groups = defaultdict(dict)   # (sport, kind, rule, band) -> {event: trade}
     series_info, coverage = [], []
     for s in (D._load("sports_series", None) or {}).get("series") or discover():
+        if EXCLUDE_RE.search(s["ticker"]):
+            continue
         data = D._load(f"sports_{s['ticker']}", None)
         if not data:
             continue
@@ -307,7 +313,7 @@ def late_soccer():
     """Cushion (totals) and up-by-2 (winner) trades, keyed by rule name."""
     out = defaultdict(list)
     for s in (D._load("sports_series", None) or {}).get("series") or []:
-        if s["sport"] != "soccer":
+        if s["sport"] != "soccer" or EXCLUDE_RE.search(s["ticker"]):
             continue
         data = D._load(f"sports_{s['ticker']}", None)
         if not data:
