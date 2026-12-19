@@ -1,0 +1,42 @@
+name: 15-minute up/down late-window x trend (score only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-9rd5l5]
+    paths: [kalshi_analyzer/backtest/updown15_late.py, .github/workflows/updown15_late.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: updown15_late
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore earlier downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: data/backtest_cache
+          key: updown15-${{ github.run_id }}
+          restore-keys: updown15-
+      - name: Download and score
+        run: python -m kalshi_analyzer.backtest.updown15_late
+      - name: Save results to the repo
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "kalshi-paper-bot"
+          git config user.email "kalshi-paper-bot@users.noreply.github.com"
+          git add reports/updown15_late.md 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "15-min up/down results $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
