@@ -389,3 +389,9 @@ Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: 
 - Charts do carry a little direction (follow the last 15m move: right 52.3%), but Kalshi's price already
   includes it; buying every window at the ask loses 2-7% after spread and fee. Don't retry with more features
   or by re-running until something looks good: that is overfitting.
+- **Follow-up 1, price x time left x 1h trend** (`updown15_late.py`): 96 cells (minute 3-13, favorite 60-97c,
+  trend with/against, buy favorite/underdog). Picked 7 min in, fav 70-80c, trend against: held-out 723 trades
+  -4.6%/$. FAIL. Every pooled slice loses (favorites -2%, underdogs -8 to -9%); trend direction changes nothing.
+- **Follow-up 2, buy the bounce / sell early at 1.5x-2x** (`updown15_bounce.py`): buying a side that just fell
+  10-20c in 2 minutes loses 9-12%/$ on 22-29k trades (the drop is news, not noise; it rarely bounces back).
+  Chasing a rise loses 2-6%. Picked rule held-out -2.3%. FAIL.
