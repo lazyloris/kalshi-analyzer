@@ -5,7 +5,7 @@
  "kind": "crypto",
  "unit": "$",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-20T20:19+00:00",
+ "generated_at": "2026-12-20T21:19+00:00",
  "strategy_version": "eth-tod-v1",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -26,7 +26,7 @@
   "KXETHD"
  ],
  "bankroll": 998.37,
- "open_exposure": 39.84,
+ "open_exposure": 59.5,
  "totals": {
   "n": 75,
   "wins": 59,
@@ -39,10 +39,10 @@
   "brier_model": 0.1728,
   "brier_market": 0.1604
  },
- "open_count": 4,
- "open_mark_pnl": 4.34,
- "open_marked": 4,
- "open_expected_pnl": 4.87,
+ "open_count": 6,
+ "open_mark_pnl": 4.21,
+ "open_marked": 6,
+ "open_expected_pnl": 8.2,
  "upcoming": [
   {
    "results_by": "2026-12-20T23:00+00:00",
@@ -50,6 +50,13 @@
    "n": 2,
    "at_risk": 20.02,
    "expected_pnl": 2.8
+  },
+  {
+   "results_by": "2026-12-21T23:00+00:00",
+   "closes_at": "2026-12-21T22:00:00Z",
+   "n": 2,
+   "at_risk": 19.66,
+   "expected_pnl": 3.33
   },
   {
    "results_by": "2026-12-25T23:00+00:00",
