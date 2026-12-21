@@ -6,7 +6,7 @@ by the median (settlement / PAXG at close) of the 15 previous events (earlier ev
 
   python -m kalshi_analyzer.backtest.gold_bt fetch [days]   download (GitHub Actions; Kalshi is blocked elsewhere)
   python -m kalshi_analyzer.backtest.gold_bt score          replay + grid -> reports/gold_bt.md, dashboard/data/gold_bt.json
-Judged on older (before 2026-03-13) vs newer days separately, like tune_old.py.
+Judged on the first vs second half of the history (cut 2026-08-05).
 """
 import bisect
 import datetime as dt
@@ -20,7 +20,7 @@ from . import data as D
 from . import engine as E
 
 SERIES, PRODUCT = "KXGOLDD", "PAXG-USD"
-CUT = "2026-03-13"
+CUT = "2026-08-05"  # gold dailies only start 2026-03-24, so split the history in half
 ENTRIES = ((36, "36h before"), (24, "24h before"), (8, "8h before"), (4, "4h before"))
 
 
@@ -109,7 +109,15 @@ def score():
                     return [E._trade(e, m, side, None) for _, m in c[:2]]
                 o, n, a = _split(E.simulate(evs, pick, ent))
                 fav.append({"band": f"{lo}-{hi}", "side": side, "entry": ent, "old": o, "new": n, "all": a})
-    out = {"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "days": [days[0], days[-1]] if days else None,
+    import collections
+    cur = E.simulate(evs, E.edge_picker(lambda e, m: p_gold(e, m, 0.5, False)))
+    detail = collections.defaultdict(lambda: [0, 0.0, 0.0])
+    for t in cur:
+        mk = next(m for e in evs if e["ts"] == t["ts"] for m in e["markets"] if m["ticker"] == t["ticker"])
+        for key in (f"month {t['date'][:7]}", f"{t['side']} on {mk['strike_type']}"):
+            detail[key][0] += 1; detail[key][1] += t["pnl"]; detail[key][2] += t["cost"]
+    out_detail = {k: [n, round(p, 2), round(p / c, 4)] for k, (n, p, c) in sorted(detail.items())}
+    out = {"detail": out_detail, "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "days": [days[0], days[-1]] if days else None,
            "events": len(evs), "basis_median": statistics.median(bs) if bs else None, "grid": rows, "price_bands": fav}
     (C.ROOT / "dashboard" / "data" / "gold_bt.json").write_text(json.dumps(out))
     write_report(out)
@@ -125,7 +133,7 @@ def write_report(out):
     g = out["grid"]
     L = ["# Gold 5pm ladder backtest (KXGOLDD)", "", f"Generated {out['generated_at']}. Days {out['days']}, "
          f"{out['events']} decision points. PAXG basis median {out['basis_median']}. Flat $10 at the ask + fee.",
-         f"Older = before {CUT}, newer = from {CUT}.", ""]
+         f"Older = first half (before {CUT}), newer = second half.", ""]
     cur = [r for r in g if r["vol"] == 0.5 and not r["basis"] and r["edge"] == 0.08 and r["sides"] == "yes+no"
            and r["band"] == "0.05-0.9" and r["entry"] == "all"]
     L += ["## Current paper settings (vol x0.5, 8c edge, both sides, any lead)", ""] + [f"- {_f(r)}" for r in cur]
@@ -144,6 +152,8 @@ def write_report(out):
     L += ["", "## No-model price bands (buy the side priced in the band, spread <= 5c)", ""]
     fv = [r for r in out["price_bands"] if r["all"].get("n", 0) >= 40]
     L += [f"- {r['side']} {r['band']} {r['entry']}: {_f(r)}" for r in sorted(fv, key=lambda r: -(r["all"].get("roi") or 0))[:12]]
+    L += ["", "## Current settings by month and by side/strike type (trades, $, per $)", ""]
+    L += [f"- {k}: {v[0]} tr, ${v[1]:+.0f}, {100 * v[2]:+.1f}%" for k, v in out.get("detail", {}).items()]
     (C.ROOT / "reports" / "gold_bt.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
