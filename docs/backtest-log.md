@@ -399,3 +399,18 @@ Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: 
   features plus the last 60 one-minute moves. Picked charts-only net, 8c edge: held-out 2,986 trades -3.7%/$,
   Brier 0.2450 vs Kalshi 0.2319. The net with Kalshi's price overfit badly (Brier 0.30, worse than a coin flip).
   FAIL at 1, 5 and 10 minutes. 15-minute markets are closed as a research line.
+
+## 2026-12-20: Switching between strategies (owner idea)
+
+- **FAIL.** Owner idea: ride whichever strategy is winning until it loses, then switch while the loser sits
+  out a cooldown (`switching.py`, cache only, 2025-04-01 to 2026-12-15, 624 days, $10 taker bets).
+  Strategies: Crypto upside NO, Bitcoin favorites, BTC and ETH vol x0.5 models. Active = best trailing-30-day
+  profit per $; a losing trade starts its cooldown. Primary test 7-day cooldown, judged vs upside alone.
+- Switch 7d: 798 trades, 26 losses, +$347, +4.5%/$ vs upside +$313, +3.7%. But worst drop $62 vs $45 and
+  second half $291 vs $295. Fails 2 of 4 checks. 3d/14d cooldowns are similar (worst drop ~$60).
+- The extra profit per $ comes from Bitcoin favorites, which look good on this history (+6.1%/$) but failed
+  their live test in November. The switch adds that risk without cutting the drawdown.
+- "Upside first, others only during its cooldown": +3.7 to +4.1%/$, worst drop $50-60. No better.
+- All side by side: +$945 on ~3.4x the money, +3.2%/$, worst drop $144, first half -$37.
+- Conclusion: stick with Crypto upside NO alone. A loss is not a sign the next trades will lose (losses are
+  rare and scattered), so switching after one mostly swaps a tested rule for weaker ones.

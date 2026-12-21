@@ -369,3 +369,19 @@ def test_maker_shadow_replay_fills_only_after_queue():
     assert r["filled"] and r["price"] == 0.88 and r["contracts"] == 11 and r["pnl"] == round(11 - 11 * 0.88, 2)
     late = M.ts(t["closes_at"]) - 3600  # inside the last 2h: the order was already cancelled
     assert M.replay(t, [[late, 0.2, 5000, "yes"]]) == {"filled": False}
+
+
+def test_explain_upside_no_loss_says_what_happened():
+    t = {"side": "no", "bracket": ">$1,560", "model_p": "0.98", "price": "0.9", "won": "0", "forecast": "", "unit": "$",
+         "city": "Ethereum", "actual": "1560.48", "distance": "21", "lead_hours": "3.94", "strike_type": "greater",
+         "floor": "1559.99", "cap": "", "book": "crypto_upside"}
+    cause, why = explain(t)
+    assert cause == "longshot_hit"
+    assert "$0.48" in why and "above the $1,560 strike" in why and "near $1,539" in why and "near miss" in why
+
+
+def test_implied_spot_from_ladder():
+    rows = [{"ticker": f"E-T{k}", "strike_type": "greater", "floor": str(k), "time": "T1",
+             "yes_bid": str(p - 0.01), "yes_ask": str(p + 0.01)} for k, p in ((100, 0.8), (110, 0.4), (120, 0.1))]
+    assert abs(settle.implied_spot(rows, "E", "T1") - 107.5) < 1e-6
+    assert settle.implied_spot(rows, "E", "T0") is None

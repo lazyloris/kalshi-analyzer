@@ -1,6 +1,6 @@
 # Gap research round 3: backtests
 
-Run 2026-12-16 16:55 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
+Run 2026-12-20 20:00 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
 fixed before the data was looked at. Taker fills at the hourly quote, Kalshi taker fee, $10 a trade.
 
 ## New coins: crypto upside NO
@@ -180,3 +180,20 @@ By year (first row): 2025 +$0.83 (+4.3%, 2 tr), 2026 −$19.58 (-2.9%, 70 tr)
 | Maker, else taker at 2h (context) | 730 | 98% | +$254.36 | +3.6% | 5.76 | +$73.15 | +$181.21 | +$49.13 |
 
 By year (first row): 2025 −$1.37 (-0.7%, 21 tr), 2026 +$229.90 (+5.2%, 463 tr)
+
+## Switching between strategies
+
+**Verdict:** FAIL: switching made more per $ (+4.5% vs +3.7%) but had a bigger worst drop ($62 vs $45) and less profit in the second half.
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+| Switch to the winner, 7-day cooldown | 798 | 97% | +$346.97 | +4.5% | 5.6 | +$114.51 | +$232.46 | +$61.52 |
+| Stick with Crypto upside NO | 875 | 98% | +$313.31 | +3.7% | 6.4 | +$103.30 | +$210.01 | +$44.99 |
+| Switch to the winner, 3-day cooldown | 777 | 96% | +$306.57 | +4.1% | 3.89 | +$78.28 | +$228.29 | +$59.83 |
+| Switch to the winner, 14-day cooldown | 779 | 97% | +$353.15 | +4.7% | 5.49 | +$130.02 | +$223.13 | +$61.37 |
+| Upside first, others during its 3-day cooldown | 855 | 98% | +$319.08 | +3.9% | 5.69 | +$103.32 | +$215.76 | +$51.93 |
+| Upside first, others during its 7-day cooldown | 837 | 97% | +$296.92 | +3.7% | 4.88 | +$90.86 | +$206.06 | +$59.86 |
+| Upside first, others during its 14-day cooldown | 796 | 97% | +$314.74 | +4.1% | 5.71 | +$76.90 | +$237.84 | +$49.92 |
+| All strategies side by side | 3016 | 89% | +$944.67 | +3.2% | 2.94 | +$179.46 | +$765.21 | +$144.40 |
+
+By year (first row): 2025 +$45.11 (+4.3%, 109 tr), 2026 +$301.86 (+4.6%, 689 tr)

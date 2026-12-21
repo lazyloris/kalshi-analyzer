@@ -15,11 +15,11 @@ def _num(v):
 
 
 def _bucket_edge(e):
-    return "8-12c" if e < 0.12 else "12-20c" if e < 0.20 else "20c+"
+    return "under 8c" if e < 0.08 else "8-12c" if e < 0.12 else "12-20c" if e < 0.20 else "20c+"
 
 
 def _bucket_price(p):
-    return "5-25c" if p < 0.25 else "25-50c" if p < 0.50 else "50-75c" if p < 0.75 else "75-90c"
+    return "5-25c" if p < 0.25 else "25-50c" if p < 0.50 else "50-75c" if p < 0.75 else "75-90c" if p < 0.90 else "90c+"
 
 
 def _bucket_dist(r):

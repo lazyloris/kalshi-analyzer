@@ -110,3 +110,57 @@ def record_actuals(actuals, forecasts, today_by_series, log):
         if value is not None:
             actuals.append({"series": series, "target_date": day, "actual": value,
                             "approx": int(approx), "source": "kalshi settlement"})
+
+
+def implied_spot(rows, event_ticker, at):
+    """Where Kalshi's own 'above $X' ladder put the price at time `at`: the strike where YES
+    crosses 50c, interpolated. Uses the latest snapshot at or before `at`. None if unclear."""
+    rows = [r for r in rows if r["ticker"].startswith(event_ticker + "-") and r["strike_type"] == "greater"
+            and r["time"] <= at and r["floor"] not in ("", None)]
+    if not rows:
+        return None
+    last = max(r["time"] for r in rows)
+    ladder = []
+    for r in rows:
+        if r["time"] != last:
+            continue
+        try:
+            ladder.append((float(r["floor"]), (float(r["yes_bid"]) + float(r["yes_ask"])) / 2))
+        except (TypeError, ValueError):
+            pass
+    ladder.sort()
+    for (k1, p1), (k2, p2) in zip(ladder, ladder[1:]):
+        if p1 >= 0.5 >= p2 and p1 > p2:
+            return k1 + (k2 - k1) * (p1 - 0.5) / (p1 - p2)
+    return None
+
+
+def fill_longshot_context(trades, actuals, snap_dir, log):
+    """For settled above/below-strike long shots with no forecast (crypto upside NO and similar),
+    add the settle price ('actual') and the strike-minus-spot-at-entry ('distance') so the
+    reason can say what actually happened, then rewrite the reason. Each trade is done once."""
+    from . import ledger
+    known = {(a["series"], a["target_date"]): a["actual"] for a in actuals}
+    files = {}
+    changed = 0
+    for t in trades:
+        if (t["status"] != "settled" or t.get("book") == "trending" or t.get("unit") != "$"
+                or t.get("forecast") not in (None, "") or t.get("actual") not in (None, "")
+                or t.get("strike_type") not in ("greater", "less")):
+            continue
+        actual = known.get((t["series"], t["target_date"]))
+        if actual in (None, ""):
+            continue
+        t["actual"] = actual
+        day = t["opened_at"][:10]
+        if day not in files:
+            files[day] = ledger.read(snap_dir / f"{day}.csv")
+        spot = implied_spot(files[day], t["event_ticker"], t["opened_at"])
+        if spot is not None:
+            strike = float(t["floor"] if t["strike_type"] == "greater" else t["cap"])
+            strike = round(strike) if abs(strike - round(strike)) < 0.02 else strike
+            t["distance"] = round(strike - spot, 2)
+        t["cause"], t["why"] = explain(t)
+        changed += 1
+    if changed:
+        log(f"added settle price and entry price to {changed} trade reasons")
