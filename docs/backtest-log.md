@@ -395,3 +395,19 @@ Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: 
 - **Follow-up 2, buy the bounce / sell early at 1.5x-2x** (`updown15_bounce.py`): buying a side that just fell
   10-20c in 2 minutes loses 9-12%/$ on 22-29k trades (the drop is news, not noise; it rarely bounces back).
   Chasing a rise loses 2-6%. Picked rule held-out -2.3%. FAIL.
+
+## 2026-12-21 — Loosen the old crypto books (bitcoin, ethereum, *_tod, bitcoin_fav)
+
+- **FAIL (nothing to switch on).** Owner asked whether the old Bitcoin book (and other old books, not crypto
+  upside or SOL/XRP) can be loosened. `tune_old.py`, offline on the backtest-data release (2025-03-22 to
+  2026-12-20): 630 settings per coin (vol x0.4-0.75, 30-day or hour-by-hour vol, edge 3-16c, YES/NO/both,
+  price bands, 4h/8h entry) plus 37 favorite bands. Judged older (before 2026-03-13) vs newer separately.
+- Current settings: BTC 30-day vol -2.9% old / +4.9% new; BTC hourly-vol -3.3% / +8.8%; ETH -5.7% / +4.0%.
+  Loosening to a 3c edge is worse on both coins. NO-only (the side winning on paper now) loses on older data
+  on every model (-2.6 to -5.3%).
+- Only family positive on both halves and both coins: hour-by-hour vol, **YES only, 4h before** (BTC +8.6% old
+  / +9.7% new, ETH +3.1% / +11.3%; t 1.5-1.7 on older data). But two thirds of its trades are inside the
+  bitcoin_fav bands, and it lost every slice since 2026-10-15 (BTC -$14 to -$31), same as bitcoin_fav. It is the
+  favorites idea again, picked from 1,260 tries. Don't promote; at most a note for the 01-16 review.
+- bitcoin_fav bands: 0.80-0.88 best on both halves (+5.7% / +8.1%); 0.93-0.96 is fading (ETH +0.4% newer).
+- Gold not tested: the release has no KXGOLDD history (paper book only, 48 trades, all NO).
