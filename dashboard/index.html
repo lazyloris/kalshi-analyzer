@@ -258,7 +258,7 @@ function drawCurve(pts, start) {
 let unit = "F";
 function fmtVal(v) { if (v === "" || v == null) return "–"; v = +v;
   return unit === "$" ? "$" + v.toLocaleString(undefined, {maximumFractionDigits: v > 100 ? 0 : 2}) : unit === "F" ? v + "°F" : String(v); }
-const DIMS = {cause: "Cause", city: "Market", edge: "Edge at entry", price: "Entry price", bracket_distance: "Bracket vs forecast", days_ahead: "Time ahead", side: "Yes / No", bracket_type: "Bracket type", version: "Strategy version"};
+const DIMS = {cause: "Why won / lost", city: "Market", edge: "Edge at entry", price: "Entry price", bracket_distance: "Bracket vs forecast", days_ahead: "Time ahead", side: "Yes / No", bracket_type: "Bracket type", version: "Strategy version"};
 const CAUSES = {forecast_right: "Forecast was right", lucky: "Lucky (big forecast miss)", forecast_miss: "Big forecast miss", close_call: "Close call at bracket edge", market_smarter: "Market priced it better", unknown_actual: "Actual not reported", longshot_held: "Long shot missed (we won)", longshot_hit: "Long shot came in (we lost)"};
 let dim = "cause";
 function drawBreakdowns(bd) {
@@ -267,9 +267,19 @@ function drawBreakdowns(bd) {
   const g = bd[dim] || {}, rows = Object.entries(g);
   if (!rows.length) { $("breakdown").innerHTML = `<div class="empty">Each settled trade gets a reason (forecast right, close call, big forecast miss, market priced it better). The stats show up here.</div>`; return; }
   const maxAbs = Math.max(...rows.map(([, v]) => Math.abs(v.pnl)), 1);
+  const bar = v => `<span class="bar" style="width:${Math.max(2, 90 * Math.abs(v.pnl) / maxAbs)}px;background:${v.pnl >= 0 ? "var(--up)" : "var(--down)"}" title="${money(v.pnl)}"></span>`;
+  if (dim === "cause") {
+    // A reason is picked from the result (won -> "missed", lost -> "came in"), so a win rate per reason
+    // is always 100% or 0%. Show each reason's share of ALL settled trades instead.
+    const total = rows.reduce((a, [, v]) => a + v.n, 0);
+    $("breakdown").innerHTML = table(["Reason", "Trades", "Share of all trades", "P&L", ""], rows.map(([k, v]) => [
+      esc(CAUSES[k] || k), v.n, `${(100 * v.n / total).toFixed(1)}% <span style="color:var(--muted)">(${v.n} of ${total})</span>`,
+      `<span class="${cls(v.pnl)}">${money(v.pnl)}</span>`, bar(v)]), [1, 2, 3]) +
+      `<p style="color:var(--muted);font-size:12px;margin:8px 0 0">Reasons split one strategy's trades by what happened, so they are not separate ideas. Each trade's full reason is in the trade list below.</p>`;
+    return;
+  }
   $("breakdown").innerHTML = table(["Group", "Trades", "Win rate", "P&L", "", "ROI", "Brier model / market"], rows.map(([k, v]) => [
-    esc(dim === "cause" ? (CAUSES[k] || k) : k), v.n, pct(v.win_rate), `<span class="${cls(v.pnl)}">${money(v.pnl)}</span>`,
-    `<span class="bar" style="width:${Math.max(2, 90 * Math.abs(v.pnl) / maxAbs)}px;background:${v.pnl >= 0 ? "var(--up)" : "var(--down)"}" title="${money(v.pnl)}"></span>`,
+    esc(k), v.n, pct(v.win_rate), `<span class="${cls(v.pnl)}">${money(v.pnl)}</span>`, bar(v),
     pct(v.roi), `${v.brier_model} / ${v.brier_market}`]), [1, 2, 3, 5]);
 }
 
@@ -305,15 +315,19 @@ function drawUpcoming(rows) {
     `<p style="color:var(--muted);font-size:12px;margin:8px 0 0">Results time is an estimate: market close plus Kalshi's usual settle delay (weather waits for the next-morning NWS report; 5pm prices settle within about an hour). The dashboard updates within an hour after that.</p>`;
 }
 
+// Long shots store strike minus Kalshi-implied price at entry in "distance".
+function entrySpot(t) { let k = t.strike_type === "less" ? +t.cap : +t.floor;
+  if (Math.abs(k - Math.round(k)) < 0.02) k = Math.round(k); return Math.round(k - +t.distance); }
 function drawTrades(trades) {
   const st = $("fStatus").value, city = $("fCity").value;
   const rows = trades.filter(t => (!city || t.city === city) &&
     (!st || (st === "open" ? t.status === "open" : t.status === "settled" && (st === "win") === (t.won === "1"))));
   if (!rows.length) { $("trades").innerHTML = `<div class="empty">No trades yet. The bot only buys when the forecast and the price disagree by at least the minimum edge.</div>`; return; }
-  $("trades").innerHTML = table(["Day", "Market", "Bet", "Price", "Model", "Edge", "Forecast → actual", "Result", "Results by", "P&L", "Why"], rows.slice(0, shown).map(t => {
+  $("trades").innerHTML = table(["Day", "Market", "Bet", "Price", "Model", "Edge", "Forecast or entry price → actual", "Result", "Results by", "P&L", "Why"], rows.slice(0, shown).map(t => {
     const res = t.status === "open" ? `<span class="pill open">open</span>` : t.won === "1" ? `<span class="pill win">won</span>` : `<span class="pill loss">lost</span>`;
     return [t.target_date, esc(t.city), `${t.side.toUpperCase()} ${esc(t.bracket)} ×${t.contracts}`, (t.price * 100).toFixed(0) + "¢",
-      pct(+t.model_p), (t.edge * 100).toFixed(1) + "¢", fmtVal(t.forecast) + (t.actual ? " → " + fmtVal(t.actual) : ""), res,
+      pct(+t.model_p), (t.edge * 100).toFixed(1) + "¢", (t.forecast === "" && t.distance !== "" && t.distance != null && t.actual ? "≈" + fmtVal(entrySpot(t)) + " → " + fmtVal(t.actual)
+        : fmtVal(t.forecast) + (t.actual ? " → " + fmtVal(t.actual) : "")), res,
       t.status === "open" ? when(t.results_by) : (t.closed_at ? new Date(t.closed_at).toLocaleString(undefined, {month: "short", day: "numeric", hour: "numeric"}) : "–"),
       t.pnl ? `<span class="${cls(+t.pnl)}">${money(+t.pnl)}</span>` :
         (t.mark_pnl !== "" && t.mark_pnl != null ? `<span class="${cls(+t.mark_pnl)}" title="value if sold at today's bid">${money(+t.mark_pnl)} now</span>` : "–"), `<div class="why">${esc(t.why || "")}</div>`];

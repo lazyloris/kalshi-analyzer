@@ -169,6 +169,7 @@ def run_book(book_id, f, now, do_settle=True):
     forecasts_all += new_fc
     if do_settle:
         settle.settle_trades(trades, actuals, now, log)
+        settle.fill_longshot_context(trades, actuals, P["snapshots"], log)
         if book["kind"] == "weather":
             settle.record_actuals(actuals, forecasts_all, today_by_series, log)
 
