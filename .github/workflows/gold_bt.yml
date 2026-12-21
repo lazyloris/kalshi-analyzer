@@ -1,0 +1,51 @@
+name: Gold ladder backtest
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-x12qw9]
+    paths: [kalshi_analyzer/backtest/gold_bt.py, .github/workflows/gold_bt.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gold_bt
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore earlier downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: data/backtest_cache
+          key: gold-${{ github.run_id }}
+          restore-keys: gold-
+      - name: Download gold history
+        timeout-minutes: 180
+        run: python -m kalshi_analyzer.backtest.gold_bt fetch 640
+      - name: Save downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/backtest_cache
+          key: gold-${{ github.run_id }}
+      - name: Score
+        run: python -m kalshi_analyzer.backtest.gold_bt score
+      - name: Save results to the repo
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "kalshi-paper-bot"
+          git config user.email "kalshi-paper-bot@users.noreply.github.com"
+          git add reports/gold_bt.md dashboard/data/gold_bt.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "gold backtest results $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
