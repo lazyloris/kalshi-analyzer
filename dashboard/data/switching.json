@@ -1,0 +1,216 @@
+{
+ "start": "2025-04-01",
+ "end": "2026-12-15",
+ "days": 624,
+ "verdict": "FAIL",
+ "checks": {
+  "more profit per $": true,
+  "worst drop no bigger": false,
+  "first half at least as good": true,
+  "second half at least as good": false
+ },
+ "rows": [
+  {
+   "name": "Stick with Crypto upside NO",
+   "rule": "upside",
+   "cooldown": null,
+   "trades": 875,
+   "losses": 16,
+   "staked": 8382.69,
+   "pnl": 313.31,
+   "roi": 0.0374,
+   "max_dd": 44.99,
+   "half1": 18.52,
+   "half2": 294.79,
+   "books": {
+    "upside": 875
+   }
+  },
+  {
+   "name": "Switch to the winner, 3-day cooldown",
+   "rule": "switch",
+   "cooldown": 3,
+   "trades": 777,
+   "losses": 33,
+   "staked": 7457.43,
+   "pnl": 306.57,
+   "roi": 0.0411,
+   "max_dd": 59.83,
+   "half1": 45.02,
+   "half2": 261.55,
+   "books": {
+    "upside": 581,
+    "eth_model": 21,
+    "btc_fav": 120,
+    "btc_model": 55
+   }
+  },
+  {
+   "name": "Switch to the winner, 7-day cooldown",
+   "rule": "switch",
+   "cooldown": 7,
+   "trades": 798,
+   "losses": 26,
+   "staked": 7657.03,
+   "pnl": 346.97,
+   "roi": 0.0453,
+   "max_dd": 61.52,
+   "half1": 56.27,
+   "half2": 290.7,
+   "books": {
+    "upside": 638,
+    "eth_model": 9,
+    "btc_fav": 108,
+    "btc_model": 43
+   }
+  },
+  {
+   "name": "Switch to the winner, 14-day cooldown",
+   "rule": "switch",
+   "cooldown": 14,
+   "trades": 779,
+   "losses": 25,
+   "staked": 7476.85,
+   "pnl": 353.15,
+   "roi": 0.0472,
+   "max_dd": 61.37,
+   "half1": 56.27,
+   "half2": 296.88,
+   "books": {
+    "upside": 614,
+    "eth_model": 15,
+    "btc_fav": 107,
+    "btc_model": 43
+   }
+  },
+  {
+   "name": "Upside first, others during its 3-day cooldown",
+   "rule": "upside_first",
+   "cooldown": 3,
+   "trades": 855,
+   "losses": 18,
+   "staked": 8193.92,
+   "pnl": 319.08,
+   "roi": 0.0389,
+   "max_dd": 51.93,
+   "half1": 12.67,
+   "half2": 306.41,
+   "books": {
+    "upside": 814,
+    "btc_fav": 39,
+    "btc_model": 2
+   }
+  },
+  {
+   "name": "Upside first, others during its 7-day cooldown",
+   "rule": "upside_first",
+   "cooldown": 7,
+   "trades": 837,
+   "losses": 23,
+   "staked": 8025.08,
+   "pnl": 296.92,
+   "roi": 0.037,
+   "max_dd": 59.86,
+   "half1": 3.38,
+   "half2": 293.54,
+   "books": {
+    "upside": 753,
+    "btc_fav": 65,
+    "eth_model": 7,
+    "btc_model": 12
+   }
+  },
+  {
+   "name": "Upside first, others during its 14-day cooldown",
+   "rule": "upside_first",
+   "cooldown": 14,
+   "trades": 796,
+   "losses": 22,
+   "staked": 7630.26,
+   "pnl": 314.74,
+   "roi": 0.0412,
+   "max_dd": 49.92,
+   "half1": 5.75,
+   "half2": 308.99,
+   "books": {
+    "upside": 686,
+    "btc_fav": 87,
+    "eth_model": 9,
+    "btc_model": 14
+   }
+  },
+  {
+   "name": "All strategies side by side",
+   "rule": "parallel",
+   "cooldown": null,
+   "trades": 3016,
+   "losses": 344,
+   "staked": 29185.33,
+   "pnl": 944.67,
+   "roi": 0.0324,
+   "max_dd": 144.4,
+   "half1": -37.03,
+   "half2": 981.7,
+   "books": {
+    "upside": 875,
+    "btc_fav": 698,
+    "btc_model": 878,
+    "eth_model": 565
+   }
+  }
+ ],
+ "solo": {
+  "upside": {
+   "trades": 875,
+   "losses": 16,
+   "staked": 8382.69,
+   "pnl": 313.31,
+   "roi": 0.0374,
+   "max_dd": 44.99,
+   "half1": 18.52,
+   "half2": 294.79,
+   "books": {
+    "upside": 875
+   }
+  },
+  "btc_fav": {
+   "trades": 698,
+   "losses": 50,
+   "staked": 6700.33,
+   "pnl": 408.67,
+   "roi": 0.061,
+   "max_dd": 68.18,
+   "half1": 97.16,
+   "half2": 311.51,
+   "books": {
+    "btc_fav": 698
+   }
+  },
+  "btc_model": {
+   "trades": 878,
+   "losses": 168,
+   "staked": 8580.27,
+   "pnl": 236.73,
+   "roi": 0.0276,
+   "max_dd": 125.3,
+   "half1": -68.11,
+   "half2": 304.84,
+   "books": {
+    "btc_model": 878
+   }
+  },
+  "eth_model": {
+   "trades": 565,
+   "losses": 110,
+   "staked": 5522.04,
+   "pnl": -14.04,
+   "roi": -0.0025,
+   "max_dd": 108.35,
+   "half1": -84.6,
+   "half2": 70.56,
+   "books": {
+    "eth_model": 565
+   }
+  }
+ }
+}
