@@ -395,6 +395,10 @@ Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: 
 - **Follow-up 2, buy the bounce / sell early at 1.5x-2x** (`updown15_bounce.py`): buying a side that just fell
   10-20c in 2 minutes loses 9-12%/$ on 22-29k trades (the drop is news, not noise; it rarely bounces back).
   Chasing a rise loses 2-6%. Picked rule held-out -2.3%. FAIL.
+- **Follow-up 3, neural network** (`updown15_nn.py`, owner asked): same windows and split, MLP 64-32 on all
+  features plus the last 60 one-minute moves. Picked charts-only net, 8c edge: held-out 2,986 trades -3.7%/$,
+  Brier 0.2450 vs Kalshi 0.2319. The net with Kalshi's price overfit badly (Brier 0.30, worse than a coin flip).
+  FAIL at 1, 5 and 10 minutes. 15-minute markets are closed as a research line.
 
 ## 2026-12-20: Switching between strategies (owner idea)
 
