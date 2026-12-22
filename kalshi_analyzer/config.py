@@ -188,6 +188,18 @@ BOOKS = {
         "series": {"KXGOLDD": "GOLD"}, "event_suffix": "17", "fallback_vol": 0.18,
         "rules": {"MIN_LEAD_HOURS": 3.5, "MAX_LEAD_HOURS": 36.5, "MAX_PRICE": 0.75},
     },
+    # 2026-12-21 (owner asked for the "price drop strategy" on paper): the mirror of crypto_upside. People overpay for
+    # cheap crash tickets, so buy YES on "above $K" at 88-97c, 4h before the 5pm close. Backtest (drop_side.py): +2.4%/$
+    # on 908 bets, t 2.7 (missed the 3.3 bar), older half +5.2%, newer half +0.4%. WATCHING only, settings locked,
+    # no kill rule; judge at 200 settled bets against crypto_upside over the same days.
+    "crypto_drop": {
+        "name": "WATCHING: Crypto 5pm price-drop long shots, buy YES (mirror of upside NO, paper only)", "short": "Crypto price drop (watching)",
+        "kind": "crypto", "asset": "BTC-USD", "version": "crypto-drop-v1", "bankroll": 1000.0, "unit": "$",
+        "section": "watching", "strategy": "drop_yes", "fav_lead_hours": (3.5, 4.5), "fav_bands": ((0.8801, 0.9701, 0.967),),
+        "max_gap": 0.03, "kill": None,
+        "series": {"KXBTCD": "BTC", "KXETHD": "ETH"}, "event_suffix": "17", "fallback_vol": 0.50,
+        "rules": {"MAX_SPREAD": 0.05, "MAX_POSITIONS_PER_EVENT": 20, "MAX_PRICE": 0.97, "MIN_PRICE": 0.88},
+    },
     # Fable's crypto upside rule (docs: project note kalshi/review-2026-11-17.md, section 8), started as a
     # pre-registered paper test on 2026-11-17. Backtest, 600 days: 809 trades, 98.0% won, +3.5%/$ after
     # fees, day-level t 5.1, both years positive, max drawdown $45. Found by scanning (in-sample), so

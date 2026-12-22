@@ -387,6 +387,20 @@ def test_implied_spot_from_ladder():
     assert settle.implied_spot(rows, "E", "T0") is None
 
 
+def test_crypto_drop_mirrors_upside_no():
+    now = dt.datetime.fromisoformat("2026-12-19T18:00:00+00:00")  # 4h before close
+    def cand(bid, ask, strike="greater", at=now):
+        m = mk("B", strike, 40000, None, bid, ask, day="2026-12-19", series="KXBTCD",
+               close="2026-12-19T22:00:00Z", event="KXBTCD-26DEC1917")
+        return strategy.evaluate("crypto_drop", m, {"spot": 42000, "vol": 0.5}, at)[1]
+    c = cand(0.91, 0.94)
+    assert c["side"] == "yes" and c["price"] == 0.94 and c["contracts"] == 10 and c["cap_key"] == c["ticker"]
+    assert cand(0.95, 0.97) and cand(0.86, 0.89)
+    assert not cand(0.86, 0.88) and not cand(0.97, 0.98)      # crash ticket must cost 3c up to (not including) 12c
+    assert not cand(0.90, 0.94) and not cand(0.91, 0.94, "less")
+    assert not cand(0.91, 0.94, at=now - dt.timedelta(hours=2))
+
+
 def test_watching_books_weekend_and_gold_no():
     # 2026-12-19 is a Saturday, 2026-12-18 a Friday. 5pm ET = 22:00 UTC. Entry 6h before close.
     sat = mk("B", "greater", 75000, None, 0.20, 0.22, day="2026-12-19", series="KXBTCD",

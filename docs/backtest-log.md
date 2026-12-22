@@ -478,3 +478,21 @@ Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: 
   +3.7% at $30. Order book log (19 picks): $30 filled as well as $1; 15 of 19 at the paper price, the rest 1c worse.
 - Looked at afterward, not pre-registered: selling BOTH sides' long shots never lost on the same day (13 upside and
   20 downside loss days, 0 shared), but the downside half is about zero in the newer half at 1c worse. Not a backup yet.
+
+## 2026-12-21 (night, AZ): hedging ideas for Crypto upside NO
+
+- `hedge.py`, six ideas, $30 bets, bar set first (profit / worst drop 1.25x better, per $ within 0.5 points).
+- **PASS as smoother money: $30 per coin per day, shared across its strikes.** +4.1%/$, worst drop $63 vs $138,
+  worst day -$30 vs -$89, profit $654 vs $955 (less money at risk).
+- **PASS, but watch only: skip a coin after a day that moved 1.5x its usual.** +4.2%/$, worst drop $64; six tries on one history.
+- FAIL: YES insurance (+2.2%/$), half at 4h and half at 2h, skipping Fed days (31 bets, 0 losses). Can't test: 99c cash-out.
+
+## 2026-12-21 (night, AZ): the price-drop bet (mirror of upside NO)
+
+- `drop_side.py`. Buy YES on "above $X" at 88-97c (the crash ticket costs 3-12c), $30 per coin per day, shared.
+- **FAIL for a full paper test, WATCHING only.** 908 bets, 30 losses, +2.4%/$, t 2.7 (need 3.3). Older half +5.2%, newer
+  half +0.4%, and -0.6% at 1c worse. No-trend version at 1c worse: zero. Since Sep 15: +0.6%, 13 losses.
+- It never lost on the same day as upside NO (20 vs 13 loss days, 0 shared). Both together: worst drop $95 on twice the
+  money, profit / worst drop 11.1 vs 10.4 for upside alone, so it adds little protection.
+- Owner asked for it on paper: new WATCHING book `crypto_drop`, $10 a bet, locked settings, no kill rule, judged at 200
+  settled bets against upside NO over the same days. This history was already seen, so paper is the only honest test left.
