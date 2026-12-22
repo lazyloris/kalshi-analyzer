@@ -5,7 +5,7 @@
  "kind": "crypto",
  "unit": "$",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-21T22:19+00:00",
+ "generated_at": "2026-12-22T00:20+00:00",
  "strategy_version": "crypto-upside-v1",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -87,30 +87,54 @@
   },
   "edge": {
    "8-12c": {
-    "n": 119,
-    "wins": 115,
-    "win_rate": 0.966,
-    "pnl": 30.84,
-    "roi": 0.027,
-    "fees": 5.58,
-    "avg_edge": 0.038,
+    "n": 12,
+    "wins": 12,
+    "win_rate": 1.0,
+    "pnl": 13.56,
+    "roi": 0.114,
+    "fees": 0.96,
+    "avg_edge": 0.083,
     "avg_model_p": 0.98,
-    "brier_model": 0.0327,
-    "brier_market": 0.0328
+    "brier_model": 0.0004,
+    "brier_market": 0.0121
+   },
+   "under 8c": {
+    "n": 107,
+    "wins": 103,
+    "win_rate": 0.963,
+    "pnl": 17.28,
+    "roi": 0.017,
+    "fees": 4.62,
+    "avg_edge": 0.033,
+    "avg_model_p": 0.98,
+    "brier_model": 0.0363,
+    "brier_market": 0.0351
    }
   },
   "price": {
    "75-90c": {
-    "n": 119,
-    "wins": 115,
-    "win_rate": 0.966,
-    "pnl": 30.84,
-    "roi": 0.027,
-    "fees": 5.58,
-    "avg_edge": 0.038,
+    "n": 12,
+    "wins": 12,
+    "win_rate": 1.0,
+    "pnl": 13.56,
+    "roi": 0.114,
+    "fees": 0.96,
+    "avg_edge": 0.083,
     "avg_model_p": 0.98,
-    "brier_model": 0.0327,
-    "brier_market": 0.0328
+    "brier_model": 0.0004,
+    "brier_market": 0.0121
+   },
+   "90c+": {
+    "n": 107,
+    "wins": 103,
+    "win_rate": 0.963,
+    "pnl": 17.28,
+    "roi": 0.017,
+    "fees": 4.62,
+    "avg_edge": 0.033,
+    "avg_model_p": 0.98,
+    "brier_model": 0.0363,
+    "brier_market": 0.0351
    }
   },
   "days_ahead": {

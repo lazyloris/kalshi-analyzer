@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-21T22:19+00:00",
+ "generated_at": "2026-12-22T00:20+00:00",
  "strategy_version": "weather-low-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -157,7 +157,7 @@
    }
   },
   "edge": {
-   "8-12c": {
+   "under 8c": {
     "n": 245,
     "wins": 231,
     "win_rate": 0.943,
@@ -171,7 +171,7 @@
    }
   },
   "price": {
-   "75-90c": {
+   "90c+": {
     "n": 245,
     "wins": 231,
     "win_rate": 0.943,
