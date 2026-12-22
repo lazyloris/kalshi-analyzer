@@ -496,3 +496,17 @@ Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: 
   money, profit / worst drop 11.1 vs 10.4 for upside alone, so it adds little protection.
 - Owner asked for it on paper: new WATCHING book `crypto_drop`, $10 a bet, locked settings, no kill rule, judged at 200
   settled bets against upside NO over the same days. This history was already seen, so paper is the only honest test left.
+
+## 2026-12-22: sports combos (owner's question after seeing big winning tickets)
+
+- `combo_trades.py`: real combo buys in 90 random 3-minute windows, 4-40 days old. 494,380 scored; 114,602 not found and
+  left out, so treat the totals as close, not exact. Before fees.
+- **Buyers lose 14.1% per $** ($12.0M in, $10.3M back). 2 legs -5%, 3-5 legs -10 to -12%, 10+ legs -36%.
+  One game -18.5%, several games -17.0% (3+ legs).
+- **Selling them at 1-20c: FAIL** against the bar set first (needed +3%/$ and t 3.3; got +0.6%, t 1.6).
+- `combo_stats.py`: same-game pairs that hit together more often than the two prices multiplied: a player's points + threes
+  1.57x, catches + receiving yards 1.53x, QB passing yards + his receiver's yards 1.34x. Small samples (25-85 games).
+  Combo prices already allow for links like these, so this is not a bet.
+- `ticket_legs.py`: six tickets from one trader. The $186,916 winner (paid 1 in 130) couldn't have been worth more than about
+  1 in 480 before the games, so it was almost certainly bought after they started. That one ticket is all of the
+  trader's profit; the rest is about -$13,900.
