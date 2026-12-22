@@ -447,3 +447,15 @@ Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: 
   the second half (overfit), so treat any single setting with caution. Only 9 months, one regime.
 - Months at current settings: Apr +$189, May -$36, Jun +$425, Jul +$90, Aug -$108, Sep -$47, Oct +$199, Nov +$173,
   Dec +$17. Verdict: LEAD, not a pass. Candidate watching book: gold NO-only + basis.
+
+## 2026-12-22: Crypto upside NO, one bet per coin per day
+
+- **PASS** (risk check, not a new edge). Asked after two Bitcoin paper losses on 12-16. `one_per_coin.py`,
+  cache only, 2025-04-01 to 2026-12-16, $10 taker bets, same entry rule as the paper test.
+- Every strike: 878 trades, 17 losses, +$305, +3.6%/$, worst drop $45, worst day -$29, 3 days with 2+ losses.
+- One per coin, highest strike (primary): 549 trades, 5 losses, +$200, +3.8%/$, worst drop $15, worst day -$10,
+  no day with 2 losses. Profit/worst drop 13.3 vs 6.8. Both halves positive.
+- One per coin, lowest strike: +4.3%/$ but 13 losses, worst drop $29. Live cap (max 3, nearest first): same
+  risk as every strike (worst drop $45, -$29 day), +$281.
+- Fewer bets means fewer total dollars (about 2/3) at the same stake. Losses on one coin and day come together,
+  so extra strikes on that day add risk more than profit. Paper test untouched; live rule is the owner's call.

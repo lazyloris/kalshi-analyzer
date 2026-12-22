@@ -1,6 +1,6 @@
 # Gap research round 3: backtests
 
-Run 2026-12-20 20:00 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
+Run 2026-12-22 02:41 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
 fixed before the data was looked at. Taker fills at the hourly quote, Kalshi taker fee, $10 a trade.
 
 ## New coins: crypto upside NO
@@ -197,3 +197,16 @@ By year (first row): 2025 −$1.37 (-0.7%, 21 tr), 2026 +$229.90 (+5.2%, 463 tr)
 | All strategies side by side | 3016 | 89% | +$944.67 | +3.2% | 2.94 | +$179.46 | +$765.21 | +$144.40 |
 
 By year (first row): 2025 +$45.11 (+4.3%, 109 tr), 2026 +$301.86 (+4.6%, 689 tr)
+
+## Crypto upside NO, one bet per coin per day
+
+**Verdict:** PASS: one per coin +3.8%/$ vs +3.6%, worst drop +$15.07 vs +$44.99, worst day −$9.97 vs −$29.23.
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+| One per coin per day, highest strike | 549 | 99% | +$200.48 | +3.8% | 7.31 | +$88.93 | +$111.55 | +$15.07 |
+| Every qualifying strike (paper test) | 878 | 98% | +$304.70 | +3.6% | 6.21 | +$94.16 | +$210.54 | +$44.99 |
+| One per coin per day, lowest strike | 549 | 98% | +$224.35 | +4.3% | 5.33 | +$82.89 | +$141.46 | +$28.82 |
+| Max 3 a day, nearest first (live cap) | 805 | 98% | +$281.38 | +3.6% | 6.35 | +$90.87 | +$190.51 | +$44.99 |
+
+By year (first row): 2025 +$25.65 (+2.9%, 91 tr), 2026 +$174.83 (+4.0%, 458 tr)
