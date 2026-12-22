@@ -27,6 +27,14 @@ jobs:
       - name: Log order book depth for new paper trades (read-only, never blocks)
         continue-on-error: true
         run: python -m kalshi_analyzer.depth --books crypto_upside
+      - name: Score the daily news check (verdicts come from the claude/news-check-log branch; paper only)
+        continue-on-error: true
+        run: |
+          mkdir -p data/news_check
+          if git fetch -q --depth 1 origin claude/news-check-log 2>/dev/null; then
+            git show FETCH_HEAD:data/news_check/verdicts.jsonl > data/news_check/verdicts.jsonl 2>/dev/null || true
+          fi
+          python -m kalshi_analyzer.news_check score
       - name: Live plan dry run (decides what real money WOULD buy; sends nothing)
         continue-on-error: true
         run: python -m kalshi_analyzer.live
