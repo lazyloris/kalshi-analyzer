@@ -74,8 +74,18 @@ def model(book_id, m, ctx, now):
         if vol is None:
             return None
     vol = vol * book.get("vol_mult", 1.0)
+    if book.get("basis"):  # Kalshi settles on spot; our price is a proxy (PAXG). Scale by the recent gap.
+        if not ctx.get("basis"):
+            return None
+        spot = spot * ctx["basis"]
     p = lognormal_probability(st, lo, hi, spot, vol, hours)
     return p, spot, price_sigma(spot, vol, hours), hours, int(hours // 24), C.ASSET_NAMES.get(book["series"][m["series"]], m["series"])
+
+
+def is_weekend_close(m):
+    """True if the market closes on a Saturday or Sunday, New York time."""
+    close = dt.datetime.fromisoformat(m["close_time"].replace("Z", "+00:00"))
+    return close.astimezone(ZoneInfo("America/New_York")).weekday() >= 5
 
 
 def evaluate(book_id, m, ctx, now):
@@ -105,7 +115,9 @@ def evaluate(book_id, m, ctx, now):
     snap.update(forecast=round(mu, 2), sigma=round(sigma, 3), model_p=round(p_yes, 4))
     if book.get("strategy") == "fade":  # model still logged for learning, but trades use the fade rule
         return snap, fade(book_id, m, now, snap)
-    if lead_hours < R["MIN_LEAD_HOURS"]:
+    if lead_hours < R["MIN_LEAD_HOURS"] or lead_hours > R.get("MAX_LEAD_HOURS", float("inf")):
+        return snap, None
+    if book.get("weekend_only") and not is_weekend_close(m):
         return snap, None
 
     best = None
@@ -119,6 +131,8 @@ def evaluate(book_id, m, ctx, now):
         p_yes = (1 - R.get("MARKET_BLEND", 0.0)) * p_yes + R.get("MARKET_BLEND", 0.0) * p_mkt
     for side, p, ask, bid in (("yes", p_yes, m["yes_ask"], m["yes_bid"]),
                               ("no", 1 - p_yes, m["no_ask"], m["no_bid"])):
+        if side not in book.get("sides", ("yes", "no")):
+            continue
         if ask is None or bid is None or not (R["MIN_PRICE"] <= ask <= R["MAX_PRICE"]):
             continue
         spread = ask - bid
