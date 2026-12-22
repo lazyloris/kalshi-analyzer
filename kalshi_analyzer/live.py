@@ -129,11 +129,14 @@ def status(s, problems, orders, paper, now):
         st["reasons"].append(f"PAUSE: bankroll down {down:.0%} (pause at {s['pause_drawdown_pct']:.0%})")
         st.update(state="paused", can_trade=bool(override))
     losses = sorted(_d(o["closed_at"]) for o in orders if o["status"] == "settled" and o["won"] == "0")
-    recent = [d for d in losses if (today - d).days < 7]
-    if len(recent) >= s["pause_losses_in_7_days"]:
-        until = recent[s["pause_losses_in_7_days"] - 1] + dt.timedelta(days=s["pause_days_after_losses"])
+    k = s["pause_losses_in_7_days"]
+    # every loss that completed a k-losses-in-7-days cluster; the pause runs its full length from the latest one,
+    # even after the earlier losses are more than 7 days old
+    hits = [losses[i] for i in range(k - 1, len(losses)) if k > 0 and (losses[i] - losses[i - k + 1]).days < 7]
+    if hits:
+        until = hits[-1] + dt.timedelta(days=s["pause_days_after_losses"])
         if today < until:
-            st["reasons"].append(f"PAUSE: {len(recent)} losses in 7 days; paused until {until.isoformat()}")
+            st["reasons"].append(f"PAUSE: {k} losses in 7 days; paused until {until.isoformat()}")
             if st["state"] == "green":
                 st["state"] = "paused"
             st["can_trade"] = st["can_trade"] and bool(override)
