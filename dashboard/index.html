@@ -95,6 +95,11 @@ footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
 
   <div class="tiles" id="tiles"></div>
 
+  <div id="newsWrap" style="display:none">
+    <h2>Daily news check (paper test from 12/22)</h2>
+    <div class="card" id="news"></div>
+  </div>
+
   <h2>When to check back</h2>
   <div class="card scroll" id="upcoming"></div>
 
@@ -218,6 +223,7 @@ function render(s, trades) {
   ];
   $("tiles").innerHTML = tiles.map(([l, v, n]) => `<div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`).join("");
 
+  drawNews(current);
   drawUpcoming(s.upcoming || []);
   drawCurve(trades, s);
   drawBreakdowns(s.breakdowns || {});
@@ -243,6 +249,24 @@ function render(s, trades) {
     ["Max bid/ask spread", (r.MAX_SPREAD * 100) + "¢"], ["Stop trading before the high", r.MIN_LEAD_HOURS + " hours"],
     ["Max positions per city-day", r.MAX_POSITIONS_PER_EVENT], ["Paper stake per trade", "$" + r.STAKE_DOLLARS],
     ...modelRows(s), ["Kalshi series", (s.markets || []).join(", ")]]);
+}
+
+// News check: once a day Claude reads BTC/ETH news and marks each upside NO pick keep or skip before the result.
+function drawNews(id) {
+  $("newsWrap").style.display = id === "crypto_upside" ? "" : "none";
+  if (id !== "crypto_upside") return;
+  getJSON("data/news_check.json").then(n => {
+    if (!n.checked) { $("news").innerHTML = `<div class="empty">No verdicts yet. The first check runs after the next 11 AM Arizona picks.</div>`; return; }
+    const v = n.check_value, line = (l, x) => [l, x.n, x.losses, `<span class="${cls(x.pnl)}">${money(x.pnl)}</span>`];
+    $("news").innerHTML = `<p style="margin:0 0 8px">Skipping the flagged bets would have ${v >= 0 ? "made" : "cost"} ` +
+      `<b class="${cls(v)}">$${Math.abs(v).toFixed(2)}</b>: ${n.losses_dodged} losses dodged, ${n.wins_given_up} wins given up ` +
+      `(${n.checked} picks checked since ${esc(n.since)}, ${n.pending} waiting on results).</p>` +
+      table(["Bets", "Settled", "Losses", "Profit"], [line("Take every bet", n.all), line("Only the kept bets", n.kept), line("The skipped bets", n.skipped)], [1, 2, 3]) +
+      `<details style="margin-top:8px"><summary>Recent verdicts</summary>` +
+      table(["Day", "Market", "Verdict", "Why", "Result"], n.rows.slice(0, 20).map(r => [r.date, esc(r.market + " " + r.bracket),
+        r.verdict === "skip" ? "<b>skip</b>" : "keep", esc(r.reason), r.settled ? (r.won ? "won" : "<b>lost</b>") + " " + money(r.pnl) : "open"])) +
+      `</details><p class="note" style="color:var(--muted);font-size:12px;margin:8px 0 0">Paper only: the bot still takes every bet. Losses are rare, so this needs a few months to judge.</p>`;
+  }).catch(() => { $("news").innerHTML = `<div class="empty">No news check data yet.</div>`; });
 }
 
 function modelRows(s) {
