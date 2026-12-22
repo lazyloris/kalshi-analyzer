@@ -1,6 +1,6 @@
 # Gap research round 3: backtests
 
-Run 2026-12-22 02:41 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
+Run 2026-12-22 05:35 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
 fixed before the data was looked at. Taker fills at the hourly quote, Kalshi taker fee, $10 a trade.
 
 ## New coins: crypto upside NO
@@ -210,3 +210,53 @@ By year (first row): 2025 +$45.11 (+4.3%, 109 tr), 2026 +$301.86 (+4.6%, 689 tr)
 | Max 3 a day, nearest first (live cap) | 805 | 98% | +$281.38 | +3.6% | 6.35 | +$90.87 | +$190.51 | +$44.99 |
 
 By year (first row): 2025 +$25.65 (+2.9%, 91 tr), 2026 +$174.83 (+4.0%, 458 tr)
+
+## Player overs (NFL, NBA, NHL): buy NO
+
+**Verdict:** FAIL on the older 70% (-1.8%/$, t -1.3); newest 30% left unseen.
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+| Player overs (NFL, NBA, NHL): buy NO | 5326 | 66% | −$2985.66 | -1.8% | -0.43 | −$1518.62 | −$1467.04 | +$3236.46 |
+
+By year (first row): 2026 −$2985.66 (-1.8%, 5326 tr)
+
+## Game totals: bet under
+
+**Verdict:** FAIL on the older 70% (-9.1%/$, t -1.97); newest 30% left unseen.
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+| Game totals: bet under | 314 | 47% | −$875.71 | -9.0% | -1.42 | −$733.41 | −$142.30 | +$949.34 |
+
+By year (first row): 2026 −$875.71 (-9.0%, 314 tr)
+
+## Bet against famous teams
+
+**Verdict:** NOT ENOUGH DATA: 64 bets (need 100).
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+
+## Movies, songs, videos: buy NO
+
+**Verdict:** NOT ENOUGH DATA: 11 bets (need 100).
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+
+## Hedging ideas for Crypto upside NO
+
+**Verdict:** PASS as smoother money, not a new edge: $30 per coin per day, shared, Skip a coin after a big day.
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+| $30 per coin per day, shared | 878 | 98% | +$653.65 | +4.1% | 7.9 | +$269.38 | +$384.27 | +$62.65 |
+| Skip a coin after a big day | 633 | 99% | +$788.15 | +4.2% | 7.46 | +$343.66 | +$444.49 | +$63.67 |
+| Every bet at $30 (now) | 878 | 98% | +$955.07 | +3.7% | 5.84 | +$297.66 | +$657.41 | +$138.33 |
+| Buy a little YES as insurance | 878 | 63% | +$590.50 | +2.2% | 3.7 | +$201.78 | +$388.72 | +$112.06 |
+| Half at 4h, half at 2h | 878 | 98% | +$673.02 | +3.5% | 4.23 | +$171.03 | +$501.99 | +$151.72 |
+| Cash out at 99c with 2h left | 878 | 98% | +$955.07 | +3.7% | 5.84 | +$297.66 | +$657.41 | +$138.33 |
+| Skip Fed decision days | 847 | 98% | +$902.90 | +3.6% | 5.53 | +$270.23 | +$632.67 | +$138.33 |
+
+By year (first row): 2025 +$97.01 (+3.6%, 116 tr), 2026 +$556.64 (+4.2%, 762 tr)

@@ -459,3 +459,22 @@ Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: 
   risk as every strike (worst drop $45, -$29 day), +$281.
 - Fewer bets means fewer total dollars (about 2/3) at the same stake. Losses on one coin and day come together,
   so extra strikes on that day add risk more than profit. Paper test untouched; live rule is the owner's call.
+
+## 2026-12-21 (night, AZ): payer scan, "why would the market pay us?"
+
+- `payer_scan.py`, cache only, rules committed before scoring. $30 taker bets, same-day bets count as one result,
+  pass bar t >= 3.3 (50+ ideas tried so far), 1c-worse stress test, newest 30% of days unseen unless earned.
+- **Player overs (fans bet their player goes over), buy NO: FAIL.** Older 70%: -1.8%/$, t -1.3 (7,265 bets in all).
+- **Game totals, bet under: FAIL.** -9.1%/$, t -2.0. Newest 30% left unseen for both. Don't flip to overs: that would
+  be picking the side after seeing the result.
+- **Against famous teams** (64 bets) and **movies/songs/videos** (11 bets): not enough data.
+- **Crypto upside NO, does the reason hold? Partly.** It isn't a falling-market effect (average 1pm-5pm move was slightly up).
+  With the same moves made symmetric (no trend), NO still beats its price: +1.9%/$, but that is half of the +3.7% that
+  happened. That fits about 3.7 losses per 100 (history 1.9, paper 3.4 so far). **Plan on about +2%, not +3.7%.**
+  Not only "moon" hope: downside long shots are also overpriced (+2.3%, t 2.7, no-trend +1.6%). Bigger edge after a 24h
+  rise (+5.1% vs +2.5%), but the no-trend version doesn't show it; weekends and busy contracts show nothing. No filter added.
+- At 1c worse prices upside NO keeps +2.7% (no-trend +0.9%), so fill price matters a lot.
+- **Bet size:** fee rounding makes $1 bets cost about 1.05% vs 0.43% at $30, so per $ is +3.0% at $1, +3.6% at $10,
+  +3.7% at $30. Order book log (19 picks): $30 filled as well as $1; 15 of 19 at the paper price, the rest 1c worse.
+- Looked at afterward, not pre-registered: selling BOTH sides' long shots never lost on the same day (13 upside and
+  20 downside loss days, 0 shared), but the downside half is about zero in the newer half at 1c worse. Not a backup yet.
