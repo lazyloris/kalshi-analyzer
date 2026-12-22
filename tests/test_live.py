@@ -75,6 +75,22 @@ def test_losses_pause_and_override(env, tmp_path):
     assert live.run(NOW, sp)["new_orders"] == 1
 
 
+def test_loss_pause_lasts_the_full_week():
+    lost = lambda d: {"order_id": d, "status": "settled", "won": "0", "pnl": "-1", "cost": "25",
+                      "opened_at": f"{d}T18:00+00:00", "closed_at": f"{d}T22:00+00:00", "target_date": d}
+    orders = [lost("2026-12-16"), lost("2026-12-19"), lost("2026-12-22")]   # 6 days apart end to end
+    can = {d: live.status(BASE, [], orders, [], dt.datetime(2026, 12, d, 23, tzinfo=dt.timezone.utc))["can_trade"]
+           for d in range(22, 31)}
+    assert can == {**{d: False for d in range(22, 29)}, 29: True, 30: True}
+    spread = [lost("2026-12-10"), lost("2026-12-16"), lost("2026-12-19")]
+    assert live.status(BASE, [], spread, [], dt.datetime(2026, 12, 19, 23, tzinfo=dt.timezone.utc))["can_trade"]
+
+
+def test_weekly_cap_fits_the_agreed_plan():
+    # 3 bets a day at 4% of $1,000 for 7 days must fit, or the cap silently drops picks
+    assert BASE["hard_cap_per_week"] >= 7 * BASE["max_bets_per_day"] * BASE["percent_of_bankroll"] * BASE["bankroll_start"]
+
+
 def test_edge_check_levels():
     s = BASE
     mk = lambda losses, n: [paper(i, 0.9, "settled", "0" if i < losses else "1", "-9" if i < losses else "0.9",
