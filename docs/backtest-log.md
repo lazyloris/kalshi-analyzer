@@ -292,3 +292,207 @@ KXFEDDECISION (hold / cut 25 / cut 50+) was matched to Polymarket's Fed decision
 Live paper results since the v2 reset (11-08): highs 351 trades, 331 won, -$30.14; lows 222 trades, 208 won, -$52.13.
 Matches the backtest (long-shot fade about break-even, forecast models lose 17-27%/$). Owner's call: mark FAILED,
 stop new trades (config `retired`), let open trades settle, and don't revisit weather temperature markets.
+
+## 2026-12-15: Crypto upside NO bet sizing (Monte Carlo)
+875 trades (781 backtest + 94 live), 98.2% won, +3.8% per $. 5,000 runs resampling real days, max 3 bets/day, $1,000 start.
+1 year, typical end / 1-in-20 bad luck / chance of a 20%+ dip: flat $10 $1,169 / $1,091 / 0%; 2% $1,398 / $1,201 / 0%;
+3% $1,646 / $1,309 / 0.9%; 4% $1,948 / $1,420 / 5%; 5% $2,266 / $1,521 / 14%; quarter Kelly $12,521 / $2,702 / 92%.
+Verdict: 2-4% of bankroll; Kelly far too aggressive. Assumes the past win rate holds (best case). Shown on the backtest page.
+Follow-up (same day): live plan = flat $25 for 40 trades, then monthly 1/16 Kelly from real win rate, cap 5%. 1 yr from $1,000:
+edge holds: typical $1,803, bad-luck $1,115, 20%+ dip 4.8% (plain 4%: $1,904 / $1,409 / 5.0%).
+edge gone (win rate at break-even 94.6%): typical $978, bad-luck $897, 20%+ dip 2.7% (plain 4%: $991 / $641 / 58.7%; flat $25: $1,009 / $757 / 24%).
+
+## 2026-12-16: gap research round 3 (backtest/gaps.py, reports/gaps.md)
+Six ideas from the round 3 web research, rules and pass bars fixed in the file before any data was fetched.
+Taker fills at the hourly quote, Kalshi taker fee, $10 a trade. **Nothing passed.**
+- **Crypto upside NO on new coins** (rule unchanged): SOL +3.6%/$ (107 trades), XRP +1.5% (61), pooled +2.8%,
+  98% won, both halves positive, but day t 2.56 vs the bar of 3 (Kalshi's SOL/XRP dailies only go back to 2026).
+  BTC/ETH control reproduced +3.7% (873 trades). DOGE/SHIB only list range markets. **Near miss** →
+  `crypto_upside_alts` WATCHING data book (no kill rule, not an official test).
+- **Sell scary macro tails** (5-30c bad-news side, 1 day before): -2.0%/$ on 297 trades, 163 releases.
+  Payrolls -19%, GDP -28%; CPI/core CPI/unemployment positive on small samples (14-29 trades). Fail.
+- **AAA gas model** (data lag): -41%/$ on 1,019 trades. The market already knows today's pump prices. Fail.
+- **TSA weekly model** (known days + last week's pattern): -48%/$ on 576 trades. Fail.
+- **Politics/company favorites 60-95c, 3 days before:** -3.9%/$ on 345 trades (204 events). Fail.
+- **Mentions, buy NO 10-80c:** 6h before +3.0%/$ (t 1.4) on 5,061 trades; 24h +5.3% (t 3.1) but the second half lost
+  and 2026 is +3.2% vs 2025 +16%. The 2025 YES bias is fading, as the articles said. Fail.
+- **Bug caught before reporting:** the first scoring dropped markets that closed early. Those mostly settle YES,
+  which flattered buying NO (mentions showed +21%). Re-scored with entries timed from each event's scheduled
+  close (the latest close in the event); a market already closed at entry is skipped.
+- Next: weekly cadence. Untested ideas left: parlay RFQ maker (access unclear), resting orders for crypto upside after 01-16.
+
+## 2026-12-16: scary economic tails, round 2 (CPI + unemployment only)
+
+- Owner asked to keep digging on macro tails. Round 3's CPI/unemployment rows looked good, but picking them after
+  seeing them is cherry-picking, so round 2 judged the same rule ONLY on markets round 3 never scored. Rule and
+  pass bar fixed in `kalshi_analyzer/backtest/macro_tails.py` before the run (>= 40 trades, >= +3%/$, t >= 2,
+  both halves positive). Results: `reports/macro_tails.md`.
+- Finding: round 3 already had the full history of the main series (KXCPI, KXCPICORE, KXCPIYOY, KXCPICOREYOY, KXU3
+  back to 2021-23); there is no older unseen headline data. The unseen markets are side series (monthly
+  unemployment KXUE, CPI sub-indexes, newer "econstat" copies).
+- **Unseen: 60 trades on 39 releases, -0.7%/$, t -0.44. FAIL.** 11 of the trades were UK/South Africa markets
+  the country filter missed; without them it is 49 trades and about -1.6%/$, still a fail.
+- Context only (not judged): the same rule on round 3's own CPI/unemployment markets, +8.8%/$ on 111 trades, t 3.2.
+  That is the cherry-picked number; it did not carry over to fresh markets.
+- Verdict: stays on the backtest page only (owner rule: failures don't become paper books). The only honest test left
+  for headline CPI/unemployment tails would be forward paper trading (~5 trades a month, ~8 months to 40 trades).
+
+## 2026-12-16: SOL/XRP upside NO promoted to an official paper test
+
+Owner asked to start testing the near miss. Same fixed rule as Crypto upside NO, on the main dashboard as TESTING. Pre-registered before live data: kill on a drop from peak over $45 or 7 losses in the first 130 trades; 60 days (ends 2027-02-14); pass = not killed and +1.5%/$ or better. Now also enters at the 1pm ET run like the parent book.
+
+## 2026-12-16: research round 4, batch 1 (new paths: more Kalshi crypto shapes + Robinhood stocks/crypto)
+
+Owner asked for a fresh round with new paths; Robinhood (stocks, other crypto) allowed. Rules and pass bars fixed in
+`kalshi_analyzer/backtest/round4.py` before scoring. Results: `reports/round4.md`, "Gap test" tabs. Nothing passed.
+- **Crypto range brackets** (upside-NO rule on "between X and Y" brackets, 5pm ET, YES bid 3-12c, 4h before):
+  +0.4%/$ on 1,207 trades, t 1.3. Bitcoin -0.1% (944 trades); ETH +2.4%, XRP +2.9% on small samples. Fail. The
+  bias lives in the "above" ladder, not the bracket ladder (matches Whelan et al.: weaker bias in mutually
+  exclusive numeric markets).
+- **Weekly/monthly one-touch long shots** (NO at YES 3-15c, 3 days before): 72 trades, -2.7%/$. Not enough data
+  (needs 100). Downside "how low" touches lost (-23% BTC): crash fear is priced fairly. Context only: 7 days before
+  +4.3% on 124 trades, t 2.2 (not the pre-set entry, so not counted).
+- **Robinhood crypto trend** (hold BTC/ETH/SOL above 50-day average, 1% per side, 2022+): CAGR +9.1% vs
+  buy-and-hold -9.5%, max drop 49% vs 80%, Sharpe 0.42 vs 0.18, but the second half lost 4.9% and the drop bar
+  (<= 48%) was missed. Fail, narrowly. Robinhood's ~1% each-way spread is the main drag.
+- **SPY/QQQ overnight drift** (2021+): +1.4 bp a night after costs, t 0.7; Sharpe 0.31 vs buy-and-hold 0.66. Fail.
+- **SPY turn of month** (2021+): window days +7.9 bp vs +3.3 bp, t 0.8. Fail; the effect has faded, as reported.
+- Batch 2 (pre-registered before fetching): crypto hourly one-touch long shots (KX*MAXH/MINH). UNTESTABLE: the series are
+  new (about 20 settled events each, 0 trades met the rule). Recheck in a few months.
+
+## 2026-12-16: research round 5
+
+Rules fixed in `kalshi_analyzer/backtest/round5.py` before fetching. Results: `reports/round5.md`.
+- **Resting orders for Crypto upside NO: PASS.** Same 873 BTC/ETH candidates as the live rule. Rest a NO bid at
+  1 - YES ask from 4h to 2h before close, filled only after 500 contracts trade at our price (last in line).
+  55% filled; filled orders +5.0%/$ (t 6.8, both halves positive) vs +3.7% for the taker rule. BTC/ETH dailies
+  are taker-fee-only ("quadratic"), so resting orders pay no fee. 100-contract queue +5.1%, 2,000 +4.5%.
+  Total dollars are lower ($229 vs $312) because 45% never fill; "maker, else taker at 2h" +3.6% (no better).
+  Adverse selection is real but smaller than the spread + fee saved. Next: forward shadow test
+  (`kalshi_analyzer/maker_shadow.py`, daily, read-only) replays every settled paper trade as a resting order.
+  Candidate for the live engine after the pilot's plumbing check, owner's call.
+- **Crypto "after economic events" ladders** (KXBTC/ETH/SOLEVENT, unchanged upside-NO rule): 0 trades. The
+  markets have no two-sided quotes 1-4h before their short closes. Untestable.
+- **Daily breakout / high-of-day long shots** (KXBTCRALLY*, KX*MAXD): no settled markets. Untestable.
+- **Polymarket US lock arbitrage** (scanner data/arb_us, 2 days, 48 closes): 5 closes had a true lock after fees,
+  ~$19 total if each close's best pair is taken once; mostly 1c Kalshi YES + 98c Polymarket US NO with very thin
+  Polymarket US depth. Too small to act on yet; keep collecting and recheck after a few weeks.
+
+## 2026-12-19 15-minute crypto up/down: machine-learning pattern model (PR #58)
+Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: `reports/updown15.md`.
+- **FAIL.** 37,700 KXBTC15M/KXETH15M windows (2026-06-01 to 12-19), Kalshi 1-min quotes + Coinbase 1-min
+  charts. Features: 1/5/15/60/240-min moves, 5m/15m/1h candle shapes, RSI, volatility, volume, range position,
+  hour, distance from strike, last 3 results, Kalshi mid. Logistic regression and gradient-boosted trees, trained
+  on the first 60% of days, picked on the next 20%, judged once on the last 20% (7,588 windows).
+- Picked: trees, 8c edge. Test: 201 trades, +2.0%/$ but t 0.2, halves +$142 / -$102, Brier 0.2336 vs Kalshi
+  0.2319. No model beat Kalshi's price at 1, 5 or 10 minutes after open, with or without the price as an input.
+- Charts do carry a little direction (follow the last 15m move: right 52.3%), but Kalshi's price already
+  includes it; buying every window at the ask loses 2-7% after spread and fee. Don't retry with more features
+  or by re-running until something looks good: that is overfitting.
+- **Follow-up 1, price x time left x 1h trend** (`updown15_late.py`): 96 cells (minute 3-13, favorite 60-97c,
+  trend with/against, buy favorite/underdog). Picked 7 min in, fav 70-80c, trend against: held-out 723 trades
+  -4.6%/$. FAIL. Every pooled slice loses (favorites -2%, underdogs -8 to -9%); trend direction changes nothing.
+- **Follow-up 2, buy the bounce / sell early at 1.5x-2x** (`updown15_bounce.py`): buying a side that just fell
+  10-20c in 2 minutes loses 9-12%/$ on 22-29k trades (the drop is news, not noise; it rarely bounces back).
+  Chasing a rise loses 2-6%. Picked rule held-out -2.3%. FAIL.
+- **Follow-up 3, neural network** (`updown15_nn.py`, owner asked): same windows and split, MLP 64-32 on all
+  features plus the last 60 one-minute moves. Picked charts-only net, 8c edge: held-out 2,986 trades -3.7%/$,
+  Brier 0.2450 vs Kalshi 0.2319. The net with Kalshi's price overfit badly (Brier 0.30, worse than a coin flip).
+  FAIL at 1, 5 and 10 minutes. 15-minute markets are closed as a research line.
+
+## 2026-12-20: Switching between strategies (owner idea)
+
+- **FAIL.** Owner idea: ride whichever strategy is winning until it loses, then switch while the loser sits
+  out a cooldown (`switching.py`, cache only, 2025-04-01 to 2026-12-15, 624 days, $10 taker bets).
+  Strategies: Crypto upside NO, Bitcoin favorites, BTC and ETH vol x0.5 models. Active = best trailing-30-day
+  profit per $; a losing trade starts its cooldown. Primary test 7-day cooldown, judged vs upside alone.
+- Switch 7d: 798 trades, 26 losses, +$347, +4.5%/$ vs upside +$313, +3.7%. But worst drop $62 vs $45 and
+  second half $291 vs $295. Fails 2 of 4 checks. 3d/14d cooldowns are similar (worst drop ~$60).
+- The extra profit per $ comes from Bitcoin favorites, which look good on this history (+6.1%/$) but failed
+  their live test in November. The switch adds that risk without cutting the drawdown.
+- "Upside first, others only during its cooldown": +3.7 to +4.1%/$, worst drop $50-60. No better.
+- All side by side: +$945 on ~3.4x the money, +3.2%/$, worst drop $144, first half -$37.
+- Conclusion: stick with Crypto upside NO alone. A loss is not a sign the next trades will lose (losses are
+  rare and scattered), so switching after one mostly swaps a tested rule for weaker ones.
+
+## 2026-12-21 — Loosen the old crypto books (bitcoin, ethereum, *_tod, bitcoin_fav)
+
+- **FAIL (nothing to switch on).** Owner asked whether the old Bitcoin book (and other old books, not crypto
+  upside or SOL/XRP) can be loosened. `tune_old.py`, offline on the backtest-data release (2025-03-22 to
+  2026-12-20): 630 settings per coin (vol x0.4-0.75, 30-day or hour-by-hour vol, edge 3-16c, YES/NO/both,
+  price bands, 4h/8h entry) plus 37 favorite bands. Judged older (before 2026-03-13) vs newer separately.
+- Current settings: BTC 30-day vol -2.9% old / +4.9% new; BTC hourly-vol -3.3% / +8.8%; ETH -5.7% / +4.0%.
+  Loosening to a 3c edge is worse on both coins. NO-only (the side winning on paper now) loses on older data
+  on every model (-2.6 to -5.3%).
+- Only family positive on both halves and both coins: hour-by-hour vol, **YES only, 4h before** (BTC +8.6% old
+  / +9.7% new, ETH +3.1% / +11.3%; t 1.5-1.7 on older data). But two thirds of its trades are inside the
+  bitcoin_fav bands, and it lost every slice since 2026-10-15 (BTC -$14 to -$31), same as bitcoin_fav. It is the
+  favorites idea again, picked from 1,260 tries. Don't promote; at most a note for the 01-16 review.
+- bitcoin_fav bands: 0.80-0.88 best on both halves (+5.7% / +8.1%); 0.93-0.96 is fading (ETH +0.4% newer).
+- Gold not tested: the release has no KXGOLDD history (paper book only, 48 trades, all NO).
+- **Follow-up, more filters (offline, 1,080 settings: market blend, max gap, weekday/weekend, vol regime, news
+  days).** Lead: **Bitcoin weekends only** (Sat/Sun 5pm, 30-day vol x0.4, 8c, both sides): older +9.5% (182 tr,
+  t 2.6), newer +10.1% (167, t 2.6), positive since 10-15; same rule on weekdays loses on older data. Mostly
+  Sundays; ETH weekend weak (+3%). 12c minimum edge (owner question): not better on the bitcoin book (backtest
+  8-12c bucket was the best newer bucket, +9.7%); keep 8c.
+
+## 2026-12-21 — Gold 5pm ladder (KXGOLDD), first backtest of the gold paper book
+
+- `gold_bt.py` + `gold_bt.yml` (Actions; PAXG-USD from Coinbase as the price; Kalshi gold dailies only start
+  2026-03-24, so halves = before/after 2026-08-05). All strikes are "above" ladders.
+- Current paper settings (vol x0.5, 8c, both sides): 890 tr, +10.2%/$, t 3.1, but halves +16.7% / +4.5% (t 1.0),
+  worst drop $327 at $10 stakes. Edge is all on NO ("gold won't get above X"): +16.2% / +6.4%; YES ~ -1.5%.
+- 821 of 1,210 settings positive in both halves. Steadiest: vol x0.75 with PAXG basis correction, 8c, NO only,
+  price <= 75c: +17.8% (145 tr, t 3.0) / +15.6% (205 tr, t 2.1). Best-on-first-half picks mostly fell apart in
+  the second half (overfit), so treat any single setting with caution. Only 9 months, one regime.
+- Months at current settings: Apr +$189, May -$36, Jun +$425, Jul +$90, Aug -$108, Sep -$47, Oct +$199, Nov +$173,
+  Dec +$17. Verdict: LEAD, not a pass. Candidate watching book: gold NO-only + basis.
+
+## 2026-12-22: Crypto upside NO, one bet per coin per day
+
+- **PASS** (risk check, not a new edge). Asked after two Bitcoin paper losses on 12-16. `one_per_coin.py`,
+  cache only, 2025-04-01 to 2026-12-16, $10 taker bets, same entry rule as the paper test.
+- Every strike: 878 trades, 17 losses, +$305, +3.6%/$, worst drop $45, worst day -$29, 3 days with 2+ losses.
+- One per coin, highest strike (primary): 549 trades, 5 losses, +$200, +3.8%/$, worst drop $15, worst day -$10,
+  no day with 2 losses. Profit/worst drop 13.3 vs 6.8. Both halves positive.
+- One per coin, lowest strike: +4.3%/$ but 13 losses, worst drop $29. Live cap (max 3, nearest first): same
+  risk as every strike (worst drop $45, -$29 day), +$281.
+- Fewer bets means fewer total dollars (about 2/3) at the same stake. Losses on one coin and day come together,
+  so extra strikes on that day add risk more than profit. Paper test untouched; live rule is the owner's call.
+
+## 2026-12-21 (night, AZ): payer scan, "why would the market pay us?"
+
+- `payer_scan.py`, cache only, rules committed before scoring. $30 taker bets, same-day bets count as one result,
+  pass bar t >= 3.3 (50+ ideas tried so far), 1c-worse stress test, newest 30% of days unseen unless earned.
+- **Player overs (fans bet their player goes over), buy NO: FAIL.** Older 70%: -1.8%/$, t -1.3 (7,265 bets in all).
+- **Game totals, bet under: FAIL.** -9.1%/$, t -2.0. Newest 30% left unseen for both. Don't flip to overs: that would
+  be picking the side after seeing the result.
+- **Against famous teams** (64 bets) and **movies/songs/videos** (11 bets): not enough data.
+- **Crypto upside NO, does the reason hold? Partly.** It isn't a falling-market effect (average 1pm-5pm move was slightly up).
+  With the same moves made symmetric (no trend), NO still beats its price: +1.9%/$, but that is half of the +3.7% that
+  happened. That fits about 3.7 losses per 100 (history 1.9, paper 3.4 so far). **Plan on about +2%, not +3.7%.**
+  Not only "moon" hope: downside long shots are also overpriced (+2.3%, t 2.7, no-trend +1.6%). Bigger edge after a 24h
+  rise (+5.1% vs +2.5%), but the no-trend version doesn't show it; weekends and busy contracts show nothing. No filter added.
+- At 1c worse prices upside NO keeps +2.7% (no-trend +0.9%), so fill price matters a lot.
+- **Bet size:** fee rounding makes $1 bets cost about 1.05% vs 0.43% at $30, so per $ is +3.0% at $1, +3.6% at $10,
+  +3.7% at $30. Order book log (19 picks): $30 filled as well as $1; 15 of 19 at the paper price, the rest 1c worse.
+- Looked at afterward, not pre-registered: selling BOTH sides' long shots never lost on the same day (13 upside and
+  20 downside loss days, 0 shared), but the downside half is about zero in the newer half at 1c worse. Not a backup yet.
+
+## 2026-12-21 (night, AZ): hedging ideas for Crypto upside NO
+
+- `hedge.py`, six ideas, $30 bets, bar set first (profit / worst drop 1.25x better, per $ within 0.5 points).
+- **PASS as smoother money: $30 per coin per day, shared across its strikes.** +4.1%/$, worst drop $63 vs $138,
+  worst day -$30 vs -$89, profit $654 vs $955 (less money at risk).
+- **PASS, but watch only: skip a coin after a day that moved 1.5x its usual.** +4.2%/$, worst drop $64; six tries on one history.
+- FAIL: YES insurance (+2.2%/$), half at 4h and half at 2h, skipping Fed days (31 bets, 0 losses). Can't test: 99c cash-out.
+
+## 2026-12-21 (night, AZ): the price-drop bet (mirror of upside NO)
+
+- `drop_side.py`. Buy YES on "above $X" at 88-97c (the crash ticket costs 3-12c), $30 per coin per day, shared.
+- **FAIL for a full paper test, WATCHING only.** 908 bets, 30 losses, +2.4%/$, t 2.7 (need 3.3). Older half +5.2%, newer
+  half +0.4%, and -0.6% at 1c worse. No-trend version at 1c worse: zero. Since Sep 15: +0.6%, 13 losses.
+- It never lost on the same day as upside NO (20 vs 13 loss days, 0 shared). Both together: worst drop $95 on twice the
+  money, profit / worst drop 11.1 vs 10.4 for upside alone, so it adds little protection.
+- Owner asked for it on paper: new WATCHING book `crypto_drop`, $10 a bet, locked settings, no kill rule, judged at 200
+  settled bets against upside NO over the same days. This history was already seen, so paper is the only honest test left.

@@ -64,12 +64,31 @@ svg text { fill: var(--muted); font-size: 11px; }
 ol { margin: 0; padding-left: 20px; } li { margin: 4px 0; }
 .why { max-width: 460px; color: var(--ink-2); }
 footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
+:root { --pc-grid: var(--grid); --pc-axis: var(--axis); --pc-series: var(--series); --pc-surface: var(--surface); }
+.pc-totals { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 10px; font-size: 14px; color: var(--ink-2); }
+.pc-totals b { color: var(--ink); font-size: 17px; font-variant-numeric: tabular-nums; }
+.pc-totals b.up { color: var(--up); } .pc-totals b.down { color: var(--down); }
+.pc-btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; font-size: 13px; color: var(--ink-2); }
+.pc-btns button { padding: 6px 10px; }
+.pc-btns button[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
+.pc-whatif { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin: 0 0 8px; font-size: 13px; color: var(--ink-2); }
+.pc-whatif input { width: 80px; font: inherit; font-size: 16px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.pc-whatif span { color: var(--muted); font-size: 12px; }
+.pc-note { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+.pc-note b { color: var(--ink); }
+:root { --pc-mark: var(--ink-2); }
+.pc-mk { fill: var(--ink); font-size: 11px; font-weight: 600; }
+.pc-scroll { overflow-x: auto; margin-top: 10px; }
+.pc-scroll td { white-space: nowrap; }
+.pc-empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
+.pc-tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; z-index: 5; color: var(--ink); }
 </style>
 </head>
 <body>
 <main>
   <h1>Kalshi paper trader</h1>
-  <p class="sub" style="margin:0"><a href="backtest" style="color:var(--series)">Backtest: which strategy would have made money? →</a></p>
+  <p class="sub" style="margin:0"><a href="backtest" style="color:var(--series)">Backtest: which strategy would have made money? →</a> · <a href="backtest#upside" style="color:var(--series)">★ Crypto upside NO backtest + bet sizing →</a> · <a href="settings" style="color:var(--series)">Live plan status + settings →</a> · <a href="sports" style="color:var(--series)">Sports test (separate) →</a></p>
   <div class="books" id="books" role="tablist" aria-label="Markets"></div>
   <p class="sub" id="taxTotal" style="margin:4px 0 0"></p>
   <p class="sub" id="sub">Loading…</p>
@@ -79,8 +98,16 @@ footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
   <h2>When to check back</h2>
   <div class="card scroll" id="upcoming"></div>
 
-  <h2>Paper bankroll</h2>
-  <div class="card"><div id="curve"></div></div>
+  <h2>Profit over time</h2>
+  <div class="card">
+    <div class="pc-totals" id="curveTotals"></div>
+    <div class="pc-btns" role="group" aria-label="Projection">
+      <span>Projection:</span><button data-d="0">Off</button><button data-d="30">Next month</button><button data-d="365">Next year</button>
+    </div>
+    <label class="pc-whatif">What if each bet were $<input id="whatIf" type="number" min="1" max="10000" step="1" inputmode="decimal" aria-label="Bet size for the projection"><span id="whatIfNote"></span></label>
+    <div id="curve"></div>
+    <p class="pc-note" id="curveNote"></p>
+  </div>
 
   <h2>Why trades won or lost</h2>
   <div class="card">
@@ -145,12 +172,19 @@ getJSON("data/books.json").then(idx => {
     `<span style="color:var(--muted)">· estimate, not tax advice</span>`;
   const saved = store("book");
   const pick = books.find(b => b.id === saved) ? saved : books[0].id;
-  $("books").innerHTML = books.map(b => {
+  // Books with a section (e.g. "watching") get their own labelled group after the main ones.
+  const SECTIONS = {watching: "WATCHING: new leads from the 12/21 tuning (paper only, settings locked)"};
+  const btn = b => {
     const pnl = b.bankroll - b.starting_bankroll;
     return `<button role="tab" data-id="${b.id}" aria-selected="false"><span class="bn">${esc(b.short)}</span>` +
       `<span class="bv">$${b.bankroll.toFixed(0)} <span class="${cls(pnl)}">${pnl ? money(pnl) : ""}</span></span>` +
       `<span class="bm">${b.settled} settled · ${b.open} open</span>` +
       (b.next_results_by ? `<span class="bm">next results ${when(b.next_results_by)}</span>` : "") + `</button>`;
+  };
+  const main = books.filter(b => !b.section);
+  $("books").innerHTML = main.map(btn).join("") + Object.entries(SECTIONS).map(([k, label]) => {
+    const g = books.filter(b => b.section === k);
+    return g.length ? `<p class="sub" style="grid-column:1/-1;margin:10px 0 2px;font-weight:600">${esc(label)}</p>` + g.map(btn).join("") : "";
   }).join("");
   $("books").querySelectorAll("button").forEach(btn => btn.onclick = () => load(btn.dataset.id));
   load(pick);
@@ -185,7 +219,7 @@ function render(s, trades) {
   $("tiles").innerHTML = tiles.map(([l, v, n]) => `<div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`).join("");
 
   drawUpcoming(s.upcoming || []);
-  drawCurve(s.bankroll_curve || [], start);
+  drawCurve(trades, s);
   drawBreakdowns(s.breakdowns || {});
   drawCalib(s.calibration || []);
 
@@ -228,37 +262,170 @@ function table(head, rows, numCols = []) {
     rows.map(r => `<tr>${r.map((c, i) => `<td class="${numCols.includes(i) ? "num" : ""}">${c}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
 }
 
-function drawCurve(pts, start) {
-  const el = $("curve");
-  if (!pts.length) { el.innerHTML = `<div class="empty">The line starts once the first trades settle (weather settles the next morning; 5pm price markets settle that evening).</div>`; return; }
-  const data = [{t: null, bankroll: start}, ...pts];
-  const W = el.clientWidth || 700, H = 220, m = {l: 52, r: 12, t: 10, b: 24};
-  const ys = data.map(d => d.bankroll), lo = Math.min(...ys, start), hi = Math.max(...ys, start), pad = Math.max(5, (hi - lo) * .1);
-  const y = v => m.t + (H - m.t - m.b) * (1 - (v - (lo - pad)) / ((hi + pad) - (lo - pad)));
-  const x = i => m.l + (W - m.l - m.r) * (data.length === 1 ? 0 : i / (data.length - 1));
-  const ticks = [lo - pad, start, hi + pad].map(v => Math.round(v));
-  let svg = `<svg width="${W}" height="${H}" role="img" aria-label="Paper bankroll over settled trades">`;
-  ticks.forEach(v => svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">$${v}</text>`);
-  svg += `<path d="${data.map((d, i) => (i ? "L" : "M") + x(i) + "," + y(d.bankroll)).join("")}" fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round"/>`;
-  svg += `<text x="${m.l}" y="${H - 6}">start</text><text x="${W - m.r}" y="${H - 6}" text-anchor="end">trade ${pts.length}</text>`;
-  svg += `<line id="xh" y1="${m.t}" y2="${H - m.b}" stroke="var(--axis)" visibility="hidden"/><circle id="dot" r="4" fill="var(--series)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>`;
-  svg += `<rect x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}" fill="transparent" id="hit"/></svg>`;
-  el.innerHTML = svg;
-  const hit = el.querySelector("#hit"), xh = el.querySelector("#xh"), dot = el.querySelector("#dot");
-  hit.onmousemove = e => {
-    const r = hit.getBoundingClientRect(), i = Math.round((e.clientX - r.left) / r.width * (data.length - 1));
-    const d = data[Math.max(0, Math.min(data.length - 1, i))], ii = data.indexOf(d);
-    xh.setAttribute("x1", x(ii)); xh.setAttribute("x2", x(ii)); xh.setAttribute("visibility", "visible");
-    dot.setAttribute("cx", x(ii)); dot.setAttribute("cy", y(d.bankroll)); dot.setAttribute("visibility", "visible");
-    showTip(e, `<b>$${d.bankroll.toFixed(2)}</b><br>${d.t ? new Date(d.t).toLocaleString() : "starting balance"}`);
+// Running profit of settled trades, with a projection toggle (saved on this device).
+let projDays = +(store("projDays") || 0), curveArgs = null, whatIfBook = null;
+function drawCurve(trades, s) {
+  curveArgs = [trades, s];
+  const done = trades.filter(t => t.status === "settled" && t.closed_at).sort((a, b) => a.closed_at.localeCompare(b.closed_at));
+  const pts = [];
+  let run = 0, peak = 0, worst = 0, cost = 0, wins = 0;
+  if (done.length) pts.push({t: Date.parse(done.reduce((a, t) => t.opened_at < a ? t.opened_at : a, done[0].opened_at)), v: 0});
+  done.forEach(t => { run += +t.pnl; cost += +t.cost; wins += t.won === "1" ? 1 : 0; peak = Math.max(peak, run); worst = Math.min(worst, run - peak);
+    pts.push({t: Date.parse(t.closed_at), v: +run.toFixed(2), d: +t.pnl, c: +t.cost, label: `${t.won === "1" ? "Won" : "Lost"} ${money(+t.pnl)} · ${esc(t.city)} ${esc(t.bracket)}`}); });
+  const per = cost ? run / cost * 100 : 0;
+  $("curveTotals").innerHTML = done.length ? [
+    `Total <b class="${cls(run)}">${money(run)}</b>`, `Bets <b>${done.length}</b> (${wins} won, ${done.length - wins} lost)`,
+    `Per $ bet <b class="${cls(run)}">${(per >= 0 ? "+" : "") + per.toFixed(1)}%</b>`, `Worst drop <b>${worst ? money(worst) : "$0"}</b>`].map(x => `<span>${x}</span>`).join("") : "";
+  const dayOf = t => t.target_date || t.closed_at.slice(0, 10);
+  const lastDay = done.length ? done.map(dayOf).sort().pop() : null;
+  // Strategy changes: each new strategy version starts a numbered marker (the dashboard rule is: change one thing, bump the version).
+  const marks = [];
+  [...trades].filter(t => t.opened_at).sort((a, b) => a.opened_at.localeCompare(b.opened_at)).forEach((t, i, arr) => {
+    if (i && t.strategy_version && t.strategy_version !== arr[i - 1].strategy_version && !marks.some(k => k.v === t.strategy_version))
+      marks.push({t: Date.parse(t.opened_at), n: marks.length + 1, dir: "", v: t.strategy_version, label: `Strategy ${esc(arr[i - 1].strategy_version)} → ${esc(t.strategy_version)}`});
+  });
+  // Project from results since the last rule change once it has 30+ settled bets; before that, from all results.
+  const lastMark = marks.length ? marks[marks.length - 1].t : null;
+  const recent = lastMark ? done.filter(t => Date.parse(t.opened_at) >= lastMark) : [];
+  const useRecent = recent.length >= 30;
+  const proj = projFrom((useRecent ? recent : done).map(t => ({day: dayOf(t), pnl: +t.pnl, cost: +t.cost})), 1, lastDay);
+  document.querySelectorAll(".pc-btns button").forEach(b => { b.setAttribute("aria-pressed", +b.dataset.d === projDays);
+    b.onclick = () => { projDays = +b.dataset.d; store("projDays", String(projDays)); drawCurve(...curveArgs); }; });
+  // What-if bet size: starts at this book's real bet size; typing another amount rescales the projection only.
+  const stake = (s.rules && s.rules.STAKE_DOLLARS) || 10, wi = $("whatIf");
+  if (whatIfBook !== s.book) { whatIfBook = s.book; wi.value = stake; }
+  const bet = +wi.value > 0 ? +wi.value : stake, k = bet / stake;
+  wi.oninput = () => { if (!projDays && +wi.value > 0) { projDays = 30; store("projDays", "30"); } drawCurve(...curveArgs); };
+  $("whatIfNote").textContent = bet === stake ? `(today's bet size)` : `(today: $${stake}. This only changes the projection)`;
+  const sim = proj && {...proj, perDay: proj.perDay * k, sdDay: proj.sdDay * k};
+  profitChart($("curve"), pts, sim, projDays);
+  $("curveNote").innerHTML = !projDays ? "Tap Next month or Next year to add a projection." :
+    !proj ? "A projection needs at least 10 settled trades over a week or more." :
+    projText(sim, projDays) + ` It updates after every settled bet, so it moves up or down with results. Dashed line: expected path. Shaded: that likely range. Based on this book's ${proj.trades} settled paper trades over ${proj.days} days` + (useRecent ? " since the last rule change" : "") +
+    `, scaled to $${bet} bets` + `. It assumes past results keep going. The range covers normal luck only: if the edge stops working, losses can be bigger.`;
+}
+
+// Profit chart with optional projection (next month / next year). Plain SVG, no libraries.
+// pts: [{t: ms, v: running profit $, c: cost of that bet}] sorted by time. proj: {perDay, sdDay} ($ per calendar day) or null.
+// marks: [{t: ms, n: number, dir: "up" | "down" | ""}] settings or strategy changes, drawn as numbered lines.
+// The shaded band is a 90% range (normal approximation, flat bet size) that also widens for how little history there is
+// (the average itself is uncertain: variance d*sd^2 + d^2*sd^2/n). The dashed line is the expected path.
+function profitChart(el, pts, proj, days, marks = []) {
+  const W = Math.max(280, el.clientWidth || 700), H = 240, m = {l: 54, r: 14, t: 12, b: 26};
+  const DAY = 864e5, now = Date.now(), Z = 1.645;
+  if (!pts.length) { el.innerHTML = `<div class="pc-empty">The line starts once the first bets settle.</div>`; return; }
+  const v0 = pts[pts.length - 1].v, t0 = Math.max(now, pts[pts.length - 1].t);
+  const fut = [];
+  if (proj && days) for (let i = 0; i <= 60; i++) {
+    const d = days * i / 60, mu = v0 + proj.perDay * d, s = Z * proj.sdDay * Math.sqrt(d + d * d / (proj.days || 1e9));
+    fut.push({t: t0 + d * DAY, mu, lo: mu - s, hi: mu + s});
+  }
+  const tMin = Math.min(pts[0].t, ...marks.map(k => k.t)), tMax = fut.length ? fut[fut.length - 1].t : Math.max(t0, tMin + DAY);
+  const vals = [0, ...pts.map(p => p.v), ...fut.flatMap(f => [f.lo, f.hi])];
+  if (marks.length) m.t = 26;
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (hi - lo < 2) { hi += 1; lo -= 1; }
+  const step = niceStep((hi - lo) / 4);
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = t => m.l + (W - m.l - m.r) * (t - tMin) / ((tMax - tMin) || 1);
+  const y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / ((hi - lo) || 1));
+  const fmt = v => (v < 0 ? "−$" : "$") + Math.abs(v).toLocaleString(undefined, {maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 2});
+  const dfmt = t => new Date(t).toLocaleDateString(undefined, days === 365 ? {month: "short", year: "numeric"} : {month: "short", day: "numeric"});
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Running profit${fut.length ? " with projection" : ""}">`;
+  for (let v = lo; v <= hi + 1e-9; v += step) {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--pc-grid)"${Math.abs(v) < 1e-9 ? ` stroke-width="1.5" stroke="var(--pc-axis)"` : ""}/>`;
+    s += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+  }
+  if (fut.length) {
+    s += `<path d="${fut.map((f, i) => (i ? "L" : "M") + x(f.t) + "," + y(f.hi)).join("")}${fut.slice().reverse().map(f => "L" + x(f.t) + "," + y(f.lo)).join("")}Z" fill="var(--pc-series)" fill-opacity=".14"/>`;
+    s += `<path d="${fut.map((f, i) => (i ? "L" : "M") + x(f.t) + "," + y(f.mu)).join("")}" fill="none" stroke="var(--pc-series)" stroke-width="2" stroke-dasharray="6 5"/>`;
+    s += `<line x1="${x(t0)}" x2="${x(t0)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--pc-axis)" stroke-dasharray="2 3"/>`;
+  }
+  marks.forEach(k => {
+    const mx = x(k.t), arrow = k.dir === "up" ? "▲" : k.dir === "down" ? "▼" : "●";
+    s += `<line x1="${mx}" x2="${mx}" y1="${m.t - 4}" y2="${H - m.b}" stroke="var(--pc-mark)" stroke-dasharray="3 3"/>`;
+    s += `<text x="${mx}" y="${m.t - 8}" text-anchor="middle" class="pc-mk">${arrow}${k.n}</text>`;
+  });
+  s += `<path d="${pts.map((p, i) => (i ? "L" : "M") + x(p.t) + "," + y(p.v)).join("")}${t0 > pts[pts.length - 1].t ? "L" + x(t0) + "," + y(v0) : ""}" fill="none" stroke="var(--pc-series)" stroke-width="2" stroke-linejoin="round"/>`;
+  s += `<text x="${m.l}" y="${H - 6}">${dfmt(tMin)}</text>`;
+  if (fut.length && x(t0) - m.l > 70 && W - m.r - x(t0) > 70) s += `<text x="${x(t0)}" y="${H - 6}" text-anchor="middle">today</text>`;
+  s += `<text x="${W - m.r}" y="${H - 6}" text-anchor="end">${dfmt(tMax)}</text>`;
+  s += `<line class="pc-xh" y1="${m.t}" y2="${H - m.b}" stroke="var(--pc-axis)" visibility="hidden"/><circle class="pc-dot" r="4" fill="var(--pc-series)" stroke="var(--pc-surface)" stroke-width="2" visibility="hidden"/>`;
+  s += `<rect class="pc-hit" x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}" fill="transparent"/></svg>`;
+  el.innerHTML = s;
+  const hit = el.querySelector(".pc-hit"), xh = el.querySelector(".pc-xh"), dot = el.querySelector(".pc-dot");
+  let tip = document.querySelector(".pc-tip");
+  if (!tip) { tip = document.createElement("div"); tip.className = "pc-tip"; document.body.appendChild(tip); }
+  const move = e => {
+    const r = hit.getBoundingClientRect(), cx = (e.touches ? e.touches[0].clientX : e.clientX), cy = (e.touches ? e.touches[0].clientY : e.clientY);
+    const t = tMin + (cx - r.left) / r.width * (tMax - tMin);
+    let html, px, py;
+    if (fut.length && t > t0) {
+      const f = fut.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a);
+      px = x(f.t); py = y(f.mu);
+      html = `<b>${dfmt(f.t)}</b> (projected)<br>Expected ${fmt(f.mu)}<br>90% range ${fmt(f.lo)} to ${fmt(f.hi)}`;
+    } else {
+      const p = pts.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a);
+      px = x(p.t); py = y(p.v);
+      html = `<b>${fmt(p.v)}</b> total<br>${new Date(p.t).toLocaleString(undefined, {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}${p.label ? "<br>" + p.label : ""}`;
+    }
+    xh.setAttribute("x1", px); xh.setAttribute("x2", px); xh.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", px); dot.setAttribute("cy", py); dot.setAttribute("visibility", "visible");
+    tip.innerHTML = html; tip.style.display = "block";
+    tip.style.left = Math.max(8, Math.min(cx + 14, innerWidth - tip.offsetWidth - 8)) + "px"; tip.style.top = (cy + 14) + "px";
   };
-  hit.onmouseleave = () => { hideTip(); xh.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); };
+  const leave = () => { tip.style.display = "none"; xh.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); };
+  hit.onmousemove = move; hit.onmouseleave = leave;
+  hit.addEventListener("touchstart", move, {passive: true}); hit.addEventListener("touchmove", move, {passive: true}); hit.addEventListener("touchend", leave);
+}
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(raw || 1))), f = raw / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+}
+// Table of changes with results before and after each one. pts carry v (running profit) and c (cost).
+function changesTable(pts, marks) {
+  if (!marks.length) return "";
+  const bets = pts.filter(p => p.c > 0);
+  const seg = (a, b) => { const g = bets.filter(p => p.t >= a && p.t < b); const pnl = g.reduce((x, p) => x + p.d, 0), cost = g.reduce((x, p) => x + p.c, 0);
+    return {n: g.length, pnl, per: cost ? pnl / cost * 100 : null}; };
+  const pc = v => v == null ? "–" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%";
+  const f = v => (v < 0 ? "−$" : "+$") + Math.abs(v).toFixed(2);
+  const rows = marks.map((k, i) => {
+    const before = seg(i ? marks[i - 1].t : -Infinity, k.t), after = seg(k.t, i + 1 < marks.length ? marks[i + 1].t : Infinity);
+    const arrow = k.dir === "up" ? "▲" : k.dir === "down" ? "▼" : "●";
+    return `<tr><td>${arrow}${k.n}</td><td>${new Date(k.t).toLocaleDateString(undefined, {month: "short", day: "numeric"})}</td><td>${k.label}</td>` +
+      `<td class="num">${after.n}</td><td class="num">${after.n ? f(after.pnl) : "–"}</td><td class="num">${pc(before.per)} → ${after.n ? pc(after.per) : "no bets yet"}</td></tr>`;
+  }).join("");
+  return `<div class="pc-scroll"><table class="pc-tab"><thead><tr><th></th><th>When</th><th>Change</th><th class="num">Bets since</th><th class="num">Profit since</th><th class="num">Per $ before → after</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+// One-line summary of the projection for the chosen horizon.
+function projText(proj, days) {
+  if (!proj || !days) return "";
+  const mu = proj.perDay * days, s = 1.645 * proj.sdDay * Math.sqrt(days + days * days / (proj.days || 1e9));
+  const f = v => (v < 0 ? "−$" : "+$") + Math.abs(v).toFixed(0);
+  return `Next ${days === 30 ? "month" : "year"} adds about <b>${f(mu)}</b>. 9 times out of 10 that lands between <b>${f(mu - s)}</b> and <b>${f(mu + s)}</b>.`;
+}
+// Projection from past results, using P&L per calendar day so same-day losses that cluster
+// (BTC and ETH often move together) widen the range. trades: [{day: "YYYY-MM-DD", pnl, cost}].
+// scale: $ stake you want / $ stake those trades used. Days with no bets count as $0.
+function projFrom(trades, scale, untilDay) {
+  if (trades.length < 10) return null;
+  const byDay = {};
+  trades.forEach(t => byDay[t.day] = (byDay[t.day] || 0) + t.pnl);
+  const first = Object.keys(byDay).sort()[0], end = untilDay || new Date().toISOString().slice(0, 10);
+  const daily = [];
+  for (let d = new Date(first + "T00:00Z"); d.toISOString().slice(0, 10) <= end; d = new Date(+d + 864e5)) daily.push(byDay[d.toISOString().slice(0, 10)] || 0);
+  const n = daily.length;
+  if (n < 7) return null;
+  const mean = daily.reduce((a, b) => a + b, 0) / n;
+  const sd = Math.sqrt(daily.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1));
+  return {perDay: mean * scale, sdDay: sd * scale, days: n, trades: trades.length};
 }
 
 let unit = "F";
 function fmtVal(v) { if (v === "" || v == null) return "–"; v = +v;
   return unit === "$" ? "$" + v.toLocaleString(undefined, {maximumFractionDigits: v > 100 ? 0 : 2}) : unit === "F" ? v + "°F" : String(v); }
-const DIMS = {cause: "Cause", city: "Market", edge: "Edge at entry", price: "Entry price", bracket_distance: "Bracket vs forecast", days_ahead: "Time ahead", side: "Yes / No", bracket_type: "Bracket type", version: "Strategy version"};
+const DIMS = {cause: "Why won / lost", city: "Market", edge: "Edge at entry", price: "Entry price", bracket_distance: "Bracket vs forecast", days_ahead: "Time ahead", side: "Yes / No", bracket_type: "Bracket type", version: "Strategy version"};
 const CAUSES = {forecast_right: "Forecast was right", lucky: "Lucky (big forecast miss)", forecast_miss: "Big forecast miss", close_call: "Close call at bracket edge", market_smarter: "Market priced it better", unknown_actual: "Actual not reported", longshot_held: "Long shot missed (we won)", longshot_hit: "Long shot came in (we lost)"};
 let dim = "cause";
 function drawBreakdowns(bd) {
@@ -267,9 +434,19 @@ function drawBreakdowns(bd) {
   const g = bd[dim] || {}, rows = Object.entries(g);
   if (!rows.length) { $("breakdown").innerHTML = `<div class="empty">Each settled trade gets a reason (forecast right, close call, big forecast miss, market priced it better). The stats show up here.</div>`; return; }
   const maxAbs = Math.max(...rows.map(([, v]) => Math.abs(v.pnl)), 1);
+  const bar = v => `<span class="bar" style="width:${Math.max(2, 90 * Math.abs(v.pnl) / maxAbs)}px;background:${v.pnl >= 0 ? "var(--up)" : "var(--down)"}" title="${money(v.pnl)}"></span>`;
+  if (dim === "cause") {
+    // A reason is picked from the result (won -> "missed", lost -> "came in"), so a win rate per reason
+    // is always 100% or 0%. Show each reason's share of ALL settled trades instead.
+    const total = rows.reduce((a, [, v]) => a + v.n, 0);
+    $("breakdown").innerHTML = table(["Reason", "Trades", "Share of all trades", "P&L", ""], rows.map(([k, v]) => [
+      esc(CAUSES[k] || k), v.n, `${(100 * v.n / total).toFixed(1)}% <span style="color:var(--muted)">(${v.n} of ${total})</span>`,
+      `<span class="${cls(v.pnl)}">${money(v.pnl)}</span>`, bar(v)]), [1, 2, 3]) +
+      `<p style="color:var(--muted);font-size:12px;margin:8px 0 0">Reasons split one strategy's trades by what happened, so they are not separate ideas. Each trade's full reason is in the trade list below.</p>`;
+    return;
+  }
   $("breakdown").innerHTML = table(["Group", "Trades", "Win rate", "P&L", "", "ROI", "Brier model / market"], rows.map(([k, v]) => [
-    esc(dim === "cause" ? (CAUSES[k] || k) : k), v.n, pct(v.win_rate), `<span class="${cls(v.pnl)}">${money(v.pnl)}</span>`,
-    `<span class="bar" style="width:${Math.max(2, 90 * Math.abs(v.pnl) / maxAbs)}px;background:${v.pnl >= 0 ? "var(--up)" : "var(--down)"}" title="${money(v.pnl)}"></span>`,
+    esc(k), v.n, pct(v.win_rate), `<span class="${cls(v.pnl)}">${money(v.pnl)}</span>`, bar(v),
     pct(v.roi), `${v.brier_model} / ${v.brier_market}`]), [1, 2, 3, 5]);
 }
 
@@ -305,15 +482,19 @@ function drawUpcoming(rows) {
     `<p style="color:var(--muted);font-size:12px;margin:8px 0 0">Results time is an estimate: market close plus Kalshi's usual settle delay (weather waits for the next-morning NWS report; 5pm prices settle within about an hour). The dashboard updates within an hour after that.</p>`;
 }
 
+// Long shots store strike minus Kalshi-implied price at entry in "distance".
+function entrySpot(t) { let k = t.strike_type === "less" ? +t.cap : +t.floor;
+  if (Math.abs(k - Math.round(k)) < 0.02) k = Math.round(k); return Math.round(k - +t.distance); }
 function drawTrades(trades) {
   const st = $("fStatus").value, city = $("fCity").value;
   const rows = trades.filter(t => (!city || t.city === city) &&
     (!st || (st === "open" ? t.status === "open" : t.status === "settled" && (st === "win") === (t.won === "1"))));
   if (!rows.length) { $("trades").innerHTML = `<div class="empty">No trades yet. The bot only buys when the forecast and the price disagree by at least the minimum edge.</div>`; return; }
-  $("trades").innerHTML = table(["Day", "Market", "Bet", "Price", "Model", "Edge", "Forecast → actual", "Result", "Results by", "P&L", "Why"], rows.slice(0, shown).map(t => {
+  $("trades").innerHTML = table(["Day", "Market", "Bet", "Price", "Model", "Edge", "Forecast or entry price → actual", "Result", "Results by", "P&L", "Why"], rows.slice(0, shown).map(t => {
     const res = t.status === "open" ? `<span class="pill open">open</span>` : t.won === "1" ? `<span class="pill win">won</span>` : `<span class="pill loss">lost</span>`;
     return [t.target_date, esc(t.city), `${t.side.toUpperCase()} ${esc(t.bracket)} ×${t.contracts}`, (t.price * 100).toFixed(0) + "¢",
-      pct(+t.model_p), (t.edge * 100).toFixed(1) + "¢", fmtVal(t.forecast) + (t.actual ? " → " + fmtVal(t.actual) : ""), res,
+      pct(+t.model_p), (t.edge * 100).toFixed(1) + "¢", (t.forecast === "" && t.distance !== "" && t.distance != null && t.actual ? "≈" + fmtVal(entrySpot(t)) + " → " + fmtVal(t.actual)
+        : fmtVal(t.forecast) + (t.actual ? " → " + fmtVal(t.actual) : "")), res,
       t.status === "open" ? when(t.results_by) : (t.closed_at ? new Date(t.closed_at).toLocaleString(undefined, {month: "short", day: "numeric", hour: "numeric"}) : "–"),
       t.pnl ? `<span class="${cls(+t.pnl)}">${money(+t.pnl)}</span>` :
         (t.mark_pnl !== "" && t.mark_pnl != null ? `<span class="${cls(+t.mark_pnl)}" title="value if sold at today's bid">${money(+t.mark_pnl)} now</span>` : "–"), `<div class="why">${esc(t.why || "")}</div>`];
@@ -321,5 +502,7 @@ function drawTrades(trades) {
   const mb = $("more"); if (mb) mb.onclick = () => { shown += 50; drawTrades(trades); };
 }
 </script>
+<a href="" class="refresh-fab" onclick="location.reload();return false" aria-label="Refresh">&#x21bb;</a>
+<style>.refresh-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;background:#2563eb;color:#fff;font-size:28px;line-height:52px;text-align:center;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);z-index:50}</style>
 </body>
 </html>

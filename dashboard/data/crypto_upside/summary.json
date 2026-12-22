@@ -5,7 +5,7 @@
  "kind": "crypto",
  "unit": "$",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-15T14:18+00:00",
+ "generated_at": "2026-12-22T14:21+00:00",
  "strategy_version": "crypto-upside-v1",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -25,19 +25,19 @@
   "KXBTCD",
   "KXETHD"
  ],
- "bankroll": 1046.7,
+ "bankroll": 1030.84,
  "open_exposure": 0,
  "totals": {
-  "n": 94,
-  "wins": 93,
-  "win_rate": 0.989,
-  "pnl": 46.7,
-  "roi": 0.052,
-  "fees": 4.4,
+  "n": 119,
+  "wins": 115,
+  "win_rate": 0.966,
+  "pnl": 30.84,
+  "roi": 0.027,
+  "fees": 5.58,
   "avg_edge": 0.038,
   "avg_model_p": 0.98,
-  "brier_model": 0.0106,
-  "brier_market": 0.0134
+  "brier_model": 0.0327,
+  "brier_market": 0.0328
  },
  "open_count": 0,
  "open_mark_pnl": 0,
@@ -47,161 +47,185 @@
  "breakdowns": {
   "city": {
    "Bitcoin": {
-    "n": 79,
-    "wins": 78,
-    "win_rate": 0.987,
-    "pnl": 38.06,
-    "roi": 0.05,
-    "fees": 3.72,
-    "avg_edge": 0.039,
+    "n": 99,
+    "wins": 96,
+    "win_rate": 0.97,
+    "pnl": 29.56,
+    "roi": 0.031,
+    "fees": 4.63,
+    "avg_edge": 0.038,
     "avg_model_p": 0.98,
-    "brier_model": 0.0126,
-    "brier_market": 0.0151
+    "brier_model": 0.0295,
+    "brier_market": 0.0303
    },
    "Ethereum": {
-    "n": 15,
-    "wins": 15,
-    "win_rate": 1.0,
-    "pnl": 8.64,
-    "roi": 0.059,
-    "fees": 0.68,
-    "avg_edge": 0.035,
+    "n": 20,
+    "wins": 19,
+    "win_rate": 0.95,
+    "pnl": 1.28,
+    "roi": 0.007,
+    "fees": 0.95,
+    "avg_edge": 0.038,
     "avg_model_p": 0.98,
-    "brier_model": 0.0004,
-    "brier_market": 0.0044
+    "brier_model": 0.0484,
+    "brier_market": 0.0449
    }
   },
   "side": {
    "NO": {
-    "n": 94,
-    "wins": 93,
-    "win_rate": 0.989,
-    "pnl": 46.7,
-    "roi": 0.052,
-    "fees": 4.4,
+    "n": 119,
+    "wins": 115,
+    "win_rate": 0.966,
+    "pnl": 30.84,
+    "roi": 0.027,
+    "fees": 5.58,
     "avg_edge": 0.038,
     "avg_model_p": 0.98,
-    "brier_model": 0.0106,
-    "brier_market": 0.0134
+    "brier_model": 0.0327,
+    "brier_market": 0.0328
    }
   },
   "edge": {
    "8-12c": {
-    "n": 94,
-    "wins": 93,
-    "win_rate": 0.989,
-    "pnl": 46.7,
-    "roi": 0.052,
-    "fees": 4.4,
-    "avg_edge": 0.038,
+    "n": 12,
+    "wins": 12,
+    "win_rate": 1.0,
+    "pnl": 13.56,
+    "roi": 0.114,
+    "fees": 0.96,
+    "avg_edge": 0.083,
     "avg_model_p": 0.98,
-    "brier_model": 0.0106,
-    "brier_market": 0.0134
+    "brier_model": 0.0004,
+    "brier_market": 0.0121
+   },
+   "under 8c": {
+    "n": 107,
+    "wins": 103,
+    "win_rate": 0.963,
+    "pnl": 17.28,
+    "roi": 0.017,
+    "fees": 4.62,
+    "avg_edge": 0.033,
+    "avg_model_p": 0.98,
+    "brier_model": 0.0363,
+    "brier_market": 0.0351
    }
   },
   "price": {
    "75-90c": {
-    "n": 94,
-    "wins": 93,
-    "win_rate": 0.989,
-    "pnl": 46.7,
-    "roi": 0.052,
-    "fees": 4.4,
-    "avg_edge": 0.038,
+    "n": 12,
+    "wins": 12,
+    "win_rate": 1.0,
+    "pnl": 13.56,
+    "roi": 0.114,
+    "fees": 0.96,
+    "avg_edge": 0.083,
     "avg_model_p": 0.98,
-    "brier_model": 0.0106,
-    "brier_market": 0.0134
+    "brier_model": 0.0004,
+    "brier_market": 0.0121
+   },
+   "90c+": {
+    "n": 107,
+    "wins": 103,
+    "win_rate": 0.963,
+    "pnl": 17.28,
+    "roi": 0.017,
+    "fees": 4.62,
+    "avg_edge": 0.033,
+    "avg_model_p": 0.98,
+    "brier_model": 0.0363,
+    "brier_market": 0.0351
    }
   },
   "days_ahead": {
    "under 6h": {
-    "n": 94,
-    "wins": 93,
-    "win_rate": 0.989,
-    "pnl": 46.7,
-    "roi": 0.052,
-    "fees": 4.4,
+    "n": 119,
+    "wins": 115,
+    "win_rate": 0.966,
+    "pnl": 30.84,
+    "roi": 0.027,
+    "fees": 5.58,
     "avg_edge": 0.038,
     "avg_model_p": 0.98,
-    "brier_model": 0.0106,
-    "brier_market": 0.0134
+    "brier_model": 0.0327,
+    "brier_market": 0.0328
    }
   },
   "bracket_distance": {
    "n/a": {
-    "n": 94,
-    "wins": 93,
-    "win_rate": 0.989,
-    "pnl": 46.7,
-    "roi": 0.052,
-    "fees": 4.4,
+    "n": 119,
+    "wins": 115,
+    "win_rate": 0.966,
+    "pnl": 30.84,
+    "roi": 0.027,
+    "fees": 5.58,
     "avg_edge": 0.038,
     "avg_model_p": 0.98,
-    "brier_model": 0.0106,
-    "brier_market": 0.0134
+    "brier_model": 0.0327,
+    "brier_market": 0.0328
    }
   },
   "bracket_type": {
    "greater": {
-    "n": 94,
-    "wins": 93,
-    "win_rate": 0.989,
-    "pnl": 46.7,
-    "roi": 0.052,
-    "fees": 4.4,
+    "n": 119,
+    "wins": 115,
+    "win_rate": 0.966,
+    "pnl": 30.84,
+    "roi": 0.027,
+    "fees": 5.58,
     "avg_edge": 0.038,
     "avg_model_p": 0.98,
-    "brier_model": 0.0106,
-    "brier_market": 0.0134
+    "brier_model": 0.0327,
+    "brier_market": 0.0328
    }
   },
   "cause": {
    "longshot_held": {
-    "n": 93,
-    "wins": 93,
+    "n": 115,
+    "wins": 115,
     "win_rate": 1.0,
-    "pnl": 55.86,
-    "roi": 0.063,
-    "fees": 4.34,
+    "pnl": 68.67,
+    "roi": 0.062,
+    "fees": 5.35,
     "avg_edge": 0.038,
     "avg_model_p": 0.98,
     "brier_model": 0.0004,
-    "brier_market": 0.0047
+    "brier_market": 0.0046
    },
    "longshot_hit": {
-    "n": 1,
+    "n": 4,
     "wins": 0,
     "win_rate": 0.0,
-    "pnl": -9.16,
+    "pnl": -37.83,
     "roi": -1.0,
-    "fees": 0.06,
-    "avg_edge": 0.064,
+    "fees": 0.23,
+    "avg_edge": 0.057,
     "avg_model_p": 0.98,
     "brier_model": 0.9604,
-    "brier_market": 0.8281
+    "brier_market": 0.842
    }
   },
   "version": {
    "crypto-upside-v1": {
-    "n": 94,
-    "wins": 93,
-    "win_rate": 0.989,
-    "pnl": 46.7,
-    "roi": 0.052,
-    "fees": 4.4,
+    "n": 119,
+    "wins": 115,
+    "win_rate": 0.966,
+    "pnl": 30.84,
+    "roi": 0.027,
+    "fees": 5.58,
     "avg_edge": 0.038,
     "avg_model_p": 0.98,
-    "brier_model": 0.0106,
-    "brier_market": 0.0134
+    "brier_model": 0.0327,
+    "brier_market": 0.0328
    }
   }
  },
  "calibration": [
   {
    "bucket": "90-100%",
-   "n": 94,
+   "n": 119,
    "predicted": 0.98,
-   "actual": 0.989
+   "actual": 0.966
   }
  ],
  "forecast_accuracy": [],
@@ -582,6 +606,106 @@
   {
    "t": "2026-12-14T22:19+00:00",
    "bankroll": 1046.7
+  },
+  {
+   "t": "2026-12-15T22:18+00:00",
+   "bankroll": 1047.73
+  },
+  {
+   "t": "2026-12-15T22:18+00:00",
+   "bankroll": 1048.19
+  },
+  {
+   "t": "2026-12-15T22:18+00:00",
+   "bankroll": 1048.93
+  },
+  {
+   "t": "2026-12-15T22:18+00:00",
+   "bankroll": 1049.39
+  },
+  {
+   "t": "2026-12-15T22:18+00:00",
+   "bankroll": 1049.76
+  },
+  {
+   "t": "2026-12-15T22:18+00:00",
+   "bankroll": 1050.03
+  },
+  {
+   "t": "2026-12-16T22:19+00:00",
+   "bankroll": 1040.59
+  },
+  {
+   "t": "2026-12-16T22:19+00:00",
+   "bankroll": 1041.05
+  },
+  {
+   "t": "2026-12-16T22:19+00:00",
+   "bankroll": 1041.32
+  },
+  {
+   "t": "2026-12-16T22:19+00:00",
+   "bankroll": 1032.06
+  },
+  {
+   "t": "2026-12-17T22:19+00:00",
+   "bankroll": 1032.9
+  },
+  {
+   "t": "2026-12-17T22:19+00:00",
+   "bankroll": 1033.27
+  },
+  {
+   "t": "2026-12-17T22:19+00:00",
+   "bankroll": 1033.64
+  },
+  {
+   "t": "2026-12-18T22:19+00:00",
+   "bankroll": 1034.2
+  },
+  {
+   "t": "2026-12-18T22:19+00:00",
+   "bankroll": 1034.66
+  },
+  {
+   "t": "2026-12-18T22:19+00:00",
+   "bankroll": 1034.93
+  },
+  {
+   "t": "2026-12-19T22:19+00:00",
+   "bankroll": 1035.49
+  },
+  {
+   "t": "2026-12-19T22:19+00:00",
+   "bankroll": 1035.76
+  },
+  {
+   "t": "2026-12-19T22:19+00:00",
+   "bankroll": 1025.79
+  },
+  {
+   "t": "2026-12-19T22:19+00:00",
+   "bankroll": 1026.63
+  },
+  {
+   "t": "2026-12-20T22:19+00:00",
+   "bankroll": 1027.09
+  },
+  {
+   "t": "2026-12-20T22:19+00:00",
+   "bankroll": 1028.12
+  },
+  {
+   "t": "2026-12-21T22:19+00:00",
+   "bankroll": 1029.25
+  },
+  {
+   "t": "2026-12-21T22:19+00:00",
+   "bankroll": 1029.71
+  },
+  {
+   "t": "2026-12-21T22:19+00:00",
+   "bankroll": 1030.84
   }
  ]
 }

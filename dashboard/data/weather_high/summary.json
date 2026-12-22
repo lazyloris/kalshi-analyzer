@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-15T14:18+00:00",
+ "generated_at": "2026-12-22T14:21+00:00",
  "strategy_version": "weather-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -157,7 +157,7 @@
    }
   },
   "edge": {
-   "8-12c": {
+   "under 8c": {
     "n": 382,
     "wins": 360,
     "win_rate": 0.942,
@@ -171,7 +171,7 @@
    }
   },
   "price": {
-   "75-90c": {
+   "90c+": {
     "n": 382,
     "wins": 360,
     "win_rate": 0.942,
@@ -376,20 +376,20 @@
    "series": "KXHIGHLAX",
    "city": "Los Angeles",
    "days_ahead": 0,
-   "n": 37,
+   "n": 38,
    "bias": 0.0,
-   "mae": 1.46,
-   "stdev": 1.99,
+   "mae": 1.42,
+   "stdev": 1.96,
    "sigma_used": 1.5
   },
   {
    "series": "KXHIGHLAX",
    "city": "Los Angeles",
    "days_ahead": 1,
-   "n": 37,
+   "n": 38,
    "bias": -0.08,
-   "mae": 1.65,
-   "stdev": 2.2,
+   "mae": 1.61,
+   "stdev": 2.17,
    "sigma_used": 2.0
   },
   {

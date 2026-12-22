@@ -100,6 +100,7 @@ BOOKS = {
     },
     "trending": {
         "name": "Trending: Spotify, Netflix, apps, YouTube, Steam", "short": "Trending", "kind": "fade",
+        "hidden": True,  # owner 2026-12-15: off the main dashboard; still trades and logs data
         "version": "fade-v1", "bankroll": 1000.0, "unit": "",
         # No forecast exists for these, so this book tests a different rule: cheap long shots
         # (YES at 3-10c) tend to be overpriced, so buy NO on them.
@@ -150,7 +151,8 @@ BOOKS = {
     #   - 3 losing days within any 10 trading days
     "bitcoin_fav": {
         "name": "WATCHING: Bitcoin 5pm favorites (official test failed 11/17, kept as data)", "short": "★ BTC favorites (watching)",
-        "kind": "crypto", "asset": "BTC-USD", "version": "btc-fav-v1", "bankroll": 1000.0, "unit": "$",
+        "kind": "crypto", "asset": "BTC-USD", "hidden": True,  # owner 2026-12-15: off the main dashboard; still trades and logs data
+        "version": "btc-fav-v1", "bankroll": 1000.0, "unit": "$",
         "strategy": "favorite",
         # (low, high, backtest win rate): the win rate is only logged as the "model" chance.
         "fav_bands": ((0.75, 0.88, 0.90), (0.93, 0.96, 0.985)),
@@ -164,6 +166,40 @@ BOOKS = {
         "series": {"KXBTCD": "BTC"}, "event_suffix": "17", "fallback_vol": 0.50,
         "rules": {"MAX_SPREAD": 0.05, "MAX_POSITIONS_PER_EVENT": 2, "MAX_PRICE": 0.96, "MIN_PRICE": 0.75},
     },
+    # 2026-12-21 WATCHING books (owner asked for both, own dashboard section). Paper only, settings locked.
+    # Found in thread "Tune the old Bitcoin strategy" (docs/backtest-log.md 2026-12-21) by scanning ~3,000
+    # settings, so these books are the honest test on unseen data. No kill rules; review in weekly check-ins.
+    # Bitcoin weekends: the plain Bitcoin model, only Saturday/Sunday 5pm markets, vol x0.4, 4-8h before close.
+    # Backtest: older year +9.5%/$ (182 trades, t 2.6), newer months +10.1% (167, t 2.6); weekdays lose.
+    "bitcoin_weekend": {
+        "name": "WATCHING: Bitcoin 5pm, weekends only (new lead 12/21, paper only)", "short": "BTC weekends (watching)",
+        "kind": "crypto", "asset": "BTC-USD", "version": "btc-weekend-v1", "bankroll": 1000.0, "unit": "$",
+        "section": "watching", "vol_mult": 0.4, "weekend_only": True,
+        "series": {"KXBTCD": "BTC"}, "event_suffix": "17", "fallback_vol": 0.50,
+        "rules": {"MIN_LEAD_HOURS": 3.5, "MAX_LEAD_HOURS": 8.5},
+    },
+    # Gold NO + price fix: the gold model, NO bets only, vol x0.75, price scaled by the PAXG-to-settlement gap
+    # (median of the last 15 settled days), NO price <= 75c, 4-36h before close.
+    # Backtest (gold dailies only since 2026-03-24): first half +17.8%/$ (145 trades, t 3.0), second +15.6% (205, t 2.1).
+    "gold_no": {
+        "name": "WATCHING: Gold 5pm, NO bets with PAXG price fix (new lead 12/21, paper only)", "short": "Gold NO (watching)",
+        "kind": "crypto", "asset": "PAXG-USD", "version": "gold-no-v1", "bankroll": 1000.0, "unit": "$",
+        "section": "watching", "vol_mult": 0.75, "basis": True, "sides": ("no",),
+        "series": {"KXGOLDD": "GOLD"}, "event_suffix": "17", "fallback_vol": 0.18,
+        "rules": {"MIN_LEAD_HOURS": 3.5, "MAX_LEAD_HOURS": 36.5, "MAX_PRICE": 0.75},
+    },
+    # 2026-12-21 (owner asked for the "price drop strategy" on paper): the mirror of crypto_upside. People overpay for
+    # cheap crash tickets, so buy YES on "above $K" at 88-97c, 4h before the 5pm close. Backtest (drop_side.py): +2.4%/$
+    # on 908 bets, t 2.7 (missed the 3.3 bar), older half +5.2%, newer half +0.4%. WATCHING only, settings locked,
+    # no kill rule; judge at 200 settled bets against crypto_upside over the same days.
+    "crypto_drop": {
+        "name": "WATCHING: Crypto 5pm price-drop long shots, buy YES (mirror of upside NO, paper only)", "short": "Crypto price drop (watching)",
+        "kind": "crypto", "asset": "BTC-USD", "version": "crypto-drop-v1", "bankroll": 1000.0, "unit": "$",
+        "section": "watching", "strategy": "drop_yes", "fav_lead_hours": (3.5, 4.5), "fav_bands": ((0.8801, 0.9701, 0.967),),
+        "max_gap": 0.03, "kill": None,
+        "series": {"KXBTCD": "BTC", "KXETHD": "ETH"}, "event_suffix": "17", "fallback_vol": 0.50,
+        "rules": {"MAX_SPREAD": 0.05, "MAX_POSITIONS_PER_EVENT": 20, "MAX_PRICE": 0.97, "MIN_PRICE": 0.88},
+    },
     # Fable's crypto upside rule (docs: project note kalshi/review-2026-11-17.md, section 8), started as a
     # pre-registered paper test on 2026-11-17. Backtest, 600 days: 809 trades, 98.0% won, +3.5%/$ after
     # fees, day-level t 5.1, both years positive, max drawdown $45. Found by scanning (in-sample), so
@@ -176,7 +212,25 @@ BOOKS = {
         "strategy": "upside_no", "lead_hours": (3.5, 4.5), "yes_bid_band": (0.03, 0.12), "backtest_win_rate": 0.98,
         "test_start": "2026-11-17", "test_days": 60,
         "kill": {"max_drawdown": 45.0, "max_losses": 7, "loss_window_trades": 130},
+        "keep_running_after_test": True,   # owner 2026-12-15: keep paper trading after 2027-01-16 (kill rules off then)
         "series": {"KXBTCD": "BTC", "KXETHD": "ETH"}, "event_suffix": "17", "fallback_vol": 0.50,
+        "rules": {"MAX_SPREAD": 0.03, "MAX_POSITIONS_PER_EVENT": 20, "MAX_PRICE": 0.97, "MIN_PRICE": 0.88},
+    },
+    # 2026-12-16 gap research round 3 (reports/gaps.md): the crypto upside NO rule, UNCHANGED, on coins it
+    # never saw. Backtest: SOL +3.6%/$ (107 trades), XRP +1.5% (61), pooled +2.8%, both halves positive,
+    # but day t 2.6 missed the pre-set bar of 3 (data only from 2026). DOGE/SHIB only list range markets.
+    # Owner 2026-12-16: promote to an official 60-day paper TEST (on the main dashboard), same FIXED rules.
+    # Pre-registered before any live data, copied from the parent test: kill on a drop from peak over $45
+    # or 7 losses in the first 130 trades. Pass at the end (2027-02-14): not killed and +1.5%/$ or better.
+    "crypto_upside_alts": {
+        "name": "TESTING: SOL/XRP 5pm upside long shots, buy NO (same rule, pre-registered, from 12/16)",
+        "short": "SOL/XRP upside NO (testing)", "kind": "crypto", "asset": "SOL-USD",
+        "version": "crypto-upside-alts-v1", "bankroll": 1000.0, "unit": "$",
+        "strategy": "upside_no", "lead_hours": (3.5, 4.5), "yes_bid_band": (0.03, 0.12), "backtest_win_rate": 0.98,
+        "test_start": "2026-12-16", "test_days": 60,
+        "kill": {"max_drawdown": 45.0, "max_losses": 7, "loss_window_trades": 130},
+        "keep_running_after_test": True,
+        "series": {"KXSOLD": "SOL", "KXXRPD": "XRP"}, "event_suffix": "17", "fallback_vol": 0.70,
         "rules": {"MAX_SPREAD": 0.03, "MAX_POSITIONS_PER_EVENT": 20, "MAX_PRICE": 0.97, "MIN_PRICE": 0.88},
     },
     # 2026-11-17: core CPI vs the Cleveland Fed nowcast (backtest PR #29, docs/backtest-log.md). Walk-forward on
@@ -194,7 +248,7 @@ BOOKS = {
         "rules": {"MIN_EDGE": 0.05, "MIN_PRICE": 0.01, "MAX_PRICE": 0.99, "MAX_SPREAD": 0.10, "MAX_POSITIONS_PER_EVENT": 20},
     },
 }
-ASSET_NAMES = {"BTC": "Bitcoin", "ETH": "Ethereum", "GOLD": "Gold", "CORE": "Core CPI"}
+ASSET_NAMES = {"BTC": "Bitcoin", "ETH": "Ethereum", "SOL": "Solana", "XRP": "XRP", "GOLD": "Gold", "CORE": "Core CPI"}
 
 
 def rules(book_id):

@@ -1,0 +1,50 @@
+name: Sports test - real soccer scores (ESPN)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-43fmjh]
+    paths: [kalshi_analyzer/backtest/sports_scores.py, .github/workflows/sports_scores.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sports-scores
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore the sports test downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: data/backtest_cache
+          key: sportsodds-${{ github.run_id }}
+          restore-keys: |
+            sportsodds-
+            sports-50187874857
+      - name: Score states with real goals
+        run: python -m kalshi_analyzer.backtest.sports_scores
+      - name: Save downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/backtest_cache
+          key: sportsodds-${{ github.run_id }}
+      - name: Save results to the repo
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "kalshi-paper-bot"
+          git config user.email "kalshi-paper-bot@users.noreply.github.com"
+          git add reports/sports_scores.md dashboard/data/sports_odds.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "sports scores results $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

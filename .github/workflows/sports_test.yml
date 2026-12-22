@@ -1,0 +1,64 @@
+name: Sports late-game favorites test (backtest)
+
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: "fetch, score or all"
+        default: "all"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sports-test
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore the round-2a downloads (both-teams-score, spreads)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/backtest_cache
+          key: sports2-50234979589
+      - name: Put them aside
+        run: mkdir -p data/backtest_cache && mv data/backtest_cache /tmp/r2a && ls /tmp/r2a | wc -l
+      - name: Restore earlier downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: data/backtest_cache
+          key: sports2-${{ github.run_id }}
+          restore-keys: |
+            sports2-50283200168
+            sports2-
+            sports-50187874857
+      - name: Merge the two
+        run: |
+          mkdir -p data/backtest_cache
+          cp -n /tmp/r2a/* data/backtest_cache/ 2>/dev/null || true
+          ls data/backtest_cache | wc -l
+      - name: Download and score
+        run: python -m kalshi_analyzer.backtest.sports ${{ github.event.inputs.cmd || 'all' }} --budget 290
+      - name: Save downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/backtest_cache
+          key: sports2-${{ github.run_id }}
+      - name: Save results to the repo
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "kalshi-paper-bot"
+          git config user.email "kalshi-paper-bot@users.noreply.github.com"
+          git add reports/sports_test.md dashboard/data/sports_test.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "sports test results $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

@@ -8,7 +8,7 @@ git config user.email "kalshi-paper-bot@users.noreply.github.com"
 # Recover if an earlier save left a rebase half done.
 git rebase --abort 2>/dev/null
 git checkout -q -B "$branch"
-git add data/arb
+git add data/arb data/arb_us 2>/dev/null || git add data/arb
 git diff --cached --quiet && exit 0
 git commit -qm "arb scan data $(date -u +%Y-%m-%dT%H:%MZ)"
 for i in 1 2 3 4; do

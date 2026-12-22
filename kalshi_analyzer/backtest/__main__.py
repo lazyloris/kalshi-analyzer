@@ -35,10 +35,15 @@ def fetch(days, crypto_days=None, weather_days=None, budget_min=150):
     crypto_start = end - dt.timedelta(days=crypto_days or days)
     weather_start = end - dt.timedelta(days=weather_days or days)  # Kalshi prices only; NBM stays at `days`
     deadline = time.time() + budget_min * 60
-    for code in C.STATIONS:
+    # Retired books get no new downloads (no Open-Meteo forecasts, no Kalshi weather prices). Their saved
+    # history stays in the cache/release, so `run` still replays them as a frozen record.
+    active = [b for b in WEATHER_BOOKS if not C.BOOKS[b].get("retired")]
+    if not active:
+        D.log("weather books retired: skipping weather downloads")
+    for code in (C.STATIONS if active else ()):
         D.log(f"NBM forecasts {code}")
         D.nbm_forecasts(code, start - dt.timedelta(days=2), end)
-    for b in WEATHER_BOOKS:
+    for b in active:
         for series in C.BOOKS[b]["series"]:
             D.kalshi_series(series, weather_start, deadline=deadline)
     try:

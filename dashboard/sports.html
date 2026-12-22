@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports test: late-game favorites</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --up: #006300; --down: #d03b3b; --border: #e1e0d9;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #6250d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --up: #0ca30c; --down: #e66767; --border: #2c2c2a;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --up: #0ca30c; --down: #e66767; --border: #2c2c2a;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 16px; margin: 28px 0 10px; }
+a { color: var(--s1); }
+.sub { color: var(--ink-2); margin: 0 0 16px; font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.scroll { overflow-x: auto; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 16px; }
+button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; }
+button[aria-selected="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 500; white-space: nowrap; } td.num, th.num { text-align: right; white-space: nowrap; }
+.up { color: var(--up); } .down { color: var(--down); }
+.desc { color: var(--muted); font-size: 12px; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+.verdict { font-size: 15px; } .verdict b { font-weight: 600; }
+svg text { fill: var(--muted); font-size: 11px; }
+.tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; z-index: 5; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
+.grid2 > div { min-width: 0; }
+details.sec { margin: 18px 0 0; }
+details.sec > summary { cursor: pointer; list-style: none; font-size: 16px; font-weight: 600; padding: 12px 14px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::after { content: "▾"; color: var(--muted); transition: transform .15s; }
+details.sec[open] > summary::after { transform: rotate(180deg); }
+details.sec[open] > summary { border-radius: 10px 10px 0 0; border-bottom: none; }
+details.sec > .card { border-radius: 0 0 10px 10px; }
+.board { display: flex; flex-direction: column; gap: 0; }
+.board h3 { font-size: 13px; color: var(--ink-2); font-weight: 600; margin: 12px 0 4px; text-transform: uppercase; letter-spacing: .03em; }
+.board h3:first-child { margin-top: 0; }
+details.grp > summary { cursor: pointer; margin: 12px 0 4px; } details.grp > summary h3 { margin: 0; }
+.row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 4px; border-bottom: 1px solid var(--grid); cursor: pointer; text-align: left;
+  background: none; border-radius: 0; border-left: none; border-right: none; border-top: none; width: 100%; }
+.row:last-child { border-bottom: none; }
+.row[aria-selected="true"] { background: var(--page); box-shadow: inset 3px 0 0 var(--s1); }
+.row .nm { font-weight: 600; font-size: 14px; } .row .vt { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.pill { flex: none; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-top: 2px; min-width: 64px; text-align: center; }
+.p-pass { background: #d8f0d8; color: #0b5d0b; } .p-near { background: #fdf0c8; color: #7a5a00; }
+.p-fail { background: #f8dcdc; color: #8f2020; } .p-old { background: var(--grid); color: var(--muted); } .p-na { background: var(--grid); color: var(--ink-2); }
+.scards { display: none; }
+.sc { border-bottom: 1px solid var(--grid); padding: 10px 0; } .sc:last-child { border-bottom: none; }
+.sc .nm { font-weight: 600; font-size: 14px; } .kv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; margin-top: 6px; font-size: 13px; }
+.kv div span { display: block; color: var(--muted); font-size: 11px; }
+.glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 0; }
+.glance div { background: var(--page); border-radius: 8px; padding: 8px; } .glance b { display: block; font-size: 18px; } .glance span { font-size: 12px; color: var(--ink-2); }
+@media (max-width: 640px) {
+  main { padding: 16px 12px 48px; } h1 { font-size: 20px; }
+  .opt { display: none; }
+  .tbl-wide { display: none; } .scards { display: block; }
+  .glance { grid-template-columns: repeat(2, 1fr); }
+  table { font-size: 12.5px; } th, td { padding: 6px 5px; }
+  td.num, th.num { white-space: normal; }
+}
+</style>
+<style>.note{color:var(--ink-2);font-size:13px;margin:6px 0}.kv{grid-template-columns:repeat(3,1fr)}</style>
+</head>
+<body>
+<main>
+  <p class="sub"><a href="./">← Live paper trader</a> · <a href="backtest">Crypto backtests</a></p>
+  <h1>Sports test: late-game favorites</h1>
+  <p class="sub">Your manual idea, kept apart from the crypto bot. Late in a tennis match or soccer game, buy the favorite at 90¢+ and hold to the end.
+  Real Kalshi prices (1-minute), fees included, $10 a bet. Nothing here places bets.</p>
+  <div id="root"><div class="card">Waiting for the first test run…</div></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+const pct = x => x == null ? "–" : (x >= 0 ? "+" : "") + (x * 100).toFixed(1) + "%";
+const usd = x => x == null ? "–" : (x >= 0 ? "+$" : "−$") + Math.abs(x).toFixed(2);
+const cls = x => x == null ? "" : x >= 0 ? "up" : "down";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RULES = {"in-play": "Price moved into the range during the game", "early": "Already in the range before the game (\"too early\")", "late": "In the range near the very end (rough, a bit optimistic)"};
+function pill(v) { if (v.text.startsWith("Context")) return `<span class="pill p-na">CONTEXT</span>`; const t = v.text.split(":")[0]; const c = v.pass ? "p-pass" : t.startsWith("NOT") ? "p-na" : "p-fail"; return `<span class="pill ${c}">${t.startsWith("NOT") ? "TOO FEW" : t}</span>`; }
+function table(rows, cols) {
+  const wide = `<div class="tbl-wide"><table><tr>${cols.map(c => `<th class="${c[2]||""}">${c[0]}</th>`).join("")}</tr>` +
+    rows.map(r => `<tr${r.judged ? ' style="font-weight:600"' : ""}>${cols.map(c => `<td class="${c[2]||""}">${c[1](r)}</td>`).join("")}</tr>`).join("") + "</table></div>";
+  const cards = `<div class="scards">` + rows.map(r => `<div class="sc"><div class="nm">${cols[0][1](r)}</div><div class="kv">${cols.slice(1).map(c => `<div><span>${c[0]}</span>${c[1](r)}</div>`).join("")}</div></div>`).join("") + "</div>";
+  return wide + cards;
+}
+const COLS = [
+  ["Rule", r => `${esc(r.band)} · ${esc(r.rule)}${r.judged ? " ★" : ""}<div class="desc">${esc(RULES[r.rule] || r.desc || "")}</div>`],
+  ["Bets", r => r.trades, "num"], ["Won", r => r.win_rate == null ? "–" : (r.win_rate * 100).toFixed(1) + "%", "num"],
+  ["Avg price", r => r.avg_price == null ? "–" : Math.round(r.avg_price * 100) + "¢", "num"],
+  ["Return per $", r => `<span class="${cls(r.roi)}">${pct(r.roi)}</span>`, "num"],
+  ["If 1¢ worse", r => `<span class="${cls(r.roi_1c)}">${pct(r.roi_1c)}</span>`, "num"],
+  ["Profit", r => `<span class="${cls(r.pnl)}">${usd(r.pnl)}</span>`, "num"],
+  ["Biggest drop", r => "$" + (r.max_drawdown || 0).toFixed(2), "num"]];
+const PCOLS = [["Way to bet", r => esc(r.name)], ["Bets", r => r.trades, "num"],
+  ["Won", r => r.win_rate == null ? "–" : (r.win_rate * 100).toFixed(1) + "%", "num"],
+  ["Return per $", r => `<span class="${cls(r.roi)}">${pct(r.roi)}</span>`, "num"],
+  ["Profit", r => `<span class="${cls(r.pnl)}">${usd(r.pnl)}</span>`, "num"],
+  ["Biggest drop", r => "$" + (r.max_drawdown || 0).toFixed(2), "num"]];
+Promise.all([fetch("data/sports_test.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null),
+             fetch("data/sports_odds.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, o]) => {
+  if (!d) return;
+  if (o) d.sections = o.sections.concat(d.sections);
+  let h = `<div class="card"><b>How to read this.</b> <span class="note">A 90¢ bet wins 10¢ and loses 90¢, so it only makes money if it wins more than about 91% of the time after fees.
+  ★ marks the rule being judged. It passes only with 200+ bets, +1.5% per $ or better, still positive at 1¢ worse, and profit in both halves of the period.</span></div>`;
+  for (const s of d.sections) {
+    h += `<details class="sec" open><summary><span>${esc(s.name)}</span>${pill(s.verdict)}</summary><div class="card scroll">
+      <p class="verdict">${esc(s.verdict.text)}</p>${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}${RULES[s.rows[0] && s.rows[0].rule] ? table(s.rows.filter(r => r.rule === "in-play"), COLS) +
+      `<details class="grp"><summary><b>Compare: betting too early vs near the very end</b></summary>${table(s.rows.filter(r => r.rule !== "in-play"), COLS)}</details>` : table(s.rows, COLS)}</div></details>`;
+  }
+  h += `<details class="sec" open><summary><span>Parlays vs separate bets</span></summary><div class="card scroll">
+    <p class="note">The ★ bets from all sports that started within 30 minutes of each other, in different games, combined into parlays. Kalshi doesn't publish past parlay prices, so the parlay price is estimated from the legs, plus a 0%, 3% or 6% markup for the house.</p>`;
+  for (const [k, p] of Object.entries(d.parlays)) h += `<h2>${esc(k)} parlays (${p.groups} groups)</h2>` + table(p.rows, PCOLS);
+  h += `</div></details>`;
+  h += `<details class="sec"><summary><span>Data used</span></summary><div class="card scroll">` +
+    table(d.coverage.map(c => ({...c})), [["Series", c => esc(c.series) + `<div class="desc">${esc(c.title)}</div>`], ["Sport", c => c.sport + " " + c.kind],
+      ["Markets", c => c.markets, "num"], ["With 1-min prices", c => c.with_minute_data, "num"]]) + `</div></details>`;
+  document.getElementById("root").innerHTML = h;
+  document.getElementById("foot").textContent = `Last run ${d.generated_at} UTC · last ${d.days} days of markets`;
+});
+</script>
+<a href="" class="refresh-fab" onclick="location.reload();return false" aria-label="Refresh">&#x21bb;</a>
+<style>.refresh-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;background:#2563eb;color:#fff;font-size:28px;line-height:52px;text-align:center;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);z-index:50}</style>
+</body>
+</html>

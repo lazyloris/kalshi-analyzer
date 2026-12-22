@@ -1,115 +1,125 @@
 {
- "generated_at": "2026-12-15T14:18+00:00",
+ "generated_at": "2026-12-22T14:21+00:00",
  "tax_rate": 0.3,
  "books": [
-  {
-   "id": "weather_high",
-   "name": "FAILED: Weather: daily highs (retired 2026-12-11, no new trades)",
-   "short": "Highs",
-   "bankroll": 964.44,
-   "starting_bankroll": 1000.0,
-   "settled": 382,
-   "open": 0,
-   "version": "weather-fade-v2",
-   "next_results_by": ""
-  },
-  {
-   "id": "weather_low",
-   "name": "FAILED: Weather: daily lows (retired 2026-12-11, no new trades)",
-   "short": "Lows",
-   "bankroll": 957.05,
-   "starting_bankroll": 1000.0,
-   "settled": 245,
-   "open": 0,
-   "version": "weather-low-fade-v2",
-   "next_results_by": ""
-  },
   {
    "id": "bitcoin",
    "name": "Crypto: Bitcoin 5pm price",
    "short": "Bitcoin",
-   "bankroll": 1054.42,
+   "bankroll": 1034.86,
    "starting_bankroll": 1000.0,
-   "settled": 68,
+   "settled": 78,
    "open": 4,
    "version": "crypto-v2",
-   "next_results_by": "2026-12-15T23:00+00:00"
+   "section": "",
+   "next_results_by": "2026-12-22T23:00+00:00"
   },
   {
    "id": "gold",
    "name": "Commodity: gold 5pm price",
    "short": "Gold",
-   "bankroll": 1064.11,
+   "bankroll": 1053.98,
    "starting_bankroll": 1000.0,
-   "settled": 40,
+   "settled": 48,
    "open": 4,
    "version": "gold-v2",
-   "next_results_by": "2026-12-15T23:00+00:00"
-  },
-  {
-   "id": "trending",
-   "name": "Trending: Spotify, Netflix, apps, YouTube, Steam",
-   "short": "Trending",
-   "bankroll": 990.93,
-   "starting_bankroll": 1000.0,
-   "settled": 2,
-   "open": 0,
-   "version": "fade-v1",
-   "next_results_by": ""
+   "section": "",
+   "next_results_by": "2026-12-22T23:00+00:00"
   },
   {
    "id": "ethereum",
    "name": "Crypto: Ethereum 5pm price",
    "short": "Ethereum",
-   "bankroll": 1030.25,
+   "bankroll": 1027.82,
    "starting_bankroll": 1000.0,
-   "settled": 66,
+   "settled": 79,
    "open": 4,
    "version": "eth-v1",
-   "next_results_by": "2026-12-15T23:00+00:00"
+   "section": "",
+   "next_results_by": "2026-12-22T23:00+00:00"
   },
   {
    "id": "bitcoin_tod",
    "name": "Crypto: Bitcoin 5pm, hour-by-hour vol",
    "short": "BTC hourly-vol",
-   "bankroll": 1047.58,
+   "bankroll": 1030.44,
    "starting_bankroll": 1000.0,
-   "settled": 67,
+   "settled": 79,
    "open": 4,
    "version": "btc-tod-v1",
-   "next_results_by": "2026-12-15T23:00+00:00"
+   "section": "",
+   "next_results_by": "2026-12-22T23:00+00:00"
   },
   {
    "id": "ethereum_tod",
    "name": "Crypto: Ethereum 5pm, hour-by-hour vol",
    "short": "ETH hourly-vol",
-   "bankroll": 1002.55,
+   "bankroll": 997.69,
    "starting_bankroll": 1000.0,
-   "settled": 67,
+   "settled": 79,
    "open": 4,
    "version": "eth-tod-v1",
-   "next_results_by": "2026-12-15T23:00+00:00"
+   "section": "",
+   "next_results_by": "2026-12-22T23:00+00:00"
   },
   {
-   "id": "bitcoin_fav",
-   "name": "WATCHING: Bitcoin 5pm favorites (official test failed 11/17, kept as data)",
-   "short": "\u2605 BTC favorites (watching)",
-   "bankroll": 957.87,
+   "id": "bitcoin_weekend",
+   "name": "WATCHING: Bitcoin 5pm, weekends only (new lead 12/21, paper only)",
+   "short": "BTC weekends (watching)",
+   "bankroll": 1000.0,
    "starting_bankroll": 1000.0,
-   "settled": 52,
+   "settled": 0,
    "open": 0,
-   "version": "btc-fav-v1",
+   "version": "btc-weekend-v1",
+   "section": "watching",
+   "next_results_by": ""
+  },
+  {
+   "id": "gold_no",
+   "name": "WATCHING: Gold 5pm, NO bets with PAXG price fix (new lead 12/21, paper only)",
+   "short": "Gold NO (watching)",
+   "bankroll": 1000.0,
+   "starting_bankroll": 1000.0,
+   "settled": 0,
+   "open": 0,
+   "version": "gold-no-v1",
+   "section": "watching",
+   "next_results_by": ""
+  },
+  {
+   "id": "crypto_drop",
+   "name": "WATCHING: Crypto 5pm price-drop long shots, buy YES (mirror of upside NO, paper only)",
+   "short": "Crypto price drop (watching)",
+   "bankroll": 1000.0,
+   "starting_bankroll": 1000.0,
+   "settled": 0,
+   "open": 0,
+   "version": "crypto-drop-v1",
+   "section": "watching",
    "next_results_by": ""
   },
   {
    "id": "crypto_upside",
    "name": "TESTING: Crypto 5pm upside long shots, buy NO (pre-registered, from 11/17)",
    "short": "\u2605 Crypto upside NO (testing)",
-   "bankroll": 1046.7,
+   "bankroll": 1030.84,
    "starting_bankroll": 1000.0,
-   "settled": 94,
+   "settled": 119,
    "open": 0,
    "version": "crypto-upside-v1",
+   "section": "",
+   "next_results_by": ""
+  },
+  {
+   "id": "crypto_upside_alts",
+   "name": "TESTING: SOL/XRP 5pm upside long shots, buy NO (same rule, pre-registered, from 12/16)",
+   "short": "SOL/XRP upside NO (testing)",
+   "bankroll": 1005.18,
+   "starting_bankroll": 1000.0,
+   "settled": 10,
+   "open": 0,
+   "version": "crypto-upside-alts-v1",
+   "section": "",
    "next_results_by": ""
   },
   {
@@ -121,6 +131,7 @@
    "settled": 1,
    "open": 0,
    "version": "core-cpi-v1",
+   "section": "",
    "next_results_by": ""
   }
  ]

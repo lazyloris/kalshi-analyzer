@@ -74,8 +74,18 @@ def model(book_id, m, ctx, now):
         if vol is None:
             return None
     vol = vol * book.get("vol_mult", 1.0)
+    if book.get("basis"):  # Kalshi settles on spot; our price is a proxy (PAXG). Scale by the recent gap.
+        if not ctx.get("basis"):
+            return None
+        spot = spot * ctx["basis"]
     p = lognormal_probability(st, lo, hi, spot, vol, hours)
     return p, spot, price_sigma(spot, vol, hours), hours, int(hours // 24), C.ASSET_NAMES.get(book["series"][m["series"]], m["series"])
+
+
+def is_weekend_close(m):
+    """True if the market closes on a Saturday or Sunday, New York time."""
+    close = dt.datetime.fromisoformat(m["close_time"].replace("Z", "+00:00"))
+    return close.astimezone(ZoneInfo("America/New_York")).weekday() >= 5
 
 
 def evaluate(book_id, m, ctx, now):
@@ -89,6 +99,9 @@ def evaluate(book_id, m, ctx, now):
     if book.get("strategy") == "favorite":
         snap.update(forecast="", sigma="", model_p="")
         return snap, favorite(book_id, m, now)
+    if book.get("strategy") == "drop_yes":
+        snap.update(forecast="", sigma="", model_p="")
+        return snap, drop_yes(book_id, m, now)
     if book.get("strategy") == "upside_no":
         snap.update(forecast="", sigma="", model_p="")
         return snap, upside_no(book_id, m, now)
@@ -105,7 +118,9 @@ def evaluate(book_id, m, ctx, now):
     snap.update(forecast=round(mu, 2), sigma=round(sigma, 3), model_p=round(p_yes, 4))
     if book.get("strategy") == "fade":  # model still logged for learning, but trades use the fade rule
         return snap, fade(book_id, m, now, snap)
-    if lead_hours < R["MIN_LEAD_HOURS"]:
+    if lead_hours < R["MIN_LEAD_HOURS"] or lead_hours > R.get("MAX_LEAD_HOURS", float("inf")):
+        return snap, None
+    if book.get("weekend_only") and not is_weekend_close(m):
         return snap, None
 
     best = None
@@ -119,6 +134,8 @@ def evaluate(book_id, m, ctx, now):
         p_yes = (1 - R.get("MARKET_BLEND", 0.0)) * p_yes + R.get("MARKET_BLEND", 0.0) * p_mkt
     for side, p, ask, bid in (("yes", p_yes, m["yes_ask"], m["yes_bid"]),
                               ("no", 1 - p_yes, m["no_ask"], m["no_bid"])):
+        if side not in book.get("sides", ("yes", "no")):
+            continue
         if ask is None or bid is None or not (R["MIN_PRICE"] <= ask <= R["MAX_PRICE"]):
             continue
         spread = ask - bid
@@ -230,6 +247,18 @@ def favorite(book_id, m, now):
     }
 
 
+def drop_yes(book_id, m, now):
+    """Mirror of upside_no: buy YES on "above $K" when the matching crash ticket costs 3-12c (YES ask 88-97c).
+    Same as favorite(), but every qualifying strike counts and only "greater" strikes do."""
+    ya, yb = m["yes_ask"], m["yes_bid"]
+    if m["strike_type"] != "greater" or ya is None or yb is None or ya - yb > C.BOOKS[book_id]["max_gap"] + 1e-9:
+        return None
+    cand = favorite(book_id, m, now)
+    if cand:
+        cand["cap_key"] = m["ticker"]
+    return cand
+
+
 def upside_no(book_id, m, now):
     """Fable's crypto upside rule (review 2026-11-17, section 8): 3.5-4.5h before close, buy NO at
     1 - yes_bid on 'greater' strikes whose YES bid is 3-12c with spread <= 3c. No model; the 'model'
@@ -312,6 +341,8 @@ def kill_reason(book_id, trades, now):
     if not k:
         return None
     end = dt.date.fromisoformat(book["test_start"]) + dt.timedelta(days=book["test_days"])
+    if book.get("keep_running_after_test") and now.date() >= end:
+        return None  # owner 2026-12-15: after the test, keep paper trading indefinitely as live data
     settled = [t for t in trades if t["status"] == "settled"]
     days = {}
     for t in settled:

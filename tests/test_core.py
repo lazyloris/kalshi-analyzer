@@ -169,7 +169,7 @@ def test_full_run_offline(tmp_repo, monkeypatch):
     assert t_btc[0]["closes_at"] == "2026-11-07T22:00:00Z" and t_btc[0]["results_by"] == "2026-11-07T23:00+00:00"
     assert float(t_btc[0]["expected_pnl"]) > 0
     idx = json.loads((C.DASHBOARD_DATA / "books.json").read_text())
-    assert [b["id"] for b in idx["books"]] == list(C.BOOKS)
+    assert [b["id"] for b in idx["books"]] == [k for k in C.BOOKS if not (C.BOOKS[k].get("retired") or C.BOOKS[k].get("hidden"))]
     assert all(b["bankroll"] == 1000 for b in idx["books"])
 
     def fake_event(event, series):
@@ -188,7 +188,7 @@ def test_full_run_offline(tmp_repo, monkeypatch):
     assert float(b["mark_pnl"]) == round(45 * 0.30 - float(b["cost"]), 2)
     s = json.loads((C.paths("bitcoin")["dash"] / "summary.json").read_text())
     assert s["upcoming"][0]["n"] == 1 and s["open_mark_pnl"] == float(b["mark_pnl"])
-    assert json.loads((C.DASHBOARD_DATA / "books.json").read_text())["books"][2]["next_results_by"] == "2026-11-07T23:00+00:00"
+    assert next(b for b in json.loads((C.DASHBOARD_DATA / "books.json").read_text())["books"] if b["id"] == "bitcoin")["next_results_by"] == "2026-11-07T23:00+00:00"
 
     monkeypatch.setattr(settle, "event_markets", fake_event)
     app.run(now=NOW + dt.timedelta(days=1, hours=12), fetcher=FakeFetcher({}), do_settle=True)
@@ -282,7 +282,7 @@ def test_favorite_run_one_per_band_and_only_its_book(tmp_repo):
     app.run(now=at4h + dt.timedelta(minutes=15), fetcher=FakeFetcher({"KXBTCD": ms}), do_settle=False, books=["bitcoin_fav"])
     assert len(ledger.read(C.paths("bitcoin_fav")["trades"])) == 2  # cap survives a second look
     idx = json.loads((C.DASHBOARD_DATA / "books.json").read_text())
-    assert [b["id"] for b in idx["books"]] == list(C.BOOKS)
+    assert [b["id"] for b in idx["books"]] == [k for k in C.BOOKS if not (C.BOOKS[k].get("retired") or C.BOOKS[k].get("hidden"))]
 
 
 def test_upside_no_rule():
@@ -306,7 +306,10 @@ def test_upside_kill_rules():
     assert "drop from peak" in strategy.kill_reason("crypto_upside", ok + [t("2026-11-25", -9.5)] * 5, now)
     sev = ok + [t("2026-11-25", -1)] * 7
     assert "7 losses" in strategy.kill_reason("crypto_upside", sev, now)
-    assert "finished" in strategy.kill_reason("crypto_upside", ok, dt.datetime(2027, 1, 17, tzinfo=dt.timezone.utc))
+    after = dt.datetime(2027, 1, 17, tzinfo=dt.timezone.utc)
+    assert strategy.kill_reason("crypto_upside", ok, after) is None            # keeps paper trading after the test
+    assert strategy.kill_reason("crypto_upside", sev, after) is None
+    assert "7 losses" in strategy.kill_reason("crypto_upside", sev, dt.datetime(2027, 1, 15, tzinfo=dt.timezone.utc))
 
 
 def test_core_cpi_nowcast_rule():
@@ -332,3 +335,101 @@ def test_retired_book_opens_nothing(tmp_repo):
     hi = [mk("NY-G58", "greater", 58, None, 0.05, 0.07)]
     app.run(now=NOW, fetcher=FakeFetcher({"KXHIGHNY": hi}), do_settle=False)
     assert ledger.read(C.paths("weather_high")["trades"]) == []
+
+
+def test_retired_settled_book_makes_no_outside_calls(tmp_repo):
+    calls = []
+    f = app.Fetcher(markets=lambda s: calls.append(s) or [], extremes=lambda la, lo: calls.append("nws") or {},
+                    spot=lambda p: 75500.0, vol=lambda p: 0.5, hourly=lambda p: None, mid_before=lambda s, t, h: None)
+    app.run(now=NOW, fetcher=f, do_settle=False)
+    assert "nws" not in calls and not {s for s in calls if s.startswith("KXHIGH") or s.startswith("KXLOWT")}
+
+
+def test_retired_books_hidden_from_dashboard(tmp_repo):
+    app.run(now=NOW, fetcher=FakeFetcher({}), do_settle=False)
+    ids = [b["id"] for b in json.loads((C.DASHBOARD_DATA / "books.json").read_text())["books"]]
+    assert not {"weather_high", "weather_low", "trending", "bitcoin_fav"} & set(ids) and "crypto_upside" in ids
+
+
+def test_crypto_upside_alts_uses_same_rule(tmp_repo):
+    b = C.BOOKS["crypto_upside_alts"]
+    assert b["strategy"] == "upside_no" and b["name"].startswith("TESTING") and not b.get("hidden")
+    assert b["kill"] == C.BOOKS["crypto_upside"]["kill"] and b["test_days"] == 60
+    assert set(b["series"]) == {"KXSOLD", "KXXRPD"}
+    for k in ("lead_hours", "yes_bid_band", "rules"):
+        assert b[k] == C.BOOKS["crypto_upside"][k]
+
+
+def test_maker_shadow_replay_fills_only_after_queue():
+    from kalshi_analyzer import maker_shadow as M
+    t = {"price": "0.89", "spread": "0.01", "opened_at": "2026-12-01T18:00+00:00", "closes_at": "2026-12-01T22:00:00Z", "won": "1"}
+    e = M.ts(t["opened_at"])
+    assert M.replay(t, [[e + 60, 0.12, 400, "yes"]]) == {"filled": False}
+    r = M.replay(t, [[e + 60, 0.12, 400, "yes"], [e + 120, 0.11, 999, "yes"], [e + 180, 0.13, 100, "yes"]])
+    assert r["filled"] and r["price"] == 0.88 and r["contracts"] == 11 and r["pnl"] == round(11 - 11 * 0.88, 2)
+    late = M.ts(t["closes_at"]) - 3600  # inside the last 2h: the order was already cancelled
+    assert M.replay(t, [[late, 0.2, 5000, "yes"]]) == {"filled": False}
+
+
+def test_explain_upside_no_loss_says_what_happened():
+    t = {"side": "no", "bracket": ">$1,560", "model_p": "0.98", "price": "0.9", "won": "0", "forecast": "", "unit": "$",
+         "city": "Ethereum", "actual": "1560.48", "distance": "21", "lead_hours": "3.94", "strike_type": "greater",
+         "floor": "1559.99", "cap": "", "book": "crypto_upside"}
+    cause, why = explain(t)
+    assert cause == "longshot_hit"
+    assert "$0.48" in why and "above the $1,560 strike" in why and "near $1,539" in why and "near miss" in why
+
+
+def test_implied_spot_from_ladder():
+    rows = [{"ticker": f"E-T{k}", "strike_type": "greater", "floor": str(k), "time": "T1",
+             "yes_bid": str(p - 0.01), "yes_ask": str(p + 0.01)} for k, p in ((100, 0.8), (110, 0.4), (120, 0.1))]
+    assert abs(settle.implied_spot(rows, "E", "T1") - 107.5) < 1e-6
+    assert settle.implied_spot(rows, "E", "T0") is None
+
+
+def test_crypto_drop_mirrors_upside_no():
+    now = dt.datetime.fromisoformat("2026-12-19T18:00:00+00:00")  # 4h before close
+    def cand(bid, ask, strike="greater", at=now):
+        m = mk("B", strike, 40000, None, bid, ask, day="2026-12-19", series="KXBTCD",
+               close="2026-12-19T22:00:00Z", event="KXBTCD-26DEC1917")
+        return strategy.evaluate("crypto_drop", m, {"spot": 42000, "vol": 0.5}, at)[1]
+    c = cand(0.91, 0.94)
+    assert c["side"] == "yes" and c["price"] == 0.94 and c["contracts"] == 10 and c["cap_key"] == c["ticker"]
+    assert cand(0.95, 0.97) and cand(0.86, 0.89)
+    assert not cand(0.86, 0.88) and not cand(0.97, 0.98)      # crash ticket must cost 3c up to (not including) 12c
+    assert not cand(0.90, 0.94) and not cand(0.91, 0.94, "less")
+    assert not cand(0.91, 0.94, at=now - dt.timedelta(hours=2))
+
+
+def test_watching_books_weekend_and_gold_no():
+    # 2026-12-19 is a Saturday, 2026-12-18 a Friday. 5pm ET = 22:00 UTC. Entry 6h before close.
+    sat = mk("B", "greater", 75000, None, 0.20, 0.22, day="2026-12-19", series="KXBTCD",
+             close="2026-12-19T22:00:00Z", event="KXBTCD-26DEC1917")
+    fri = mk("B", "greater", 75000, None, 0.20, 0.22, day="2026-12-18", series="KXBTCD",
+             close="2026-12-18T22:00:00Z", event="KXBTCD-26DEC1817")
+    at = lambda d: dt.datetime.fromisoformat(d + "T16:00:00+00:00")
+    assert strategy.evaluate("bitcoin_weekend", sat, {"spot": 75500, "vol": 0.5}, at("2026-12-19"))[1]["side"] == "yes"
+    assert strategy.evaluate("bitcoin_weekend", fri, {"spot": 75500, "vol": 0.5}, at("2026-12-18"))[1] is None
+    # 12h out is past the 8.5h window
+    assert strategy.evaluate("bitcoin_weekend", sat, {"spot": 75500, "vol": 0.5}, at("2026-12-19") - dt.timedelta(hours=6))[1] is None
+    # Gold: NO only, needs a basis; YES-looking market gives nothing, NO-looking one trades
+    g = mk("G", "greater", 3650, None, 0.45, 0.47, day="2026-12-19", series="KXGOLDD",
+           close="2026-12-19T22:00:00Z", event="KXGOLDD-26DEC1917")
+    now = at("2026-12-19")
+    assert strategy.evaluate("gold_no", g, {"spot": 3600, "vol": 0.18}, now)[1] is None           # no basis yet
+    cand = strategy.evaluate("gold_no", g, {"spot": 3600, "vol": 0.18, "basis": 1.0}, now)[1]
+    assert cand["side"] == "no" and cand["price"] <= 0.75
+    assert strategy.evaluate("gold_no", g, {"spot": 3700, "vol": 0.18, "basis": 1.0}, now)[1] is None  # would be YES
+
+
+def test_settlement_basis(monkeypatch):
+    from kalshi_analyzer import crypto
+    from kalshi_analyzer.backtest import data as D
+    base = int(dt.datetime(2026, 12, 1, 22, tzinfo=dt.timezone.utc).timestamp())
+    rows = [{"event_ticker": f"E{i}", "close_time": dt.datetime.fromtimestamp(base + i * 86400, dt.timezone.utc).isoformat(),
+             "value": str(101.0 + i * 0.0)} for i in range(8)]
+    monkeypatch.setattr(D, "settled_markets", lambda **k: rows)
+    monkeypatch.setattr(crypto, "hourly_closes", lambda *a, **k: {base + i * 86400: 100.0 for i in range(8)})
+    assert crypto.settlement_basis("KXGOLDD", "PAXG-USD") == pytest.approx(1.01)
+    monkeypatch.setattr(D, "settled_markets", lambda **k: rows[:3])
+    assert crypto.settlement_basis("KXGOLDD", "PAXG-USD") is None

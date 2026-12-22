@@ -5,7 +5,7 @@
  "kind": "weather",
  "unit": "F",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-15T14:18+00:00",
+ "generated_at": "2026-12-22T14:21+00:00",
  "strategy_version": "weather-low-fade-v2",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -157,7 +157,7 @@
    }
   },
   "edge": {
-   "8-12c": {
+   "under 8c": {
     "n": 245,
     "wins": 231,
     "win_rate": 0.943,
@@ -171,7 +171,7 @@
    }
   },
   "price": {
-   "75-90c": {
+   "90c+": {
     "n": 245,
     "wins": 231,
     "win_rate": 0.943,
@@ -376,20 +376,20 @@
    "series": "KXLOWTLAX",
    "city": "Los Angeles",
    "days_ahead": 0,
-   "n": 34,
-   "bias": -0.12,
-   "mae": 2.24,
-   "stdev": 2.76,
+   "n": 35,
+   "bias": -0.06,
+   "mae": 2.23,
+   "stdev": 2.75,
    "sigma_used": 1.5
   },
   {
    "series": "KXLOWTLAX",
    "city": "Los Angeles",
    "days_ahead": 1,
-   "n": 37,
-   "bias": 0.05,
+   "n": 38,
+   "bias": 0.11,
    "mae": 2.16,
-   "stdev": 2.71,
+   "stdev": 2.69,
    "sigma_used": 2.0
   },
   {
@@ -504,11 +504,11 @@
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Los Angeles (0 day(s) ahead) is 2.76F but the model assumes 1.5F."
+   "text": "Measured forecast spread in Los Angeles (0 day(s) ahead) is 2.75F but the model assumes 1.5F."
   },
   {
    "priority": 1,
-   "text": "Measured forecast spread in Los Angeles (1 day(s) ahead) is 2.71F but the model assumes 2.0F."
+   "text": "Measured forecast spread in Los Angeles (1 day(s) ahead) is 2.69F but the model assumes 2.0F."
   },
   {
    "priority": 1,

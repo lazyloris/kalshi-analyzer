@@ -34,9 +34,9 @@ class Fetcher:
 
     def __init__(self, markets=kalshi.open_markets, extremes=nws.daily_extremes,
                  spot=crypto.spot, vol=crypto.realized_vol, hourly=crypto.hourly_closes,
-                 mid_before=kalshi.mid_hours_ago):
+                 mid_before=kalshi.mid_hours_ago, basis=crypto.settlement_basis):
         self._markets, self._extremes, self._spot, self._vol = markets, extremes, spot, vol
-        self._hourly, self._mid_before = hourly, mid_before
+        self._hourly, self._mid_before, self._basis = hourly, mid_before, basis
         self.cache = {}
 
     def _get(self, key, fn, *a):
@@ -63,6 +63,9 @@ class Fetcher:
 
     def hourly(self, product):
         return self._get(("hourly", product), self._hourly, product)
+
+    def basis(self, series, product):
+        return self._get(("basis", series, product), self._basis, series, product)
 
     def mid_before(self, series, ticker, hours=3):
         return self._get(("mid", series, ticker, hours), self._mid_before, series, ticker, hours)
@@ -100,6 +103,12 @@ def run_book(book_id, f, now, do_settle=True):
         key = t.get("cap_key") or t["event_ticker"]
         per_event[key] = per_event.get(key, 0) + 1
 
+    if book.get("retired") and not any(t.get("status") == "open" for t in trades):
+        # Retired and every trade settled: no Kalshi or weather-service calls at all, just keep its
+        # dashboard files current. Remove "retired" in config.py to bring the book back.
+        log(f"[{book_id}] retired {book['retired']}, nothing open: skipped (no outside calls)")
+        return write_outputs(book_id, trades, forecasts_all, actuals, now)
+
     snaps, new_fc, candidates, today_by_series = [], [], [], {}
     for series, key in book["series"].items():
         ctx = {}
@@ -124,6 +133,9 @@ def run_book(book_id, f, now, do_settle=True):
                 ctx["hourly"] = f.hourly(book["asset"])
             if book.get("skip_spike"):
                 ctx["mid_before"] = f.mid_before
+            if book.get("basis"):
+                ctx["basis"] = f.basis(series, book["asset"])
+                log(f"[{book_id}] {series}: settlement basis {ctx['basis']}")
         seen_days = set()
         for m in markets:
             snap, cand = strategy.evaluate(book_id, m, ctx, now)
@@ -163,6 +175,7 @@ def run_book(book_id, f, now, do_settle=True):
     forecasts_all += new_fc
     if do_settle:
         settle.settle_trades(trades, actuals, now, log)
+        settle.fill_longshot_context(trades, actuals, P["snapshots"], log)
         if book["kind"] == "weather":
             settle.record_actuals(actuals, forecasts_all, today_by_series, log)
 
@@ -200,8 +213,9 @@ def write_index(summaries, now):
     books = [{"id": s["book"], "name": s["name"], "short": s["short"], "bankroll": s["bankroll"],
               "starting_bankroll": s["starting_bankroll"], "settled": s["totals"].get("n", 0),
               "open": s["open_count"], "version": s["strategy_version"],
+              "section": C.BOOKS[s["book"]].get("section", ""),
               "next_results_by": next((u["results_by"] for u in s.get("upcoming", []) if u["results_by"] != "unknown"), "")}
-             for s in summaries]
+             for s in summaries if not (C.BOOKS[s["book"]].get("retired") or C.BOOKS[s["book"]].get("hidden"))]  # data kept; off the main dashboard
     C.DASHBOARD_DATA.mkdir(parents=True, exist_ok=True)
     (C.DASHBOARD_DATA / "books.json").write_text(
         json.dumps({"generated_at": now.isoformat(timespec="minutes"), "tax_rate": C.TAX_RATE, "books": books}, indent=1), encoding="utf-8")

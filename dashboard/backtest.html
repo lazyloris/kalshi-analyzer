@@ -48,28 +48,107 @@ svg text { fill: var(--muted); font-size: 11px; }
 .tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; z-index: 5; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
 footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
+.grid2 > div { min-width: 0; }
+details.sec { margin: 18px 0 0; }
+details.sec > summary { cursor: pointer; list-style: none; font-size: 16px; font-weight: 600; padding: 12px 14px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::after { content: "▾"; color: var(--muted); transition: transform .15s; }
+details.sec[open] > summary::after { transform: rotate(180deg); }
+details.sec[open] > summary { border-radius: 10px 10px 0 0; border-bottom: none; }
+details.sec > .card { border-radius: 0 0 10px 10px; }
+.board { display: flex; flex-direction: column; gap: 0; }
+.board h3 { font-size: 13px; color: var(--ink-2); font-weight: 600; margin: 12px 0 4px; text-transform: uppercase; letter-spacing: .03em; }
+.board h3:first-child { margin-top: 0; }
+details.grp > summary { cursor: pointer; margin: 12px 0 4px; } details.grp > summary h3 { margin: 0; }
+.row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 4px; border-bottom: 1px solid var(--grid); cursor: pointer; text-align: left;
+  background: none; border-radius: 0; border-left: none; border-right: none; border-top: none; width: 100%; }
+.row:last-child { border-bottom: none; }
+.row[aria-selected="true"] { background: var(--page); box-shadow: inset 3px 0 0 var(--s1); }
+.row .nm { font-weight: 600; font-size: 14px; } .row .vt { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.pill { flex: none; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-top: 2px; min-width: 64px; text-align: center; }
+.p-pass { background: #d8f0d8; color: #0b5d0b; } .p-near { background: #fdf0c8; color: #7a5a00; }
+.p-fail { background: #f8dcdc; color: #8f2020; } .p-old { background: var(--grid); color: var(--muted); } .p-na { background: var(--grid); color: var(--ink-2); }
+.scards { display: none; }
+.sc { border-bottom: 1px solid var(--grid); padding: 10px 0; } .sc:last-child { border-bottom: none; }
+.sc .nm { font-weight: 600; font-size: 14px; } .kv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; margin-top: 6px; font-size: 13px; }
+.kv div span { display: block; color: var(--muted); font-size: 11px; }
+.glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 0; }
+.glance div { background: var(--page); border-radius: 8px; padding: 8px; } .glance b { display: block; font-size: 18px; } .glance span { font-size: 12px; color: var(--ink-2); }
+@media (max-width: 640px) {
+  main { padding: 16px 12px 48px; } h1 { font-size: 20px; }
+  .opt { display: none; }
+  .tbl-wide { display: none; } .scards { display: block; }
+  .glance { grid-template-columns: repeat(2, 1fr); }
+  table { font-size: 12.5px; } th, td { padding: 6px 5px; }
+  td.num, th.num { white-space: normal; }
+}
 </style>
 </head>
 <body>
 <main>
-  <p class="sub"><a href="./">← Live paper trader</a></p>
+  <p class="sub"><a href="./">← Live paper trader</a> · <a href="sports">Sports test (separate) →</a></p>
   <h1>Backtest: which strategy would have made money?</h1>
-  <p class="sub" id="sub">Loading…</p>
-  <div class="tabs" id="tabs" role="tablist"></div>
-  <div class="card verdict" id="verdict"></div>
+  <p class="sub">Every idea we tested, with real Kalshi prices and fees. Tap a section to open it.</p>
+  <details class="sec" id="upside" open><summary>★ Crypto upside NO (our proven edge)</summary>
+  <div class="card scroll">
+    <div class="glance"><div><b>98.2%</b><span>trades won (868)</span></div><div><b class="up">+3.7%</b><span>return per $</span></div>
+      <div><b class="up">+$309</b><span>backtest P&amp;L at $10</span></div><div><b>93/94</b><span>live paper wins</span></div></div>
+    <p style="margin:12px 0 10px">
+    <b>The rule:</b> about 4 hours before the 5pm close, buy NO on Bitcoin and Ethereum "above $X" strikes whose YES costs 3-12¢,
+    $10 a trade. It wins when the price stays under the strike. Live paper test runs Nov 17, 2026 to Jan 16, 2027.</p>
+    <table><tr><th>Slice</th><th class="opt num">Dates</th><th class="num">Trades</th><th class="num">Won</th><th class="num">P&amp;L at $10</th><th class="num">Return per $</th><th class="num">Worst dip</th></tr><tr><td>Backtest, all</td><td class="opt num">2025-04-01 to 2026-12-10</td><td class="num">868</td><td class="num">852/868 (98.2%)</td><td class="num up">+$309.04</td><td class="num">+3.7%</td><td class="num">$45</td></tr><tr><td>Bitcoin only</td><td class="opt num">2025-04-03 to 2026-12-10</td><td class="num">672</td><td class="num">657/672 (97.8%)</td><td class="num up">+$206.59</td><td class="num">+3.2%</td><td class="num">$42</td></tr><tr><td>Ethereum only</td><td class="opt num">2025-04-01 to 2026-12-09</td><td class="num">196</td><td class="num">195/196 (99.5%)</td><td class="num up">+$102.45</td><td class="num">+5.5%</td><td class="num">$10</td></tr><tr><td>Older year (before Mar 13, 2026)</td><td class="opt num">2025-04-01 to 2026-03-12</td><td class="num">215</td><td class="num">208/215 (96.7%)</td><td class="num up">+$51.00</td><td class="num">+2.5%</td><td class="num">$45</td></tr><tr><td>Recent 9 months</td><td class="opt num">2026-03-13 to 2026-12-10</td><td class="num">653</td><td class="num">644/653 (98.6%)</td><td class="num up">+$258.04</td><td class="num">+4.1%</td><td class="num">$29</td></tr><tr><td>Live paper test (since Nov 17)</td><td class="opt num">2026-11-17 to 2026-12-14</td><td class="num">94</td><td class="num">93/94 (98.9%)</td><td class="num up">+$46.70</td><td class="num">+5.2%</td><td class="num">$5</td></tr></table>
+    <div id="upChart" style="margin-top:12px"></div>
+    <div class="legend"><span><span class="sw" style="background:var(--s1)"></span>Backtest cumulative P&amp;L</span><span><span class="sw" style="background:var(--s3)"></span>Live paper test</span></div>
+    <p id="makerLine" style="margin:10px 0 0;display:none"></p>
+    <p class="desc" style="margin:8px 0 0">The older year made money too, but less (+2.5% per $) and had the deepest dip ($45). Real Kalshi prices; fees included.</p>
+  </div></details>
 
+  <details class="sec" id="tests" open><summary>All tests at a glance</summary>
+  <div class="card"><div class="board" id="board">Loading…</div>
+    <p class="desc" style="margin:8px 0 0">Tap a test to see its details below. Pass bars were fixed before each test was run.</p></div></details>
+
+  <h2 id="detail" style="margin-top:22px">Selected test</h2>
+  <p class="sub" id="sub">Loading…</p>
+  <div class="card verdict" id="verdict"></div>
   <h2>Cumulative P&amp;L by strategy ($10 a trade)</h2>
   <div class="card"><div id="chart"></div><div class="legend" id="legend"></div></div>
-
   <h2>Strategies</h2>
   <div class="card scroll" id="table"></div>
 
-  <div class="grid2">
-    <div><h2>Tuning sweeps</h2><div class="card scroll" id="sweeps"></div></div>
-    <div><h2>Is the market itself well calibrated?</h2><div class="card scroll" id="mcal"></div></div>
-  </div>
+  <details class="sec" id="plan"><summary>Our live plan: flat to learn, then capped Kelly</summary>
+  <div class="card scroll">
+    <p style="margin:0 0 10px"><b>The plan:</b> bet a flat $25 for the first 40 real trades. After that, once a month, work out Kelly from the
+    <i>real</i> win rate so far and bet 1/16 of it, never more than 5% of the bankroll (about 4% today). If losses pick up, bets shrink on their own.
+    One year from $1,000, 5,000 simulated runs each.</p>
+    <p class="desc" style="margin:0 0 4px">If the past win rate holds (98%)</p><table><tr><th>Plan</th><th class="num">Typical end</th><th class="num">Bad luck (1 in 20)</th><th class="opt num">Bad-luck worst dip</th><th class="num">Chance of a 20%+ dip</th></tr><tr><td>Flat $25 all year</td><td class="num">$1,424</td><td class="num">$1,231</td><td class="opt num">11%</td><td class="num">0.1%</td></tr><tr><td>4% of bankroll (monthly reset)</td><td class="num">$1,904</td><td class="num">$1,409</td><td class="opt num">20%</td><td class="num">5.0%</td></tr><tr style="font-weight:600"><td>Our plan: flat $25 for 40 trades, then capped Kelly</td><td class="num">$1,803</td><td class="num">$1,115</td><td class="opt num">20%</td><td class="num">4.8%</td></tr></table>
+    <p class="desc" style="margin:14px 0 4px">If the edge disappears (win rate drops to break-even, about 94.6%)</p><table><tr><th>Plan</th><th class="num">Typical end</th><th class="num">Bad luck (1 in 20)</th><th class="opt num">Bad-luck worst dip</th><th class="num">Chance of a 20%+ dip</th></tr><tr><td>Flat $25 all year</td><td class="num">$1,009</td><td class="num">$757</td><td class="opt num">31%</td><td class="num">24.0%</td></tr><tr><td>4% of bankroll (monthly reset)</td><td class="num">$991</td><td class="num">$641</td><td class="opt num">44%</td><td class="num">58.7%</td></tr><tr style="font-weight:600"><td>Our plan: flat $25 for 40 trades, then capped Kelly</td><td class="num">$978</td><td class="num">$897</td><td class="opt num">17%</td><td class="num">2.7%</td></tr></table>
+    <div id="planChart" style="margin-top:12px"></div>
+    <div class="legend"><span><span class="sw" style="background:var(--s1)"></span>Our plan, edge holds</span><span><span class="sw" style="background:var(--s1);opacity:.45"></span>Our plan, edge gone</span><span><span class="sw" style="background:var(--s2)"></span>4%, edge holds</span><span><span class="sw" style="background:var(--s2);opacity:.45"></span>4%, edge gone</span><span><span class="sw" style="background:var(--s4)"></span>Flat $25, edge holds</span></div>
+    <p style="margin:10px 0 0"><b>Takeaway:</b> when the edge holds, our plan ends close to plain 4% (typical $1,803 vs $1,904). When the edge is gone,
+    it protects you best: bad-luck end $897 vs $641 for plain 4%, and only a 3% chance of a 20%+ dip vs 59%. Chart shows the typical (median) bankroll path.</p>
+  </div></details>
 
-  <div id="errWrap"><h2>Forecast error (actual minus archived forecast)</h2><div class="card scroll" id="errors"></div></div>
+  <script>const PLAN={"holds_flat25": [1000, 1024, 1045, 1056, 1075, 1092, 1106, 1125, 1139, 1155, 1172, 1189, 1205, 1221, 1237, 1252, 1267, 1285, 1302, 1319, 1334, 1349, 1366, 1381, 1397, 1415], "holds_pct4": [1000, 1038, 1072, 1091, 1121, 1150, 1176, 1210, 1238, 1268, 1300, 1331, 1364, 1401, 1441, 1481, 1512, 1551, 1590, 1627, 1667, 1711, 1758, 1797, 1845, 1888], "holds_hybrid": [1000, 1024, 1045, 1061, 1092, 1124, 1143, 1170, 1193, 1224, 1257, 1285, 1310, 1337, 1369, 1404, 1432, 1469, 1497, 1532, 1564, 1602, 1637, 1679, 1722, 1757], "gone_flat25": [1000, 1001, 1003, 1002, 1004, 1004, 1004, 1005, 1006, 1006, 1002, 1003, 1004, 1007, 1007, 1005, 1007, 1005, 1008, 1006, 1005, 1003, 1005, 1006, 1006, 1011], "gone_pct4": [1000, 1002, 1003, 1008, 1004, 1005, 1007, 1002, 1000, 997, 1000, 999, 999, 998, 995, 998, 1000, 995, 997, 996, 991, 993, 988, 994, 993, 991], "gone_hybrid": [1000, 1002, 1003, 1001, 998, 992, 990, 988, 987, 985, 985, 983, 983, 982, 982, 981, 981, 980, 980, 979, 979, 979, 979, 979, 979, 978]};</script>
+  <details class="sec" id="sizing"><summary>Bet sizing projections from $1,000</summary>
+  <div class="card scroll">
+    <p style="margin:0 0 10px">How different bet sizes would grow $1,000, from 5,000 simulated runs that replay real days from this rule's history
+    (875 trades: 781 backtest over 600 days plus 94 live paper trades; 98.2% won; at most 3 bets a day). Added 2026-12-15.</p>
+    <p class="desc" style="margin:0 0 4px">One year (about 231 trading days)</p><table><tr><th>Bet size</th><th class="num">Typical end</th><th class="num">Bad luck (1 in 20)</th><th class="opt num">Typical worst dip</th><th class="opt num">Bad-luck worst dip</th><th class="num">Chance of a 20%+ dip</th></tr><tr><td>Flat $10</td><td class="num">$1,169</td><td class="num">$1,091</td><td class="opt num">3%</td><td class="opt num">5%</td><td class="num">0.0%</td></tr><tr><td>Flat $25</td><td class="num">$1,425</td><td class="num">$1,237</td><td class="opt num">6%</td><td class="opt num">11%</td><td class="num">0.1%</td></tr><tr><td>Flat $50</td><td class="num">$1,849</td><td class="num">$1,474</td><td class="opt num">10%</td><td class="opt num">20%</td><td class="num">4.6%</td></tr><tr><td>1% of bankroll</td><td class="num">$1,184</td><td class="num">$1,095</td><td class="opt num">3%</td><td class="opt num">5%</td><td class="num">0.0%</td></tr><tr><td>2% of bankroll</td><td class="num">$1,398</td><td class="num">$1,201</td><td class="opt num">6%</td><td class="opt num">10%</td><td class="num">0.0%</td></tr><tr><td>3% of bankroll</td><td class="num">$1,646</td><td class="num">$1,309</td><td class="opt num">9%</td><td class="opt num">15%</td><td class="num">0.9%</td></tr><tr style="font-weight:600"><td>4% of bankroll (our plan)</td><td class="num">$1,948</td><td class="num">$1,420</td><td class="opt num">12%</td><td class="opt num">20%</td><td class="num">5.0%</td></tr><tr><td>5% of bankroll</td><td class="num">$2,266</td><td class="num">$1,521</td><td class="opt num">15%</td><td class="opt num">25%</td><td class="num">14.2%</td></tr><tr class="down"><td>Quarter Kelly (~16%)</td><td class="num">$12,521</td><td class="num">$2,702</td><td class="opt num">49%</td><td class="opt num">71%</td><td class="num">91.8%</td></tr></table>
+    <p class="desc" style="margin:14px 0 4px">Six months (about 115 trading days)</p><table><tr><th>Bet size</th><th class="num">Typical end</th><th class="num">Bad luck (1 in 20)</th><th class="opt num">Typical worst dip</th><th class="opt num">Bad-luck worst dip</th><th class="num">Chance of a 20%+ dip</th></tr><tr><td>Flat $10</td><td class="num">$1,086</td><td class="num">$1,031</td><td class="opt num">2%</td><td class="opt num">4%</td><td class="num">0.0%</td></tr><tr><td>Flat $25</td><td class="num">$1,217</td><td class="num">$1,076</td><td class="opt num">4%</td><td class="opt num">10%</td><td class="num">0.1%</td></tr><tr><td>Flat $50</td><td class="num">$1,432</td><td class="num">$1,158</td><td class="opt num">8%</td><td class="opt num">19%</td><td class="num">4.0%</td></tr><tr><td>1% of bankroll</td><td class="num">$1,090</td><td class="num">$1,027</td><td class="opt num">2%</td><td class="opt num">5%</td><td class="num">0.0%</td></tr><tr><td>2% of bankroll</td><td class="num">$1,188</td><td class="num">$1,060</td><td class="opt num">4%</td><td class="opt num">9%</td><td class="num">0.0%</td></tr><tr><td>3% of bankroll</td><td class="num">$1,285</td><td class="num">$1,088</td><td class="opt num">6%</td><td class="opt num">13%</td><td class="num">0.3%</td></tr><tr style="font-weight:600"><td>4% of bankroll (our plan)</td><td class="num">$1,402</td><td class="num">$1,103</td><td class="opt num">8%</td><td class="opt num">18%</td><td class="num">2.2%</td></tr><tr><td>5% of bankroll</td><td class="num">$1,521</td><td class="num">$1,125</td><td class="opt num">10%</td><td class="opt num">22%</td><td class="num">6.6%</td></tr><tr class="down"><td>Quarter Kelly (~16%)</td><td class="num">$3,658</td><td class="num">$1,130</td><td class="opt num">33%</td><td class="opt num">64%</td><td class="num">69.9%</td></tr></table>
+    <p style="margin:12px 0 0"><b>Takeaway:</b> 2-4% of bankroll is the sweet spot. Bigger bets grow faster on paper, but a single loss costs the whole bet,
+    and above 4% the chance of hitting the −20% pause rule climbs fast. Kelly sizing is far too aggressive here: it assumes the 98% win rate is exactly right,
+    and it shows a 70-90% chance of a 20%+ dip. These numbers assume the past win rate holds; earlier edges have faded, so treat them as a best case.</p>
+  </div></details>
+
+<script>const UP={"bt": [["2025-04-01", 0.84], ["2025-04-03", 1.21], ["2025-04-04", 2.61], ["2025-04-10", 3.35], ["2025-04-15", 3.81], ["2025-04-16", 4.37], ["2025-04-28", 5.02], ["2025-06-05", 6.88], ["2025-06-10", 7.25], ["2025-06-11", 8.08], ["2025-06-18", 8.54], ["2025-07-07", 9.19], ["2025-07-18", 10.48], ["2025-07-22", 11.22], ["2025-07-25", 11.68], ["2025-07-29", 11.95], ["2025-07-31", 12.22], ["2025-08-05", 12.59], ["2025-08-11", 13.24], ["2025-08-15", 13.7], ["2025-08-18", 15.0], ["2025-08-20", 15.37], ["2025-08-21", 16.39], ["2025-08-27", 17.42], ["2025-09-03", 17.98], ["2025-09-05", 18.25], ["2025-09-12", 18.81], ["2025-09-15", 19.08], ["2025-09-17", 20.86], ["2025-09-22", 21.97], ["2025-09-24", 22.62], ["2025-09-26", 23.65], ["2025-09-27", 24.68], ["2025-09-29", 25.24], ["2025-10-01", 26.27], ["2025-10-02", 26.54], ["2025-10-03", 27.0], ["2025-10-09", 27.37], ["2025-10-14", 28.02], ["2025-10-15", 29.13], ["2025-10-23", 29.96], ["2025-10-26", 30.8], ["2025-10-29", 32.1], ["2025-11-01", 32.66], ["2025-11-04", 32.93], ["2025-11-06", 34.33], ["2025-11-10", 34.79], ["2025-11-12", 35.9], ["2025-11-13", 37.4], ["2025-11-14", 37.67], ["2025-11-16", 38.04], ["2025-11-17", 38.6], ["2025-11-18", 39.16], ["2025-11-19", 41.12], ["2025-11-20", 42.6], ["2025-11-21", 43.16], ["2025-11-25", 45.88], ["2025-11-26", 46.91], ["2025-11-29", 47.83], ["2025-11-30", 48.1], ["2025-12-01", 49.02], ["2025-12-04", 49.29], ["2025-12-05", 50.69], ["2025-12-06", 51.06], ["2025-12-10", 53.19], ["2025-12-11", 34.86], ["2025-12-12", 35.89], ["2025-12-15", 36.72], ["2025-12-16", 38.12], ["2025-12-17", 39.52], ["2025-12-19", 41.19], ["2025-12-22", 41.92], ["2025-12-23", 32.32], ["2025-12-25", 32.59], ["2025-12-29", 34.18], ["2025-12-30", 35.75], ["2026-01-02", 36.21], ["2026-01-05", 36.77], ["2026-01-06", 27.69], ["2026-01-07", 28.06], ["2026-01-08", 29.08], ["2026-01-09", 30.19], ["2026-01-13", 31.03], ["2026-01-14", 31.86], ["2026-01-15", 32.13], ["2026-01-16", 33.6], ["2026-01-17", 34.25], ["2026-01-19", 34.81], ["2026-01-20", 35.27], ["2026-01-21", 15.76], ["2026-01-23", 16.89], ["2026-01-26", 17.9], ["2026-01-27", 8.2], ["2026-01-28", 8.47], ["2026-01-30", 9.57], ["2026-01-31", 10.58], ["2026-02-02", 12.71], ["2026-02-03", 13.71], ["2026-02-04", 16.04], ["2026-02-05", 18.52], ["2026-02-08", 19.52], ["2026-02-10", 21.39], ["2026-02-11", 23.06], ["2026-02-12", 23.89], ["2026-02-14", 25.02], ["2026-02-15", 26.71], ["2026-02-16", 28.57], ["2026-02-17", 29.5], ["2026-02-18", 31.0], ["2026-02-19", 33.04], ["2026-02-21", 34.54], ["2026-02-22", 35.0], ["2026-02-23", 35.64], ["2026-02-24", 36.48], ["2026-02-26", 37.88], ["2026-02-27", 39.09], ["2026-03-01", 41.32], ["2026-03-03", 42.35], ["2026-03-05", 44.02], ["2026-03-06", 45.42], ["2026-03-07", 45.79], ["2026-03-08", 46.63], ["2026-03-09", 47.84], ["2026-03-10", 48.68], ["2026-03-11", 49.41], ["2026-03-12", 51.0], ["2026-03-13", 52.86], ["2026-03-14", 53.13], ["2026-03-15", 54.32], ["2026-03-16", 54.96], ["2026-03-17", 56.07], ["2026-03-18", 57.64], ["2026-03-19", 60.14], ["2026-03-20", 61.06], ["2026-03-21", 61.62], ["2026-03-22", 62.81], ["2026-03-23", 64.65], ["2026-03-24", 66.13], ["2026-03-25", 68.14], ["2026-03-26", 69.69], ["2026-03-27", 71.18], ["2026-03-28", 72.11], ["2026-03-29", 73.96], ["2026-03-30", 74.88], ["2026-03-31", 75.99], ["2026-04-01", 77.93], ["2026-04-02", 79.6], ["2026-04-03", 80.71], ["2026-04-04", 81.17], ["2026-04-05", 81.9], ["2026-04-06", 83.46], ["2026-04-07", 74.85], ["2026-04-08", 77.07], ["2026-04-09", 78.56], ["2026-04-10", 79.12], ["2026-04-11", 79.77], ["2026-04-13", 80.69], ["2026-04-14", 82.62], ["2026-04-15", 74.14], ["2026-04-16", 74.68], ["2026-04-17", 75.33], ["2026-04-18", 75.79], ["2026-04-19", 76.87], ["2026-04-20", 67.98], ["2026-04-21", 69.82], ["2026-04-22", 72.62], ["2026-04-23", 74.66], ["2026-04-24", 75.77], ["2026-04-25", 76.6], ["2026-04-26", 76.87], ["2026-04-27", 78.34], ["2026-04-28", 79.84], ["2026-04-29", 81.13], ["2026-04-30", 82.7], ["2026-05-01", 82.97], ["2026-05-02", 83.98], ["2026-05-03", 84.63], ["2026-05-04", 86.39], ["2026-05-05", 87.69], ["2026-05-06", 88.99], ["2026-05-07", 90.85], ["2026-05-08", 91.98], ["2026-05-09", 93.11], ["2026-05-10", 94.12], ["2026-05-11", 95.12], ["2026-05-12", 96.69], ["2026-05-13", 98.07], ["2026-05-14", 99.1], ["2026-05-15", 99.94], ["2026-05-17", 100.86], ["2026-05-18", 101.78], ["2026-05-19", 103.27], ["2026-05-20", 104.38], ["2026-05-21", 105.39], ["2026-05-22", 105.95], ["2026-05-23", 76.72], ["2026-05-24", 77.92], ["2026-05-25", 78.38], ["2026-05-26", 79.3], ["2026-05-27", 80.87], ["2026-05-28", 81.89], ["2026-05-29", 82.26], ["2026-05-30", 83.37], ["2026-05-31", 84.2], ["2026-06-01", 85.31], ["2026-06-02", 87.55], ["2026-06-03", 89.97], ["2026-06-04", 92.67], ["2026-06-05", 94.15], ["2026-06-06", 96.28], ["2026-06-07", 98.12], ["2026-06-08", 99.6], ["2026-06-09", 101.17], ["2026-06-10", 103.3], ["2026-06-11", 94.16], ["2026-06-12", 94.62], ["2026-06-13", 96.12], ["2026-06-14", 97.14], ["2026-06-15", 98.06], ["2026-06-16", 99.26], ["2026-06-17", 100.64], ["2026-06-18", 102.49], ["2026-06-19", 103.03], ["2026-06-20", 104.7], ["2026-06-21", 105.26], ["2026-06-22", 106.09], ["2026-06-23", 107.2], ["2026-06-24", 109.34], ["2026-06-25", 111.55], ["2026-06-26", 113.13], ["2026-06-27", 113.69], ["2026-06-28", 115.19], ["2026-06-29", 116.57], ["2026-06-30", 118.06], ["2026-07-01", 119.75], ["2026-07-02", 121.13], ["2026-07-04", 122.14], ["2026-07-05", 122.6], ["2026-07-06", 122.97], ["2026-07-07", 125.11], ["2026-07-08", 126.32], ["2026-07-09", 127.05], ["2026-07-11", 127.88], ["2026-07-12", 129.28], ["2026-07-13", 130.47], ["2026-07-14", 131.67], ["2026-07-15", 133.06], ["2026-07-16", 134.65], ["2026-07-17", 135.48], ["2026-07-18", 136.04], ["2026-07-19", 136.6], ["2026-07-20", 137.99], ["2026-07-21", 138.82], ["2026-07-22", 141.05], ["2026-07-23", 141.88], ["2026-07-24", 142.72], ["2026-07-25", 143.73], ["2026-07-26", 144.1], ["2026-07-27", 145.3], ["2026-07-28", 146.51], ["2026-07-29", 149.02], ["2026-07-30", 150.04], ["2026-07-31", 151.16], ["2026-08-01", 151.81], ["2026-08-02", 152.35], ["2026-08-03", 153.92], ["2026-08-04", 154.38], ["2026-08-05", 154.94], ["2026-08-06", 155.31], ["2026-08-07", 156.42], ["2026-08-08", 157.06], ["2026-08-09", 158.74], ["2026-08-10", 159.3], ["2026-08-11", 159.67], ["2026-08-12", 160.13], ["2026-08-13", 161.53], ["2026-08-14", 163.4], ["2026-08-15", 164.05], ["2026-08-16", 164.61], ["2026-08-17", 165.34], ["2026-08-18", 165.9], ["2026-08-21", 174.72], ["2026-08-22", 176.85], ["2026-08-23", 178.42], ["2026-08-24", 182.23], ["2026-08-25", 183.61], ["2026-08-26", 184.53], ["2026-08-27", 186.56], ["2026-08-28", 188.7], ["2026-08-29", 189.16], ["2026-08-30", 190.84], ["2026-08-31", 191.67], ["2026-09-01", 192.88], ["2026-09-02", 193.71], ["2026-09-03", 193.98], ["2026-09-04", 195.09], ["2026-09-05", 195.73], ["2026-09-06", 197.4], ["2026-09-07", 198.8], ["2026-09-08", 200.47], ["2026-09-09", 202.23], ["2026-09-10", 203.15], ["2026-09-11", 204.72], ["2026-09-12", 205.18], ["2026-09-13", 206.56], ["2026-09-14", 208.69], ["2026-09-15", 212.49], ["2026-09-16", 215.73], ["2026-09-17", 217.69], ["2026-09-18", 218.34], ["2026-09-19", 219.26], ["2026-09-20", 221.86], ["2026-09-21", 223.9], ["2026-09-22", 226.13], ["2026-09-23", 228.34], ["2026-09-24", 230.09], ["2026-09-25", 230.55], ["2026-09-26", 231.11], ["2026-09-27", 232.49], ["2026-09-28", 233.32], ["2026-09-29", 234.89], ["2026-09-30", 235.99], ["2026-10-01", 237.09], ["2026-10-02", 237.65], ["2026-10-03", 238.11], ["2026-10-04", 228.51], ["2026-10-05", 230.27], ["2026-10-06", 231.95], ["2026-10-07", 232.97], ["2026-10-08", 235.02], ["2026-10-09", 235.58], ["2026-10-10", 236.88], ["2026-10-11", 238.18], ["2026-10-12", 239.01], ["2026-10-13", 240.39], ["2026-10-14", 241.96], ["2026-10-15", 244.95], ["2026-10-16", 247.38], ["2026-10-17", 237.41], ["2026-10-18", 238.24], ["2026-10-19", 240.27], ["2026-10-20", 242.13], ["2026-10-21", 244.06], ["2026-10-22", 246.78], ["2026-10-23", 247.24], ["2026-10-24", 248.26], ["2026-10-25", 249.54], ["2026-10-26", 250.37], ["2026-10-27", 251.29], ["2026-10-28", 251.66], ["2026-10-29", 253.25], ["2026-10-30", 254.08], ["2026-10-31", 254.45], ["2026-11-01", 254.82], ["2026-11-02", 256.59], ["2026-11-03", 258.16], ["2026-11-04", 258.72], ["2026-11-05", 261.03], ["2026-11-06", 261.87], ["2026-11-07", 262.24], ["2026-11-08", 262.7], ["2026-11-09", 264.27], ["2026-11-10", 266.97], ["2026-11-11", 267.89], ["2026-11-12", 269.92], ["2026-11-13", 270.29], ["2026-11-14", 271.31], ["2026-11-15", 273.27], ["2026-11-16", 274.74], ["2026-11-17", 276.88], ["2026-11-18", 279.87], ["2026-11-19", 281.44], ["2026-11-20", 283.2], ["2026-11-21", 284.77], ["2026-11-22", 286.63], ["2026-11-23", 289.33], ["2026-11-24", 291.19], ["2026-11-26", 292.96], ["2026-11-27", 294.07], ["2026-11-28", 294.53], ["2026-11-29", 295.27], ["2026-11-30", 296.65], ["2026-12-01", 298.51], ["2026-12-02", 300.09], ["2026-12-03", 301.12], ["2026-12-04", 302.04], ["2026-12-06", 304.85], ["2026-12-08", 307.56], ["2026-12-09", 308.02], ["2026-12-10", 309.04]], "live": [["2026-11-17", 2.43], ["2026-11-18", 5.42], ["2026-11-19", 7.09], ["2026-11-20", 9.12], ["2026-11-21", 10.69], ["2026-11-22", 12.55], ["2026-11-28", 13.01], ["2026-11-29", 16.54], ["2026-11-30", 19.8], ["2026-12-01", 21.66], ["2026-12-02", 23.43], ["2026-12-03", 17.98], ["2026-12-04", 20.87], ["2026-12-05", 28.03], ["2026-12-06", 32.7], ["2026-12-07", 35.37], ["2026-12-08", 39.1], ["2026-12-09", 41.6], ["2026-12-10", 42.62], ["2026-12-11", 44.02], ["2026-12-12", 44.94], ["2026-12-13", 45.59], ["2026-12-14", 46.7]]};</script>
+  <details class="sec"><summary>More detail for the selected test</summary><div class="card">
+  <div class="grid2">
+    <div><h2 style="margin-top:4px">Tuning sweeps</h2><div class="scroll" id="sweeps"></div></div>
+    <div><h2 style="margin-top:4px">Is the market itself well calibrated?</h2><div class="scroll" id="mcal"></div></div>
+  </div>
+  <div id="errWrap"><h2>Forecast error (actual minus archived forecast)</h2><div class="scroll" id="errors"></div></div>
+  </div></details>
 
   <footer>Real Kalshi hourly prices and settlements. Forecasts are archived NWS-blend (NBM) runs 1-2 days old, a bit staler than what the live bot sees.
     Bias and sigma are learned only from days before each trade. Past results don't guarantee future ones. Fake money, not financial advice.</footer>
@@ -88,26 +167,60 @@ function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block";
 function hideTip() { tip.style.display = "none"; }
 let R = null, cur = null;
 
-fetch("data/backtest.json", {cache: "no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(r => {
+Promise.all([
+  fetch("data/backtest.json", {cache: "no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }),
+  // gap research round 3 (kalshi_analyzer/backtest/gaps.py): extra tabs, optional
+  fetch("data/gaps.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null),
+]).then(([r, g]) => {
+  if (g && g.books) for (const [k, b] of Object.entries(g.books)) r.books["gap_" + k] = {...b, name: "Gap test: " + b.name, generated_at: g.generated_at};
   R = r;
   const ids = Object.keys(r.books);
-  $("tabs").innerHTML = ids.map(id => `<button role="tab" data-id="${id}">${esc(r.books[id].name)}</button>`).join("");
-  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => show(b.dataset.id));
+  drawBoard(ids);
   let saved = null; try { saved = localStorage.getItem("btbook"); } catch (e) {}
-  show(ids.includes(saved) ? saved : ids[0]);
+  show(ids.includes(saved) ? saved : (ids.includes("gap_coins") ? "gap_coins" : ids[0]));
 }).catch(() => { $("sub").textContent = "No backtest yet. It runs every Monday, or from the Actions tab (Backtest → Run workflow)."; });
 
+function status(b, id) {
+  const t = (b.verdict && b.verdict.text || "").trim();
+  if (id === "gap_coins") return ["near", "Testing"];
+  if (/^FAILED/i.test(b.name)) return ["fail", "Failed"];
+  if (!id.startsWith("gap_")) return ["old", "Early"];
+  if (/^PASS/i.test(t)) return ["pass", "Passed"];
+  if (/^(NOT ENOUGH|UNTESTABLE)/i.test(t)) return ["na", "Can't tell"];
+  if (/near miss|WATCHING/i.test(t + " " + b.name)) return ["near", "Near miss"];
+  if (/^FAIL/i.test(t) || /\bFAIL/i.test(t)) return ["fail", "Failed"];
+  return ["na", "Info"];
+}
+function drawBoard(ids) {
+  const groups = {pass: [], near: [], na: [], fail: [], old: []};
+  ids.forEach(id => groups[status(R.books[id], id)[0]].push(id));
+  groups.fail.reverse();
+  const titles = {pass: "Passed", near: "Near miss, now a paper test", na: "Not enough data yet", fail: "Failed (newest first)",
+    old: "Early research (no pre-set pass bar)"};
+  const fold = g => g === "fail" || g === "old";
+  $("board").innerHTML = ["pass", "near", "na", "fail", "old"].filter(g => groups[g].length).map(g => (fold(g) ? `<details class="grp"><summary><h3 style="display:inline">${titles[g]} (${groups[g].length})</h3> <span class="desc">tap to show</span></summary>` : `<h3>${titles[g]} (${groups[g].length})</h3>`) +
+    groups[g].map(id => { const b = R.books[id], [k, lab] = status(b, id);
+      const short = (b.verdict.text || "").replace(/^(PASS|FAIL|NOT ENOUGH DATA)\s*[:.]?\s*/i, "");
+      return `<button class="row" data-id="${id}"><span class="pill p-${k}">${lab}</span><span><div class="nm">${esc(b.name.replace(/^Gap test: /, "").replace(/^FAILED: /, "").replace(/^New coins: crypto upside NO$/, "SOL/XRP crypto upside NO (paper test since Dec 16)"))}</div>` +
+        `<div class="vt">${esc(short.length > 120 ? short.slice(0, 117) + "…" : short)}</div></span></button>`; }).join("") + (fold(g) ? "</details>" : "")).join("");
+  $("board").querySelectorAll(".row").forEach(b => b.onclick = () => { show(b.dataset.id); $("detail").scrollIntoView({behavior: "smooth"}); });
+}
 function show(id) {
   cur = id; try { localStorage.setItem("btbook", id); } catch (e) {}
-  $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.id === id));
+  $("board").querySelectorAll(".row").forEach(b => { b.setAttribute("aria-selected", b.dataset.id === id); if (b.dataset.id === id && b.closest("details.grp")) b.closest("details.grp").open = true; });
   const b = R.books[id];
+  $("detail").textContent = b.name.replace(/^Gap test: /, "");
   $("sub").textContent = `${b.events} past events, ${b.first} to ${b.last} · run ${new Date(R.generated_at).toLocaleString()}`;
-  $("verdict").innerHTML = `<b>Verdict:</b> ${esc(b.verdict.text)}`;
+  $("verdict").innerHTML = `<b>Verdict:</b> ${esc(b.verdict.text)}` + (b.generated_at ? ` <span class="desc">(gap test run ${new Date(b.generated_at).toLocaleString()})</span>` : "");
   // fixed color per strategy = its position in the catalogue (never by rank)
   b.strategies.forEach((s, i) => s.color = `var(--s${(i % 7) + 1})`);
   drawChart(b.strategies);
   const rows = [...b.strategies].sort((a, c) => c.pnl - a.pnl);
-  $("table").innerHTML = `<table><thead><tr><th>Strategy</th><th class="num">Trades</th><th class="num">Won</th><th class="num">P&amp;L</th>
+  $("table").innerHTML = `<div class="scards">` + rows.map(s => `<div class="sc"><div class="nm"><span class="sw" style="background:${s.color}"></span>${esc(s.name)}</div>
+    <div class="desc">${esc(s.desc)}</div><div class="kv"><div><span>Trades</span>${s.trades}</div><div><span>Won</span>${pct(s.win_rate)}</div>
+    <div><span>Return per $</span><b class="${cls(s.roi)}">${roi(s.roi)}</b></div><div><span>P&amp;L</span><b class="${cls(s.pnl)}">${money(s.pnl)}</b></div>
+    <div><span>1st half</span><span class="${cls(s.first_half)}" style="display:inline;color:inherit">${money(s.first_half)}</span></div>
+    <div><span>2nd half</span>${money(s.second_half)}</div></div></div>`).join("") + `</div><div class="tbl-wide"><table><thead><tr><th>Strategy</th><th class="num">Trades</th><th class="num">Won</th><th class="num">P&amp;L</th>
     <th class="num">Return per $</th><th class="num">1st half</th><th class="num">2nd half</th><th class="num">Worst dip</th>
     <th class="num">Claimed win %</th><th class="num">Avg price</th></tr></thead><tbody>` + rows.map(s => `<tr>
     <td><span class="sw" style="background:${s.color}"></span>${esc(s.name)}<div class="desc">${esc(s.desc)}</div></td>
@@ -115,7 +228,7 @@ function show(id) {
     <td class="num ${cls(s.roi)}">${roi(s.roi)}</td><td class="num ${cls(s.first_half)}">${money(s.first_half)}</td>
     <td class="num ${cls(s.second_half)}">${money(s.second_half)}</td><td class="num">${money(s.max_drawdown)}</td>
     <td class="num">${pct(s.avg_claimed)}</td><td class="num">${s.avg_price == null ? "–" : Math.round(s.avg_price * 100) + "¢"}</td></tr>`).join("") +
-    `</tbody></table><p class="desc">"Claimed win %" is how often the model expected its trades to win; compare it with "Won". A big gap means the model is overconfident.</p>`;
+    `</tbody></table><p class="desc">"Claimed win %" is how often the model expected its trades to win; compare it with "Won". A big gap means the model is overconfident.</p></div>`;
   const sw = b.sweeps || {};
   let h = "";
   const sweepTable = (title, label, list) => `<p class="desc" style="margin:0 0 6px">${title}</p><table><thead><tr><th>${label}</th><th class="num">Trades</th><th class="num">Won</th><th class="num">P&amp;L</th><th class="num">Return per $</th></tr></thead><tbody>` +
@@ -162,5 +275,41 @@ function drawChart(strats) {
 }
 addEventListener("resize", () => { if (cur) drawChart(R.books[cur].strategies); });
 </script>
+<script>
+fetch("data/maker_shadow.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(j => {
+  const b = j && j.books && j.books.crypto_upside; if (!b || !b.trades) return;
+  const p = v => v == null ? "–" : (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1) + "%";
+  const el = document.getElementById("makerLine"); el.style.display = "";
+  el.innerHTML = `<b>Resting-order shadow test</b> (round 5 passed; read-only replay of the paper trades): ${b.filled} of ${b.trades} would have filled, ` +
+    `${p(b.maker_roi)} per $ vs ${p(b.taker_roi)} for the paper trades.`;
+}).catch(() => {});
+</script>
+<script>
+(function(){const el=document.getElementById("upChart"); if(!el) return;
+ const W=Math.max(320,el.clientWidth||700),H=220,m={l:44,r:10,t:10,b:24};
+ const t=d=>Date.parse(d), all=UP.bt.concat(UP.live), x0=t(all[0][0]), x1=Math.max(...all.map(p=>t(p[0])));
+ const ys=all.map(p=>p[1]), y0=Math.min(0,...ys), y1=Math.max(...ys);
+ const X=d=>m.l+(t(d)-x0)/(x1-x0)*(W-m.l-m.r), Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+ const path=a=>a.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("");
+ let g=""; const step=y1>200?100:50;
+ for(let v=Math.ceil(y0/step)*step;v<=y1;v+=step) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">$${v}</text>`;
+ [["2025-04-01","Apr 2025"],["2025-10-01","Oct 2025"],["2026-04-01","Apr 2026"],["2026-10-01","Oct 2026"]].forEach(([d,l])=>{g+=`<text x="${X(d)}" y="${H-6}" text-anchor="middle">${l}</text>`;});
+ el.innerHTML=`<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Crypto upside NO cumulative profit">${g}<path d="${path(UP.bt)}" fill="none" stroke="var(--s1)" stroke-width="2"/><path d="${path(UP.live)}" fill="none" stroke="var(--s3)" stroke-width="2.5"/></svg>`;
+})();
+</script>
+<script>
+(function(){const el=document.getElementById("planChart"); if(!el) return;
+ const W=Math.max(320,el.clientWidth||700),H=220,m={l:50,r:10,t:10,b:24};
+ const L=[["holds_hybrid","var(--s1)",1],["gone_hybrid","var(--s1)",.45],["holds_pct4","var(--s2)",1],["gone_pct4","var(--s2)",.45],["holds_flat25","var(--s4)",1]];
+ const n=PLAN.holds_hybrid.length, all=L.flatMap(l=>PLAN[l[0]]), y0=Math.min(900,...all), y1=Math.max(...all);
+ const X=i=>m.l+i/(n-1)*(W-m.l-m.r), Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+ let g=""; for(let v=Math.ceil(y0/250)*250;v<=y1;v+=250) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">$${v.toLocaleString()}</text>`;
+ [[0,"Start"],[(n-1)/2,"6 months"],[n-1,"1 year"]].forEach(([i,l])=>{g+=`<text x="${X(i)}" y="${H-6}" text-anchor="${i?i==n-1?"end":"middle":"start"}">${l}</text>`;});
+ L.forEach(([k,c,o])=>{g+=`<path d="${PLAN[k].map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("")}" fill="none" stroke="${c}" stroke-opacity="${o}" stroke-width="${k=="holds_hybrid"?2.5:1.8}"/>`;});
+ el.innerHTML=`<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Typical bankroll path by plan">${g}</svg>`;
+})();
+</script>
+<a href="" class="refresh-fab" onclick="location.reload();return false" aria-label="Refresh">&#x21bb;</a>
+<style>.refresh-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;background:#2563eb;color:#fff;font-size:28px;line-height:52px;text-align:center;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);z-index:50}</style>
 </body>
 </html>
