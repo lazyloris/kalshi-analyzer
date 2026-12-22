@@ -1,0 +1,37 @@
+name: Sports paper test - Kalshi vs sportsbooks
+
+# Started every 3 hours by clock.yml. Paper only. Needs the ODDS_API_KEY secret (free plan at the-odds-api.com);
+# without it the scan is skipped and only settling/report run.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sports-edge
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan, settle and report
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python -m kalshi_analyzer.sports_edge all
+      - name: Save results to the repo
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "kalshi-paper-bot"
+          git config user.email "kalshi-paper-bot@users.noreply.github.com"
+          git add data/sports_edge dashboard/data/sports_edge.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "sports edge scan $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull --rebase && git push && exit 0; sleep $((i * 5)); done
+          exit 1
