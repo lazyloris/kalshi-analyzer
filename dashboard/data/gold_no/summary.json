@@ -5,7 +5,7 @@
  "kind": "crypto",
  "unit": "$",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-22T21:20+00:00",
+ "generated_at": "2026-12-22T22:21+00:00",
  "strategy_version": "gold-no-v1",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -26,42 +26,206 @@
  "markets": [
   "KXGOLDD"
  ],
- "bankroll": 1000.0,
- "open_exposure": 20.22,
+ "bankroll": 996.78,
+ "open_exposure": 0,
  "totals": {
-  "n": 0
+  "n": 2,
+  "wins": 1,
+  "win_rate": 0.5,
+  "pnl": -3.22,
+  "roi": -0.159,
+  "fees": 0.82,
+  "avg_edge": 0.089,
+  "avg_model_p": 0.515,
+  "brier_model": 0.1223,
+  "brier_market": 0.1306
  },
- "open_count": 2,
- "open_mark_pnl": -11.38,
- "open_marked": 2,
- "open_expected_pnl": 4.92,
- "upcoming": [
+ "open_count": 0,
+ "open_mark_pnl": 0,
+ "open_marked": 0,
+ "open_expected_pnl": 0,
+ "upcoming": [],
+ "breakdowns": {
+  "city": {
+   "Gold": {
+    "n": 2,
+    "wins": 1,
+    "win_rate": 0.5,
+    "pnl": -3.22,
+    "roi": -0.159,
+    "fees": 0.82,
+    "avg_edge": 0.089,
+    "avg_model_p": 0.515,
+    "brier_model": 0.1223,
+    "brier_market": 0.1306
+   }
+  },
+  "side": {
+   "NO": {
+    "n": 2,
+    "wins": 1,
+    "win_rate": 0.5,
+    "pnl": -3.22,
+    "roi": -0.159,
+    "fees": 0.82,
+    "avg_edge": 0.089,
+    "avg_model_p": 0.515,
+    "brier_model": 0.1223,
+    "brier_market": 0.1306
+   }
+  },
+  "edge": {
+   "8-12c": {
+    "n": 2,
+    "wins": 1,
+    "win_rate": 0.5,
+    "pnl": -3.22,
+    "roi": -0.159,
+    "fees": 0.82,
+    "avg_edge": 0.089,
+    "avg_model_p": 0.515,
+    "brier_model": 0.1223,
+    "brier_market": 0.1306
+   }
+  },
+  "price": {
+   "25-50c": {
+    "n": 1,
+    "wins": 0,
+    "win_rate": 0.0,
+    "pnl": -10.4,
+    "roi": -1.0,
+    "fees": 0.52,
+    "avg_edge": 0.09,
+    "avg_model_p": 0.364,
+    "brier_model": 0.1325,
+    "brier_market": 0.0676
+   },
+   "50-75c": {
+    "n": 1,
+    "wins": 1,
+    "win_rate": 1.0,
+    "pnl": 7.18,
+    "roi": 0.731,
+    "fees": 0.3,
+    "avg_edge": 0.087,
+    "avg_model_p": 0.665,
+    "brier_model": 0.1122,
+    "brier_market": 0.1936
+   }
+  },
+  "days_ahead": {
+   "under 6h": {
+    "n": 2,
+    "wins": 1,
+    "win_rate": 0.5,
+    "pnl": -3.22,
+    "roi": -0.159,
+    "fees": 0.82,
+    "avg_edge": 0.089,
+    "avg_model_p": 0.515,
+    "brier_model": 0.1223,
+    "brier_market": 0.1306
+   }
+  },
+  "bracket_distance": {
+   "within 0.5 sigma of forecast": {
+    "n": 2,
+    "wins": 1,
+    "win_rate": 0.5,
+    "pnl": -3.22,
+    "roi": -0.159,
+    "fees": 0.82,
+    "avg_edge": 0.089,
+    "avg_model_p": 0.515,
+    "brier_model": 0.1223,
+    "brier_market": 0.1306
+   }
+  },
+  "bracket_type": {
+   "greater": {
+    "n": 2,
+    "wins": 1,
+    "win_rate": 0.5,
+    "pnl": -3.22,
+    "roi": -0.159,
+    "fees": 0.82,
+    "avg_edge": 0.089,
+    "avg_model_p": 0.515,
+    "brier_model": 0.1223,
+    "brier_market": 0.1306
+   }
+  },
+  "cause": {
+   "forecast_right": {
+    "n": 1,
+    "wins": 1,
+    "win_rate": 1.0,
+    "pnl": 7.18,
+    "roi": 0.731,
+    "fees": 0.3,
+    "avg_edge": 0.087,
+    "avg_model_p": 0.665,
+    "brier_model": 0.1122,
+    "brier_market": 0.1936
+   },
+   "market_smarter": {
+    "n": 1,
+    "wins": 0,
+    "win_rate": 0.0,
+    "pnl": -10.4,
+    "roi": -1.0,
+    "fees": 0.52,
+    "avg_edge": 0.09,
+    "avg_model_p": 0.364,
+    "brier_model": 0.1325,
+    "brier_market": 0.0676
+   }
+  },
+  "version": {
+   "gold-no-v1": {
+    "n": 2,
+    "wins": 1,
+    "win_rate": 0.5,
+    "pnl": -3.22,
+    "roi": -0.159,
+    "fees": 0.82,
+    "avg_edge": 0.089,
+    "avg_model_p": 0.515,
+    "brier_model": 0.1223,
+    "brier_market": 0.1306
+   }
+  }
+ },
+ "calibration": [
   {
-   "results_by": "2026-12-22T23:00+00:00",
-   "closes_at": "2026-12-22T22:00:00Z",
-   "n": 2,
-   "at_risk": 20.22,
-   "expected_pnl": 4.92
+   "bucket": "30-40%",
+   "n": 1,
+   "predicted": 0.364,
+   "actual": 0.0
+  },
+  {
+   "bucket": "60-70%",
+   "n": 1,
+   "predicted": 0.665,
+   "actual": 1.0
   }
  ],
- "breakdowns": {
-  "city": {},
-  "side": {},
-  "edge": {},
-  "price": {},
-  "days_ahead": {},
-  "bracket_distance": {},
-  "bracket_type": {},
-  "cause": {},
-  "version": {}
- },
- "calibration": [],
  "forecast_accuracy": [],
  "suggestions": [
   {
    "priority": 0,
-   "text": "Only 0 settled trades. Wait for 20+ before changing any rule."
+   "text": "Only 2 settled trades. Wait for 20+ before changing any rule."
   }
  ],
- "bankroll_curve": []
+ "bankroll_curve": [
+  {
+   "t": "2026-12-22T22:21+00:00",
+   "bankroll": 1007.18
+  },
+  {
+   "t": "2026-12-22T22:21+00:00",
+   "bankroll": 996.78
+  }
+ ]
 }

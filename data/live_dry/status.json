@@ -1,19 +1,22 @@
 {
- "checked_at": "2026-12-22T21:20+00:00",
+ "checked_at": "2026-12-22T22:21+00:00",
  "live_enabled": false,
  "mode": "dry run",
- "state": "green",
- "reasons": [],
- "can_trade": true,
- "bankroll": 972.99,
+ "state": "paused",
+ "reasons": [
+  "PAUSE: 3 losses in 7 days; paused until 2026-12-29",
+  "EDGE RED: 5+ losses in the last 100 paper trades; stop and review"
+ ],
+ "can_trade": false,
+ "bankroll": 899.58,
  "peak": 1000,
- "change_pct": -0.027,
+ "change_pct": -0.1004,
  "trades": 20,
- "settled": 17,
- "losses": 2,
- "open": 3,
+ "settled": 20,
+ "losses": 5,
+ "open": 0,
  "learn_progress": "20/40",
  "phase": "learn (flat)",
- "edge_check": "green",
+ "edge_check": "red",
  "new_orders": 0
 }
