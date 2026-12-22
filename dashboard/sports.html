@@ -92,6 +92,7 @@ details.grp > summary { cursor: pointer; margin: 12px 0 4px; } details.grp > sum
   <h1>Sports test: late-game favorites</h1>
   <p class="sub">Your manual idea, kept apart from the crypto bot. Late in a tennis match or soccer game, buy the favorite at 90¢+ and hold to the end.
   Real Kalshi prices (1-minute), fees included, $10 a bet. Nothing here places bets.</p>
+  <div id="edge"></div>
   <div id="root"><div class="card">Waiting for the first test run…</div></div>
   <footer id="foot"></footer>
 </main>
@@ -141,6 +142,40 @@ Promise.all([fetch("data/sports_test.json", {cache: "no-store"}).then(r => r.ok 
       ["Markets", c => c.markets, "num"], ["With 1-min prices", c => c.with_minute_data, "num"]]) + `</div></details>`;
   document.getElementById("root").innerHTML = h;
   document.getElementById("foot").textContent = `Last run ${d.generated_at} UTC · last ${d.days} days of markets`;
+});
+</script>
+<script>
+// Live paper test: Kalshi vs sportsbooks (sports_edge.py)
+fetch("data/sports_edge.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null).then(e => {
+  const el = document.getElementById("edge");
+  const SPORT = {basketball_nba: "NBA", americanfootball_nfl: "NFL", icehockey_nhl: "NHL", basketball_ncaab: "College basketball",
+    americanfootball_ncaaf: "College football", soccer_epl: "Premier League", soccer_spain_la_liga: "La Liga", soccer_uefa_champs_league: "Champions League"};
+  let h = `<details class="sec" open><summary><span>Live paper test: Kalshi vs sportsbooks</span>`;
+  if (!e) { el.innerHTML = h + `<span class="pill p-na">STARTING</span></summary><div class="card"><p class="note">Waiting for the first scan.</p></div></details>`; return; }
+  const v = e.verdict, a = e.all || {}, w = e.worse_1c || {}, c = e.combos || {};
+  const tag = v.pass == null ? `<span class="pill p-near">COLLECTING</span>` : v.pass ? `<span class="pill p-pass">PASS</span>` : `<span class="pill p-fail">FAIL</span>`;
+  h += tag + `</summary><div class="card scroll">
+    <p class="note">Every 3 hours, games starting in the next 30 min to 6 hours are compared with sportsbook odds (fee removed).
+    When Kalshi is at least 3¢ cheaper after its fee, a $10 paper bet is logged. Judged at 150 bets or Feb 15: needs +2% per $, still positive at 1¢ worse.</p>
+    ${e.key_set ? "" : `<p class="note"><b>Waiting for the sportsbook key.</b> Scans start once it's added.</p>`}
+    <p class="verdict">${esc(v.text)}</p>
+    <div class="glance"><div><b>${a.bets || 0}</b><span>settled bets</span></div>
+      <div><b class="${cls(a.roi)}">${pct(a.roi)}</b><span>return per $</span></div>
+      <div><b class="${cls(a.pnl)}">${usd(a.pnl)}</b><span>profit</span></div>
+      <div><b>${e.avg_gap == null ? "–" : (e.avg_gap * 100).toFixed(1) + "¢"}</b><span>avg gap, ${e.prices_compared} prices</span></div></div>
+    <p class="note">If 1¢ worse: <span class="${cls(w.roi)}">${pct(w.roi)}</span> · Open bets: ${(e.open || []).length}${e.credits_left != null ? ` · Sportsbook credits left this month: ${e.credits_left}` : ""}</p>
+    <h2>2-leg combos vs the same legs bet separately</h2>
+    <p class="note">${c.pairs || 0} pairs. Combo price = the two leg prices multiplied (best case, no house markup).
+    Combo: <span class="${cls(c.combo_roi)}">${pct(c.combo_roi)}</span> per $ (${usd(c.combo_pnl)}) · Separate: <span class="${cls(c.separate_roi)}">${pct(c.separate_roi)}</span> per $ (${usd(c.separate_pnl)})</p>`;
+  if ((e.by_sport || []).length) h += `<h2>By sport</h2>` + table(e.by_sport.map(r => ({...r, trades: r.bets})),
+    [["Sport", r => SPORT[r.sport] || esc(r.sport)], ...COLS.slice(1, 4), COLS[4], COLS[6]]);
+  const bl = (e.recent || []).concat(e.open || []);
+  if (bl.length) h += `<details class="grp"><summary><b>Recent bets</b></summary>` + table(bl, [
+    ["Game", b => esc(b.game) + `<div class="desc">${SPORT[b.sport] || ""} · ${esc(b.start.slice(0, 16).replace("T", " "))} UTC</div>`],
+    ["Bet", b => (b.side === "yes" ? "" : "NOT ") + esc(b.team)], ["Paid", b => Math.round(b.price * 100) + "¢", "num"],
+    ["Books say", b => Math.round(b.fair * 100) + "%", "num"],
+    ["Result", b => b.status === "open" ? "open" : b.status === "void" ? "void" : `<span class="${cls(b.pnl)}">${usd(b.pnl)}</span>`, "num"]]) + `</details>`;
+  el.innerHTML = h + `</div></details>`;
 });
 </script>
 <a href="" class="refresh-fab" onclick="location.reload();return false" aria-label="Refresh">&#x21bb;</a>
