@@ -1,6 +1,6 @@
 # Gap research round 3: backtests
 
-Run 2026-12-22 02:41 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
+Run 2026-12-22 05:04 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
 fixed before the data was looked at. Taker fills at the hourly quote, Kalshi taker fee, $10 a trade.
 
 ## New coins: crypto upside NO
@@ -210,3 +210,37 @@ By year (first row): 2025 +$45.11 (+4.3%, 109 tr), 2026 +$301.86 (+4.6%, 689 tr)
 | Max 3 a day, nearest first (live cap) | 805 | 98% | +$281.38 | +3.6% | 6.35 | +$90.87 | +$190.51 | +$44.99 |
 
 By year (first row): 2025 +$25.65 (+2.9%, 91 tr), 2026 +$174.83 (+4.0%, 458 tr)
+
+## Player overs (NFL, NBA, NHL): buy NO
+
+**Verdict:** FAIL on the older 70% (-1.8%/$, t -1.3); newest 30% left unseen.
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+| Player overs (NFL, NBA, NHL): buy NO | 5326 | 66% | −$2985.66 | -1.8% | -0.43 | −$1518.62 | −$1467.04 | +$3236.46 |
+
+By year (first row): 2026 −$2985.66 (-1.8%, 5326 tr)
+
+## Game totals: bet under
+
+**Verdict:** FAIL on the older 70% (-9.1%/$, t -1.97); newest 30% left unseen.
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+| Game totals: bet under | 314 | 47% | −$875.71 | -9.0% | -1.42 | −$733.41 | −$142.30 | +$949.34 |
+
+By year (first row): 2026 −$875.71 (-9.0%, 314 tr)
+
+## Bet against famous teams
+
+**Verdict:** NOT ENOUGH DATA: 64 bets (need 100).
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+
+## Movies, songs, videos: buy NO
+
+**Verdict:** NOT ENOUGH DATA: 11 bets (need 100).
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
