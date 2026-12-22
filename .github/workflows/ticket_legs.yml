@@ -1,0 +1,35 @@
+name: Ticket legs lookup
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-g5xij5]
+    paths: [kalshi_analyzer/backtest/ticket_legs.py, .github/workflows/ticket_legs.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ticket-legs
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Look up each leg before the game (read-only)
+        run: python -m kalshi_analyzer.backtest.ticket_legs
+      - name: Save results
+        run: |
+          git config user.name "kalshi-paper-bot"
+          git config user.email "kalshi-paper-bot@users.noreply.github.com"
+          git add reports/ticket_legs.md
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "ticket legs lookup $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

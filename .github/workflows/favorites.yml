@@ -48,7 +48,7 @@ jobs:
         if: steps.wait.outputs.go == 'true'
         run: |
           git pull --rebase || true
-          python -m kalshi_analyzer run --books bitcoin_fav,crypto_upside,crypto_upside_alts
+          python -m kalshi_analyzer run --books bitcoin_fav,crypto_upside,crypto_upside_alts,crypto_drop
       - name: Log order book depth for new paper trades (read-only, never blocks)
         if: steps.wait.outputs.go == 'true'
         continue-on-error: true

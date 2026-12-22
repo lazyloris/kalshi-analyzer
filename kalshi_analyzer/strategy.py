@@ -99,6 +99,9 @@ def evaluate(book_id, m, ctx, now):
     if book.get("strategy") == "favorite":
         snap.update(forecast="", sigma="", model_p="")
         return snap, favorite(book_id, m, now)
+    if book.get("strategy") == "drop_yes":
+        snap.update(forecast="", sigma="", model_p="")
+        return snap, drop_yes(book_id, m, now)
     if book.get("strategy") == "upside_no":
         snap.update(forecast="", sigma="", model_p="")
         return snap, upside_no(book_id, m, now)
@@ -242,6 +245,18 @@ def favorite(book_id, m, now):
         "cap_key": f"{m['event_ticker']}|{band[0]:.2f}",
         **timing(book_id, m, contracts, p, contracts * ya + fee),
     }
+
+
+def drop_yes(book_id, m, now):
+    """Mirror of upside_no: buy YES on "above $K" when the matching crash ticket costs 3-12c (YES ask 88-97c).
+    Same as favorite(), but every qualifying strike counts and only "greater" strikes do."""
+    ya, yb = m["yes_ask"], m["yes_bid"]
+    if m["strike_type"] != "greater" or ya is None or yb is None or ya - yb > C.BOOKS[book_id]["max_gap"] + 1e-9:
+        return None
+    cand = favorite(book_id, m, now)
+    if cand:
+        cand["cap_key"] = m["ticker"]
+    return cand
 
 
 def upside_no(book_id, m, now):
