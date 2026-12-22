@@ -7,6 +7,7 @@ own market in the 3 hours before the combo was bought. Multiply the legs togethe
   markup = combo price / that product. 1.10 means 10% dearer than the separate bets.
 Only combos whose legs are ALL in different games are a clean markup test. In same-game combos the legs help each other,
 so a higher price can be fair there; for those the honest check is price against how often they won.
+The first run hit its 2-hour limit before scoring anything, so combos are now priced in random order for 50 minutes.
 Combos with any missing leg price are left out and counted. Fees not included.
 """
 import json
@@ -26,6 +27,7 @@ K = C.KALSHI_API
 OUT_MD = C.ROOT / "reports" / "combo_odds.md"
 OUT_JSON = C.ROOT / "reports" / "combo_odds.json"
 WINDOWS, PER_WINDOW = 80, 40
+BUDGET_S = 50 * 60
 
 
 def sample():
@@ -89,10 +91,16 @@ def run():
         keep.append({**c, "won": m["result"] == "yes", "legs": legs})
     if keep:
         D.log(f"example legs: {json.dumps(keep[0]['legs'])[:600]}")
-    jobs = sorted({(l["market_ticker"], c["ts"]) for c in keep for l in c["legs"]})
-    D.log(f"{len(keep)} settled combos, {len(jobs)} leg prices to fetch")
+    random.Random(5).shuffle(keep)
+    px, stop, done = {}, time.time() + BUDGET_S, 0
     with ThreadPoolExecutor(6) as ex:
-        px = dict(zip(jobs, ex.map(lambda j: leg_price(*j), jobs)))
+        while done < len(keep) and time.time() < stop:
+            batch = keep[done:done + 50]
+            jobs = sorted({(l["market_ticker"], c["ts"]) for c in batch for l in c["legs"]} - set(px))
+            px.update(zip(jobs, ex.map(lambda j: leg_price(*j), jobs)))
+            done += len(batch)
+    D.log(f"priced {done} of {len(keep)} settled combos, {len(px)} leg prices")
+    keep = keep[:done]
     good, missing = [], 0
     for c in keep:
         f = 1.0
@@ -109,7 +117,7 @@ def run():
         c.update(fair=f, k=len(c["legs"]), games=len(set(games)))
         good.append(c)
     H = ["| Combos | Count | Separate bets say | Combo price says | Really won | Typical markup | Middle half | Buyer per $ |", "|---|---|---|---|---|---|---|---|"]
-    L = ["# Combo odds before the game", "", f"{len(cs)} combos sampled, {unsettled} unsettled or odd, {missing} left out for a missing leg price, {len(good)} scored. Fees not included.", ""]
+    L = ["# Combo odds before the game", "", f"{len(cs)} combos sampled, {done} of them priced in random order, {unsettled} unsettled or odd, {missing} left out for a missing leg price, {len(good)} scored. Fees not included.", ""]
     for title, g in (("Legs all in different games", [c for c in good if c["games"] == c["k"]]), ("All in one game", [c for c in good if c["games"] == 1]),
                      ("Mixed", [c for c in good if 1 < c["games"] < c["k"]])):
         L += [f"## {title}", ""] + H
