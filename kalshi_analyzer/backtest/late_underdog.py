@@ -1,0 +1,327 @@
+"""Late-game "the losing team won't come back" test (2026-12-22). Owner's manual rules, kept SEPARATE from crypto.
+python -m kalshi_analyzer.backtest.late_underdog [fetch|score|all]
+
+Owner (12-22): "end of game soccer no win for losing team and spreads on basketball for losing team to win by x
+points ... It was working till I put it on a game too early." So: buy NO on the trailing team late, and find out
+how late is late enough.
+
+PRE-REGISTERED before any of this data was fetched or looked at. Don't tune the rules or bars after.
+  Soccer (real scores, same ESPN goal data and clock as sports_scores.py): at minute M, if a team trails, buy NO on
+    that team's "wins the game" market at the Kalshi NO ask (= 1 - YES bid). Wins on a draw or a loss.
+    Minutes 60/70/75/80/85, down by 1 or 2+, with and without "no goal in the 15 min before" (that filter
+    guards against stale prices right after a goal, which faked profits on 12-18).
+    JUDGED: down by 1+, minute 80, no goal in the last 15 min.
+  Basketball (NBA + men's college; Kalshi keeps no scores, so "trailing" = the team's game-winner YES <= 35c at
+    entry). Buy NO on that team's spread market ("X wins by over N") at the line whose NO ask is closest to 90c,
+    inside 85-95c (owner bets about 90%: "10% wins"). One bet per game per entry time.
+    Clock with no look-ahead: entry = Kalshi's expected_expiration_time (set before the game) minus that league's
+    median gap between expected and actual end, minus K minutes. K = 45/30/20/10 (later = closer to the end).
+    JUDGED: K = 20. Bands 80-90c and 95-99c shown as context.
+  Quotes from 1-minute candles, <= 5 min old, spread <= 5c. Taker fee, $10 a bet, held to the end.
+  PASS (each judged rule): >= 200 bets, >= +1.5% per $, > 0 at 1c worse, t (by day) >= 2.5, both halves positive.
+Read-only paper research; nothing here trades.
+"""
+import datetime as dt
+import json
+import re
+import statistics
+import sys
+import time
+import urllib.error
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+
+from .. import config as C
+from ..http import get_json
+from . import data as D
+from . import gaps as G
+from . import sports as S
+from . import sports_odds as O
+from . import sports_scores as SC
+
+K = C.KALSHI_API
+DAYS = 75
+EVENTS_CAP = 300
+HOURS = 4
+OUT_JSON = C.DASHBOARD_DATA / "late_underdog.json"
+OUT_MD = C.ROOT / "reports" / "late_underdog.md"
+LEAGUES = {"nba": ("KXNBAGAME", "KXNBASPREAD"), "college": ("KXNCAAMBGAME", "KXNCAAMBSPREAD")}
+KS = (45, 30, 20, 10)
+BANDS = {"80-90c": (0.80, 0.90), "85-95c (owner)": (0.85, 0.95), "95-99c": (0.95, 0.99)}
+MINUTES = (60, 70, 75, 80, 85)
+
+
+# ---------------------------------------------------------------- fetch (basketball)
+
+def list_settled(series):
+    out, since = {}, (dt.date.today() - dt.timedelta(days=DAYS)).isoformat()
+    for base, source in ((f"{K}/markets", "live"), (f"{K}/historical/markets", "historical")):
+        cursor = None
+        for _ in range(60):
+            params = {"series_ticker": series, "status": "settled", "limit": 1000}
+            if source == "historical":
+                params.pop("status")
+            if cursor:
+                params["cursor"] = cursor
+            try:
+                data = get_json(base, params, retries=5)
+            except Exception as e:
+                D.log(f"  {series} {source}: {e}")
+                break
+            for m in data.get("markets") or []:
+                if m.get("result") in ("yes", "no") and (m.get("close_time") or "")[:10] >= since and m["ticker"] not in out:
+                    out[m["ticker"]] = {"ticker": m["ticker"], "event_ticker": m["event_ticker"], "close_time": m["close_time"],
+                                        "expected": m.get("expected_expiration_time"), "floor": m.get("floor_strike"),
+                                        "result": m["result"], "source": source}
+            cursor = data.get("cursor")
+            if not cursor:
+                break
+    return out
+
+
+def candles(series, m):
+    end = D._ts(m["close_time"])
+    params = {"start_ts": end - HOURS * 3600, "end_ts": end, "period_interval": 1}
+    urls = [f"{K}/series/{series}/markets/{m['ticker']}/candlesticks", f"{K}/historical/markets/{m['ticker']}/candlesticks"]
+    if m["source"] == "historical":
+        urls.reverse()
+    for u in urls:
+        try:
+            return D._parse_candles(get_json(u, params, retries=5))
+        except urllib.error.HTTPError as e:
+            if e.code not in (404, 400):
+                raise
+        except RuntimeError:
+            time.sleep(2)
+    return []
+
+
+def fetch_series(series, deadline, keep_events=None):
+    name = f"late_{series}"
+    cached = D._load(name, {"markets": {}, "candles": {}})
+    if not cached.get("listed"):
+        rows = list_settled(series)
+        by_ev = defaultdict(list)
+        for r in rows.values():
+            by_ev[r["event_ticker"]].append(r)
+        evs = sorted(by_ev, key=lambda e: by_ev[e][0]["close_time"])
+        if keep_events is None and len(evs) > EVENTS_CAP:
+            step = len(evs) / EVENTS_CAP
+            evs = [evs[int(k * step)] for k in range(EVENTS_CAP)]
+        for ev in evs:
+            if keep_events is not None and ev.split("-", 1)[1] not in keep_events:
+                continue
+            for m in by_ev[ev]:
+                cached["markets"][m["ticker"]] = m
+        cached["listed"] = dt.date.today().isoformat()
+        D._save(name, cached)
+    todo = [m for t, m in cached["markets"].items() if t not in cached["candles"]]
+    D.log(f"{series}: {len(cached['markets'])} markets, {len(todo)} need candles")
+
+    def job(m):
+        try:
+            return m["ticker"], candles(series, m)
+        except Exception as e:
+            D.log(f"  candles {m['ticker']}: {e}")
+            return m["ticker"], None
+    with ThreadPoolExecutor(6) as ex:
+        for i in range(0, len(todo), 300):
+            if time.time() > deadline:
+                D.log("  time budget used up; the next run continues")
+                break
+            for t, cs in ex.map(job, todo[i:i + 300]):
+                if cs is not None:
+                    cached["candles"][t] = cs
+            D._save(name, cached)
+    return cached
+
+
+def fetch(deadline):
+    for lg, (game, spread) in LEAGUES.items():
+        g = fetch_series(game, deadline)
+        keep = {e.split("-", 1)[1] for e in {m["event_ticker"] for m in g["markets"].values()}}
+        fetch_series(spread, deadline, keep_events=keep)
+
+
+# ---------------------------------------------------------------- score
+
+def bet(side, price, won, ts, ev, mins_left):
+    tr, tr1 = S.make_bet(side, price, won), S.make_bet(side, price, won, 0.01)
+    if not tr:
+        return None
+    return {**tr, "ts": ts, "date": G.iso(ts), "group": G.iso(ts), "event": ev, "mins_left": mins_left,
+            "pnl1": tr1["pnl"] if tr1 else tr["pnl"], "cost1": tr1["cost"] if tr1 else tr["cost"]}
+
+
+def soccer():
+    games = SC.espn_games()
+    by_day = defaultdict(list)
+    for g in games:
+        by_day[g["day"]].append(g)
+    series = [s for s in (D._load("sports_series", None) or {}).get("series") or []
+              if s["sport"] == "soccer" and s["kind"] == "winner" and not S.EXCLUDE_RE.search(s["ticker"])]
+    trades, matched = defaultdict(list), 0
+    for s in series:
+        data = D._load(f"sports_{s['ticker']}", None)
+        if not data or not data["markets"]:
+            continue
+        titles = O.kalshi_titles(s["ticker"])
+        by_ev = defaultdict(list)
+        for m in data["markets"].values():
+            if m.get("close_time") and m.get("result") in ("yes", "no"):
+                by_ev[m["event_ticker"]].append(m)
+        for ev, ms in by_ev.items():
+            title = next((titles[m["ticker"]][0] for m in ms if m["ticker"] in titles), "")
+            home, away = O.split_title(title)
+            if not home:
+                continue
+            end = max(D._ts(m["close_time"]) for m in ms)
+            hit = O.match(by_day, G.iso(end - 2 * 3600), home, away)
+            if not hit:
+                continue
+            g, flip = hit
+            mk = {}
+            for m in ms:
+                sub = (titles.get(m["ticker"]) or ["", ""])[1]
+                if re.search(r"tie|draw", sub, re.I):
+                    continue
+                kal_home = O.sim(sub, home) >= O.sim(sub, away)
+                mk["home" if kal_home != flip else "away"] = m
+            if len(mk) < 2:
+                continue
+            matched += 1
+            for minute in MINUTES:
+                score = {"home": 0, "away": 0}
+                for mnt, team in g["goals"]:
+                    if mnt < minute:
+                        score[team] += 1
+                diff = score["home"] - score["away"]
+                if diff == 0:
+                    continue
+                last = max((mnt for mnt, _ in g["goals"] if mnt < minute), default=0)
+                quiet = minute - last >= 15
+                trailer = "away" if diff > 0 else "home"
+                m = mk[trailer]
+                ts = SC.clock_ts(g["kickoff"], minute)
+                q = S._quote_at(data["candles"].get(m["ticker"]), ts, max_age=300)
+                if not q or q[2] - q[1] > 0.05 or D._ts(m["close_time"]) < ts:
+                    continue
+                tr = bet("no", round(1 - q[1], 4), m["result"] == "no", ts, ev, 90 - minute)
+                if not tr:
+                    continue
+                for down in ("1+", min(abs(diff), 2)):
+                    trades[(minute, down, False)].append(tr)
+                    if quiet:
+                        trades[(minute, down, True)].append(tr)
+    rows = []
+    for minute in MINUTES:
+        for down in ("1+", 1, 2):
+            for quiet in (True, False):
+                judged = minute == 80 and down == "1+" and quiet
+                label = f"Down by {down if down != 2 else '2+'} at minute {minute}" + (", no goal in last 15 min" if quiet else "")
+                sm = S.summary(label + (" (JUDGED)" if judged else ""), "Buy NO on the trailing team", trades[(minute, down, quiet)])
+                sm.pop("curve", None)
+                sm.update(rule=f"minute {minute}", band=f"down {down}", judged=judged)
+                rows.append(sm)
+    return {"key": "soccer", "name": "Soccer: NO on the losing team late", "rows": rows,
+            "note": f"Real goal times from ESPN; {matched} Kalshi games matched to scores."}
+
+
+def team_of(ticker):
+    return ticker.rsplit("-", 1)[1]
+
+
+def basketball(lg):
+    game_s, spread_s = LEAGUES[lg]
+    gd, sd = D._load(f"late_{game_s}", None), D._load(f"late_{spread_s}", None)
+    if not gd or not sd:
+        return {"key": lg, "name": f"Basketball ({lg}): losing team's spread NO", "rows": [], "note": "No data yet."}
+    gaps = [D._ts(m["expected"]) - D._ts(m["close_time"]) for m in gd["markets"].values() if m.get("expected")]
+    gap = statistics.median(gaps) if gaps else 0
+    winners = defaultdict(dict)        # game key -> team -> market
+    for m in gd["markets"].values():
+        winners[m["event_ticker"].split("-", 1)[1]][team_of(m["ticker"])] = m
+    spreads = defaultdict(lambda: defaultdict(list))   # game key -> team -> spread markets
+    for m in sd["markets"].values():
+        tm = re.match(r"([A-Z]+)\d+$", team_of(m["ticker"]))
+        if tm:
+            spreads[m["event_ticker"].split("-", 1)[1]][tm.group(1)].append(m)
+    trades = defaultdict(list)
+    for key, teams in winners.items():
+        exp = next((m["expected"] for m in teams.values() if m.get("expected")), None)
+        if not exp or key not in spreads:
+            continue
+        end_est = D._ts(exp) - gap
+        for k in KS:
+            ts = int(end_est - k * 60)
+            for team, wm in teams.items():
+                q = S._quote_at(gd["candles"].get(wm["ticker"]), ts, max_age=300)
+                if not q or q[2] - q[1] > 0.05 or q[2] > 0.35 or D._ts(wm["close_time"]) < ts:
+                    continue
+                for band, (lo, hi) in BANDS.items():
+                    best = None
+                    for sm in spreads[key].get(team, []):
+                        sq = S._quote_at(sd["candles"].get(sm["ticker"]), ts, max_age=300)
+                        if not sq or sq[2] - sq[1] > 0.05 or D._ts(sm["close_time"]) < ts:
+                            continue
+                        no = round(1 - sq[1], 4)
+                        if lo <= no < hi and (best is None or abs(no - 0.90) < abs(best[0] - 0.90)):
+                            best = (no, sm)
+                    if best:
+                        tr = bet("no", best[0], best[1]["result"] == "no", ts, key, k)
+                        if tr:
+                            trades[(k, band)].append(tr)
+    rows = []
+    for k in KS:
+        for band in BANDS:
+            judged = k == 20 and band.startswith("85")
+            sm = S.summary(f"{k} min before the end, NO at {band}" + (" (JUDGED)" if judged else ""),
+                           "Buy NO on the trailing team's spread", trades[(k, band)])
+            sm.pop("curve", None)
+            sm.update(rule=f"{k} min left", band=band, judged=judged)
+            rows.append(sm)
+    name = "NBA" if lg == "nba" else "Men's college basketball"
+    return {"key": lg, "name": f"{name}: NO on the losing team covering a spread", "rows": rows,
+            "note": f"{len(winners)} games. Clock: Kalshi's expected end minus a median {gap / 60:.0f} min gap to the real end."}
+
+
+def verdict(rows):
+    main = next((r for r in rows if r.get("judged")), None)
+    if not main or main["trades"] < 200:
+        return {"pass": False, "text": f"NOT ENOUGH DATA: {main['trades'] if main else 0} bets (need 200)."}
+    ok = ((main["roi"] or -1) >= 0.015 and (main["roi_1c"] or -1) > 0 and (main["t"] or 0) >= 2.5
+          and main["first_half"] > 0 and main["second_half"] > 0)
+    return {"pass": ok, "text": ("PASS" if ok else "FAIL") + f": {main['trades']} bets, won {main['win_rate']:.1%} at an average "
+            f"{main['avg_price'] * 100:.0f}c, {S.pct(main['roi'])} per $ ({S.pct(main['roi_1c'])} at 1c worse), t {main['t']}."}
+
+
+def score():
+    secs = [soccer(), basketball("nba"), basketball("college")]
+    for s in secs:
+        s["verdict"] = verdict(s["rows"])
+    OUT_JSON.write_text(json.dumps({"generated_at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"), "sections": secs}, indent=1))
+    L = ["# Late game: NO on the losing team", ""]
+    for s in secs:
+        L += [f"## {s['name']}", "", f"**{s['verdict']['text']}**", "", s["note"], "",
+              "| Rule | Bets | Won | Avg price | Per $ | Per $ at 1c worse | t | Halves | Max drop |", "|---|---|---|---|---|---|---|---|---|"]
+        for r in s["rows"]:
+            if not r["trades"]:
+                continue
+            L.append(f"| {r['name']} | {r['trades']} | {r['win_rate']:.1%} | {r['avg_price']:.3f} | {S.pct(r['roi'])} | "
+                     f"{S.pct(r['roi_1c'])} | {r['t']} | {r['first_half']:+.0f}/{r['second_half']:+.0f} | ${r['max_drawdown']:.0f} |")
+        L.append("")
+    OUT_MD.write_text("\n".join(L))
+    for s in secs:
+        D.log(f"{s['name']}: {s['verdict']['text']}")
+
+
+def main():
+    what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what in ("fetch", "all"):
+        fetch(time.time() + 75 * 60)
+    if what in ("score", "all"):
+        score()
+
+
+if __name__ == "__main__":
+    main()

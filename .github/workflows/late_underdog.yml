@@ -1,0 +1,50 @@
+name: Sports test - late game, NO on the losing team
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-sredks]
+    paths: [kalshi_analyzer/backtest/late_underdog.py, .github/workflows/late_underdog.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: late-underdog
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore downloads (soccer scores + earlier sports data)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/backtest_cache
+          key: late-${{ github.run_id }}
+          restore-keys: |
+            late-
+            sportsodds-
+      - name: Backtest
+        run: python -m kalshi_analyzer.backtest.late_underdog all
+      - name: Save downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/backtest_cache
+          key: late-${{ github.run_id }}
+      - name: Save results to this branch
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "kalshi-paper-bot"
+          git config user.email "kalshi-paper-bot@users.noreply.github.com"
+          git add reports/late_underdog.md dashboard/data/late_underdog.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "late underdog results $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0; sleep 5; done
+          exit 1
