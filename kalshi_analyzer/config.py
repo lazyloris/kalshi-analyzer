@@ -166,6 +166,28 @@ BOOKS = {
         "series": {"KXBTCD": "BTC"}, "event_suffix": "17", "fallback_vol": 0.50,
         "rules": {"MAX_SPREAD": 0.05, "MAX_POSITIONS_PER_EVENT": 2, "MAX_PRICE": 0.96, "MIN_PRICE": 0.75},
     },
+    # 2026-12-21 WATCHING books (owner asked for both, own dashboard section). Paper only, settings locked.
+    # Found in thread "Tune the old Bitcoin strategy" (docs/backtest-log.md 2026-12-21) by scanning ~3,000
+    # settings, so these books are the honest test on unseen data. No kill rules; review in weekly check-ins.
+    # Bitcoin weekends: the plain Bitcoin model, only Saturday/Sunday 5pm markets, vol x0.4, 4-8h before close.
+    # Backtest: older year +9.5%/$ (182 trades, t 2.6), newer months +10.1% (167, t 2.6); weekdays lose.
+    "bitcoin_weekend": {
+        "name": "WATCHING: Bitcoin 5pm, weekends only (new lead 12/21, paper only)", "short": "BTC weekends (watching)",
+        "kind": "crypto", "asset": "BTC-USD", "version": "btc-weekend-v1", "bankroll": 1000.0, "unit": "$",
+        "section": "watching", "vol_mult": 0.4, "weekend_only": True,
+        "series": {"KXBTCD": "BTC"}, "event_suffix": "17", "fallback_vol": 0.50,
+        "rules": {"MIN_LEAD_HOURS": 3.5, "MAX_LEAD_HOURS": 8.5},
+    },
+    # Gold NO + price fix: the gold model, NO bets only, vol x0.75, price scaled by the PAXG-to-settlement gap
+    # (median of the last 15 settled days), NO price <= 75c, 4-36h before close.
+    # Backtest (gold dailies only since 2026-03-24): first half +17.8%/$ (145 trades, t 3.0), second +15.6% (205, t 2.1).
+    "gold_no": {
+        "name": "WATCHING: Gold 5pm, NO bets with PAXG price fix (new lead 12/21, paper only)", "short": "Gold NO (watching)",
+        "kind": "crypto", "asset": "PAXG-USD", "version": "gold-no-v1", "bankroll": 1000.0, "unit": "$",
+        "section": "watching", "vol_mult": 0.75, "basis": True, "sides": ("no",),
+        "series": {"KXGOLDD": "GOLD"}, "event_suffix": "17", "fallback_vol": 0.18,
+        "rules": {"MIN_LEAD_HOURS": 3.5, "MAX_LEAD_HOURS": 36.5, "MAX_PRICE": 0.75},
+    },
     # Fable's crypto upside rule (docs: project note kalshi/review-2026-11-17.md, section 8), started as a
     # pre-registered paper test on 2026-11-17. Backtest, 600 days: 809 trades, 98.0% won, +3.5%/$ after
     # fees, day-level t 5.1, both years positive, max drawdown $45. Found by scanning (in-sample), so

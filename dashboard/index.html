@@ -145,12 +145,19 @@ getJSON("data/books.json").then(idx => {
     `<span style="color:var(--muted)">· estimate, not tax advice</span>`;
   const saved = store("book");
   const pick = books.find(b => b.id === saved) ? saved : books[0].id;
-  $("books").innerHTML = books.map(b => {
+  // Books with a section (e.g. "watching") get their own labelled group after the main ones.
+  const SECTIONS = {watching: "WATCHING: new leads from the 12/21 tuning (paper only, settings locked)"};
+  const btn = b => {
     const pnl = b.bankroll - b.starting_bankroll;
     return `<button role="tab" data-id="${b.id}" aria-selected="false"><span class="bn">${esc(b.short)}</span>` +
       `<span class="bv">$${b.bankroll.toFixed(0)} <span class="${cls(pnl)}">${pnl ? money(pnl) : ""}</span></span>` +
       `<span class="bm">${b.settled} settled · ${b.open} open</span>` +
       (b.next_results_by ? `<span class="bm">next results ${when(b.next_results_by)}</span>` : "") + `</button>`;
+  };
+  const main = books.filter(b => !b.section);
+  $("books").innerHTML = main.map(btn).join("") + Object.entries(SECTIONS).map(([k, label]) => {
+    const g = books.filter(b => b.section === k);
+    return g.length ? `<p class="sub" style="grid-column:1/-1;margin:10px 0 2px;font-weight:600">${esc(label)}</p>` + g.map(btn).join("") : "";
   }).join("");
   $("books").querySelectorAll("button").forEach(btn => btn.onclick = () => load(btn.dataset.id));
   load(pick);

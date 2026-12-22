@@ -385,3 +385,37 @@ def test_implied_spot_from_ladder():
              "yes_bid": str(p - 0.01), "yes_ask": str(p + 0.01)} for k, p in ((100, 0.8), (110, 0.4), (120, 0.1))]
     assert abs(settle.implied_spot(rows, "E", "T1") - 107.5) < 1e-6
     assert settle.implied_spot(rows, "E", "T0") is None
+
+
+def test_watching_books_weekend_and_gold_no():
+    # 2026-12-19 is a Saturday, 2026-12-18 a Friday. 5pm ET = 22:00 UTC. Entry 6h before close.
+    sat = mk("B", "greater", 75000, None, 0.20, 0.22, day="2026-12-19", series="KXBTCD",
+             close="2026-12-19T22:00:00Z", event="KXBTCD-26DEC1917")
+    fri = mk("B", "greater", 75000, None, 0.20, 0.22, day="2026-12-18", series="KXBTCD",
+             close="2026-12-18T22:00:00Z", event="KXBTCD-26DEC1817")
+    at = lambda d: dt.datetime.fromisoformat(d + "T16:00:00+00:00")
+    assert strategy.evaluate("bitcoin_weekend", sat, {"spot": 75500, "vol": 0.5}, at("2026-12-19"))[1]["side"] == "yes"
+    assert strategy.evaluate("bitcoin_weekend", fri, {"spot": 75500, "vol": 0.5}, at("2026-12-18"))[1] is None
+    # 12h out is past the 8.5h window
+    assert strategy.evaluate("bitcoin_weekend", sat, {"spot": 75500, "vol": 0.5}, at("2026-12-19") - dt.timedelta(hours=6))[1] is None
+    # Gold: NO only, needs a basis; YES-looking market gives nothing, NO-looking one trades
+    g = mk("G", "greater", 3650, None, 0.45, 0.47, day="2026-12-19", series="KXGOLDD",
+           close="2026-12-19T22:00:00Z", event="KXGOLDD-26DEC1917")
+    now = at("2026-12-19")
+    assert strategy.evaluate("gold_no", g, {"spot": 3600, "vol": 0.18}, now)[1] is None           # no basis yet
+    cand = strategy.evaluate("gold_no", g, {"spot": 3600, "vol": 0.18, "basis": 1.0}, now)[1]
+    assert cand["side"] == "no" and cand["price"] <= 0.75
+    assert strategy.evaluate("gold_no", g, {"spot": 3700, "vol": 0.18, "basis": 1.0}, now)[1] is None  # would be YES
+
+
+def test_settlement_basis(monkeypatch):
+    from kalshi_analyzer import crypto
+    from kalshi_analyzer.backtest import data as D
+    base = int(dt.datetime(2026, 12, 1, 22, tzinfo=dt.timezone.utc).timestamp())
+    rows = [{"event_ticker": f"E{i}", "close_time": dt.datetime.fromtimestamp(base + i * 86400, dt.timezone.utc).isoformat(),
+             "value": str(101.0 + i * 0.0)} for i in range(8)]
+    monkeypatch.setattr(D, "settled_markets", lambda **k: rows)
+    monkeypatch.setattr(crypto, "hourly_closes", lambda *a, **k: {base + i * 86400: 100.0 for i in range(8)})
+    assert crypto.settlement_basis("KXGOLDD", "PAXG-USD") == pytest.approx(1.01)
+    monkeypatch.setattr(D, "settled_markets", lambda **k: rows[:3])
+    assert crypto.settlement_basis("KXGOLDD", "PAXG-USD") is None

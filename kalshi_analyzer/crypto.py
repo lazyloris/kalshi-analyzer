@@ -34,3 +34,28 @@ def hourly_closes(product, days=31, now=None):
         t = e
         time.sleep(0.3)
     return out
+
+
+def settlement_basis(series, product, days=25, n=15, now=None):
+    """Median of (Kalshi settlement value / our proxy price at close) over the last n settled events.
+    Used for gold, where our price is PAXG (a gold token) but Kalshi settles on spot gold. None if < 5."""
+    import bisect
+    from .backtest.data import settled_markets
+    now = now or dt.datetime.now(dt.timezone.utc)
+    rows = settled_markets(series=series, since=(now - dt.timedelta(days=days)).date())
+    closes = {}
+    for r in rows:
+        try:
+            v = float(r["value"])
+        except (TypeError, ValueError):
+            continue
+        ts = int(dt.datetime.fromisoformat(r["close_time"].replace("Z", "+00:00")).timestamp())
+        closes[r["event_ticker"]] = (ts, v)
+    prices = hourly_closes(product, days=days + 1, now=now)
+    hours = sorted(prices)
+    ratios = []
+    for ts, v in sorted(closes.values())[-n:]:
+        i = bisect.bisect_right(hours, ts) - 1
+        if i >= 0 and ts - hours[i] <= 3 * 3600:
+            ratios.append(v / prices[hours[i]])
+    return statistics.median(ratios) if len(ratios) >= 5 else None
