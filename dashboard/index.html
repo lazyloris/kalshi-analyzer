@@ -73,6 +73,10 @@ footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
 .pc-btns button[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
 .pc-note { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
 .pc-note b { color: var(--ink); }
+:root { --pc-mark: var(--ink-2); }
+.pc-mk { fill: var(--ink); font-size: 11px; font-weight: 600; }
+.pc-scroll { overflow-x: auto; margin-top: 10px; }
+.pc-scroll td { white-space: nowrap; }
 .pc-empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
 .pc-tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
   padding: 6px 8px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; z-index: 5; color: var(--ink); }
@@ -99,6 +103,7 @@ footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
     </div>
     <div id="curve"></div>
     <p class="pc-note" id="curveNote"></p>
+    <div id="curveChanges"></div>
   </div>
 
   <h2>Why trades won or lost</h2>
@@ -263,39 +268,54 @@ function drawCurve(trades, s) {
   let run = 0, peak = 0, worst = 0, cost = 0, wins = 0;
   if (done.length) pts.push({t: Date.parse(done.reduce((a, t) => t.opened_at < a ? t.opened_at : a, done[0].opened_at)), v: 0});
   done.forEach(t => { run += +t.pnl; cost += +t.cost; wins += t.won === "1" ? 1 : 0; peak = Math.max(peak, run); worst = Math.min(worst, run - peak);
-    pts.push({t: Date.parse(t.closed_at), v: +run.toFixed(2), label: `${t.won === "1" ? "Won" : "Lost"} ${money(+t.pnl)} · ${esc(t.city)} ${esc(t.bracket)}`}); });
+    pts.push({t: Date.parse(t.closed_at), v: +run.toFixed(2), d: +t.pnl, c: +t.cost, label: `${t.won === "1" ? "Won" : "Lost"} ${money(+t.pnl)} · ${esc(t.city)} ${esc(t.bracket)}`}); });
   const per = cost ? run / cost * 100 : 0;
   $("curveTotals").innerHTML = done.length ? [
     `Total <b class="${cls(run)}">${money(run)}</b>`, `Bets <b>${done.length}</b> (${wins} won, ${done.length - wins} lost)`,
     `Per $ bet <b class="${cls(run)}">${(per >= 0 ? "+" : "") + per.toFixed(1)}%</b>`, `Worst drop <b>${worst ? money(worst) : "$0"}</b>`].map(x => `<span>${x}</span>`).join("") : "";
   const dayOf = t => t.target_date || t.closed_at.slice(0, 10);
   const lastDay = done.length ? done.map(dayOf).sort().pop() : null;
-  const proj = projFrom(done.map(t => ({day: dayOf(t), pnl: +t.pnl, cost: +t.cost})), 1, lastDay);
+  // Strategy changes: each new strategy version starts a numbered marker (the dashboard rule is: change one thing, bump the version).
+  const marks = [];
+  [...trades].filter(t => t.opened_at).sort((a, b) => a.opened_at.localeCompare(b.opened_at)).forEach((t, i, arr) => {
+    if (i && t.strategy_version && t.strategy_version !== arr[i - 1].strategy_version && !marks.some(k => k.v === t.strategy_version))
+      marks.push({t: Date.parse(t.opened_at), n: marks.length + 1, dir: "", v: t.strategy_version, label: `Strategy ${esc(arr[i - 1].strategy_version)} → ${esc(t.strategy_version)}`});
+  });
+  // Project from results since the last rule change once it has 30+ settled bets; before that, from all results.
+  const lastMark = marks.length ? marks[marks.length - 1].t : null;
+  const recent = lastMark ? done.filter(t => Date.parse(t.opened_at) >= lastMark) : [];
+  const useRecent = recent.length >= 30;
+  const proj = projFrom((useRecent ? recent : done).map(t => ({day: dayOf(t), pnl: +t.pnl, cost: +t.cost})), 1, lastDay);
   document.querySelectorAll(".pc-btns button").forEach(b => { b.setAttribute("aria-pressed", +b.dataset.d === projDays);
     b.onclick = () => { projDays = +b.dataset.d; store("projDays", String(projDays)); drawCurve(...curveArgs); }; });
-  profitChart($("curve"), pts, proj, projDays);
+  profitChart($("curve"), pts, proj, projDays, marks);
+  $("curveChanges").innerHTML = marks.length ? `<p class="pc-note" style="margin-top:12px"><b>Rule changes</b> (numbered lines on the graph). Compare how it did before and after each one.</p>` + changesTable(pts, marks)
+    : `<p class="pc-note">No rule changes yet. When this book's rules change, a numbered line marks it here with results before and after.</p>`;
   const stake = s.rules && s.rules.STAKE_DOLLARS;
   $("curveNote").innerHTML = !projDays ? "Tap Next month or Next year to add a projection." :
     !proj ? "A projection needs at least 10 settled trades over a week or more." :
-    projText(proj, projDays) + ` Dashed line: expected path. Shaded: that likely range. Based on this book's ${proj.trades} settled paper trades over ${proj.days} days` +
+    projText(proj, projDays) + ` It updates after every settled bet, so it moves up or down with results. Dashed line: expected path. Shaded: that likely range. Based on this book's ${proj.trades} settled paper trades over ${proj.days} days` + (useRecent ? " since the last rule change" : lastMark ? " (all rules; switches to the newest rules after 30 bets)" : "") +
     (stake ? `, at the same $${stake} bets` : "") + `. It assumes past results keep going. The range covers normal luck only: if the edge stops working, losses can be bigger.`;
 }
 
 // Profit chart with optional projection (next month / next year). Plain SVG, no libraries.
-// pts: [{t: ms, v: running profit $}] sorted by time. proj: {perDay, sdDay} ($ per calendar day) or null.
-// The shaded band is a 90% range (normal approximation, flat bet size); the dashed line is the expected path.
-function profitChart(el, pts, proj, days) {
+// pts: [{t: ms, v: running profit $, c: cost of that bet}] sorted by time. proj: {perDay, sdDay} ($ per calendar day) or null.
+// marks: [{t: ms, n: number, dir: "up" | "down" | ""}] settings or strategy changes, drawn as numbered lines.
+// The shaded band is a 90% range (normal approximation, flat bet size) that also widens for how little history there is
+// (the average itself is uncertain: variance d*sd^2 + d^2*sd^2/n). The dashed line is the expected path.
+function profitChart(el, pts, proj, days, marks = []) {
   const W = Math.max(280, el.clientWidth || 700), H = 240, m = {l: 54, r: 14, t: 12, b: 26};
   const DAY = 864e5, now = Date.now(), Z = 1.645;
   if (!pts.length) { el.innerHTML = `<div class="pc-empty">The line starts once the first bets settle.</div>`; return; }
   const v0 = pts[pts.length - 1].v, t0 = Math.max(now, pts[pts.length - 1].t);
   const fut = [];
   if (proj && days) for (let i = 0; i <= 60; i++) {
-    const d = days * i / 60, mu = v0 + proj.perDay * d, s = Z * proj.sdDay * Math.sqrt(d);
+    const d = days * i / 60, mu = v0 + proj.perDay * d, s = Z * proj.sdDay * Math.sqrt(d + d * d / (proj.days || 1e9));
     fut.push({t: t0 + d * DAY, mu, lo: mu - s, hi: mu + s});
   }
-  const tMin = pts[0].t, tMax = fut.length ? fut[fut.length - 1].t : Math.max(t0, tMin + DAY);
+  const tMin = Math.min(pts[0].t, ...marks.map(k => k.t)), tMax = fut.length ? fut[fut.length - 1].t : Math.max(t0, tMin + DAY);
   const vals = [0, ...pts.map(p => p.v), ...fut.flatMap(f => [f.lo, f.hi])];
+  if (marks.length) m.t = 26;
   let lo = Math.min(...vals), hi = Math.max(...vals);
   if (hi - lo < 2) { hi += 1; lo -= 1; }
   const step = niceStep((hi - lo) / 4);
@@ -314,6 +334,11 @@ function profitChart(el, pts, proj, days) {
     s += `<path d="${fut.map((f, i) => (i ? "L" : "M") + x(f.t) + "," + y(f.mu)).join("")}" fill="none" stroke="var(--pc-series)" stroke-width="2" stroke-dasharray="6 5"/>`;
     s += `<line x1="${x(t0)}" x2="${x(t0)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--pc-axis)" stroke-dasharray="2 3"/>`;
   }
+  marks.forEach(k => {
+    const mx = x(k.t), arrow = k.dir === "up" ? "▲" : k.dir === "down" ? "▼" : "●";
+    s += `<line x1="${mx}" x2="${mx}" y1="${m.t - 4}" y2="${H - m.b}" stroke="var(--pc-mark)" stroke-dasharray="3 3"/>`;
+    s += `<text x="${mx}" y="${m.t - 8}" text-anchor="middle" class="pc-mk">${arrow}${k.n}</text>`;
+  });
   s += `<path d="${pts.map((p, i) => (i ? "L" : "M") + x(p.t) + "," + y(p.v)).join("")}${t0 > pts[pts.length - 1].t ? "L" + x(t0) + "," + y(v0) : ""}" fill="none" stroke="var(--pc-series)" stroke-width="2" stroke-linejoin="round"/>`;
   s += `<text x="${m.l}" y="${H - 6}">${dfmt(tMin)}</text>`;
   if (fut.length && x(t0) - m.l > 70 && W - m.r - x(t0) > 70) s += `<text x="${x(t0)}" y="${H - 6}" text-anchor="middle">today</text>`;
@@ -350,10 +375,26 @@ function niceStep(raw) {
   const p = Math.pow(10, Math.floor(Math.log10(raw || 1))), f = raw / p;
   return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
 }
+// Table of changes with results before and after each one. pts carry v (running profit) and c (cost).
+function changesTable(pts, marks) {
+  if (!marks.length) return "";
+  const bets = pts.filter(p => p.c > 0);
+  const seg = (a, b) => { const g = bets.filter(p => p.t >= a && p.t < b); const pnl = g.reduce((x, p) => x + p.d, 0), cost = g.reduce((x, p) => x + p.c, 0);
+    return {n: g.length, pnl, per: cost ? pnl / cost * 100 : null}; };
+  const pc = v => v == null ? "–" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%";
+  const f = v => (v < 0 ? "−$" : "+$") + Math.abs(v).toFixed(2);
+  const rows = marks.map((k, i) => {
+    const before = seg(i ? marks[i - 1].t : -Infinity, k.t), after = seg(k.t, i + 1 < marks.length ? marks[i + 1].t : Infinity);
+    const arrow = k.dir === "up" ? "▲" : k.dir === "down" ? "▼" : "●";
+    return `<tr><td>${arrow}${k.n}</td><td>${new Date(k.t).toLocaleDateString(undefined, {month: "short", day: "numeric"})}</td><td>${k.label}</td>` +
+      `<td class="num">${after.n}</td><td class="num">${after.n ? f(after.pnl) : "–"}</td><td class="num">${pc(before.per)} → ${after.n ? pc(after.per) : "no bets yet"}</td></tr>`;
+  }).join("");
+  return `<div class="pc-scroll"><table class="pc-tab"><thead><tr><th></th><th>When</th><th>Change</th><th class="num">Bets since</th><th class="num">Profit since</th><th class="num">Per $ before → after</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
 // One-line summary of the projection for the chosen horizon.
 function projText(proj, days) {
   if (!proj || !days) return "";
-  const mu = proj.perDay * days, s = 1.645 * proj.sdDay * Math.sqrt(days);
+  const mu = proj.perDay * days, s = 1.645 * proj.sdDay * Math.sqrt(days + days * days / (proj.days || 1e9));
   const f = v => (v < 0 ? "−$" : "+$") + Math.abs(v).toFixed(0);
   return `Next ${days === 30 ? "month" : "year"} adds about <b>${f(mu)}</b>. 9 times out of 10 that lands between <b>${f(mu - s)}</b> and <b>${f(mu + s)}</b>.`;
 }
