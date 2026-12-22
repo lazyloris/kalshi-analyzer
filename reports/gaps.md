@@ -1,6 +1,6 @@
 # Gap research round 3: backtests
 
-Run 2026-12-22 05:04 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
+Run 2026-12-22 05:35 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
 fixed before the data was looked at. Taker fills at the hourly quote, Kalshi taker fee, $10 a trade.
 
 ## New coins: crypto upside NO
@@ -244,3 +244,19 @@ By year (first row): 2026 −$875.71 (-9.0%, 314 tr)
 
 | Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
 |---|---|---|---|---|---|---|---|---|
+
+## Hedging ideas for Crypto upside NO
+
+**Verdict:** PASS as smoother money, not a new edge: $30 per coin per day, shared, Skip a coin after a big day.
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+| $30 per coin per day, shared | 878 | 98% | +$653.65 | +4.1% | 7.9 | +$269.38 | +$384.27 | +$62.65 |
+| Skip a coin after a big day | 633 | 99% | +$788.15 | +4.2% | 7.46 | +$343.66 | +$444.49 | +$63.67 |
+| Every bet at $30 (now) | 878 | 98% | +$955.07 | +3.7% | 5.84 | +$297.66 | +$657.41 | +$138.33 |
+| Buy a little YES as insurance | 878 | 63% | +$590.50 | +2.2% | 3.7 | +$201.78 | +$388.72 | +$112.06 |
+| Half at 4h, half at 2h | 878 | 98% | +$673.02 | +3.5% | 4.23 | +$171.03 | +$501.99 | +$151.72 |
+| Cash out at 99c with 2h left | 878 | 98% | +$955.07 | +3.7% | 5.84 | +$297.66 | +$657.41 | +$138.33 |
+| Skip Fed decision days | 847 | 98% | +$902.90 | +3.6% | 5.53 | +$270.23 | +$632.67 | +$138.33 |
+
+By year (first row): 2025 +$97.01 (+3.6%, 116 tr), 2026 +$556.64 (+4.2%, 762 tr)

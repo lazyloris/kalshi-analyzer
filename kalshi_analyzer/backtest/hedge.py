@@ -135,10 +135,11 @@ def run():
         ok = r != "base" and s["ratio"] >= 1.25 * b["ratio"] and s["roi"] >= b["roi"] - 0.005 and min(s["first_half"], s["second_half"]) > 0 and s["trades"] >= 85
         passed += [r] if ok else []
         L.append(f"| {s['name']} | {s['trades']} | {G.money(s['pnl'])} | {G.pct(s['roi'])} | {G.money(s['max_drawdown'])} | {G.money(s['worst_day'])} | "
-                 f"{s['ratio']:.1f} | {G.money(s['first_half'])} | {G.money(s['second_half'])} | {'now' if r == 'base' else 'PASS' if ok else 'FAIL'} |")
+                 f"{s['ratio']:.1f} | {G.money(s['first_half'])} | {G.money(s['second_half'])} | {'now' if r == 'base' else "can't test" if r == 'take_99' else 'PASS' if ok else 'FAIL'} |")
     fed = [c for c in cs if c["date"] in FED]
     L += ["", f"Fed days: {len(fed)} bets, {sum(c['yes'] for c in fed)} losses. "
           f"Big-day skips: {sum(c['jump'] > 1.5 for c in cs)} bets, {sum(c['yes'] for c in cs if c['jump'] > 1.5)} losses."]
+    L += ["", "The 99c cash-out never triggered: the price history has no usable quote once YES has no bidders, so it can't be tested here."]
     OUT_MD.write_text("\n".join(L) + "\n")
     print("\n".join(L))
     for r, s in res.items():
