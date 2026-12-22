@@ -1,18 +1,18 @@
 """Before-the-game price of every leg on the combo tickets the owner sent (12-21):
 three winners, then three losers from the same trader.
 Runs in GitHub Actions: python -m kalshi_analyzer.backtest.ticket_legs
-Price = the leg's last trade before 5 hours ahead of the winner market's final close, which is before tip-off or
-kickoff for normal games. The time of that trade is printed.
-We can't see when the ticket itself was bought. Price x price x price ignores that legs in one game help each other.
+Price = middle of the buy and sell quotes about 5 hours before the game's market closed, which is before the start.
+We can't see when a ticket was bought, so we also follow the quotes through the game and note when they could fit its price.
 """
 import itertools
+import math
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from .. import config as C
 from ..http import get_json
 from . import data as D
-from . import fav_extra as F
 
 K = C.KALSHI_API
 OUT = C.ROOT / "reports" / "ticket_legs.md"
@@ -92,42 +92,91 @@ def find_leg(code, games, who, stat, n):
     return None
 
 
-def price(tk, ts):
-    d = get_json(f"{K}/markets/trades", {"ticker": tk, "min_ts": ts - 86400, "max_ts": ts, "limit": 1}, retries=3)
-    r = F.trade_rows(d.get("trades") or [])
-    return r[-1] if r else None
+def minutes(m, start, end):
+    """[ts, bid, ask, vol] every minute the quotes moved, from start to end."""
+    s = m["ticker"].split("-")[0]
+    p = {"start_ts": start, "end_ts": end, "period_interval": 1}
+    for u in (f"{K}/series/{s}/markets/{m['ticker']}/candlesticks", f"{K}/historical/markets/{m['ticker']}/candlesticks"):
+        try:
+            got = D._parse_candles(get_json(u, p, retries=4, timeout=40))
+            if got:
+                return got
+        except Exception as e:
+            D.log(f"{m['ticker']}: {e}")
+    return []
+
+
+def quote(leg, ts):
+    """(middle of buy and sell price, gap between them) at ts; 1 or 0 once the leg is decided."""
+    if ts >= D._ts(leg["m"]["close_time"]):
+        return (0.999 if leg["m"].get("result") == "yes" else 0.001), 0
+    rows = [r for r in leg["c"] if r[0] <= ts and r[1] is not None and r[2] is not None]
+    if not rows:
+        return None
+    _, bid, ask, _ = rows[-1]
+    return (bid + ask) / 2, ask - bid
+
+
+def at(legs, ts):
+    """(legs multiplied, the most the combo could be worth however the legs in one game are linked, legs without a quote)."""
+    prod, tight, miss = 1.0, {}, 0
+    for g in legs:
+        q = quote(g, ts)
+        if not q:
+            miss += 1
+            continue
+        prod *= q[0]
+        tight[g["code"]] = min(tight.get(g["code"], 1.0), q[0])
+    return prod, math.prod(tight.values()), miss
+
+
+def clock(ts):
+    return time.strftime("%b %d %-I:%M %p AZ", time.gmtime(ts - 7 * 3600))
 
 
 def run():
     games = {lg: list_games(lg) for lg in ("NBA", "NFL")}
     D.log(f"{ {k: len(v) for k, v in games.items()} } games, e.g. {list(games['NFL'])[:3]}")
-    L = ["# Each leg's price before the game", ""]
+    L = ["# Each leg's price before the game", "", "Price = middle of the buy and sell quotes about 5 hours before the game's market closed (before the start).",
+         "Ceiling = the most the combo could be worth, however strongly legs in the same game move together. If the ticket cost more than that,",
+         "it was bought later, or the quotes were off.", ""]
     for title, tick, groups in TICKETS:
-        prod, miss = 1.0, 0
-        L += [f"## {title}: ticket priced at {tick * 100:.2f}%", "", "| Game | Leg | Price before the game | Result |", "|---|---|---|---|"]
-        for lg, a, b, legs in groups:
+        legs, lost = [], 0
+        for lg, a, b, want in groups:
             best = None
             for code, gms in find_games(games[lg], a, b):
-                found = [(l, find_leg(code, gms, *l)) for l in legs]
+                found = [(l, find_leg(code, gms, *l)) for l in want]
                 wins = sum(1 for _, m in found if m and m.get("result") == "yes")
-                D.log(f"{code}: {wins}/{len(legs)} legs hit, found {sum(m is not None for _, m in found)}")
                 if best is None or wins > best[0]:
                     best = (wins, code, gms, found)
             if not best:
-                L.append(f"| {a} v {b} | game not found | | |")
-                miss += len(legs)
+                lost += len(want)
                 continue
-            _, code, gms, found = best
-            ts = max(D._ts(m["close_time"]) for m in gms) - 5 * 3600
-            for (who, stat, n), m in found:
-                p = price(m["ticker"], ts) if m else None
-                if p:
-                    prod *= p[1]
-                else:
-                    miss += 1
-                when = time.strftime("%m-%d %H:%M UTC", time.gmtime(p[0])) if p else ""
-                L.append(f"| {code} | {who.title()} {stat} {str(n) + '+' if n else ''} | {f'{p[1] * 100:.0f}% ({when})' if p else 'no price'} | {m.get('result') if m else '?'} |")
-        L += ["", f"Legs multiplied: {prod * 100:.3f}% (1 in {1 / prod:,.0f}), {miss} legs without a price. Ticket price: {tick * 100:.2f}% (1 in {1 / tick:,.0f}).", ""]
+            pre = max(D._ts(m["close_time"]) for m in best[2]) - 5 * 3600
+            lost += sum(m is None for _, m in best[3])
+            legs += [{"code": best[1], "pre": pre, "name": f"{w.title()} {st} {str(n) + '+' if n else ''}", "m": m} for (w, st, n), m in best[3] if m]
+        start, end = min(g["pre"] for g in legs) - 3 * 3600, max(D._ts(g["m"]["close_time"]) for g in legs)
+        end = min(end, start + 72 * 3600)
+        with ThreadPoolExecutor(4) as ex:
+            for g, c in zip(legs, ex.map(lambda g: minutes(g["m"], start, end), legs)):
+                g["c"] = c
+        L += [f"## {title}: ticket priced at {tick * 100:.2f}%", "", "| Game | Leg | Before the game | Buy-sell gap | Result |", "|---|---|---|---|---|"]
+        prod, tight = 1.0, {}
+        for g in legs:
+            q = quote(g, g["pre"])
+            if q:
+                prod *= q[0]
+                tight[g["code"]] = min(tight.get(g["code"], 1.0), q[0])
+            L.append(f"| {g['code']} | {g['name']} | {f'{q[0] * 100:.0f}% | {q[1] * 100:.0f}c' if q else 'no quote | '} | {g['m'].get('result')} |")
+        L += ["", f"Before every game: legs multiplied {prod * 100:.4f}% (1 in {1 / prod:,.0f}), ceiling {math.prod(tight.values()) * 100:.2f}%, legs not found {lost}. "
+              f"Ticket {tick * 100:.2f}% (1 in {1 / tick:,.0f}).", ""]
+        t0 = min(g["pre"] for g in legs)
+        grid = [(t, *at(legs, t)) for t in range(t0, end, 300)]
+        for label, i in (("ceiling", 2), ("legs multiplied", 1)):
+            hit = next((r for r in grid if r[i] >= tick), None)
+            L.append(f"First time the {label} reached the ticket price: {clock(hit[0]) if hit else 'never'}.  ")
+        L += ["", "| Time | Legs multiplied | Ceiling | Legs without a quote |", "|---|---|---|---|"]
+        L += [f"| {clock(t)} | {x * 100:.4f}% | {c * 100:.2f}% | {n} |" for t, x, c, n in grid[::6][:20]] + [""]
     OUT.write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
