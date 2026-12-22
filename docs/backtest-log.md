@@ -510,3 +510,8 @@ Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: 
 - `ticket_legs.py`: six tickets from one trader. The $186,916 winner (paid 1 in 130) couldn't have been worth more than about
   1 in 480 before the games, so it was almost certainly bought after they started. That one ticket is all of the
   trader's profit; the rest is about -$13,900.
+- `combo_odds.py`: 662 random combos with every leg priced just before the buy (588 more left out for a missing leg price).
+  Legs in different games: the combo costs about the same as the legs multiplied (typical markup 2%, 5% at 8+ legs).
+  One game: 11% dearer, but legs there help each other, so some of that is fair. Too few wins here to judge results;
+  the 494k sample above does that. So the visible markup is small, and most of the 14% loss isn't explained by it.
+  Likely reason, not tested: buyers stack popular favorites and overs that are each a bit dear, and small gaps multiply.
