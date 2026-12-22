@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T00:20+00:00",
+ "generated_at": "2026-12-22T01:19+00:00",
  "tax_rate": 0.3,
  "books": [
   {
@@ -11,6 +11,7 @@
    "settled": 78,
    "open": 2,
    "version": "crypto-v2",
+   "section": "",
    "next_results_by": "2026-12-25T23:00+00:00"
   },
   {
@@ -22,6 +23,7 @@
    "settled": 48,
    "open": 2,
    "version": "gold-v2",
+   "section": "",
    "next_results_by": "2026-12-22T23:00+00:00"
   },
   {
@@ -33,6 +35,7 @@
    "settled": 79,
    "open": 4,
    "version": "eth-v1",
+   "section": "",
    "next_results_by": "2026-12-22T23:00+00:00"
   },
   {
@@ -44,6 +47,7 @@
    "settled": 79,
    "open": 4,
    "version": "btc-tod-v1",
+   "section": "",
    "next_results_by": "2026-12-22T23:00+00:00"
   },
   {
@@ -55,7 +59,32 @@
    "settled": 79,
    "open": 4,
    "version": "eth-tod-v1",
+   "section": "",
    "next_results_by": "2026-12-22T23:00+00:00"
+  },
+  {
+   "id": "bitcoin_weekend",
+   "name": "WATCHING: Bitcoin 5pm, weekends only (new lead 12/21, paper only)",
+   "short": "BTC weekends (watching)",
+   "bankroll": 1000.0,
+   "starting_bankroll": 1000.0,
+   "settled": 0,
+   "open": 0,
+   "version": "btc-weekend-v1",
+   "section": "watching",
+   "next_results_by": ""
+  },
+  {
+   "id": "gold_no",
+   "name": "WATCHING: Gold 5pm, NO bets with PAXG price fix (new lead 12/21, paper only)",
+   "short": "Gold NO (watching)",
+   "bankroll": 1000.0,
+   "starting_bankroll": 1000.0,
+   "settled": 0,
+   "open": 0,
+   "version": "gold-no-v1",
+   "section": "watching",
+   "next_results_by": ""
   },
   {
    "id": "crypto_upside",
@@ -66,6 +95,7 @@
    "settled": 119,
    "open": 0,
    "version": "crypto-upside-v1",
+   "section": "",
    "next_results_by": ""
   },
   {
@@ -77,6 +107,7 @@
    "settled": 10,
    "open": 0,
    "version": "crypto-upside-alts-v1",
+   "section": "",
    "next_results_by": ""
   },
   {
@@ -88,6 +119,7 @@
    "settled": 1,
    "open": 0,
    "version": "core-cpi-v1",
+   "section": "",
    "next_results_by": ""
   }
  ]

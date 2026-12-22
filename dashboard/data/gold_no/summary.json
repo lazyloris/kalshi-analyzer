@@ -1,0 +1,59 @@
+{
+ "book": "gold_no",
+ "name": "WATCHING: Gold 5pm, NO bets with PAXG price fix (new lead 12/21, paper only)",
+ "short": "Gold NO (watching)",
+ "kind": "crypto",
+ "unit": "$",
+ "starting_bankroll": 1000.0,
+ "generated_at": "2026-12-22T01:19+00:00",
+ "strategy_version": "gold-no-v1",
+ "rules": {
+  "MIN_EDGE": 0.08,
+  "MIN_PRICE": 0.05,
+  "MAX_PRICE": 0.75,
+  "MAX_SPREAD": 0.1,
+  "MIN_LEAD_HOURS": 3.5,
+  "MAX_POSITIONS_PER_EVENT": 2,
+  "STAKE_DOLLARS": 10.0,
+  "MAX_LEAD_HOURS": 36.5
+ },
+ "strategy": "model",
+ "model": {
+  "fallback_vol": 0.18,
+  "asset": "PAXG-USD",
+  "vol_mult": 0.75
+ },
+ "markets": [
+  "KXGOLDD"
+ ],
+ "bankroll": 1000.0,
+ "open_exposure": 0,
+ "totals": {
+  "n": 0
+ },
+ "open_count": 0,
+ "open_mark_pnl": 0,
+ "open_marked": 0,
+ "open_expected_pnl": 0,
+ "upcoming": [],
+ "breakdowns": {
+  "city": {},
+  "side": {},
+  "edge": {},
+  "price": {},
+  "days_ahead": {},
+  "bracket_distance": {},
+  "bracket_type": {},
+  "cause": {},
+  "version": {}
+ },
+ "calibration": [],
+ "forecast_accuracy": [],
+ "suggestions": [
+  {
+   "priority": 0,
+   "text": "Only 0 settled trades. Wait for 20+ before changing any rule."
+  }
+ ],
+ "bankroll_curve": []
+}
