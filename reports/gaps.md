@@ -1,6 +1,6 @@
 # Gap research round 3: backtests
 
-Run 2026-12-22 05:49 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
+Run 2026-12-22 23:10 UTC. Rules and pass bars are in `kalshi_analyzer/backtest/gaps.py`,
 fixed before the data was looked at. Taker fills at the hourly quote, Kalshi taker fee, $10 a trade.
 
 ## New coins: crypto upside NO
@@ -273,3 +273,16 @@ By year (first row): 2025 +$97.01 (+3.6%, 116 tr), 2026 +$556.64 (+4.2%, 762 tr)
 | Both together | 1786 | 97% | +$1050.78 | +3.2% | 6.28 | +$582.04 | +$468.74 | +$94.77 |
 
 By year (first row): 2025 +$143.60 (+4.3%, 140 tr), 2026 +$253.53 (+1.9%, 768 tr)
+
+## Crypto upside NO: enter later in the day
+
+**Verdict:** FAIL: no later entry met the bar.
+
+| Strategy | Trades | Won | P&L | Return per $ | t | 1st half | 2nd half | Worst dip |
+|---|---|---|---|---|---|---|---|---|
+| Enter 4h before the close (now) | 878 | 98% | +$955.07 | +3.7% | 5.84 | +$297.66 | +$657.41 | +$138.33 |
+| Enter 3h before the close | 772 | 97% | +$628.68 | +2.8% | 3.1 | +$299.04 | +$329.64 | +$87.90 |
+| Enter 2h before the close | 615 | 94% | −$31.22 | -0.2% | -0.12 | −$88.10 | +$56.88 | +$265.11 |
+| Enter 1h before the close | 350 | 96% | +$102.42 | +1.0% | 0.65 | −$30.14 | +$132.56 | +$151.65 |
+
+By year (first row): 2025 +$110.40 (+3.2%, 116 tr), 2026 +$844.67 (+3.8%, 762 tr)
