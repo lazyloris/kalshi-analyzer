@@ -414,3 +414,36 @@ Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: 
 - All side by side: +$945 on ~3.4x the money, +3.2%/$, worst drop $144, first half -$37.
 - Conclusion: stick with Crypto upside NO alone. A loss is not a sign the next trades will lose (losses are
   rare and scattered), so switching after one mostly swaps a tested rule for weaker ones.
+
+## 2026-12-21 — Loosen the old crypto books (bitcoin, ethereum, *_tod, bitcoin_fav)
+
+- **FAIL (nothing to switch on).** Owner asked whether the old Bitcoin book (and other old books, not crypto
+  upside or SOL/XRP) can be loosened. `tune_old.py`, offline on the backtest-data release (2025-03-22 to
+  2026-12-20): 630 settings per coin (vol x0.4-0.75, 30-day or hour-by-hour vol, edge 3-16c, YES/NO/both,
+  price bands, 4h/8h entry) plus 37 favorite bands. Judged older (before 2026-03-13) vs newer separately.
+- Current settings: BTC 30-day vol -2.9% old / +4.9% new; BTC hourly-vol -3.3% / +8.8%; ETH -5.7% / +4.0%.
+  Loosening to a 3c edge is worse on both coins. NO-only (the side winning on paper now) loses on older data
+  on every model (-2.6 to -5.3%).
+- Only family positive on both halves and both coins: hour-by-hour vol, **YES only, 4h before** (BTC +8.6% old
+  / +9.7% new, ETH +3.1% / +11.3%; t 1.5-1.7 on older data). But two thirds of its trades are inside the
+  bitcoin_fav bands, and it lost every slice since 2026-10-15 (BTC -$14 to -$31), same as bitcoin_fav. It is the
+  favorites idea again, picked from 1,260 tries. Don't promote; at most a note for the 01-16 review.
+- bitcoin_fav bands: 0.80-0.88 best on both halves (+5.7% / +8.1%); 0.93-0.96 is fading (ETH +0.4% newer).
+- Gold not tested: the release has no KXGOLDD history (paper book only, 48 trades, all NO).
+- **Follow-up, more filters (offline, 1,080 settings: market blend, max gap, weekday/weekend, vol regime, news
+  days).** Lead: **Bitcoin weekends only** (Sat/Sun 5pm, 30-day vol x0.4, 8c, both sides): older +9.5% (182 tr,
+  t 2.6), newer +10.1% (167, t 2.6), positive since 10-15; same rule on weekdays loses on older data. Mostly
+  Sundays; ETH weekend weak (+3%). 12c minimum edge (owner question): not better on the bitcoin book (backtest
+  8-12c bucket was the best newer bucket, +9.7%); keep 8c.
+
+## 2026-12-21 — Gold 5pm ladder (KXGOLDD), first backtest of the gold paper book
+
+- `gold_bt.py` + `gold_bt.yml` (Actions; PAXG-USD from Coinbase as the price; Kalshi gold dailies only start
+  2026-03-24, so halves = before/after 2026-08-05). All strikes are "above" ladders.
+- Current paper settings (vol x0.5, 8c, both sides): 890 tr, +10.2%/$, t 3.1, but halves +16.7% / +4.5% (t 1.0),
+  worst drop $327 at $10 stakes. Edge is all on NO ("gold won't get above X"): +16.2% / +6.4%; YES ~ -1.5%.
+- 821 of 1,210 settings positive in both halves. Steadiest: vol x0.75 with PAXG basis correction, 8c, NO only,
+  price <= 75c: +17.8% (145 tr, t 3.0) / +15.6% (205 tr, t 2.1). Best-on-first-half picks mostly fell apart in
+  the second half (overfit), so treat any single setting with caution. Only 9 months, one regime.
+- Months at current settings: Apr +$189, May -$36, Jun +$425, Jul +$90, Aug -$108, Sep -$47, Oct +$199, Nov +$173,
+  Dec +$17. Verdict: LEAD, not a pass. Candidate watching book: gold NO-only + basis.
