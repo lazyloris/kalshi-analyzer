@@ -71,6 +71,9 @@ footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
 .pc-btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; font-size: 13px; color: var(--ink-2); }
 .pc-btns button { padding: 6px 10px; }
 .pc-btns button[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
+.pc-whatif { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin: 0 0 8px; font-size: 13px; color: var(--ink-2); }
+.pc-whatif input { width: 80px; font: inherit; font-size: 16px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); }
+.pc-whatif span { color: var(--muted); font-size: 12px; }
 .pc-note { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
 .pc-note b { color: var(--ink); }
 :root { --pc-mark: var(--ink-2); }
@@ -101,9 +104,9 @@ footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
     <div class="pc-btns" role="group" aria-label="Projection">
       <span>Projection:</span><button data-d="0">Off</button><button data-d="30">Next month</button><button data-d="365">Next year</button>
     </div>
+    <label class="pc-whatif">What if each bet were $<input id="whatIf" type="number" min="1" max="10000" step="1" inputmode="decimal" aria-label="Bet size for the projection"><span id="whatIfNote"></span></label>
     <div id="curve"></div>
     <p class="pc-note" id="curveNote"></p>
-    <div id="curveChanges"></div>
   </div>
 
   <h2>Why trades won or lost</h2>
@@ -260,7 +263,7 @@ function table(head, rows, numCols = []) {
 }
 
 // Running profit of settled trades, with a projection toggle (saved on this device).
-let projDays = +(store("projDays") || 0), curveArgs = null;
+let projDays = +(store("projDays") || 0), curveArgs = null, whatIfBook = null;
 function drawCurve(trades, s) {
   curveArgs = [trades, s];
   const done = trades.filter(t => t.status === "settled" && t.closed_at).sort((a, b) => a.closed_at.localeCompare(b.closed_at));
@@ -288,14 +291,18 @@ function drawCurve(trades, s) {
   const proj = projFrom((useRecent ? recent : done).map(t => ({day: dayOf(t), pnl: +t.pnl, cost: +t.cost})), 1, lastDay);
   document.querySelectorAll(".pc-btns button").forEach(b => { b.setAttribute("aria-pressed", +b.dataset.d === projDays);
     b.onclick = () => { projDays = +b.dataset.d; store("projDays", String(projDays)); drawCurve(...curveArgs); }; });
-  profitChart($("curve"), pts, proj, projDays, marks);
-  $("curveChanges").innerHTML = marks.length ? `<p class="pc-note" style="margin-top:12px"><b>Rule changes</b> (numbered lines on the graph). Compare how it did before and after each one.</p>` + changesTable(pts, marks)
-    : `<p class="pc-note">No rule changes yet. When this book's rules change, a numbered line marks it here with results before and after.</p>`;
-  const stake = s.rules && s.rules.STAKE_DOLLARS;
+  // What-if bet size: starts at this book's real bet size; typing another amount rescales the projection only.
+  const stake = (s.rules && s.rules.STAKE_DOLLARS) || 10, wi = $("whatIf");
+  if (whatIfBook !== s.book) { whatIfBook = s.book; wi.value = stake; }
+  const bet = +wi.value > 0 ? +wi.value : stake, k = bet / stake;
+  wi.oninput = () => { if (!projDays && +wi.value > 0) { projDays = 30; store("projDays", "30"); } drawCurve(...curveArgs); };
+  $("whatIfNote").textContent = bet === stake ? `(today's bet size)` : `(today: $${stake}. This only changes the projection)`;
+  const sim = proj && {...proj, perDay: proj.perDay * k, sdDay: proj.sdDay * k};
+  profitChart($("curve"), pts, sim, projDays);
   $("curveNote").innerHTML = !projDays ? "Tap Next month or Next year to add a projection." :
     !proj ? "A projection needs at least 10 settled trades over a week or more." :
-    projText(proj, projDays) + ` It updates after every settled bet, so it moves up or down with results. Dashed line: expected path. Shaded: that likely range. Based on this book's ${proj.trades} settled paper trades over ${proj.days} days` + (useRecent ? " since the last rule change" : lastMark ? " (all rules; switches to the newest rules after 30 bets)" : "") +
-    (stake ? `, at the same $${stake} bets` : "") + `. It assumes past results keep going. The range covers normal luck only: if the edge stops working, losses can be bigger.`;
+    projText(sim, projDays) + ` It updates after every settled bet, so it moves up or down with results. Dashed line: expected path. Shaded: that likely range. Based on this book's ${proj.trades} settled paper trades over ${proj.days} days` + (useRecent ? " since the last rule change" : "") +
+    `, scaled to $${bet} bets` + `. It assumes past results keep going. The range covers normal luck only: if the edge stops working, losses can be bigger.`;
 }
 
 // Profit chart with optional projection (next month / next year). Plain SVG, no libraries.
