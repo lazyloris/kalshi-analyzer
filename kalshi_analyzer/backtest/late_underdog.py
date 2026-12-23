@@ -42,6 +42,8 @@ from . import sports_scores as SC
 K = C.KALSHI_API
 DAYS = 75
 EVENTS_CAP = 300
+# Round 2 (12-23, after round 1 had only 96 NBA / 34 college judged bets; rules and bars unchanged): more games.
+CAPS = {"KXNBAGAME": 1500, "KXNCAAMBGAME": 1500}
 HOURS = 4
 OUT_JSON = C.DASHBOARD_DATA / "late_underdog.json"
 OUT_MD = C.ROOT / "reports" / "late_underdog.md"
@@ -99,21 +101,24 @@ def candles(series, m):
 def fetch_series(series, deadline, keep_events=None):
     name = f"late_{series}"
     cached = D._load(name, {"markets": {}, "candles": {}})
-    if not cached.get("listed"):
+    cap = CAPS.get(series, EVENTS_CAP)
+    if not cached.get("listed") or (keep_events is None and cached.get("cap", EVENTS_CAP) != cap) or \
+            (keep_events is not None and cached.get("keep") != len(keep_events)):
         rows = list_settled(series)
         by_ev = defaultdict(list)
         for r in rows.values():
             by_ev[r["event_ticker"]].append(r)
         evs = sorted(by_ev, key=lambda e: by_ev[e][0]["close_time"])
-        if keep_events is None and len(evs) > EVENTS_CAP:
-            step = len(evs) / EVENTS_CAP
-            evs = [evs[int(k * step)] for k in range(EVENTS_CAP)]
+        if keep_events is None and len(evs) > cap:
+            step = len(evs) / cap
+            evs = [evs[int(k * step)] for k in range(cap)]
         for ev in evs:
             if keep_events is not None and ev.split("-", 1)[1] not in keep_events:
                 continue
             for m in by_ev[ev]:
                 cached["markets"][m["ticker"]] = m
         cached["listed"] = dt.date.today().isoformat()
+        cached["cap"], cached["keep"] = cap, len(keep_events) if keep_events is not None else None
         D._save(name, cached)
     todo = [m for t, m in cached["markets"].items() if t not in cached["candles"]]
     D.log(f"{series}: {len(cached['markets'])} markets, {len(todo)} need candles")
@@ -141,6 +146,10 @@ def fetch(deadline):
         g = fetch_series(game, deadline)
         keep = {e.split("-", 1)[1] for e in {m["event_ticker"] for m in g["markets"].values()}}
         fetch_series(spread, deadline, keep_events=keep)
+    # soccer winner markets + candles (same downloader and cache names as sports.py, so sports_scores can reuse them)
+    for sr in S.discover():
+        if sr["sport"] == "soccer" and sr["kind"] == "winner" and time.time() < deadline:
+            S.fetch_one(sr, deadline)
 
 
 # ---------------------------------------------------------------- score
@@ -318,7 +327,7 @@ def score():
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
     if what in ("fetch", "all"):
-        fetch(time.time() + 75 * 60)
+        fetch(time.time() + 270 * 60)
     if what in ("score", "all"):
         score()
 
