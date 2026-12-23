@@ -515,3 +515,19 @@ Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: 
   One game: 11% dearer, but legs there help each other, so some of that is fair. Too few wins here to judge results;
   the 494k sample above does that. So the visible markup is small, and most of the 14% loss isn't explained by it.
   Likely reason, not tested: buyers stack popular favorites and overs that are each a bit dear, and small gaps multiply.
+
+## 2026-12-22: Crypto upside NO, entering later, and a hole in our price history
+
+- Why: BTC rose 6.5% between 1pm and 5pm ET and all three live bets lost. Owner asked for a later-entry test.
+- **Entering 3, 2 or 1 hours before the close: FAIL** (`late_entry.py`, rules set first). Losses per 100 bets: 2.2 at 4h, 3.0 at 3h,
+  5.8 at 2h, 5.1 at 1h; break-even is about 5.4. Later entries must bet on strikes closer to the price.
+- **Data hole, fixed.** The cached history only had strikes within 4% of the price 8 hours before the close, so some jump-day
+  bets were missing. `full_ladder.py` fetched all 5pm strikes up to 8% above (none failed) and added 12-17 to 12-22.
+  The rule goes from +3.7%/$ (878 bets, 17 losses) to **+3.4%/$ (968 bets, 21 losses, t 5.1)**, +2.4% at 1c worse.
+  Older entries in this log (one per coin, hedging, bet sizing, price-drop) used the old data and are a little flattering.
+- **Jump days are the risk.** 14 coin-days rose 3%+ after 1pm ET. The rule bet on 4 of them and lost all 6 bets; on most
+  others the buy-sell gap was wider than 3c, so it stayed out. Gaps are tighter now, so don't count on that. With no gap limit: +2.1%/$.
+- With $30 per coin per day shared: +3.6%/$, worst drop $63 vs $136, worst day -$59 vs -$89.
+- **Paper since 11-17 is about break-even**: 122 bets, 7 losses. Same dates in the backtest: 103 bets, 4 losses, +1.9%/$. The paper
+  bot's second pass (about 1:18pm ET) added most of the 36 extra bets, with 3 of the 7 losses and -$6 in total.
+- Verdict: the edge is probably real but about +2%/$, too thin to restart real money on. The official paper test stays FAILED.
