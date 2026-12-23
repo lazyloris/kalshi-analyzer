@@ -2,8 +2,6 @@ name: Sports test - late game, NO on the losing team
 
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-sredks]
     paths: [kalshi_analyzer/backtest/late_underdog.py, kalshi_analyzer/backtest/edge_map.py, .github/workflows/late_underdog.yml]
 
 permissions:
@@ -71,5 +69,5 @@ jobs:
           git add reports/late_underdog.md dashboard/data/late_underdog.json reports/edge_map.md dashboard/data/edge_map.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "late underdog results $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0; sleep 5; done
+          for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0; sleep 5; done
           exit 1

@@ -308,7 +308,7 @@ def soccer(cells, seen):
     series = [s for s in (D._load("sports_series", None) or {}).get("series") or []
               if s["sport"] == "soccer" and s["kind"] in ("winner", "totals") and not S.EXCLUDE_RE.search(s["ticker"])]
     used = 0
-    winner_ev, totals_ev = {}, defaultdict(list)     # (game day, home, away) -> markets
+    winner_ev, totals_ev, series_of = {}, defaultdict(list), {}     # (game day, home, away) -> markets
     for s in series:
         data = D._load(f"sports_{s['ticker']}", None)
         if not data or not data["markets"]:
@@ -337,9 +337,13 @@ def soccer(cells, seen):
                         mk["draw"] = m
                     else:
                         kal_home = SCK.is_home(sub, home, away)
-                        mk["home" if kal_home != flip else "away"] = m
-                if len(mk) == 3:
+                        side = "home" if kal_home != flip else "away"
+                        if side in mk:
+                            mk["clash"] = True      # both teams matched the same side (look-alike names): skip the game
+                        mk[side] = m
+                if len(mk) == 3 and "clash" not in mk:
                     winner_ev[gk] = (g, mk, data["candles"])
+                    series_of[gk] = s["ticker"]
             else:
                 for m in ms:
                     if S._line(m) is not None:
@@ -349,7 +353,8 @@ def soccer(cells, seen):
         g, mk, cand = winner_ev[gk]
         used += 1
         lg = g["lg"]
-        aligned = SCK.align_goals(g, mk, cand)
+        aligned = SCK.align_goals(g, mk, cand, totals_ev.get(gk, []))
+        afrac = sum(1 for a in aligned if a[1] is not None) / len(aligned) if aligned else 1.0
         n_goals += len(aligned)
         n_aligned += sum(1 for a in aligned if a[1] is not None)
         offs += SCK.offsets(aligned, g)
@@ -371,7 +376,7 @@ def soccer(cells, seen):
             lead = min(abs(diff), 3)
             leadl = f"lead {lead}{'+' if lead == 3 else ''}" if lead else "level"
             total = sc["home"] + sc["away"]
-            extra = {"lg": lg, "tier": "top" if lg in LU.TOP else "other",
+            extra = {"lg": lg, "tier": "top" if lg in LU.TOP else "other", "afrac": afrac, "series": series_of.get(gk, ""),
                      "fav_leads": None if fav is None or not diff else (fav == ("home" if diff > 0 else "away"))}
             if diff:
                 roles = {"leader": "home" if diff > 0 else "away", "trailer": "away" if diff > 0 else "home", "draw": "draw"}

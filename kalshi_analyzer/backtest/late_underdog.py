@@ -201,8 +201,11 @@ def soccer():
                 if re.search(r"tie|draw", sub, re.I):
                     continue
                 kal_home = SCK.is_home(sub, home, away)
-                mk["home" if kal_home != flip else "away"] = m
-            if len(mk) < 2:
+                side = "home" if kal_home != flip else "away"
+                if side in mk:
+                    mk["clash"] = True      # both teams matched the same side (look-alike names): skip the game
+                mk[side] = m
+            if len(mk) < 2 or "clash" in mk:
                 continue
             matched += 1
             final = {"home": sum(1 for _, t in g["goals"] if t == "home"), "away": sum(1 for _, t in g["goals"] if t == "away")}

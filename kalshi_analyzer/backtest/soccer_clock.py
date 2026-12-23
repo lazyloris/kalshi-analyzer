@@ -30,16 +30,34 @@ def _at(series, ts, max_age=180):
     return best
 
 
-def align_goals(g, mk, cand):
-    """[(team, aligned ts or None, (lo, hi) search window)] for each ESPN goal, in order."""
+def _totals_jump(totals, k, lo, hi):
+    """Time the 'over k+0.5 goals' market jumped to ~certain inside [lo, hi] (the (k+1)th goal), else None.
+    Needed when a goal barely moves the win prices (e.g. a third goal at 2-0)."""
+    for m, cand in totals:
+        line = S._line(m)
+        if line is None or abs(line - (k + 0.5)) > 1e-6:
+            continue
+        ser = _mids(cand.get(m["ticker"]))
+        for t, v in ser:
+            if lo <= t <= hi and v >= 0.9:
+                b = _at(ser, t - 120)
+                if b is not None and b < 0.75:
+                    return t
+    return None
+
+
+def align_goals(g, mk, cand, totals=()):
+    """[(team, aligned ts or None, (lo, hi) search window)] for each ESPN goal, in order.
+    totals: [(market, candles)] for the game's total-goals markets (a second way to time a goal)."""
     out = []
     ser = {r: _mids(cand.get(mk[r]["ticker"])) for r in ("home", "away") if r in mk}
     for mnt, team in g["goals"]:
         e = SC.clock_ts(g["kickoff"], mnt)
         lo, hi = e + SEARCH[0], e + SEARCH[1]
         other = "away" if team == "home" else "home"
+        k = len(out)                       # goals before this one
         if team not in ser or other not in ser:
-            out.append((team, None, (lo, hi)))
+            out.append((team, _totals_jump(totals, k, lo, hi), (lo, hi)))
             continue
         moves = []
         for t, v in ser[team]:
@@ -52,7 +70,7 @@ def align_goals(g, mk, cand):
             moves.append((t, (v - b1) + (b2 - a2)))
         top = max((m for _, m in moves), default=0)
         if top < MIN_JUMP:
-            out.append((team, None, (lo, hi)))
+            out.append((team, _totals_jump(totals, k, lo, hi), (lo, hi)))
             continue
         t_goal = next(t for t, m in moves if m >= max(MIN_JUMP, 0.6 * top))
         out.append((team, t_goal, (lo, hi)))
