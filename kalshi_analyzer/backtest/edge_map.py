@@ -22,6 +22,11 @@ PRE-REGISTERED before any of this data was looked at. Don't tune the cells or ba
     margin now, bucketed, split by X leading/trailing, YES and NO.
   Quotes: Kalshi 1-minute candles, <= 2 min old (soccer 5), spread <= 6c, price 3-97c. Taker fee, $10 a bet, held to the
     end. One bet per game per cell (the first sample in it).
+  REVISED 12-23 after the first run, BEFORE any cell was picked to trade (two timing biases found, cells/bars unchanged):
+    soccer goals are now timed from the Kalshi price jump (soccer_clock.py; the minute-based clock dropped samples with
+    a goal in the gap and faked "no more goals" wins: 49% won vs a 32% real base rate); samples at the estimate + 4 min,
+    no goal in the 12 min before. Basketball: a 1-min candle shows a basket only 60 s later (measured: +0.0c at the
+    play, +3.4c one candle later), so now no score change in the last 180 s and quotes <= 60 s old.
   Selection (discovery): >= 60 bets and >= +3% per $. CONFIRMED if the holdout also has >= 40 bets, >= +2% per $ and
     stays > 0 at 1c worse. Many cells are tried, so a confirmed cell is a lead for a paper book, not proof.
 """
@@ -40,6 +45,7 @@ from . import late_underdog as LU
 from . import sports as S
 from . import sports_odds as O
 from . import sports_scores as SC
+from . import soccer_clock as SCK
 
 ESPN_BB = {"nba": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba",
            "college": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball"}
@@ -48,6 +54,8 @@ OUT_MD = C.ROOT / "reports" / "edge_map.md"
 SPLIT = 0.6
 DISC_N, DISC_ROI, HOLD_N, HOLD_ROI = 60, 0.03, 40, 0.02
 PMIN, PMAX, MAX_SPREAD = 0.03, 0.97, 0.06
+SHIFT = 240          # soccer: sample 4 min after the minute-based estimate (the clock runs early)
+CLOCK_NOTE = {}
 
 
 # ---------------------------------------------------------------- fetch
@@ -255,12 +263,14 @@ def basketball(lg, cells, seen):
         last_change, prev = None, None
         idx = 0
         for t in range(start, tl[-1][0], 60):
-            while idx + 1 < len(tl) and tl[idx + 1][0] <= t - 30:
+            while idx + 1 < len(tl) and tl[idx + 1][0] <= t:
                 idx += 1
                 if (tl[idx][3], tl[idx][4]) != prev:
                     last_change, prev = tl[idx][0], (tl[idx][3], tl[idx][4])
             p = tl[idx]
-            if p[1] > half or (last_change and t - last_change < 45):
+            # 12-23 lag check: a 1-min candle shows a basket only once its time is >= 60 s after the play. So: no score
+            # change in the last 180 s and quotes <= 60 s old -> the price has seen everything we know, and vice versa.
+            if p[1] > half or (last_change and t - last_change < 180):
                 continue
             left = (half - p[1]) * per_len + p[2]
             if left >= TL_EDGES[-1] or left <= 0:
@@ -271,7 +281,7 @@ def basketball(lg, cells, seen):
                 mx = margin[side[code]]
                 # winner: from the leader's market only (the trailer's market mirrors it)
                 if mx > 0:
-                    c = S._quote_at(gd["candles"].get(wm["ticker"]), t, max_age=120)
+                    c = S._quote_at(gd["candles"].get(wm["ticker"]), t, max_age=60)
                     for sd_ in ("yes", "no"):
                         pr = side_quote(c, sd_)
                         if pr is not None:
@@ -279,7 +289,7 @@ def basketball(lg, cells, seen):
                                 wm["result"] == sd_, {"lg": lg})
                 for sm in spreads[key].get(code, []):
                     need = float(sm["floor"]) - mx
-                    c = S._quote_at(sd["candles"].get(sm["ticker"]), t, max_age=120)
+                    c = S._quote_at(sd["candles"].get(sm["ticker"]), t, max_age=60)
                     for sd_ in ("yes", "no"):
                         pr = side_quote(c, sd_)
                         if pr is not None:
@@ -326,7 +336,7 @@ def soccer(cells, seen):
                     if re.search(r"tie|draw", sub, re.I):
                         mk["draw"] = m
                     else:
-                        kal_home = O.sim(sub, home) >= O.sim(sub, away)
+                        kal_home = SCK.is_home(sub, home, away)
                         mk["home" if kal_home != flip else "away"] = m
                 if len(mk) == 3:
                     winner_ev[gk] = (g, mk, data["candles"])
@@ -334,30 +344,28 @@ def soccer(cells, seen):
                 for m in ms:
                     if S._line(m) is not None:
                         totals_ev[gk].append((m, data["candles"]))
-    for gk in set(winner_ev) | set(totals_ev):
-        g = (winner_ev.get(gk) or (None,))[0]
-        if g is None:
-            g = next(x for x in by_day[gk[0]] if x["home"] == gk[1] and x["away"] == gk[2])
+    offs, n_goals, n_aligned = [], 0, 0
+    for gk in winner_ev:
+        g, mk, cand = winner_ev[gk]
         used += 1
         lg = g["lg"]
+        aligned = SCK.align_goals(g, mk, cand)
+        n_goals += len(aligned)
+        n_aligned += sum(1 for a in aligned if a[1] is not None)
+        offs += SCK.offsets(aligned, g)
         pre = {}
-        if gk in winner_ev:
-            _, mk, cand = winner_ev[gk]
-            for r in ("home", "away"):
-                q = S._quote_at(cand.get(mk[r]["ticker"]), g["kickoff"] - 600, max_age=1800)
-                pre[r] = (q[1] + q[2]) / 2 if q else None
+        for r in ("home", "away"):
+            q = S._quote_at(cand.get(mk[r]["ticker"]), g["kickoff"] - 600, max_age=1800)
+            pre[r] = (q[1] + q[2]) / 2 if q else None
         fav = None
         if pre.get("home") is not None and pre.get("away") is not None:
             fav = "home" if pre["home"] >= pre["away"] else "away"
         for minute in range(50, 90):
-            sc = {"home": 0, "away": 0}
-            for mnt, team in g["goals"]:
-                if mnt < minute:
-                    sc[team] += 1
-            last = max((mnt for mnt, _ in g["goals"] if mnt < minute), default=0)
-            if minute - last < 12:
+            ts = SC.clock_ts(g["kickoff"], minute) + SHIFT
+            st = SCK.state_at(aligned, ts, quiet_s=12 * 60)
+            if st is None:
                 continue
-            ts = SC.clock_ts(g["kickoff"], minute) + 600
+            sc, _ = st
             mb = bucket(minute, MIN_EDGES, MIN_LAB)
             diff = sc["home"] - sc["away"]
             lead = min(abs(diff), 3)
@@ -365,34 +373,35 @@ def soccer(cells, seen):
             total = sc["home"] + sc["away"]
             extra = {"lg": lg, "tier": "top" if lg in LU.TOP else "other",
                      "fav_leads": None if fav is None or not diff else (fav == ("home" if diff > 0 else "away"))}
-            if gk in winner_ev:
-                _, mk, cand = winner_ev[gk]
-                if diff:
-                    roles = {"leader": "home" if diff > 0 else "away", "trailer": "away" if diff > 0 else "home", "draw": "draw"}
-                elif fav:
-                    roles = {"favorite": fav, "underdog": "away" if fav == "home" else "home", "draw": "draw"}
-                else:
-                    roles = {}
-                for role, r in roles.items():
-                    m = mk[r]
-                    if D._ts(m["close_time"]) < ts:
-                        continue
-                    c = S._quote_at(cand.get(m["ticker"]), ts, max_age=300)
-                    for sd_ in ("yes", "no"):
-                        pr = side_quote(c, sd_)
-                        if pr is not None:
-                            add(cells, seen, ("soccer", "winner", f"{role} {sd_.upper()}", mb, leadl), gk, ts, pr, m["result"] == sd_, extra)
-            for m, cand in totals_ev.get(gk, []):
+            if diff:
+                roles = {"leader": "home" if diff > 0 else "away", "trailer": "away" if diff > 0 else "home", "draw": "draw"}
+            elif fav:
+                roles = {"favorite": fav, "underdog": "away" if fav == "home" else "home", "draw": "draw"}
+            else:
+                roles = {}
+            for role, r in roles.items():
+                m = mk[r]
+                if D._ts(m["close_time"]) < ts:
+                    continue
+                c = S._quote_at(cand.get(m["ticker"]), ts, max_age=180)
+                for sd_ in ("yes", "no"):
+                    pr = side_quote(c, sd_)
+                    if pr is not None:
+                        add(cells, seen, ("soccer", "winner", f"{role} {sd_.upper()}", mb, leadl), gk, ts, pr, m["result"] == sd_, extra)
+            for m, tcand in totals_ev.get(gk, []):
                 need = S._line(m) - total
                 if need <= 0 or D._ts(m["close_time"]) < ts:
                     continue
                 nl = f"{need:g} more" if need < 3 else "3+ more"
-                c = S._quote_at(cand.get(m["ticker"]), ts, max_age=300)
+                c = S._quote_at(tcand.get(m["ticker"]), ts, max_age=180)
                 for sd_ in ("yes", "no"):
                     pr = side_quote(c, sd_)
                     if pr is not None:
                         add(cells, seen, ("soccer", "totals", f"goals {nl} {sd_.upper()}", mb, "level" if not diff else "lead 1" if lead == 1 else "lead 2+"),
                             gk, ts, pr, m["result"] == sd_, extra)
+    offs.sort()
+    CLOCK_NOTE["soccer"] = (f"{n_aligned}/{n_goals} goals timed from the price jump; median {offs[len(offs) // 2] / 60:+.1f} min vs the "
+                            f"minute-based estimate (middle half {offs[len(offs) // 4] / 60:+.1f} to {offs[3 * len(offs) // 4] / 60:+.1f})") if offs else "no goals aligned"
     D.log(f"soccer: {used} games used")
     return used
 
@@ -451,10 +460,28 @@ def score():
             calib[k][2] += t["won"]
     cal = [{"sport": k[0], "market": k[1], "band": f"{k[2] * 10}-{k[2] * 10 + 10}c", "n": v[0],
             "price": round(v[1] / v[0], 3), "won": round(v[2] / v[0], 3)} for k, v in sorted(calib.items())]
+    # families: one idea over ALL time buckets (first chance per game), the cleanest answer to "is there an edge"
+    fam = defaultdict(dict)
+    for cell, trs in cells.items():
+        fk = (cell[0], cell[1], cell[2], cell[4])
+        for t in trs:
+            if t["event"] not in fam[fk] or t["ts"] < fam[fk][t["event"]]["ts"]:
+                fam[fk][t["event"]] = t
+    families = []
+    for fk, by_game in fam.items():
+        trs = list(by_game.values())
+        if len(trs) < 80:
+            continue
+        a = stats([t for t in trs if t["date"] < cut[fk[0]]])
+        b = stats([t for t in trs if t["date"] >= cut[fk[0]]])
+        families.append({"sport": fk[0], "market": fk[1], "bet": fk[2], "state": fk[3], "all": stats(trs), "disc": a, "hold": b,
+                         "by_tier": split_by(trs, "tier") if fk[0] == "soccer" else None,
+                         "by_league": split_by(trs, "lg") if fk[0] == "soccer" else None})
+    families.sort(key=lambda f: -(f["all"]["roi"] or -9))
     sel = sorted([r for r in rows if r["selected"]], key=lambda r: -(r["hold"]["roi"] or -9))
     conf = [r for r in sel if r["confirmed"]]
     out = {"generated_at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"), "games_used": used, "cells": len(rows),
-           "bets": len(dates), "split_dates": cut, "selected": sel, "confirmed": conf, "calibration": cal,
+           "bets": len(dates), "split_dates": cut, "clock": CLOCK_NOTE, "selected": sel, "confirmed": conf, "calibration": cal, "families": families,
            "verdict": (f"{len(conf)} of {len(sel)} discovery winners held up on unseen games" if sel else "No cell made +3% in discovery")}
     OUT_JSON.write_text(json.dumps(out, indent=1))
     write_md(out, rows)
@@ -467,6 +494,7 @@ def pct(x):
 
 def write_md(o, rows):
     L = ["# In-game edge map (real scores)", "", f"**{o['verdict']}.**", "",
+         f"Clock checks: {o.get('clock')}.", "",
          f"Games used: {o['games_used']}. {o['cells']} cells, {o['bets']} bets. Holdout starts: {o['split_dates']}.", "",
          "## Discovery winners, checked on the holdout (★ = confirmed)", "",
          "| Sport | Market | Bet | Time | State | Disc bets | Disc per $ | Hold bets | Hold won | Hold avg price | Hold per $ | Hold 1c worse |",
@@ -483,6 +511,12 @@ def write_md(o, rows):
             for name in ("by_tier", "by_fav_leads", "by_league"):
                 for k, v in r[name].items():
                     L.append(f"| {name[3:]}: {LU.LEAGUE_NAMES.get(k, k)} | {v['n']} | {v['win']} | {pct(v['roi'])} |")
+    L += ["", "## Whole ideas, all minutes pooled (first chance per game; both halves must agree)", "",
+          "| Sport | Market | Bet | State | Bets | Won | Avg price | Per $ | 1c worse | First 60% | Last 40% |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for f in o["families"]:
+        a = f["all"]
+        L.append(f"| {f['sport']} | {f['market']} | {f['bet']} | {f['state']} | {a['n']} | {a['win']} | {a['price']} | {pct(a['roi'])} | "
+                 f"{pct(a['roi1'])} | {pct(f['disc']['roi'])} | {pct(f['hold']['roi'])} |")
     L += ["", "## Owner's ideas, every cell (all games)", ""]
     for title, f in (("Soccer: NO on the trailing team", lambda r: r["sport"] == "soccer" and r["bet"] == "trailer NO"),
                      ("Soccer: no 2 more goals (NO, 1.5 more)", lambda r: r["sport"] == "soccer" and r["bet"] == "goals 1.5 more NO"),

@@ -11,6 +11,8 @@ PRE-REGISTERED before any of this data was fetched or looked at. Don't tune the 
     Minutes 60/70/75/80/85, down by 1 or 2+, with and without "no goal in the 15 min before" (that filter
     guards against stale prices right after a goal, which faked profits on 12-18).
     JUDGED: down by 1+, minute 80, no goal in the last 15 min.
+  REVISED 12-23 (before results were read for picking): goal times now come from the Kalshi price jump
+    (soccer_clock.py), sampled 4 min after the minute estimate; the minute-only clock let samples see goals early.
   Basketball (NBA + men's college; Kalshi keeps no scores, so "trailing" = the team's game-winner YES <= 35c at
     entry). Buy NO on that team's spread market ("X wins by over N") at the line whose NO ask is closest to 90c,
     inside 85-95c (owner bets about 90%: "10% wins"). One bet per game per entry time.
@@ -39,6 +41,7 @@ from . import gaps as G
 from . import sports as S
 from . import sports_odds as O
 from . import sports_scores as SC
+from . import soccer_clock as SCK
 
 K = C.KALSHI_API
 DAYS = 75
@@ -197,27 +200,27 @@ def soccer():
                 sub = (titles.get(m["ticker"]) or ["", ""])[1]
                 if re.search(r"tie|draw", sub, re.I):
                     continue
-                kal_home = O.sim(sub, home) >= O.sim(sub, away)
+                kal_home = SCK.is_home(sub, home, away)
                 mk["home" if kal_home != flip else "away"] = m
             if len(mk) < 2:
                 continue
             matched += 1
             final = {"home": sum(1 for _, t in g["goals"] if t == "home"), "away": sum(1 for _, t in g["goals"] if t == "away")}
+            aligned = SCK.align_goals(g, mk, data["candles"])
             for minute in MINUTES:
-                score = {"home": 0, "away": 0}
-                for mnt, team in g["goals"]:
-                    if mnt < minute:
-                        score[team] += 1
+                ts = SC.clock_ts(g["kickoff"], minute) + 240
+                st = SCK.state_at(aligned, ts)
+                if st is None:
+                    continue
+                score, last = st
                 diff = score["home"] - score["away"]
                 if diff == 0:
                     continue
-                last = max((mnt for mnt, _ in g["goals"] if mnt < minute), default=0)
-                quiet = minute - last >= 15
+                quiet = last is None or ts - last >= 15 * 60
                 trailer = "away" if diff > 0 else "home"
                 m = mk[trailer]
                 cs = data["candles"].get(m["ticker"])
-                ts = SC.clock_ts(g["kickoff"], minute)
-                q = S._quote_at(cs, ts, max_age=300)
+                q = S._quote_at(cs, ts, max_age=180)
                 if not q or q[2] - q[1] > 0.05 or D._ts(m["close_time"]) < ts:
                     continue
                 tr = bet("no", round(1 - q[1], 4), m["result"] == "no", ts, ev, 90 - minute)
