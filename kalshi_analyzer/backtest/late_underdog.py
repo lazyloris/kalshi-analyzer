@@ -49,6 +49,7 @@ OUT_JSON = C.DASHBOARD_DATA / "late_underdog.json"
 OUT_MD = C.ROOT / "reports" / "late_underdog.md"
 LEAGUES = {"nba": ("KXNBAGAME", "KXNBASPREAD"), "college": ("KXNCAAMBGAME", "KXNCAAMBSPREAD")}
 KS = (45, 30, 20, 10)
+GAME_MIN = {"nba": 140, "college": 125}   # rough tip-off to final, for the pre-game price only
 BANDS = {"80-90c": (0.80, 0.90), "85-95c (owner)": (0.85, 0.95), "95-99c": (0.95, 0.99)}
 MINUTES = (60, 70, 75, 80, 85)
 
@@ -170,6 +171,7 @@ def soccer():
     series = [s for s in (D._load("sports_series", None) or {}).get("series") or []
               if s["sport"] == "soccer" and s["kind"] == "winner" and not S.EXCLUDE_RE.search(s["ticker"])]
     trades, matched = defaultdict(list), 0
+    detail = []          # every bet with league, team strength and final score (owner 12-22: "where the losses came from")
     for s in series:
         data = D._load(f"sports_{s['ticker']}", None)
         if not data or not data["markets"]:
@@ -199,6 +201,7 @@ def soccer():
             if len(mk) < 2:
                 continue
             matched += 1
+            final = {"home": sum(1 for _, t in g["goals"] if t == "home"), "away": sum(1 for _, t in g["goals"] if t == "away")}
             for minute in MINUTES:
                 score = {"home": 0, "away": 0}
                 for mnt, team in g["goals"]:
@@ -211,17 +214,27 @@ def soccer():
                 quiet = minute - last >= 15
                 trailer = "away" if diff > 0 else "home"
                 m = mk[trailer]
+                cs = data["candles"].get(m["ticker"])
                 ts = SC.clock_ts(g["kickoff"], minute)
-                q = S._quote_at(data["candles"].get(m["ticker"]), ts, max_age=300)
+                q = S._quote_at(cs, ts, max_age=300)
                 if not q or q[2] - q[1] > 0.05 or D._ts(m["close_time"]) < ts:
                     continue
                 tr = bet("no", round(1 - q[1], 4), m["result"] == "no", ts, ev, 90 - minute)
                 if not tr:
                     continue
+                pre = S._quote_at(cs, g["kickoff"] - 600, max_age=1800)
+                pre_p = round((pre[1] + pre[2]) / 2, 3) if pre else None
+                info = {"league": g["lg"], "tier": "top" if g["lg"] in TOP else "other", "pre": pre_p,
+                        "strength": strength(pre_p), "minute": minute, "down": min(abs(diff), 2), "quiet": quiet}
+                tr = {**tr, **info}
                 for down in ("1+", min(abs(diff), 2)):
                     trades[(minute, down, False)].append(tr)
                     if quiet:
                         trades[(minute, down, True)].append(tr)
+                if quiet:
+                    detail.append({**info, "date": G.iso(ts), "game": f"{g['home']} vs {g['away']}", "trailing": g[trailer],
+                                   "score_then": f"{score['home']}-{score['away']}", "final": f"{final['home']}-{final['away']}",
+                                   "paid": tr["price"], "won": tr["won"], "pnl": round(tr["pnl"], 2)})
     rows = []
     for minute in MINUTES:
         for down in ("1+", 1, 2):
@@ -232,8 +245,49 @@ def soccer():
                 sm.pop("curve", None)
                 sm.update(rule=f"minute {minute}", band=f"down {down}", judged=judged)
                 rows.append(sm)
-    return {"key": "soccer", "name": "Soccer: NO on the losing team late", "rows": rows,
-            "note": f"Real goal times from ESPN; {matched} Kalshi games matched to scores."}
+    breakdowns = []
+    for minute in (70, 80, 85):
+        base = trades[(minute, "1+", True)]
+        for title, key, order in ((f"By league, minute {minute}", "league", None),
+                                  (f"Top leagues vs the rest, minute {minute}", "tier", ("top", "other")),
+                                  (f"By the losing team's pre-game strength, minute {minute}", "strength", STRENGTHS)):
+            groups = defaultdict(list)
+            for t in base:
+                groups[t[key]].append(t)
+            names = order or sorted(groups, key=lambda k: -len(groups[k]))
+            out = []
+            for k in names:
+                sm = S.summary(LEAGUE_NAMES.get(k, k), "", groups.get(k, []))
+                sm.pop("curve", None)
+                sm["losses"] = sum(1 for t in groups.get(k, []) if not t["won"])
+                out.append(sm)
+            breakdowns.append({"title": title + " (down 1+, no goal in last 15 min)", "rows": out})
+    losses = sorted((d for d in detail if not d["won"] and d["minute"] == 80), key=lambda d: d["date"], reverse=True)
+    return {"key": "soccer", "name": "Soccer: NO on the losing team late", "rows": rows, "breakdowns": breakdowns,
+            "losses": losses, "detail_count": len(detail),
+            "note": f"Real goal times from ESPN; {matched} Kalshi games matched to scores. Strength = the losing team's "
+                    f"Kalshi win price 10 min before kick-off. Top leagues = {', '.join(LEAGUE_NAMES[x] for x in sorted(TOP))}."}
+
+
+def strength(p):
+    if p is None:
+        return "unknown"
+    return "big underdog (<25c)" if p < 0.25 else "underdog (25-45c)" if p < 0.45 else "favorite (45c+)"
+
+
+STRENGTHS = ("favorite (45c+)", "underdog (25-45c)", "big underdog (<25c)", "unknown")
+TOP = {"eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions"}
+LEAGUE_NAMES = {"eng.1": "Premier League", "eng.2": "Championship", "eng.3": "League One", "eng.4": "League Two",
+                "eng.5": "National League", "esp.1": "La Liga", "esp.2": "La Liga 2", "ita.1": "Serie A", "ita.2": "Serie B",
+                "ger.1": "Bundesliga", "ger.2": "2. Bundesliga", "fra.1": "Ligue 1", "fra.2": "Ligue 2", "ned.1": "Eredivisie",
+                "por.1": "Primeira Liga", "sco.1": "Scottish Prem", "bel.1": "Belgian Pro League", "tur.1": "Turkish Super Lig",
+                "gre.1": "Greek Super League", "usa.1": "MLS", "mex.1": "Liga MX", "bra.1": "Brazil Serie A",
+                "arg.1": "Argentina Primera", "swe.1": "Allsvenskan", "nor.1": "Eliteserien", "den.1": "Danish Superliga",
+                "sui.1": "Swiss Super League", "aut.1": "Austrian Bundesliga", "pol.1": "Ekstraklasa", "jpn.1": "J1 League",
+                "kor.1": "K League 1", "chn.1": "Chinese Super League", "uefa.champions": "Champions League",
+                "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League",
+                "conmebol.libertadores": "Libertadores", "conmebol.sudamericana": "Sudamericana", "eng.fa": "FA Cup",
+                "eng.league_cup": "League Cup", "esp.copa_del_rey": "Copa del Rey"}
 
 
 def team_of(ticker):
@@ -279,6 +333,10 @@ def basketball(lg):
                     if best:
                         tr = bet("no", best[0], best[1]["result"] == "no", ts, key, k)
                         if tr:
+                            pre = S._quote_at(gd["candles"].get(wm["ticker"]), int(end_est - GAME_MIN[lg] * 60 - 600), max_age=1800)
+                            pre_p = round((pre[1] + pre[2]) / 2, 3) if pre else None
+                            tr.update(pre=pre_p, strength=strength(pre_p), team=team, line=best[1].get("floor"),
+                                      win_then=q[2], game=key)
                             trades[(k, band)].append(tr)
     rows = []
     for k in KS:
@@ -289,8 +347,24 @@ def basketball(lg):
             sm.pop("curve", None)
             sm.update(rule=f"{k} min left", band=band, judged=judged)
             rows.append(sm)
+    breakdowns = []
+    for k in (30, 20, 10):
+        groups = defaultdict(list)
+        for t in trades[(k, "85-95c (owner)")]:
+            groups[t["strength"]].append(t)
+        out = []
+        for g in STRENGTHS:
+            sm = S.summary(g, "", groups.get(g, []))
+            sm.pop("curve", None)
+            sm["losses"] = sum(1 for t in groups.get(g, []) if not t["won"])
+            out.append(sm)
+        breakdowns.append({"title": f"By the losing team's pre-game strength, {k} min left (NO at 85-95c)", "rows": out})
+    losses = [{"date": t["date"], "league": lg, "game": t["game"], "trailing": t["team"], "pre": t["pre"],
+               "score_then": f"win price {t['win_then']:.2f}", "final": f"covered {t['line']}", "paid": t["price"]}
+              for t in sorted(trades[(20, "85-95c (owner)")], key=lambda t: t["date"], reverse=True) if not t["won"]]
     name = "NBA" if lg == "nba" else "Men's college basketball"
     return {"key": lg, "name": f"{name}: NO on the losing team covering a spread", "rows": rows,
+            "breakdowns": breakdowns, "losses": losses,
             "note": f"{len(winners)} games. Clock: Kalshi's expected end minus a median {gap / 60:.0f} min gap to the real end."}
 
 
@@ -319,6 +393,21 @@ def score():
             L.append(f"| {r['name']} | {r['trades']} | {r['win_rate']:.1%} | {r['avg_price']:.3f} | {S.pct(r['roi'])} | "
                      f"{S.pct(r['roi_1c'])} | {r['t']} | {r['first_half']:+.0f}/{r['second_half']:+.0f} | ${r['max_drawdown']:.0f} |")
         L.append("")
+        for b in s.get("breakdowns", []):
+            L += [f"### {b['title']}", "", "| Group | Bets | Losses | Won | Avg price | Per $ | Per $ at 1c worse | Profit |",
+                  "|---|---|---|---|---|---|---|---|"]
+            for r in b["rows"]:
+                if r["trades"]:
+                    L.append(f"| {r['name']} | {r['trades']} | {r['losses']} | {r['win_rate']:.1%} | {r['avg_price']:.3f} | "
+                             f"{S.pct(r['roi'])} | {S.pct(r['roi_1c'])} | ${r['pnl']:+.2f} |")
+            L.append("")
+        if s.get("losses") is not None:
+            L += ["### Every loss in the judged rule (the losing team came back)", "",
+                  "| Date | League | Game | Losing team | Pre-game price | Then | Final | Paid |", "|---|---|---|---|---|---|---|---|"]
+            for d in s["losses"]:
+                L.append(f"| {d['date']} | {LEAGUE_NAMES.get(d['league'], d['league'])} | {d['game']} | {d['trailing']} | "
+                         f"{d['pre'] if d['pre'] is not None else '-'} | {d['score_then']} | {d['final']} | {d['paid']} |")
+            L.append("")
     OUT_MD.write_text("\n".join(L))
     for s in secs:
         D.log(f"{s['name']}: {s['verdict']['text']}")
