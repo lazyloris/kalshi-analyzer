@@ -2,7 +2,6 @@ name: Sports test - late game, NO on the losing team
 
 on:
   workflow_dispatch:
-    paths: [kalshi_analyzer/backtest/late_underdog.py, kalshi_analyzer/backtest/edge_map.py, .github/workflows/late_underdog.yml]
 
 permissions:
   contents: write
