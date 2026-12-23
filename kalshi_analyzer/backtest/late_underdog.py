@@ -23,6 +23,7 @@ Read-only paper research; nothing here trades.
 """
 import datetime as dt
 import json
+import os
 import re
 import statistics
 import sys
@@ -416,7 +417,7 @@ def score():
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
     if what in ("fetch", "all"):
-        fetch(time.time() + 270 * 60)
+        fetch(time.time() + float(os.environ.get("LATE_BUDGET_MIN", "270")) * 60)
     if what in ("score", "all"):
         score()
 

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-sredks]
-    paths: [kalshi_analyzer/backtest/late_underdog.py, .github/workflows/late_underdog.yml]
+    paths: [kalshi_analyzer/backtest/late_underdog.py, kalshi_analyzer/backtest/edge_map.py, .github/workflows/late_underdog.yml]
 
 permissions:
   contents: write
@@ -40,8 +40,13 @@ jobs:
             tar -xf /tmp/sports_cache.tar --skip-old-files -C data && rm /tmp/sports_cache.tar
           fi
           ls data/backtest_cache | wc -l
-      - name: Backtest
+      - name: Backtest (owner's late-game rules)
+        env:
+          LATE_BUDGET_MIN: "130"
         run: python -m kalshi_analyzer.backtest.late_underdog all
+      - name: Edge map (real score timelines, every state)
+        if: ${{ !cancelled() }}
+        run: python -m kalshi_analyzer.backtest.edge_map all --budget 150
       - name: Save downloads
         if: always()
         uses: actions/cache/save@v4
@@ -54,7 +59,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd data && tar -cf /tmp/sports_cache.tar $(cd backtest_cache && ls | grep -E '^(sports_|late_|espn_games)' | sed 's|^|backtest_cache/|')
+          cd data && tar -cf /tmp/sports_cache.tar $(cd backtest_cache && ls | grep -E '^(sports_|late_|espn)' | sed 's|^|backtest_cache/|')
           ls -lh /tmp/sports_cache.tar
           gh release view backtest-data >/dev/null 2>&1 || gh release create backtest-data --title "Backtest data (downloaded history)" --notes "Raw history used by the backtests; not a software release." --latest=false
           gh release upload backtest-data /tmp/sports_cache.tar --clobber
@@ -63,7 +68,7 @@ jobs:
         run: |
           git config user.name "kalshi-paper-bot"
           git config user.email "kalshi-paper-bot@users.noreply.github.com"
-          git add reports/late_underdog.md dashboard/data/late_underdog.json 2>/dev/null || true
+          git add reports/late_underdog.md dashboard/data/late_underdog.json reports/edge_map.md dashboard/data/edge_map.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "late underdog results $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0; sleep 5; done
