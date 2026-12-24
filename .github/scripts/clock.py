@@ -13,7 +13,7 @@ REPO = os.environ["GITHUB_REPOSITORY"]
 TARGETS = {"favorites.yml": (12, 15), "cpi_book.yml": (5, 0)}
 # workflow file -> (every N minutes, at minute offset) counted from midnight UTC. Skipped if a run of it
 # (any trigger) already started in this slot or is still running.
-PERIODIC = {"hourly.yml": (60, 17), "arb_scan.yml": (360, 7), "sports_edge.yml": (180, 40)}
+PERIODIC = {"hourly.yml": (60, 17), "arb_scan.yml": (360, 7), "sports_edge.yml": (180, 40), "sports_paper.yml": (180, 5)}
 RUN_MINUTES = 345
 
 
