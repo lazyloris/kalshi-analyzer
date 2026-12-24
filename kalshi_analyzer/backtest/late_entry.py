@@ -8,72 +8,73 @@ The strikes are picked fresh at each hour, so a later entry bets on strikes clos
 PASS, all of these: 100+ bets; +2% per $ or better; t >= 3.3 with same-day bets as one result (60+ ideas tried so far);
   both halves profitable; still profitable at 1c worse; and safer than the 4h entry: profit / worst drop 1.25x or better.
 Reported, not judged: $30 per coin per day shared; no-trend win chance (past moves over the same hours, made symmetric);
-  days the coin jumped 3%+ between 1pm and 5pm; days when no strike in the cache reaches 3c or less, because the cache only
-  holds strikes within about 4% of the price 8 hours before the close, so jump days can be missing strikes.
+  days the coin jumped 3%+ between 1pm and 5pm.
+RERUN 12-22 on the complete history from full_ladder.py, same rules and bar. The first run used a cache that lacked the
+strikes to bet on for most jump days (bets on 1 of 12), so it flattered every entry time.
 The 4h history has been studied many times and the hours overlap, so a pass here only earns a new paper test.
 """
 import bisect
-import datetime as dt
+import gzip
+import json
 import math
 import statistics
 from collections import defaultdict
 
 from .. import config as C
-from . import data as D
-from . import engine as E
 from . import gaps as G
 from .payer_scan import bet, day_t
 
 OUT_MD = C.ROOT / "reports" / "late_entry.md"
+FULL = C.ROOT / "reports" / "upside_full_ladder.json.gz"
 HOURS = (4, 3, 2, 1)
 STAKE = 30.0
 
 
-def load():
-    out, cover = [], defaultdict(lambda: [0, 0])
-    for s, prod in (("KXBTCD", "BTC-USD"), ("KXETHD", "ETH-USD")):
-        px = {int(k): v for k, v in D._load(f"coinbase_close_{prod}", {}).items()}
-        hrs = sorted(px)
-        at = lambda ts: E._price_at(px, hrs, ts)
-        data = D._load(f"kalshi_{s}", None)
-        ladder = defaultdict(list)
-        for t, cs in data["candles"].items():
-            m = data["markets"].get(t)
-            if m and m["strike_type"] == "greater" and m["result"] in ("yes", "no") and m.get("close_time"):
-                close = D._ts(m["close_time"])
-                if dt.datetime.fromtimestamp(close, G.ET).hour == 17:
-                    ladder[close].append((float(m["floor"]), cs, m["result"] == "yes"))
-        info = {}
-        for close in ladder:
-            for h in HOURS:
-                a, b = at(close - h * 3600), at(close)
-                past = [(at(close - k * 86400 - h * 3600), at(close - k * 86400)) for k in range(1, 31)]
-                past = [math.log(y / x) for x, y in past if x and y]
+def moves(spots):
+    """{(coin, close, hour): (price then, usual move size, move in those units)} plus the no-trend pool per hour."""
+    info, pools = {}, {}
+    for h in HOURS:
+        zs = []
+        for coin in ("KXBTCD", "KXETHD"):
+            days = sorted(c for s, c in spots if s == coin)
+            past = []
+            for close in days:
+                a, b = spots[coin, close][HOURS.index(h)], spots[coin, close][4]
                 if a and b and len(past) >= 20:
-                    vol = math.sqrt(statistics.fmean(r * r for r in past))
-                    info[close, h] = (a, vol, math.log(b / a) / vol, b / a - 1)
-        for h in HOURS:
-            zs = [v[2] for (c, k), v in info.items() if k == h]
-            pool = sorted(zs + [-z for z in zs])
-            for close, ms in ladder.items():
-                spot, vol, _, _ = info.get((close, h), (None,) * 4)
-                jump = (info.get((close, 4)) or (0, 0, 0, None))[3]
-                raw = []
-                for k, cs, yes in ms:
-                    last = [c for c in cs if close - (h + 1) * 3600 <= c[0] <= close - h * 3600]
-                    raw.append((k, last[-1][1] if last else None))
-                    q = E.quote(cs, close - h * 3600, max_age_h=1)
-                    if not q or not 0.03 <= q[0] < 0.12 or q[1] - q[0] > 0.03 + 1e-9:
-                        continue
-                    fair = None
-                    if spot:
-                        z = math.log(k / spot) / vol
-                        fair = 1 - (len(pool) - bisect.bisect_right(pool, z)) / len(pool)
-                    out.append({"h": h, "coin": s, "date": G.iso(close), "price": 1 - q[0], "won": not yes, "fair": fair,
-                                "jump": jump, "dist": k / spot - 1 if spot else None})
-                top = max(raw)
-                cover[h][0] += 1
-                cover[h][1] += top[1] is not None and top[1] > 0.03
+                    vol = math.sqrt(statistics.fmean(r * r for r in past[-30:]))
+                    z = math.log(b / a) / vol
+                    info[coin, close, h] = (a, vol)
+                    zs.append(z)
+                if a and b:
+                    past.append(math.log(b / a))
+        pools[h] = sorted(zs + [-z for z in zs])
+    return info, pools
+
+
+def load():
+    """Complete strike history (full_ladder.py). The first version used the cache, which lacked strikes on jump days."""
+    d = json.loads(gzip.decompress(FULL.read_bytes()))
+    spots = {(k.split("|")[0], int(k.split("|")[1])): v for k, v in d["spots"].items()}
+    info, pools = moves(spots)
+    out, days = [], defaultdict(set)
+    for coin, close, k, yes, qs in d["rows"]:
+        at = spots[coin, close]
+        jump = at[4] / at[0] - 1 if at[4] else None
+        for h, q in zip(d["hours"], qs):
+            if not q:
+                continue
+            days[h].add((coin, close))
+            if not 0.03 <= q[0] < 0.12 or q[1] - q[0] > 0.03 + 1e-9:
+                continue
+            i, fair = info.get((coin, close, h)), None
+            if i:
+                z = math.log(k / i[0]) / i[1]
+                fair = 1 - (len(pools[h]) - bisect.bisect_right(pools[h], z)) / len(pools[h])
+            out.append({"h": h, "coin": coin, "date": G.iso(close), "price": 1 - q[0], "won": not yes, "fair": fair,
+                        "jump": jump, "k": k, "dist": k / at[HOURS.index(h)] - 1})
+    big = {c for c, v in spots.items() if v[4] and v[4] / v[0] - 1 >= 0.03}
+    cover = {h: (len(big), len({(c["coin"], c["date"]) for c in out if c["h"] == h and (c["jump"] or 0) >= 0.03}), len(days[h])) for h in HOURS}
+    print(f"{d['not_fetched']} strikes could not be fetched; {len(spots)} coin-days, {len(big)} with a 3%+ jump")
     return out, cover
 
 
@@ -111,7 +112,7 @@ def run():
         L.append(f"| {h} | {s['trades']} | {s['losses']} | {100 * s['losses'] / s['trades']:.1f} | {even:.1f} | {G.pct(s['roi'])} | {s['t']} | {G.pct(w['roi'])} | "
                  f"{G.money(s['pnl'])} | {G.money(s['max_drawdown'])} | {G.money(s['worst_day'])} | {G.money(s['first_half'])} | {G.money(s['second_half'])} | "
                  f"{'now' if h == 4 else 'PASS' if ok[h] else 'FAIL'} |")
-    L += ["", "## Not judged: extra checks", "", "| Hours | Shared $30 per coin: per $ | worst drop | worst day | No-trend per $ | Strike above price | Bets on 3%+ jump days | losses | profit | Days cache may miss strikes |",
+    L += ["", "## Not judged: extra checks", "", "| Hours | Shared $30 per coin: per $ | worst drop | worst day | No-trend per $ | Strike above price | Bets on 3%+ jump days | losses | profit | 3%+ jump coin-days with a bet |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     for h in HOURS:
         sh = stats("", by[h], shared=True)[0]
@@ -124,6 +125,19 @@ def run():
         L.append(f"| {h} | {G.pct(sh['roi'])} | {G.money(sh['max_drawdown'])} | {G.money(sh['worst_day'])} | {G.pct(pay / cost - 1)} | "
                  f"{statistics.median(c['dist'] for c in f) * 100:.1f}% | {len(j)} | {sum(not c['won'] for c in j)} | {G.money(sum(t['pnl'] for t in trades(j)))} | "
                  f"{cover[h][1]} of {cover[h][0]} |")
+    best = {}
+    for c in by[4]:
+        key = (c["coin"], c["date"])
+        if key not in best or c["k"] > best[key]["k"]:
+            best[key] = c
+    one = stats("", list(best.values()))[0]
+    L += ["", f"Highest strike per coin per day at 4h: {one['trades']} bets, {one['losses']} losses, {G.pct(one['roi'])}/$, t {one['t']}, "
+          f"worst drop {G.money(one['max_drawdown'])}, worst day {G.money(one['worst_day'])}."]
+    yr = defaultdict(lambda: [0, 0, 0.0, 0.0])
+    for c, t in zip(by[4], res[4][1]):
+        y = yr[c["date"][:4] + (" H1" if c["date"][5:7] < "07" else " H2")]
+        y[0] += 1; y[1] += not c["won"]; y[2] += t["pnl"]; y[3] += t["cost"]
+    L += ["", "4h by half year: " + "; ".join(f"{k}: {v[0]} bets, {v[1]} losses, {G.pct(v[2] / v[3])}/$" for k, v in sorted(yr.items())) + "."]
     lost = {h: {(c["coin"], c["date"]) for c in by[h] if not c["won"]} for h in HOURS}
     L += ["", "Coin-days the 4h entry lost: " + str(len(lost[4])) + ". Of those, also lost at " +
           ", ".join(f"{h}h: {len(lost[4] & lost[h])}" for h in (3, 2, 1)) + ". New losing coin-days at " +
