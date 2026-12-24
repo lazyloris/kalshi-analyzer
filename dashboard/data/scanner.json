@@ -1,297 +1,294 @@
 {
- "generated_at": "2026-12-21T20:42+00:00",
- "series_scanned": 111,
- "quotes": 147429,
- "holdout_from": "2026-11-11",
+ "generated_at": "2026-12-24T17:57+00:00",
+ "series_scanned": 97,
+ "quotes": 123018,
+ "holdout_from": "2026-11-10",
  "categories": [
   {
    "category": "Sports",
-   "series": 79,
-   "quotes": 131661,
+   "series": 53,
+   "quotes": 109688,
    "fade": {
-    "trades": 7571,
-    "pnl": -698.63,
-    "roi": -0.0097,
+    "trades": 6557,
+    "pnl": -704.05,
+    "roi": -0.0113,
     "roi_ci": [
-     -0.0145,
-     -0.0054
+     -0.0155,
+     -0.0057
     ],
-    "win_rate": 0.941
+    "win_rate": 0.939
    },
    "favorite": {
-    "trades": 2280,
-    "pnl": -576.53,
-    "roi": -0.0264,
+    "trades": 1975,
+    "pnl": -451.14,
+    "roi": -0.0238,
     "roi_ci": [
-     -0.0381,
-     -0.0147
+     -0.0355,
+     -0.0106
     ],
-    "win_rate": 0.9
+    "win_rate": 0.903
    },
    "corrected_holdout": {
-    "trades": 1343,
-    "pnl": -672.76,
-    "roi": -0.0491,
+    "trades": 1362,
+    "pnl": -754.14,
+    "roi": -0.0537,
     "roi_ci": [
-     -0.0979,
-     0.0038
+     -0.1176,
+     0.0204
     ],
-    "win_rate": 0.404
+    "win_rate": 0.33
    },
    "calibration": [
     {
      "bucket": "0c+",
-     "n": 2409,
+     "n": 2048,
      "market": 0.02,
-     "actual": 0.018
+     "actual": 0.017
     },
     {
      "bucket": "3c+",
-     "n": 4764,
+     "n": 3863,
      "market": 0.043,
-     "actual": 0.038
+     "actual": 0.041
     },
     {
      "bucket": "6c+",
-     "n": 4878,
+     "n": 3896,
      "market": 0.077,
-     "actual": 0.078
+     "actual": 0.08
     },
     {
      "bucket": "10c+",
-     "n": 4614,
+     "n": 3684,
      "market": 0.123,
      "actual": 0.122
     },
     {
      "bucket": "15c+",
-     "n": 6643,
-     "market": 0.195,
-     "actual": 0.2
+     "n": 5341,
+     "market": 0.196,
+     "actual": 0.203
     },
     {
      "bucket": "25c+",
-     "n": 5076,
-     "market": 0.296,
-     "actual": 0.308
+     "n": 4078,
+     "market": 0.297,
+     "actual": 0.31
     },
     {
      "bucket": "35c+",
-     "n": 6460,
+     "n": 5270,
      "market": 0.422,
-     "actual": 0.435
+     "actual": 0.436
     },
     {
      "bucket": "50c+",
-     "n": 5422,
+     "n": 4163,
      "market": 0.57,
-     "actual": 0.588
+     "actual": 0.583
     },
     {
      "bucket": "65c+",
-     "n": 2748,
-     "market": 0.697,
-     "actual": 0.7
+     "n": 2070,
+     "market": 0.696,
+     "actual": 0.695
     },
     {
      "bucket": "75c+",
-     "n": 2742,
+     "n": 1922,
      "market": 0.798,
-     "actual": 0.797
+     "actual": 0.785
     },
     {
      "bucket": "85c+",
-     "n": 1357,
+     "n": 931,
      "market": 0.873,
-     "actual": 0.863
+     "actual": 0.849
     },
     {
      "bucket": "90c+",
-     "n": 1012,
+     "n": 716,
      "market": 0.919,
-     "actual": 0.919
+     "actual": 0.918
     },
     {
      "bucket": "94c+",
-     "n": 593,
+     "n": 563,
      "market": 0.953,
-     "actual": 0.97
+     "actual": 0.977
     },
     {
      "bucket": "97c+",
-     "n": 282,
-     "market": 0.979,
-     "actual": 0.982
+     "n": 262,
+     "market": 0.978,
+     "actual": 0.996
     }
    ]
   },
   {
    "category": "Commodities",
-   "series": 6,
-   "quotes": 8507,
+   "series": 4,
+   "quotes": 4953,
    "fade": {
-    "trades": 317,
-    "pnl": -23.76,
-    "roi": -0.0079,
+    "trades": 215,
+    "pnl": -0.65,
+    "roi": -0.0003,
     "roi_ci": [
-     -0.0299,
-     0.0117
+     -0.0271,
+     0.022
     ],
-    "win_rate": 0.946
+    "win_rate": 0.953
    },
    "favorite": {
-    "trades": 492,
-    "pnl": -40.87,
-    "roi": -0.0087,
+    "trades": 302,
+    "pnl": -73.86,
+    "roi": -0.0255,
     "roi_ci": [
-     -0.0307,
-     0.0094
+     -0.0542,
+     0.0021
     ],
-    "win_rate": 0.929
+    "win_rate": 0.914
    },
    "corrected_holdout": {
-    "trades": 93,
-    "pnl": -31.07,
-    "roi": -0.034,
+    "trades": 56,
+    "pnl": -9.77,
+    "roi": -0.0178,
     "roi_ci": [
-     -0.159,
-     0.0883
+     -0.139,
+     0.0874
     ],
-    "win_rate": 0.699
+    "win_rate": 0.768
    },
    "calibration": [
     {
      "bucket": "0c+",
-     "n": 248,
+     "n": 163,
      "market": 0.02,
-     "actual": 0.016
+     "actual": 0.006
     },
     {
      "bucket": "3c+",
-     "n": 271,
-     "market": 0.04,
-     "actual": 0.033
+     "n": 158,
+     "market": 0.041,
+     "actual": 0.025
     },
     {
      "bucket": "6c+",
-     "n": 138,
-     "market": 0.078,
-     "actual": 0.072
+     "n": 91,
+     "market": 0.076,
+     "actual": 0.066
     },
     {
      "bucket": "10c+",
-     "n": 137,
-     "market": 0.121,
-     "actual": 0.095
+     "n": 74,
+     "market": 0.12,
+     "actual": 0.108
     },
     {
      "bucket": "15c+",
-     "n": 211,
-     "market": 0.196,
-     "actual": 0.161
+     "n": 111,
+     "market": 0.193,
+     "actual": 0.126
     },
     {
      "bucket": "25c+",
-     "n": 177,
-     "market": 0.3,
-     "actual": 0.282
+     "n": 89,
+     "market": 0.298,
+     "actual": 0.303
     },
     {
      "bucket": "35c+",
-     "n": 220,
-     "market": 0.424,
-     "actual": 0.418
+     "n": 96,
+     "market": 0.428,
+     "actual": 0.385
     },
     {
      "bucket": "50c+",
-     "n": 244,
-     "market": 0.57,
-     "actual": 0.586
+     "n": 107,
+     "market": 0.569,
+     "actual": 0.533
     },
     {
      "bucket": "65c+",
-     "n": 204,
+     "n": 93,
      "market": 0.698,
-     "actual": 0.711
+     "actual": 0.71
     },
     {
      "bucket": "75c+",
-     "n": 234,
-     "market": 0.805,
-     "actual": 0.846
+     "n": 105,
+     "market": 0.802,
+     "actual": 0.781
     },
     {
      "bucket": "85c+",
-     "n": 159,
-     "market": 0.872,
-     "actual": 0.874
+     "n": 80,
+     "market": 0.876,
+     "actual": 0.838
     },
     {
      "bucket": "90c+",
-     "n": 176,
-     "market": 0.919,
-     "actual": 0.92
+     "n": 98,
+     "market": 0.921,
+     "actual": 0.908
     },
     {
      "bucket": "94c+",
-     "n": 245,
+     "n": 143,
      "market": 0.956,
-     "actual": 0.971
+     "actual": 0.958
     },
     {
      "bucket": "97c+",
-     "n": 306,
-     "market": 0.978,
-     "actual": 0.99
+     "n": 232,
+     "market": 0.979,
+     "actual": 0.996
     }
    ]
   },
   {
    "category": "Climate and Weather",
-   "series": 4,
-   "quotes": 3200,
+   "series": 3,
+   "quotes": 2389,
    "fade": {
-    "trades": 100,
-    "pnl": 27.02,
-    "roi": 0.0284,
+    "trades": 101,
+    "pnl": 26.82,
+    "roi": 0.0278,
     "roi_ci": [
-     0.0053,
-     0.0495
+     0.0061,
+     0.0489
     ],
     "win_rate": 0.98
    },
    "favorite": {
-    "trades": 27,
-    "pnl": -5.24,
-    "roi": -0.0203,
+    "trades": 22,
+    "pnl": 13.41,
+    "roi": 0.0637,
     "roi_ci": [
-     -0.106,
-     0.0613
+     0.0532,
+     0.0749
     ],
-    "win_rate": 0.926
+    "win_rate": 1.0
    },
    "corrected_holdout": {
-    "trades": 10,
-    "pnl": 11.49,
-    "roi": 0.1229,
-    "roi_ci": [
-     0.08,
-     0.1649
-    ],
+    "trades": 9,
+    "pnl": 10.84,
+    "roi": 0.1288,
+    "roi_ci": null,
     "win_rate": 1.0
    },
    "calibration": [
     {
      "bucket": "0c+",
-     "n": 239,
+     "n": 244,
      "market": 0.018,
-     "actual": 0.017
+     "actual": 0.012
     },
     {
      "bucket": "3c+",
-     "n": 78,
-     "market": 0.041,
-     "actual": 0.026
+     "n": 80,
+     "market": 0.04,
+     "actual": 0.013
     },
     {
      "bucket": "6c+",
@@ -307,27 +304,27 @@
     },
     {
      "bucket": "15c+",
-     "n": 42,
-     "market": 0.19,
-     "actual": 0.143
+     "n": 45,
+     "market": 0.189,
+     "actual": 0.133
     },
     {
      "bucket": "25c+",
-     "n": 26,
-     "market": 0.297,
-     "actual": 0.231
+     "n": 27,
+     "market": 0.296,
+     "actual": 0.222
     },
     {
      "bucket": "35c+",
-     "n": 20,
+     "n": 21,
      "market": 0.42,
-     "actual": 0.55
+     "actual": 0.476
     },
     {
      "bucket": "50c+",
      "n": 14,
-     "market": 0.575,
-     "actual": 0.286
+     "market": 0.579,
+     "actual": 0.357
     },
     {
      "bucket": "65c+",
@@ -337,31 +334,31 @@
     },
     {
      "bucket": "75c+",
-     "n": 12,
-     "market": 0.801,
-     "actual": 0.833
+     "n": 13,
+     "market": 0.804,
+     "actual": 0.846
     },
     {
      "bucket": "85c+",
      "n": 5,
-     "market": 0.88,
+     "market": 0.882,
      "actual": 1.0
     },
     {
      "bucket": "90c+",
-     "n": 9,
-     "market": 0.923,
+     "n": 8,
+     "market": 0.924,
      "actual": 1.0
     },
     {
      "bucket": "94c+",
-     "n": 15,
-     "market": 0.955,
-     "actual": 0.867
+     "n": 9,
+     "market": 0.953,
+     "actual": 1.0
     },
     {
      "bucket": "97c+",
-     "n": 11,
+     "n": 9,
      "market": 0.977,
      "actual": 1.0
     }
@@ -369,8 +366,8 @@
   },
   {
    "category": "Financials",
-   "series": 1,
-   "quotes": 1520,
+   "series": 3,
+   "quotes": 1919,
    "fade": {
     "trades": 0,
     "pnl": 0.0,
@@ -379,24 +376,24 @@
     "win_rate": null
    },
    "favorite": {
-    "trades": 67,
-    "pnl": -1.79,
-    "roi": -0.0028,
+    "trades": 81,
+    "pnl": 6.51,
+    "roi": 0.0084,
     "roi_ci": [
-     -0.0533,
-     0.0453
+     -0.0338,
+     0.0483
     ],
-    "win_rate": 0.94
+    "win_rate": 0.951
    },
    "corrected_holdout": {
-    "trades": 10,
-    "pnl": 55.25,
-    "roi": 0.5595,
+    "trades": 14,
+    "pnl": 28.64,
+    "roi": 0.207,
     "roi_ci": [
-     0.3863,
-     0.7253
+     -0.0976,
+     0.4862
     ],
-    "win_rate": 1.0
+    "win_rate": 0.786
    },
    "calibration": [
     {
@@ -425,55 +422,55 @@
     },
     {
      "bucket": "25c+",
-     "n": 15,
-     "market": 0.304,
-     "actual": 0.4
+     "n": 18,
+     "market": 0.301,
+     "actual": 0.333
     },
     {
      "bucket": "35c+",
-     "n": 60,
-     "market": 0.426,
-     "actual": 0.567
+     "n": 64,
+     "market": 0.428,
+     "actual": 0.562
     },
     {
      "bucket": "50c+",
-     "n": 121,
-     "market": 0.566,
-     "actual": 0.702
+     "n": 149,
+     "market": 0.57,
+     "actual": 0.711
     },
     {
      "bucket": "65c+",
-     "n": 56,
-     "market": 0.703,
-     "actual": 0.893
+     "n": 66,
+     "market": 0.702,
+     "actual": 0.848
     },
     {
      "bucket": "75c+",
-     "n": 159,
-     "market": 0.807,
-     "actual": 0.824
+     "n": 192,
+     "market": 0.806,
+     "actual": 0.839
     },
     {
      "bucket": "85c+",
-     "n": 131,
-     "market": 0.874,
-     "actual": 0.916
+     "n": 150,
+     "market": 0.876,
+     "actual": 0.913
     },
     {
      "bucket": "90c+",
-     "n": 96,
+     "n": 110,
      "market": 0.92,
-     "actual": 0.906
+     "actual": 0.891
     },
     {
      "bucket": "94c+",
-     "n": 76,
-     "market": 0.951,
-     "actual": 0.947
+     "n": 96,
+     "market": 0.952,
+     "actual": 0.958
     },
     {
      "bucket": "97c+",
-     "n": 50,
+     "n": 85,
      "market": 0.977,
      "actual": 1.0
     }
@@ -481,148 +478,148 @@
   },
   {
    "category": "Economics",
-   "series": 6,
-   "quotes": 1328,
+   "series": 7,
+   "quotes": 1509,
    "fade": {
-    "trades": 86,
-    "pnl": 39.01,
-    "roi": 0.0475,
+    "trades": 91,
+    "pnl": 30.94,
+    "roi": 0.0356,
     "roi_ci": [
-     0.044,
-     0.051
+     0.0124,
+     0.0496
     ],
-    "win_rate": 1.0
+    "win_rate": 0.989
    },
    "favorite": {
-    "trades": 108,
-    "pnl": 13.84,
-    "roi": 0.0134,
+    "trades": 116,
+    "pnl": 19.21,
+    "roi": 0.0173,
     "roi_ci": [
-     -0.0235,
-     0.0478
+     -0.0181,
+     0.0498
     ],
-    "win_rate": 0.954
+    "win_rate": 0.957
    },
    "corrected_holdout": {
-    "trades": 14,
-    "pnl": 8.18,
-    "roi": 0.0602,
+    "trades": 21,
+    "pnl": 29.27,
+    "roi": 0.143,
     "roi_ci": [
-     -0.1446,
-     0.2334
+     -0.0853,
+     0.3254
     ],
     "win_rate": 0.857
    },
    "calibration": [
     {
      "bucket": "0c+",
-     "n": 117,
-     "market": 0.019,
-     "actual": 0.0
+     "n": 134,
+     "market": 0.018,
+     "actual": 0.015
     },
     {
      "bucket": "3c+",
-     "n": 64,
+     "n": 68,
      "market": 0.042,
-     "actual": 0.0
+     "actual": 0.015
     },
     {
      "bucket": "6c+",
-     "n": 36,
-     "market": 0.079,
+     "n": 40,
+     "market": 0.078,
      "actual": 0.0
     },
     {
      "bucket": "10c+",
-     "n": 37,
-     "market": 0.123,
-     "actual": 0.027
+     "n": 39,
+     "market": 0.122,
+     "actual": 0.026
     },
     {
      "bucket": "15c+",
-     "n": 45,
-     "market": 0.189,
-     "actual": 0.089
+     "n": 51,
+     "market": 0.19,
+     "actual": 0.098
     },
     {
      "bucket": "25c+",
-     "n": 31,
-     "market": 0.305,
-     "actual": 0.161
+     "n": 33,
+     "market": 0.303,
+     "actual": 0.152
     },
     {
      "bucket": "35c+",
-     "n": 44,
+     "n": 46,
      "market": 0.429,
-     "actual": 0.409
+     "actual": 0.413
     },
     {
      "bucket": "50c+",
-     "n": 33,
-     "market": 0.574,
-     "actual": 0.545
+     "n": 38,
+     "market": 0.575,
+     "actual": 0.553
     },
     {
      "bucket": "65c+",
-     "n": 31,
-     "market": 0.707,
-     "actual": 0.871
+     "n": 32,
+     "market": 0.706,
+     "actual": 0.875
     },
     {
      "bucket": "75c+",
-     "n": 42,
+     "n": 45,
      "market": 0.802,
-     "actual": 0.905
+     "actual": 0.911
     },
     {
      "bucket": "85c+",
-     "n": 31,
-     "market": 0.876,
-     "actual": 0.903
+     "n": 33,
+     "market": 0.875,
+     "actual": 0.909
     },
     {
      "bucket": "90c+",
-     "n": 34,
-     "market": 0.919,
-     "actual": 0.971
+     "n": 37,
+     "market": 0.921,
+     "actual": 0.973
     },
     {
      "bucket": "94c+",
-     "n": 59,
+     "n": 63,
      "market": 0.953,
-     "actual": 0.983
+     "actual": 0.984
     },
     {
      "bucket": "97c+",
-     "n": 102,
-     "market": 0.981,
-     "actual": 0.98
+     "n": 117,
+     "market": 0.982,
+     "actual": 0.983
     }
    ]
   },
   {
    "category": "Politics",
-   "series": 5,
-   "quotes": 884,
+   "series": 8,
+   "quotes": 1372,
    "fade": {
-    "trades": 34,
-    "pnl": -35.74,
-    "roi": -0.1097,
+    "trades": 49,
+    "pnl": -18.16,
+    "roi": -0.0388,
     "roi_ci": [
-     -0.2316,
-     -0.0157
+     -0.1039,
+     0.0253
     ],
-    "win_rate": 0.853
+    "win_rate": 0.918
    },
    "favorite": {
-    "trades": 38,
-    "pnl": 16.55,
-    "roi": 0.0455,
+    "trades": 63,
+    "pnl": 10.77,
+    "roi": 0.0179,
     "roi_ci": [
-     -0.0091,
-     0.079
+     -0.0315,
+     0.0571
     ],
-    "win_rate": 0.974
+    "win_rate": 0.952
    },
    "corrected_holdout": {
     "trades": 0,
@@ -634,94 +631,94 @@
    "calibration": [
     {
      "bucket": "0c+",
-     "n": 65,
+     "n": 98,
      "market": 0.017,
      "actual": 0.0
     },
     {
      "bucket": "3c+",
-     "n": 22,
-     "market": 0.042,
-     "actual": 0.136
+     "n": 32,
+     "market": 0.043,
+     "actual": 0.062
     },
     {
      "bucket": "6c+",
-     "n": 13,
-     "market": 0.073,
-     "actual": 0.154
+     "n": 22,
+     "market": 0.076,
+     "actual": 0.091
     },
     {
      "bucket": "10c+",
-     "n": 13,
+     "n": 19,
      "market": 0.123,
-     "actual": 0.231
+     "actual": 0.211
     },
     {
      "bucket": "15c+",
-     "n": 17,
-     "market": 0.186,
-     "actual": 0.235
+     "n": 29,
+     "market": 0.197,
+     "actual": 0.241
     },
     {
      "bucket": "25c+",
-     "n": 14,
-     "market": 0.292,
-     "actual": 0.357
+     "n": 25,
+     "market": 0.298,
+     "actual": 0.24
     },
     {
      "bucket": "35c+",
-     "n": 28,
-     "market": 0.414,
-     "actual": 0.429
+     "n": 37,
+     "market": 0.419,
+     "actual": 0.595
     },
     {
      "bucket": "50c+",
-     "n": 15,
+     "n": 28,
      "market": 0.582,
-     "actual": 0.733
+     "actual": 0.679
     },
     {
      "bucket": "65c+",
-     "n": 15,
-     "market": 0.69,
-     "actual": 0.6
+     "n": 28,
+     "market": 0.702,
+     "actual": 0.679
     },
     {
      "bucket": "75c+",
-     "n": 17,
-     "market": 0.799,
-     "actual": 0.882
+     "n": 34,
+     "market": 0.8,
+     "actual": 0.853
     },
     {
      "bucket": "85c+",
-     "n": 11,
-     "market": 0.872,
+     "n": 17,
+     "market": 0.873,
      "actual": 1.0
     },
     {
      "bucket": "90c+",
-     "n": 14,
+     "n": 26,
      "market": 0.92,
-     "actual": 0.929
+     "actual": 0.846
     },
     {
      "bucket": "94c+",
-     "n": 15,
+     "n": 27,
      "market": 0.955,
      "actual": 1.0
     },
     {
      "bucket": "97c+",
-     "n": 29,
+     "n": 49,
      "market": 0.981,
-     "actual": 1.0
+     "actual": 0.98
     }
    ]
   },
   {
    "category": "Entertainment",
-   "series": 3,
-   "quotes": 238,
+   "series": 5,
+   "quotes": 841,
    "fade": {
     "trades": 3,
     "pnl": 1.1,
@@ -734,8 +731,8 @@
     "pnl": 11.53,
     "roi": 0.0599,
     "roi_ci": [
-     0.0478,
-     0.0739
+     0.0472,
+     0.0721
     ],
     "win_rate": 1.0
    },
@@ -749,80 +746,192 @@
    "calibration": [
     {
      "bucket": "0c+",
-     "n": 11,
-     "market": 0.018,
+     "n": 19,
+     "market": 0.019,
      "actual": 0.0
     },
     {
      "bucket": "3c+",
-     "n": 2,
-     "market": 0.045,
+     "n": 6,
+     "market": 0.042,
      "actual": 0.0
     },
     {
      "bucket": "6c+",
-     "n": 1,
-     "market": 0.06,
+     "n": 8,
+     "market": 0.076,
      "actual": 0.0
     },
     {
      "bucket": "10c+",
-     "n": 1,
-     "market": 0.12,
+     "n": 9,
+     "market": 0.112,
      "actual": 0.0
     },
     {
      "bucket": "15c+",
-     "n": 3,
-     "market": 0.185,
+     "n": 7,
+     "market": 0.193,
      "actual": 0.0
     },
     {
      "bucket": "25c+",
-     "n": 5,
-     "market": 0.279,
-     "actual": 0.2
+     "n": 12,
+     "market": 0.281,
+     "actual": 0.083
     },
     {
      "bucket": "35c+",
-     "n": 1,
-     "market": 0.4,
-     "actual": 0.0
+     "n": 7,
+     "market": 0.444,
+     "actual": 0.143
     },
     {
      "bucket": "50c+",
-     "n": 12,
-     "market": 0.583,
-     "actual": 0.917
+     "n": 16,
+     "market": 0.584,
+     "actual": 0.875
+    },
+    {
+     "bucket": "65c+",
+     "n": 5,
+     "market": 0.673,
+     "actual": 0.8
     },
     {
      "bucket": "75c+",
-     "n": 3,
-     "market": 0.805,
-     "actual": 0.667
+     "n": 9,
+     "market": 0.794,
+     "actual": 0.889
     },
     {
      "bucket": "85c+",
-     "n": 4,
-     "market": 0.879,
+     "n": 11,
+     "market": 0.875,
      "actual": 1.0
     },
     {
      "bucket": "90c+",
-     "n": 5,
-     "market": 0.922,
+     "n": 10,
+     "market": 0.92,
      "actual": 1.0
     },
     {
      "bucket": "94c+",
-     "n": 12,
-     "market": 0.955,
+     "n": 31,
+     "market": 0.953,
      "actual": 1.0
     },
     {
      "bucket": "97c+",
-     "n": 8,
+     "n": 67,
      "market": 0.979,
+     "actual": 1.0
+    }
+   ]
+  },
+  {
+   "category": "Crypto",
+   "series": 7,
+   "quotes": 140,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 4,
+    "pnl": 4.36,
+    "roi": 0.1158,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "calibration": [
+    {
+     "bucket": "0c+",
+     "n": 5,
+     "market": 0.02,
+     "actual": 0.0
+    },
+    {
+     "bucket": "3c+",
+     "n": 3,
+     "market": 0.037,
+     "actual": 0.0
+    },
+    {
+     "bucket": "6c+",
+     "n": 3,
+     "market": 0.072,
+     "actual": 0.0
+    },
+    {
+     "bucket": "15c+",
+     "n": 1,
+     "market": 0.22,
+     "actual": 0.0
+    },
+    {
+     "bucket": "25c+",
+     "n": 1,
+     "market": 0.305,
+     "actual": 0.0
+    },
+    {
+     "bucket": "35c+",
+     "n": 4,
+     "market": 0.449,
+     "actual": 0.75
+    },
+    {
+     "bucket": "50c+",
+     "n": 7,
+     "market": 0.534,
+     "actual": 0.857
+    },
+    {
+     "bucket": "65c+",
+     "n": 5,
+     "market": 0.707,
+     "actual": 1.0
+    },
+    {
+     "bucket": "75c+",
+     "n": 13,
+     "market": 0.811,
+     "actual": 1.0
+    },
+    {
+     "bucket": "85c+",
+     "n": 5,
+     "market": 0.865,
+     "actual": 1.0
+    },
+    {
+     "bucket": "90c+",
+     "n": 2,
+     "market": 0.903,
+     "actual": 1.0
+    },
+    {
+     "bucket": "94c+",
+     "n": 2,
+     "market": 0.948,
+     "actual": 1.0
+    },
+    {
+     "bucket": "97c+",
+     "n": 4,
+     "market": 0.971,
      "actual": 1.0
     }
    ]
@@ -830,7 +939,171 @@
   {
    "category": "Mentions",
    "series": 3,
-   "quotes": 63,
+   "quotes": 122,
+   "fade": {
+    "trades": 1,
+    "pnl": 0.37,
+    "roi": 0.0384,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 4,
+    "pnl": -8.11,
+    "roi": -0.2074,
+    "roi_ci": null,
+    "win_rate": 0.75
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "calibration": [
+    {
+     "bucket": "0c+",
+     "n": 1,
+     "market": 0.02,
+     "actual": 0.0
+    },
+    {
+     "bucket": "6c+",
+     "n": 4,
+     "market": 0.076,
+     "actual": 0.0
+    },
+    {
+     "bucket": "15c+",
+     "n": 6,
+     "market": 0.208,
+     "actual": 0.0
+    },
+    {
+     "bucket": "25c+",
+     "n": 5,
+     "market": 0.306,
+     "actual": 0.4
+    },
+    {
+     "bucket": "35c+",
+     "n": 7,
+     "market": 0.41,
+     "actual": 0.429
+    },
+    {
+     "bucket": "50c+",
+     "n": 6,
+     "market": 0.569,
+     "actual": 0.333
+    },
+    {
+     "bucket": "65c+",
+     "n": 10,
+     "market": 0.698,
+     "actual": 0.7
+    },
+    {
+     "bucket": "75c+",
+     "n": 7,
+     "market": 0.787,
+     "actual": 0.857
+    },
+    {
+     "bucket": "85c+",
+     "n": 2,
+     "market": 0.893,
+     "actual": 0.5
+    },
+    {
+     "bucket": "90c+",
+     "n": 2,
+     "market": 0.932,
+     "actual": 1.0
+    },
+    {
+     "bucket": "97c+",
+     "n": 3,
+     "market": 0.977,
+     "actual": 1.0
+    }
+   ]
+  },
+  {
+   "category": "Science and Technology",
+   "series": 2,
+   "quotes": 68,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "calibration": [
+    {
+     "bucket": "0c+",
+     "n": 5,
+     "market": 0.018,
+     "actual": 0.0
+    },
+    {
+     "bucket": "3c+",
+     "n": 1,
+     "market": 0.045,
+     "actual": 0.0
+    },
+    {
+     "bucket": "10c+",
+     "n": 1,
+     "market": 0.11,
+     "actual": 0.0
+    },
+    {
+     "bucket": "15c+",
+     "n": 1,
+     "market": 0.205,
+     "actual": 0.0
+    },
+    {
+     "bucket": "50c+",
+     "n": 2,
+     "market": 0.55,
+     "actual": 1.0
+    },
+    {
+     "bucket": "94c+",
+     "n": 1,
+     "market": 0.96,
+     "actual": 1.0
+    },
+    {
+     "bucket": "97c+",
+     "n": 1,
+     "market": 0.98,
+     "actual": 1.0
+    }
+   ]
+  },
+  {
+   "category": "Elections",
+   "series": 2,
+   "quotes": 17,
    "fade": {
     "trades": 0,
     "pnl": 0.0,
@@ -840,10 +1113,10 @@
    },
    "favorite": {
     "trades": 1,
-    "pnl": -9.35,
-    "roi": -1.0,
+    "pnl": 0.27,
+    "roi": 0.0277,
     "roi_ci": null,
-    "win_rate": 0.0
+    "win_rate": 1.0
    },
    "corrected_holdout": {
     "trades": 0,
@@ -854,137 +1127,27 @@
    },
    "calibration": [
     {
-     "bucket": "3c+",
-     "n": 2,
-     "market": 0.05,
-     "actual": 0.0
-    },
-    {
-     "bucket": "10c+",
-     "n": 3,
-     "market": 0.133,
-     "actual": 0.0
-    },
-    {
      "bucket": "15c+",
      "n": 1,
-     "market": 0.17,
-     "actual": 1.0
-    },
-    {
-     "bucket": "25c+",
-     "n": 2,
-     "market": 0.31,
-     "actual": 0.5
+     "market": 0.245,
+     "actual": 0.0
     },
     {
      "bucket": "35c+",
      "n": 1,
-     "market": 0.4,
+     "market": 0.36,
      "actual": 0.0
     },
     {
      "bucket": "65c+",
-     "n": 3,
-     "market": 0.718,
-     "actual": 0.667
-    },
-    {
-     "bucket": "75c+",
-     "n": 1,
-     "market": 0.84,
+     "n": 2,
+     "market": 0.705,
      "actual": 1.0
-    },
-    {
-     "bucket": "85c+",
-     "n": 1,
-     "market": 0.895,
-     "actual": 0.0
-    },
-    {
-     "bucket": "90c+",
-     "n": 1,
-     "market": 0.92,
-     "actual": 0.0
     },
     {
      "bucket": "94c+",
      "n": 1,
-     "market": 0.96,
-     "actual": 1.0
-    }
-   ]
-  },
-  {
-   "category": "Science and Technology",
-   "series": 3,
-   "quotes": 20,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "calibration": [
-    {
-     "bucket": "0c+",
-     "n": 1,
-     "market": 0.015,
-     "actual": 0.0
-    }
-   ]
-  },
-  {
-   "category": "Crypto",
-   "series": 1,
-   "quotes": 8,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "calibration": [
-    {
-     "bucket": "50c+",
-     "n": 1,
-     "market": 0.525,
-     "actual": 1.0
-    },
-    {
-     "bucket": "75c+",
-     "n": 2,
-     "market": 0.82,
+     "market": 0.958,
      "actual": 1.0
     }
    ]
@@ -992,171 +1155,204 @@
  ],
  "series": [
   {
+   "series": "KXEPLGAME",
+   "title": "English Premier League Game",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 93725,
+   "open_markets": 120,
+   "median_spread": 0.02,
+   "quotes": 607,
+   "events": 68,
+   "brier_market": 0.2216,
+   "fade": {
+    "trades": 2,
+    "pnl": 1.01,
+    "roi": 0.0532,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 1,
+    "pnl": 1.44,
+    "roi": 0.1506,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "corrected_holdout": {
+    "trades": 17,
+    "pnl": 134.44,
+    "roi": 0.7658,
+    "roi_ci": [
+     0.0131,
+     1.5194
+    ],
+    "win_rate": 0.529
+   }
+  },
+  {
    "series": "KXNFLRSHYDS",
    "title": "Pro Football Rushing Yards",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 134882,
-   "open_markets": 175,
-   "median_spread": 0.08,
-   "quotes": 7439,
-   "events": 97,
-   "brier_market": 0.1609,
+   "vol24": 109552,
+   "open_markets": 693,
+   "median_spread": 0.06,
+   "quotes": 7962,
+   "events": 104,
+   "brier_market": 0.163,
    "fade": {
-    "trades": 486,
-    "pnl": -66.55,
-    "roi": -0.0144,
+    "trades": 520,
+    "pnl": -58.68,
+    "roi": -0.0119,
     "roi_ci": [
-     -0.0347,
-     0.0039
+     -0.0304,
+     0.0074
     ],
-    "win_rate": 0.936
+    "win_rate": 0.938
    },
    "favorite": {
-    "trades": 37,
-    "pnl": 22.64,
-    "roi": 0.063,
+    "trades": 41,
+    "pnl": 15.81,
+    "roi": 0.0397,
     "roi_ci": [
-     -0.0185,
-     0.1241
+     -0.043,
+     0.1106
     ],
-    "win_rate": 0.946
+    "win_rate": 0.927
    },
    "corrected_holdout": {
-    "trades": 65,
-    "pnl": 185.34,
-    "roi": 0.2797,
+    "trades": 86,
+    "pnl": 200.37,
+    "roi": 0.2262,
     "roi_ci": [
-     -0.0016,
-     0.5665
+     -0.0604,
+     0.5009
     ],
-    "win_rate": 0.508
+    "win_rate": 0.43
    }
   },
   {
-   "series": "KXGOLDD",
-   "title": "Gold Daily",
-   "category": "Commodities",
-   "frequency": "daily",
-   "vol24": 115113,
-   "open_markets": 80,
-   "median_spread": 0.02,
-   "quotes": 1913,
-   "events": 50,
-   "brier_market": 0.0941,
-   "fade": {
-    "trades": 89,
-    "pnl": 10.52,
-    "roi": 0.0124,
-    "roi_ci": [
-     -0.0226,
-     0.0453
-    ],
-    "win_rate": 0.966
-   },
-   "favorite": {
-    "trades": 115,
-    "pnl": -39.89,
-    "roi": -0.0363,
-    "roi_ci": [
-     -0.0858,
-     0.0079
-    ],
-    "win_rate": 0.904
-   },
-   "corrected_holdout": {
-    "trades": 28,
-    "pnl": 32.01,
-    "roi": 0.1164,
-    "roi_ci": [
-     -0.0882,
-     0.3127
-    ],
-    "win_rate": 0.786
-   }
-  },
-  {
-   "series": "KXNCAAFSPREAD",
-   "title": "College Football Spread",
+   "series": "KXNCAAWBGAME",
+   "title": "Women's College Basketball Game",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 1473586,
-   "open_markets": 589,
-   "median_spread": 0.05,
-   "quotes": 5876,
-   "events": 111,
-   "brier_market": 0.1613,
+   "vol24": 41237,
+   "open_markets": 4,
+   "median_spread": null,
+   "quotes": 638,
+   "events": 116,
+   "brier_market": 0.1289,
    "fade": {
-    "trades": 200,
-    "pnl": 84.92,
-    "roi": 0.045,
+    "trades": 23,
+    "pnl": 12.04,
+    "roi": 0.0552,
     "roi_ci": [
-     0.0287,
-     0.059
-    ],
-    "win_rate": 0.985
-   },
-   "favorite": {
-    "trades": 33,
-    "pnl": 30.39,
-    "roi": 0.0969,
-    "roi_ci": [
-     0.0875,
-     0.1064
+     0.0488,
+     0.0627
     ],
     "win_rate": 1.0
    },
-   "corrected_holdout": {
-    "trades": 51,
-    "pnl": -45.03,
-    "roi": -0.0864,
+   "favorite": {
+    "trades": 33,
+    "pnl": 11.61,
+    "roi": 0.0369,
     "roi_ci": [
-     -0.3795,
-     0.2031
+     -0.03,
+     0.0769
     ],
-    "win_rate": 0.373
+    "win_rate": 0.97
+   },
+   "corrected_holdout": {
+    "trades": 17,
+    "pnl": 22.88,
+    "roi": 0.1314,
+    "roi_ci": [
+     -0.3597,
+     0.6319
+    ],
+    "win_rate": 0.471
    }
   },
   {
-   "series": "KXNBATOTAL",
-   "title": "NBA Total",
+   "series": "KXNFLTEAMTOTAL",
+   "title": "Pro Football Team Total Points",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 538899,
-   "open_markets": 319,
-   "median_spread": 0.01,
-   "quotes": 6229,
-   "events": 89,
-   "brier_market": 0.18,
+   "vol24": 49488,
+   "open_markets": 440,
+   "median_spread": 0.03,
+   "quotes": 6343,
+   "events": 84,
+   "brier_market": 0.1368,
    "fade": {
-    "trades": 164,
-    "pnl": -74.06,
-    "roi": -0.0477,
+    "trades": 287,
+    "pnl": -55.3,
+    "roi": -0.0202,
     "roi_ci": [
-     -0.0927,
-     -0.0084
+     -0.0474,
+     0.0037
     ],
-    "win_rate": 0.902
+    "win_rate": 0.934
    },
    "favorite": {
-    "trades": 386,
-    "pnl": -114.87,
-    "roi": -0.0312,
+    "trades": 362,
+    "pnl": -8.74,
+    "roi": -0.0025,
     "roi_ci": [
-     -0.0573,
-     -0.0024
+     -0.0254,
+     0.0194
     ],
-    "win_rate": 0.896
+    "win_rate": 0.936
    },
    "corrected_holdout": {
-    "trades": 61,
-    "pnl": 47.98,
-    "roi": 0.077,
+    "trades": 74,
+    "pnl": 92.32,
+    "roi": 0.121,
     "roi_ci": [
-     -0.1885,
-     0.3843
+     -0.2321,
+     0.5673
     ],
-    "win_rate": 0.41
+    "win_rate": 0.338
+   }
+  },
+  {
+   "series": "KXNFL1HSPREAD",
+   "title": "Pro Football 1st Half Spread",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 44617,
+   "open_markets": 243,
+   "median_spread": 0.02,
+   "quotes": 3999,
+   "events": 86,
+   "brier_market": 0.1631,
+   "fade": {
+    "trades": 118,
+    "pnl": 52.36,
+    "roi": 0.0473,
+    "roi_ci": [
+     0.0268,
+     0.066
+    ],
+    "win_rate": 0.983
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 60,
+    "pnl": 65.55,
+    "roi": 0.1062,
+    "roi_ci": [
+     -0.2223,
+     0.467
+    ],
+    "win_rate": 0.383
    }
   },
   {
@@ -1164,12 +1360,12 @@
    "title": "Traffic through the Bab el-Mandeb Strait",
    "category": "Politics",
    "frequency": "weekly",
-   "vol24": 74350,
-   "open_markets": 26,
+   "vol24": 46238,
+   "open_markets": 12,
    "median_spread": 0.01,
-   "quotes": 368,
-   "events": 14,
-   "brier_market": 0.0864,
+   "quotes": 405,
+   "events": 15,
+   "brier_market": 0.089,
    "fade": {
     "trades": 16,
     "pnl": -3.85,
@@ -1181,12 +1377,12 @@
     "win_rate": 0.938
    },
    "favorite": {
-    "trades": 19,
-    "pnl": 12.92,
-    "roi": 0.071,
+    "trades": 20,
+    "pnl": 13.19,
+    "roi": 0.0688,
     "roi_ci": [
-     0.0565,
-     0.0855
+     0.0551,
+     0.0837
     ],
     "win_rate": 1.0
    },
@@ -1203,29 +1399,29 @@
    "title": "Where will it rain daily",
    "category": "Climate and Weather",
    "frequency": "daily",
-   "vol24": 567850,
-   "open_markets": 76,
-   "median_spread": 0.02,
-   "quotes": 2137,
-   "events": 80,
-   "brier_market": 0.0549,
+   "vol24": 374964,
+   "open_markets": 82,
+   "median_spread": 0.01,
+   "quotes": 2247,
+   "events": 84,
+   "brier_market": 0.0535,
    "fade": {
-    "trades": 93,
-    "pnl": 24.27,
-    "roi": 0.0274,
+    "trades": 100,
+    "pnl": 26.55,
+    "roi": 0.0278,
     "roi_ci": [
-     0.0006,
-     0.051
+     0.0051,
+     0.0491
     ],
-    "win_rate": 0.978
+    "win_rate": 0.98
    },
    "favorite": {
-    "trades": 19,
-    "pnl": 11.64,
-    "roi": 0.0642,
+    "trades": 21,
+    "pnl": 13.04,
+    "roi": 0.0649,
     "roi_ci": [
-     0.0519,
-     0.0762
+     0.0545,
+     0.0753
     ],
     "win_rate": 1.0
    },
@@ -1238,204 +1434,45 @@
    }
   },
   {
-   "series": "KXEPLTOTAL",
-   "title": "English Premier League Total Goals",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 223777,
-   "open_markets": 66,
-   "median_spread": 0.02,
-   "quotes": 352,
-   "events": 20,
-   "brier_market": 0.1294,
-   "fade": {
-    "trades": 19,
-    "pnl": 10.67,
-    "roi": 0.0595,
-    "roi_ci": [
-     0.0528,
-     0.0657
-    ],
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 20,
-    "pnl": -9.9,
-    "roi": -0.0521,
-    "roi_ci": [
-     -0.1579,
-     0.0517
-    ],
-    "win_rate": 0.9
-   },
-   "corrected_holdout": {
-    "trades": 4,
-    "pnl": -15.33,
-    "roi": -0.3709,
-    "roi_ci": null,
-    "win_rate": 0.25
-   }
-  },
-  {
-   "series": "KXNCAAMBGAME",
-   "title": "Men's College Basketball Game",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 4052128,
-   "open_markets": 296,
-   "median_spread": 0.01,
-   "quotes": 616,
-   "events": 110,
-   "brier_market": 0.1531,
-   "fade": {
-    "trades": 16,
-    "pnl": 8.97,
-    "roi": 0.0594,
-    "roi_ci": [
-     0.0509,
-     0.0674
-    ],
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 26,
-    "pnl": 11.49,
-    "roi": 0.0462,
-    "roi_ci": [
-     -0.0386,
-     0.0959
-    ],
-    "win_rate": 0.962
-   },
-   "corrected_holdout": {
-    "trades": 14,
-    "pnl": 31.01,
-    "roi": 0.2169,
-    "roi_ci": [
-     -0.3017,
-     0.8237
-    ],
-    "win_rate": 0.5
-   }
-  },
-  {
-   "series": "KXNFL1HSPREAD",
-   "title": "Pro Football 1st Half Spread",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 68239,
-   "open_markets": 18,
-   "median_spread": 0.01,
-   "quotes": 3583,
-   "events": 77,
-   "brier_market": 0.1593,
-   "fade": {
-    "trades": 109,
-    "pnl": 56.89,
-    "roi": 0.0556,
-    "roi_ci": [
-     0.0389,
-     0.067
-    ],
-    "win_rate": 0.991
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 41,
-    "pnl": -7.26,
-    "roi": -0.0174,
-    "roi_ci": [
-     -0.3152,
-     0.3036
-    ],
-    "win_rate": 0.415
-   }
-  },
-  {
-   "series": "KXNCAAWBGAME",
-   "title": "Women's College Basketball Game",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 3441871,
-   "open_markets": 158,
-   "median_spread": 0.01,
-   "quotes": 596,
-   "events": 108,
-   "brier_market": 0.1278,
-   "fade": {
-    "trades": 21,
-    "pnl": 10.46,
-    "roi": 0.0524,
-    "roi_ci": [
-     0.0455,
-     0.06
-    ],
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 31,
-    "pnl": 10.03,
-    "roi": 0.0339,
-    "roi_ci": [
-     -0.0363,
-     0.0751
-    ],
-    "win_rate": 0.968
-   },
-   "corrected_holdout": {
-    "trades": 12,
-    "pnl": 20.45,
-    "roi": 0.1669,
-    "roi_ci": [
-     -0.4042,
-     0.7401
-    ],
-    "win_rate": 0.5
-   }
-  },
-  {
-   "series": "KXAAAGASD",
-   "title": "US gas price up",
-   "category": "Economics",
+   "series": "KXGOLDD",
+   "title": "Gold Daily",
+   "category": "Commodities",
    "frequency": "daily",
-   "vol24": 269170,
-   "open_markets": 17,
-   "median_spread": 0.01,
-   "quotes": 583,
-   "events": 77,
-   "brier_market": 0.0599,
+   "vol24": 45076,
+   "open_markets": 40,
+   "median_spread": 0.02,
+   "quotes": 1955,
+   "events": 51,
+   "brier_market": 0.0943,
    "fade": {
-    "trades": 46,
-    "pnl": 21.7,
-    "roi": 0.0495,
+    "trades": 90,
+    "pnl": 10.89,
+    "roi": 0.0127,
     "roi_ci": [
-     0.0448,
-     0.0548
+     -0.0213,
+     0.0456
     ],
-    "win_rate": 1.0
+    "win_rate": 0.967
    },
    "favorite": {
-    "trades": 60,
-    "pnl": 4.34,
-    "roi": 0.0075,
+    "trades": 117,
+    "pnl": -38.78,
+    "roi": -0.0347,
     "roi_ci": [
-     -0.0441,
-     0.0506
+     -0.0845,
+     0.0107
     ],
-    "win_rate": 0.95
+    "win_rate": 0.906
    },
    "corrected_holdout": {
-    "trades": 7,
-    "pnl": -7.29,
-    "roi": -0.1083,
-    "roi_ci": null,
-    "win_rate": 0.714
+    "trades": 22,
+    "pnl": 13.77,
+    "roi": 0.0643,
+    "roi_ci": [
+     -0.1335,
+     0.2409
+    ],
+    "win_rate": 0.818
    }
   },
   {
@@ -1443,200 +1480,200 @@
    "title": "College Football Game",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 1180030,
-   "open_markets": 70,
+   "vol24": 1402996,
+   "open_markets": 54,
    "median_spread": 0.01,
-   "quotes": 690,
-   "events": 121,
-   "brier_market": 0.1772,
+   "quotes": 740,
+   "events": 130,
+   "brier_market": 0.1752,
    "fade": {
-    "trades": 13,
-    "pnl": 7.42,
-    "roi": 0.0605,
+    "trades": 14,
+    "pnl": 8.16,
+    "roi": 0.0619,
     "roi_ci": [
-     0.0516,
-     0.0679
+     0.0544,
+     0.0694
     ],
     "win_rate": 1.0
    },
    "favorite": {
-    "trades": 25,
-    "pnl": 11.49,
-    "roi": 0.048,
+    "trades": 28,
+    "pnl": 14.8,
+    "roi": 0.0552,
     "roi_ci": [
-     -0.041,
-     0.1001
+     -0.0214,
+     0.1026
+    ],
+    "win_rate": 0.964
+   },
+   "corrected_holdout": {
+    "trades": 8,
+    "pnl": 34.46,
+    "roi": 0.4175,
+    "roi_ci": null,
+    "win_rate": 0.625
+   }
+  },
+  {
+   "series": "KXAAAGASD",
+   "title": "US gas price up",
+   "category": "Economics",
+   "frequency": "daily",
+   "vol24": 97023,
+   "open_markets": 17,
+   "median_spread": 0.01,
+   "quotes": 601,
+   "events": 81,
+   "brier_market": 0.061,
+   "fade": {
+    "trades": 47,
+    "pnl": 22.16,
+    "roi": 0.0495,
+    "roi_ci": [
+     0.0449,
+     0.0547
+    ],
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 61,
+    "pnl": 4.71,
+    "roi": 0.008,
+    "roi_ci": [
+     -0.0433,
+     0.0483
+    ],
+    "win_rate": 0.951
+   },
+   "corrected_holdout": {
+    "trades": 10,
+    "pnl": 16.17,
+    "roi": 0.167,
+    "roi_ci": [
+     -0.2179,
+     0.5563
+    ],
+    "win_rate": 0.8
+   }
+  },
+  {
+   "series": "KXNBATOTAL",
+   "title": "NBA Total",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 57879,
+   "open_markets": 145,
+   "median_spread": 0.02,
+   "quotes": 6754,
+   "events": 96,
+   "brier_market": 0.1762,
+   "fade": {
+    "trades": 182,
+    "pnl": -84.89,
+    "roi": -0.0492,
+    "roi_ci": [
+     -0.0913,
+     -0.0146
+    ],
+    "win_rate": 0.901
+   },
+   "favorite": {
+    "trades": 422,
+    "pnl": -87.51,
+    "roi": -0.0217,
+    "roi_ci": [
+     -0.0451,
+     0.0053
+    ],
+    "win_rate": 0.905
+   },
+   "corrected_holdout": {
+    "trades": 120,
+    "pnl": 52.87,
+    "roi": 0.0425,
+    "roi_ci": [
+     -0.2448,
+     0.3269
+    ],
+    "win_rate": 0.308
+   }
+  },
+  {
+   "series": "KXNCAAFSPREAD",
+   "title": "College Football Spread",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 748576,
+   "open_markets": 525,
+   "median_spread": 0.03,
+   "quotes": 6388,
+   "events": 118,
+   "brier_market": 0.1615,
+   "fade": {
+    "trades": 225,
+    "pnl": 89.76,
+    "roi": 0.0423,
+    "roi_ci": [
+     0.0266,
+     0.0572
+    ],
+    "win_rate": 0.982
+   },
+   "favorite": {
+    "trades": 38,
+    "pnl": 3.67,
+    "roi": 0.0101,
+    "roi_ci": [
+     -0.0796,
+     0.0955
+    ],
+    "win_rate": 0.921
+   },
+   "corrected_holdout": {
+    "trades": 82,
+    "pnl": 17.54,
+    "roi": 0.0207,
+    "roi_ci": [
+     -0.3215,
+     0.3224
+    ],
+    "win_rate": 0.317
+   }
+  },
+  {
+   "series": "KXNCAAF1HTOTAL",
+   "title": "College Football 1st Half Total",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 74082,
+   "open_markets": 94,
+   "median_spread": 0.07,
+   "quotes": 788,
+   "events": 20,
+   "brier_market": 0.1439,
+   "fade": {
+    "trades": 8,
+    "pnl": -15.82,
+    "roi": -0.2087,
+    "roi_ci": null,
+    "win_rate": 0.75
+   },
+   "favorite": {
+    "trades": 25,
+    "pnl": 7.28,
+    "roi": 0.0304,
+    "roi_ci": [
+     -0.0511,
+     0.0815
     ],
     "win_rate": 0.96
    },
    "corrected_holdout": {
-    "trades": 7,
-    "pnl": 36.48,
-    "roi": 0.5101,
+    "trades": 8,
+    "pnl": 2.05,
+    "roi": 0.025,
     "roi_ci": null,
-    "win_rate": 0.714
-   }
-  },
-  {
-   "series": "KXNATGASD",
-   "title": "Natural Gas Daily",
-   "category": "Commodities",
-   "frequency": "daily",
-   "vol24": 62266,
-   "open_markets": 130,
-   "median_spread": 0.02,
-   "quotes": 1296,
-   "events": 29,
-   "brier_market": 0.1404,
-   "fade": {
-    "trades": 16,
-    "pnl": -13.18,
-    "roi": -0.086,
-    "roi_ci": [
-     -0.2166,
-     0.0419
-    ],
-    "win_rate": 0.875
-   },
-   "favorite": {
-    "trades": 57,
-    "pnl": 26.01,
-    "roi": 0.0477,
-    "roi_ci": [
-     0.0085,
-     0.0714
-    ],
-    "win_rate": 0.982
-   },
-   "corrected_holdout": {
-    "trades": 30,
-    "pnl": -11.41,
-    "roi": -0.0392,
-    "roi_ci": [
-     -0.2666,
-     0.1571
-    ],
-    "win_rate": 0.7
-   }
-  },
-  {
-   "series": "KXNCAAMBSPREAD",
-   "title": "Men's College Basketball Spread",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 1149227,
-   "open_markets": 873,
-   "median_spread": 0.02,
-   "quotes": 3584,
-   "events": 118,
-   "brier_market": 0.1344,
-   "fade": {
-    "trades": 137,
-    "pnl": 14.05,
-    "roi": 0.0107,
-    "roi_ci": [
-     -0.0141,
-     0.0334
-    ],
-    "win_rate": 0.971
-   },
-   "favorite": {
-    "trades": 40,
-    "pnl": 17.47,
-    "roi": 0.0456,
-    "roi_ci": [
-     -0.0066,
-     0.0774
-    ],
-    "win_rate": 0.975
-   },
-   "corrected_holdout": {
-    "trades": 74,
-    "pnl": -31.53,
-    "roi": -0.0416,
-    "roi_ci": [
-     -0.2593,
-     0.2027
-    ],
-    "win_rate": 0.378
-   }
-  },
-  {
-   "series": "KXDIESELD",
-   "title": "Daily Diesel Price",
-   "category": "Economics",
-   "frequency": "daily",
-   "vol24": 76129,
-   "open_markets": 21,
-   "median_spread": 0.01,
-   "quotes": 610,
-   "events": 57,
-   "brier_market": 0.0691,
-   "fade": {
-    "trades": 37,
-    "pnl": 15.92,
-    "roi": 0.045,
-    "roi_ci": [
-     0.0405,
-     0.0503
-    ],
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 40,
-    "pnl": 3.38,
-    "roi": 0.0088,
-    "roi_ci": [
-     -0.0518,
-     0.0618
-    ],
-    "win_rate": 0.95
-   },
-   "corrected_holdout": {
-    "trades": 7,
-    "pnl": 15.47,
-    "roi": 0.2257,
-    "roi_ci": null,
-    "win_rate": 1.0
-   }
-  },
-  {
-   "series": "KXROML1TOTAL",
-   "title": "Total",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 91502,
-   "open_markets": 5,
-   "median_spread": 0.01,
-   "quotes": 349,
-   "events": 20,
-   "brier_market": 0.1409,
-   "fade": {
-    "trades": 19,
-    "pnl": 8.13,
-    "roi": 0.0447,
-    "roi_ci": [
-     0.041,
-     0.0484
-    ],
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 19,
-    "pnl": 0.11,
-    "roi": 0.0006,
-    "roi_ci": [
-     -0.1116,
-     0.0586
-    ],
-    "win_rate": 0.947
-   },
-   "corrected_holdout": {
-    "trades": 3,
-    "pnl": 25.52,
-    "roi": 0.8373,
-    "roi_ci": null,
-    "win_rate": 0.667
+    "win_rate": 0.5
    }
   },
   {
@@ -1644,74 +1681,38 @@
    "title": "Pro Football Spread",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 1215126,
-   "open_markets": 406,
-   "median_spread": 0.03,
-   "quotes": 7615,
-   "events": 103,
-   "brier_market": 0.1514,
+   "vol24": 2835559,
+   "open_markets": 407,
+   "median_spread": 0.01,
+   "quotes": 8214,
+   "events": 111,
+   "brier_market": 0.1538,
    "fade": {
-    "trades": 412,
-    "pnl": 123.34,
-    "roi": 0.0318,
+    "trades": 450,
+    "pnl": 105.14,
+    "roi": 0.0248,
     "roi_ci": [
-     0.018,
-     0.0457
+     0.0101,
+     0.0394
     ],
-    "win_rate": 0.971
+    "win_rate": 0.964
    },
    "favorite": {
-    "trades": 3,
-    "pnl": 3.12,
-    "roi": 0.1119,
+    "trades": 7,
+    "pnl": 7.38,
+    "roi": 0.1125,
     "roi_ci": null,
     "win_rate": 1.0
    },
    "corrected_holdout": {
-    "trades": 62,
-    "pnl": -113.6,
-    "roi": -0.1793,
+    "trades": 94,
+    "pnl": -236.9,
+    "roi": -0.2448,
     "roi_ci": [
-     -0.4013,
-     0.0789
+     -0.4349,
+     -0.0149
     ],
-    "win_rate": 0.355
-   }
-  },
-  {
-   "series": "KXNHLSPREAD",
-   "title": "NHL Spread",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 102524,
-   "open_markets": 66,
-   "median_spread": 0.02,
-   "quotes": 904,
-   "events": 64,
-   "brier_market": 0.1774,
-   "fade": {
-    "trades": 8,
-    "pnl": 5.69,
-    "roi": 0.0766,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 17,
-    "pnl": 5.14,
-    "roi": 0.0292,
-    "roi_ci": [
-     -0.5391,
-     0.6443
-    ],
-    "win_rate": 0.353
+    "win_rate": 0.298
    }
   },
   {
@@ -1719,31 +1720,31 @@
    "title": "Traffic through the Strait of Hormuz",
    "category": "Politics",
    "frequency": "weekly",
-   "vol24": 93862,
-   "open_markets": 36,
+   "vol24": 82792,
+   "open_markets": 18,
    "median_spread": 0.01,
-   "quotes": 383,
-   "events": 14,
-   "brier_market": 0.1226,
+   "quotes": 420,
+   "events": 15,
+   "brier_market": 0.1163,
    "fade": {
-    "trades": 13,
-    "pnl": -23.82,
-    "roi": -0.1924,
+    "trades": 15,
+    "pnl": -23.09,
+    "roi": -0.1614,
     "roi_ci": [
-     -0.4311,
-     0.0418
+     -0.3685,
+     0.0407
     ],
-    "win_rate": 0.769
+    "win_rate": 0.8
    },
    "favorite": {
-    "trades": 17,
-    "pnl": 2.74,
-    "roi": 0.0169,
+    "trades": 19,
+    "pnl": 3.85,
+    "roi": 0.0213,
     "roi_ci": [
-     -0.1051,
-     0.0885
+     -0.0839,
+     0.0871
     ],
-    "win_rate": 0.941
+    "win_rate": 0.947
    },
    "corrected_holdout": {
     "trades": 0,
@@ -1754,243 +1755,87 @@
    }
   },
   {
-   "series": "KXBOXING",
-   "title": "Boxing Match Champion",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 79952,
-   "open_markets": 30,
-   "median_spread": 0.05,
-   "quotes": 330,
-   "events": 76,
-   "brier_market": 0.1102,
+   "series": "KXDIESELD",
+   "title": "Daily Diesel Price",
+   "category": "Economics",
+   "frequency": "daily",
+   "vol24": 71716,
+   "open_markets": 21,
+   "median_spread": 0.01,
+   "quotes": 625,
+   "events": 61,
+   "brier_market": 0.072,
    "fade": {
-    "trades": 21,
-    "pnl": 2.24,
-    "roi": 0.0113,
+    "trades": 38,
+    "pnl": 6.19,
+    "roi": 0.017,
     "roi_ci": [
-     -0.088,
-     0.064
+     -0.0375,
+     0.0483
+    ],
+    "win_rate": 0.974
+   },
+   "favorite": {
+    "trades": 42,
+    "pnl": 4.21,
+    "roi": 0.0105,
+    "roi_ci": [
+     -0.046,
+     0.0617
     ],
     "win_rate": 0.952
    },
-   "favorite": {
-    "trades": 22,
-    "pnl": 3.51,
-    "roi": 0.0168,
-    "roi_ci": [
-     -0.0846,
-     0.0737
-    ],
-    "win_rate": 0.955
-   },
    "corrected_holdout": {
-    "trades": 1,
-    "pnl": -10.03,
-    "roi": -1.0,
-    "roi_ci": null,
-    "win_rate": 0.0
+    "trades": 10,
+    "pnl": 10.72,
+    "roi": 0.1091,
+    "roi_ci": [
+     -0.1286,
+     0.2497
+    ],
+    "win_rate": 0.9
    }
   },
   {
-   "series": "KXBRENTD",
-   "title": "Brent Oil Daily",
-   "category": "Commodities",
-   "frequency": "daily",
-   "vol24": 27857,
-   "open_markets": 40,
-   "median_spread": 0.02,
-   "quotes": 1436,
-   "events": 38,
-   "brier_market": 0.112,
+   "series": "KXITFMATCH",
+   "title": "ITF Men's Singles Match",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 3271733,
+   "open_markets": 20,
+   "median_spread": 0.01,
+   "quotes": 550,
+   "events": 138,
+   "brier_market": 0.1972,
    "fade": {
-    "trades": 68,
-    "pnl": 1.5,
-    "roi": 0.0023,
+    "trades": 18,
+    "pnl": -1.03,
+    "roi": -0.006,
     "roi_ci": [
-     -0.0454,
-     0.0421
-    ],
-    "win_rate": 0.956
-   },
-   "favorite": {
-    "trades": 89,
-    "pnl": 12.18,
-    "roi": 0.0143,
-    "roi_ci": [
-     -0.0307,
-     0.0563
+     -0.1225,
+     0.0577
     ],
     "win_rate": 0.944
    },
-   "corrected_holdout": {
-    "trades": 5,
-    "pnl": 4.55,
-    "roi": 0.092,
-    "roi_ci": null,
-    "win_rate": 0.8
-   }
-  },
-  {
-   "series": "KXNFLTEAMTOTAL",
-   "title": "Pro Football Team Total Points",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 73887,
-   "open_markets": 440,
-   "median_spread": 0.07,
-   "quotes": 5681,
-   "events": 75,
-   "brier_market": 0.1364,
-   "fade": {
-    "trades": 255,
-    "pnl": -50.81,
-    "roi": -0.0209,
-    "roi_ci": [
-     -0.0476,
-     0.0036
-    ],
-    "win_rate": 0.933
-   },
    "favorite": {
-    "trades": 328,
-    "pnl": -33.98,
-    "roi": -0.0108,
+    "trades": 20,
+    "pnl": 2.29,
+    "roi": 0.012,
     "roi_ci": [
-     -0.037,
-     0.013
-    ],
-    "win_rate": 0.93
-   },
-   "corrected_holdout": {
-    "trades": 49,
-    "pnl": 6.04,
-    "roi": 0.0121,
-    "roi_ci": [
-     -0.2847,
-     0.275
-    ],
-    "win_rate": 0.449
-   }
-  },
-  {
-   "series": "KXSILVERD",
-   "title": "Silver daily",
-   "category": "Commodities",
-   "frequency": "daily",
-   "vol24": 21265,
-   "open_markets": 80,
-   "median_spread": 0.03,
-   "quotes": 1413,
-   "events": 36,
-   "brier_market": 0.0957,
-   "fade": {
-    "trades": 40,
-    "pnl": -0.69,
-    "roi": -0.0018,
-    "roi_ci": [
-     -0.0583,
-     0.0523
+     -0.0965,
+     0.0717
     ],
     "win_rate": 0.95
    },
-   "favorite": {
-    "trades": 84,
-    "pnl": 9.54,
-    "roi": 0.0119,
-    "roi_ci": [
-     -0.0283,
-     0.0514
-    ],
-    "win_rate": 0.952
-   },
    "corrected_holdout": {
-    "trades": 7,
-    "pnl": 12.06,
-    "roi": 0.1749,
-    "roi_ci": null,
-    "win_rate": 0.857
-   }
-  },
-  {
-   "series": "KXNCAAMBTOTAL",
-   "title": "Men's College Basketball Total Points",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 1328451,
-   "open_markets": 1095,
-   "median_spread": 0.03,
-   "quotes": 4366,
-   "events": 109,
-   "brier_market": 0.1631,
-   "fade": {
-    "trades": 55,
-    "pnl": -12.55,
-    "roi": -0.024,
+    "trades": 11,
+    "pnl": -75.03,
+    "roi": -0.6638,
     "roi_ci": [
-     -0.0969,
-     0.0321
+     -1.0,
+     -0.3228
     ],
-    "win_rate": 0.927
-   },
-   "favorite": {
-    "trades": 130,
-    "pnl": -11.31,
-    "roi": -0.0091,
-    "roi_ci": [
-     -0.0535,
-     0.0299
-    ],
-    "win_rate": 0.923
-   },
-   "corrected_holdout": {
-    "trades": 95,
-    "pnl": 7.03,
-    "roi": 0.0073,
-    "roi_ci": [
-     -0.1819,
-     0.2088
-    ],
-    "win_rate": 0.453
-   }
-  },
-  {
-   "series": "KXNFLTDPROT",
-   "title": "Pro Football Touchdowns Protected",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 164183,
-   "open_markets": 196,
-   "median_spread": 0.05,
-   "quotes": 3241,
-   "events": 67,
-   "brier_market": 0.1075,
-   "fade": {
-    "trades": 356,
-    "pnl": 22.16,
-    "roi": 0.0065,
-    "roi_ci": [
-     -0.0119,
-     0.0236
-    ],
-    "win_rate": 0.958
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 16,
-    "pnl": -43.09,
-    "roi": -0.2642,
-    "roi_ci": [
-     -0.6533,
-     0.1876
-    ],
-    "win_rate": 0.375
+    "win_rate": 0.182
    }
   },
   {
@@ -1998,103 +1843,181 @@
    "title": "Pro Football Passing Yards",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 86146,
-   "open_markets": 83,
-   "median_spread": 0.09,
-   "quotes": 3827,
-   "events": 75,
-   "brier_market": 0.1592,
+   "vol24": 62885,
+   "open_markets": 277,
+   "median_spread": 0.04,
+   "quotes": 4239,
+   "events": 83,
+   "brier_market": 0.157,
    "fade": {
-    "trades": 242,
-    "pnl": 13.69,
-    "roi": 0.006,
+    "trades": 266,
+    "pnl": 24.2,
+    "roi": 0.0096,
     "roi_ci": [
-     -0.0191,
-     0.0279
+     -0.0167,
+     0.0293
     ],
-    "win_rate": 0.955
+    "win_rate": 0.959
    },
    "favorite": {
-    "trades": 105,
-    "pnl": -110.73,
-    "roi": -0.109,
+    "trades": 115,
+    "pnl": -99.1,
+    "roi": -0.089,
     "roi_ci": [
-     -0.1848,
-     -0.0431
+     -0.1672,
+     -0.0286
     ],
-    "win_rate": 0.8
+    "win_rate": 0.817
    },
    "corrected_holdout": {
-    "trades": 38,
-    "pnl": -2.51,
-    "roi": -0.0065,
+    "trades": 63,
+    "pnl": -146.45,
+    "roi": -0.2245,
     "roi_ci": [
-     -0.3984,
-     0.3615
+     -0.509,
+     0.0669
     ],
-    "win_rate": 0.395
+    "win_rate": 0.27
    }
   },
   {
-   "series": "KXNFLRECYDS",
-   "title": "Pro Football Receiving Yards",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 152428,
-   "open_markets": 504,
-   "median_spread": 0.08,
-   "quotes": 7059,
-   "events": 97,
-   "brier_market": 0.174,
+   "series": "KXINXU",
+   "title": "S&P 500 above/below",
+   "category": "Financials",
+   "frequency": "hourly",
+   "vol24": 284578,
+   "open_markets": 160,
+   "median_spread": 0.02,
+   "quotes": 1779,
+   "events": 71,
+   "brier_market": 0.1263,
    "fade": {
-    "trades": 501,
-    "pnl": -223.67,
-    "roi": -0.047,
-    "roi_ci": [
-     -0.0703,
-     -0.0254
-    ],
-    "win_rate": 0.906
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
    },
    "favorite": {
-    "trades": 31,
-    "pnl": -25.26,
-    "roi": -0.0841,
+    "trades": 81,
+    "pnl": 6.51,
+    "roi": 0.0084,
     "roi_ci": [
-     -0.1982,
-     0.0617
+     -0.0338,
+     0.0483
     ],
-    "win_rate": 0.806
+    "win_rate": 0.951
    },
    "corrected_holdout": {
-    "trades": 71,
-    "pnl": 3.98,
+    "trades": 14,
+    "pnl": 28.64,
+    "roi": 0.207,
+    "roi_ci": [
+     -0.0976,
+     0.4862
+    ],
+    "win_rate": 0.786
+   }
+  },
+  {
+   "series": "KXGOLDW",
+   "title": "Gold Weekly price ",
+   "category": "Commodities",
+   "frequency": "weekly",
+   "vol24": 33795,
+   "open_markets": 40,
+   "median_spread": 0.01,
+   "quotes": 348,
+   "events": 14,
+   "brier_market": 0.0927,
+   "fade": {
+    "trades": 11,
+    "pnl": 5.08,
+    "roi": 0.0484,
+    "roi_ci": [
+     0.0408,
+     0.0561
+    ],
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 20,
+    "pnl": 1.13,
+    "roi": 0.0059,
+    "roi_ci": [
+     -0.1053,
+     0.0668
+    ],
+    "win_rate": 0.95
+   },
+   "corrected_holdout": {
+    "trades": 3,
+    "pnl": -2.96,
+    "roi": -0.0988,
+    "roi_ci": null,
+    "win_rate": 0.667
+   }
+  },
+  {
+   "series": "KXNFL1HTOTAL",
+   "title": "Pro Football 1st  Half Total Points",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 36742,
+   "open_markets": 215,
+   "median_spread": 0.03,
+   "quotes": 2610,
+   "events": 69,
+   "brier_market": 0.1345,
+   "fade": {
+    "trades": 116,
+    "pnl": 6.12,
     "roi": 0.0055,
     "roi_ci": [
-     -0.202,
-     0.2254
+     -0.0303,
+     0.0355
     ],
-    "win_rate": 0.451
+    "win_rate": 0.957
+   },
+   "favorite": {
+    "trades": 122,
+    "pnl": -21.98,
+    "roi": -0.0188,
+    "roi_ci": [
+     -0.06,
+     0.0207
+    ],
+    "win_rate": 0.918
+   },
+   "corrected_holdout": {
+    "trades": 37,
+    "pnl": -31.7,
+    "roi": -0.0833,
+    "roi_ci": [
+     -0.521,
+     0.4774
+    ],
+    "win_rate": 0.297
    }
   },
   {
-   "series": "KXNCAAF1HSPREAD",
-   "title": "College Football 1st Half Spread",
+   "series": "KXNFLTDPROT",
+   "title": "Pro Football Touchdowns Protected",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 293304,
-   "open_markets": 105,
-   "median_spread": 0.04,
-   "quotes": 1752,
-   "events": 29,
-   "brier_market": 0.1348,
+   "vol24": 132050,
+   "open_markets": 694,
+   "median_spread": 0.05,
+   "quotes": 3561,
+   "events": 73,
+   "brier_market": 0.1073,
    "fade": {
-    "trades": 86,
-    "pnl": 1.68,
-    "roi": 0.0021,
+    "trades": 387,
+    "pnl": 8.45,
+    "roi": 0.0023,
     "roi_ci": [
-     -0.0351,
-     0.0386
+     -0.0158,
+     0.021
     ],
     "win_rate": 0.953
    },
@@ -2106,34 +2029,115 @@
     "win_rate": null
    },
    "corrected_holdout": {
-    "trades": 16,
-    "pnl": -55.96,
-    "roi": -0.3434,
+    "trades": 32,
+    "pnl": -134.11,
+    "roi": -0.4038,
     "roi_ci": [
-     -0.7303,
-     0.0811
+     -0.7711,
+     0.0112
     ],
-    "win_rate": 0.312
+    "win_rate": 0.219
    }
   },
   {
-   "series": "KXEPLSCORE",
-   "title": "Correct Score",
+   "series": "KXNFLRECYDS",
+   "title": "Pro Football Receiving Yards",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 209851,
-   "open_markets": 37,
-   "median_spread": 0.01,
-   "quotes": 882,
-   "events": 20,
-   "brier_market": 0.0489,
+   "vol24": 151353,
+   "open_markets": 1665,
+   "median_spread": 0.07,
+   "quotes": 7657,
+   "events": 104,
+   "brier_market": 0.1756,
    "fade": {
-    "trades": 186,
-    "pnl": 2.06,
-    "roi": 0.0012,
+    "trades": 535,
+    "pnl": -267.04,
+    "roi": -0.0525,
     "roi_ci": [
-     -0.0275,
-     0.028
+     -0.0742,
+     -0.0311
+    ],
+    "win_rate": 0.901
+   },
+   "favorite": {
+    "trades": 32,
+    "pnl": -23.92,
+    "roi": -0.0772,
+    "roi_ci": [
+     -0.1862,
+     0.063
+    ],
+    "win_rate": 0.812
+   },
+   "corrected_holdout": {
+    "trades": 112,
+    "pnl": 1.32,
+    "roi": 0.0011,
+    "roi_ci": [
+     -0.2102,
+     0.239
+    ],
+    "win_rate": 0.366
+   }
+  },
+  {
+   "series": "KXNCAAF1HSPREAD",
+   "title": "College Football 1st Half Spread",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 41078,
+   "open_markets": 146,
+   "median_spread": 0.07,
+   "quotes": 2348,
+   "events": 39,
+   "brier_market": 0.1496,
+   "fade": {
+    "trades": 107,
+    "pnl": 0.9,
+    "roi": 0.0009,
+    "roi_ci": [
+     -0.0298,
+     0.0309
+    ],
+    "win_rate": 0.953
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 26,
+    "pnl": -131.6,
+    "roi": -0.4955,
+    "roi_ci": [
+     -0.7553,
+     -0.1817
+    ],
+    "win_rate": 0.231
+   }
+  },
+  {
+   "series": "KXNFLFIRSTTD",
+   "title": "Pro Football First Touchdown",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 462173,
+   "open_markets": 380,
+   "median_spread": 0.02,
+   "quotes": 6101,
+   "events": 113,
+   "brier_market": 0.0438,
+   "fade": {
+    "trades": 1001,
+    "pnl": -33.42,
+    "roi": -0.0035,
+    "roi_ci": [
+     -0.0163,
+     0.0061
     ],
     "win_rate": 0.952
    },
@@ -2145,170 +2149,11 @@
     "win_rate": null
    },
    "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
+    "trades": 7,
+    "pnl": -11.57,
+    "roi": -0.1573,
     "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXNBA3PT",
-   "title": "NBA Player Threes",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 58168,
-   "open_markets": 463,
-   "median_spread": 0.01,
-   "quotes": 3058,
-   "events": 59,
-   "brier_market": 0.1583,
-   "fade": {
-    "trades": 134,
-    "pnl": -3.19,
-    "roi": -0.0025,
-    "roi_ci": [
-     -0.0338,
-     0.0301
-    ],
-    "win_rate": 0.948
-   },
-   "favorite": {
-    "trades": 53,
-    "pnl": -16.12,
-    "roi": -0.0319,
-    "roi_ci": [
-     -0.1165,
-     0.0505
-    ],
-    "win_rate": 0.887
-   },
-   "corrected_holdout": {
-    "trades": 53,
-    "pnl": -46.48,
-    "roi": -0.0858,
-    "roi_ci": [
-     -0.3624,
-     0.1499
-    ],
-    "win_rate": 0.396
-   }
-  },
-  {
-   "series": "KXINXU",
-   "title": "S&P 500 above/below",
-   "category": "Financials",
-   "frequency": "hourly",
-   "vol24": 182315,
-   "open_markets": 180,
-   "median_spread": 0.02,
-   "quotes": 1520,
-   "events": 64,
-   "brier_market": 0.1247,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 67,
-    "pnl": -1.79,
-    "roi": -0.0028,
-    "roi_ci": [
-     -0.0533,
-     0.0453
-    ],
-    "win_rate": 0.94
-   },
-   "corrected_holdout": {
-    "trades": 10,
-    "pnl": 55.25,
-    "roi": 0.5595,
-    "roi_ci": [
-     0.3863,
-     0.7253
-    ],
-    "win_rate": 1.0
-   }
-  },
-  {
-   "series": "KXNFLFIRSTTD",
-   "title": "Pro Football First Touchdown",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 571749,
-   "open_markets": 117,
-   "median_spread": 0.02,
-   "quotes": 5650,
-   "events": 105,
-   "brier_market": 0.044,
-   "fade": {
-    "trades": 928,
-    "pnl": -26.11,
-    "roi": -0.0029,
-    "roi_ci": [
-     -0.0156,
-     0.0073
-    ],
-    "win_rate": 0.953
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXNFLTOTAL",
-   "title": "Pro Football Total Points",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 490932,
-   "open_markets": 304,
-   "median_spread": 0.03,
-   "quotes": 5806,
-   "events": 103,
-   "brier_market": 0.1713,
-   "fade": {
-    "trades": 190,
-    "pnl": -7.65,
-    "roi": -0.0043,
-    "roi_ci": [
-     -0.0355,
-     0.0249
-    ],
-    "win_rate": 0.937
-   },
-   "favorite": {
-    "trades": 305,
-    "pnl": -115.86,
-    "roi": -0.0396,
-    "roi_ci": [
-     -0.0726,
-     -0.012
-    ],
-    "win_rate": 0.895
-   },
-   "corrected_holdout": {
-    "trades": 51,
-    "pnl": -113.01,
-    "roi": -0.2173,
-    "roi_ci": [
-     -0.5037,
-     0.0869
-    ],
-    "win_rate": 0.333
+    "win_rate": 0.143
    }
   },
   {
@@ -2316,21 +2161,21 @@
    "title": "Pro Football Touchdowns",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 970845,
-   "open_markets": 196,
-   "median_spread": 0.04,
-   "quotes": 7033,
-   "events": 105,
-   "brier_market": 0.0906,
+   "vol24": 1329220,
+   "open_markets": 694,
+   "median_spread": 0.02,
+   "quotes": 7498,
+   "events": 112,
+   "brier_market": 0.0925,
    "fade": {
-    "trades": 752,
-    "pnl": -37.95,
-    "roi": -0.0053,
+    "trades": 787,
+    "pnl": -60.77,
+    "roi": -0.0081,
     "roi_ci": [
-     -0.0214,
-     0.0087
+     -0.0234,
+     0.0057
     ],
-    "win_rate": 0.944
+    "win_rate": 0.942
    },
    "favorite": {
     "trades": 0,
@@ -2340,85 +2185,88 @@
     "win_rate": null
    },
    "corrected_holdout": {
-    "trades": 25,
-    "pnl": -62.69,
-    "roi": -0.2452,
+    "trades": 47,
+    "pnl": -203.94,
+    "roi": -0.4188,
     "roi_ci": [
-     -0.6414,
-     0.1395
+     -0.6821,
+     -0.0613
     ],
-    "win_rate": 0.32
+    "win_rate": 0.213
    }
   },
   {
-   "series": "KXNHLTOTAL",
-   "title": "NHL Total Goals",
+   "series": "KXNCAAFTOTAL",
+   "title": "College Football Total Points",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 278099,
-   "open_markets": 144,
-   "median_spread": 0.02,
-   "quotes": 1410,
-   "events": 57,
-   "brier_market": 0.1421,
-   "fade": {
-    "trades": 41,
-    "pnl": -3.71,
-    "roi": -0.0097,
-    "roi_ci": [
-     -0.0889,
-     0.0448
-    ],
-    "win_rate": 0.927
-   },
-   "favorite": {
-    "trades": 71,
-    "pnl": -4.28,
-    "roi": -0.0062,
-    "roi_ci": [
-     -0.0619,
-     0.0526
-    ],
-    "win_rate": 0.915
-   },
-   "corrected_holdout": {
-    "trades": 10,
-    "pnl": -26.54,
-    "roi": -0.2614,
-    "roi_ci": [
-     -0.6472,
-     0.1323
-    ],
-    "win_rate": 0.4
-   }
-  },
-  {
-   "series": "KXNFL1HFT",
-   "title": "1st Half Fulltime Result",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 55763,
-   "open_markets": 45,
+   "vol24": 247256,
+   "open_markets": 342,
    "median_spread": 0.05,
-   "quotes": 495,
-   "events": 30,
-   "brier_market": 0.1148,
+   "quotes": 3717,
+   "events": 94,
+   "brier_market": 0.1834,
    "fade": {
-    "trades": 58,
-    "pnl": -4.59,
+    "trades": 57,
+    "pnl": -4.44,
     "roi": -0.0083,
     "roi_ci": [
-     -0.0609,
-     0.0309
+     -0.0667,
+     0.0459
     ],
-    "win_rate": 0.948
+    "win_rate": 0.93
    },
    "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
+    "trades": 104,
+    "pnl": -35.6,
+    "roi": -0.0358,
+    "roi_ci": [
+     -0.0963,
+     0.0163
+    ],
+    "win_rate": 0.885
+   },
+   "corrected_holdout": {
+    "trades": 49,
+    "pnl": -203.67,
+    "roi": -0.4044,
+    "roi_ci": [
+     -0.6334,
+     -0.1076
+    ],
+    "win_rate": 0.265
+   }
+  },
+  {
+   "series": "KXBOXING",
+   "title": "Boxing Match Champion",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 2350757,
+   "open_markets": 20,
+   "median_spread": 0.02,
+   "quotes": 362,
+   "events": 83,
+   "brier_market": 0.1206,
+   "fade": {
+    "trades": 23,
+    "pnl": -6.27,
+    "roi": -0.029,
+    "roi_ci": [
+     -0.1633,
+     0.063
+    ],
+    "win_rate": 0.913
+   },
+   "favorite": {
+    "trades": 25,
+    "pnl": -3.88,
+    "roi": -0.0164,
+    "roi_ci": [
+     -0.1343,
+     0.0718
+    ],
+    "win_rate": 0.92
    },
    "corrected_holdout": {
     "trades": 1,
@@ -2429,123 +2277,123 @@
    }
   },
   {
-   "series": "KXNBAAST",
-   "title": "NBA Player Assists",
+   "series": "KXEGYPLSPREAD",
+   "title": "Spread",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 80145,
-   "open_markets": 349,
+   "vol24": 116595,
+   "open_markets": 12,
    "median_spread": 0.01,
-   "quotes": 3207,
-   "events": 59,
-   "brier_market": 0.1465,
+   "quotes": 100,
+   "events": 10,
+   "brier_market": 0.0519,
    "fade": {
-    "trades": 153,
-    "pnl": -23.27,
-    "roi": -0.016,
+    "trades": 15,
+    "pnl": -2.51,
+    "roi": -0.0176,
     "roi_ci": [
-     -0.0522,
-     0.0181
+     -0.1535,
+     0.0554
+    ],
+    "win_rate": 0.933
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXWTI",
+   "title": "WTI oil on day",
+   "category": "Commodities",
+   "frequency": "daily",
+   "vol24": 31958,
+   "open_markets": 60,
+   "median_spread": 0.03,
+   "quotes": 2486,
+   "events": 54,
+   "brier_market": 0.1058,
+   "fade": {
+    "trades": 108,
+    "pnl": -19.58,
+    "roi": -0.019,
+    "roi_ci": [
+     -0.0674,
+     0.0203
     ],
     "win_rate": 0.935
    },
    "favorite": {
-    "trades": 84,
-    "pnl": -6.91,
-    "roi": -0.0086,
+    "trades": 155,
+    "pnl": -43.19,
+    "roi": -0.0291,
     "roi_ci": [
-     -0.0612,
-     0.0427
+     -0.0697,
+     0.0091
     ],
-    "win_rate": 0.917
-   },
-   "corrected_holdout": {
-    "trades": 50,
-    "pnl": -48.16,
-    "roi": -0.0942,
-    "roi_ci": [
-     -0.3455,
-     0.2015
-    ],
-    "win_rate": 0.4
-   }
-  },
-  {
-   "series": "KXLALIGASCORE",
-   "title": "Correct Score",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 72663,
-   "open_markets": 29,
-   "median_spread": 0.01,
-   "quotes": 853,
-   "events": 19,
-   "brier_market": 0.0478,
-   "fade": {
-    "trades": 175,
-    "pnl": -15.14,
-    "roi": -0.0091,
-    "roi_ci": [
-     -0.0381,
-     0.0197
-    ],
-    "win_rate": 0.943
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXNCAAFTOTAL",
-   "title": "College Football Total Points",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 663737,
-   "open_markets": 380,
-   "median_spread": 0.06,
-   "quotes": 3394,
-   "events": 86,
-   "brier_market": 0.1884,
-   "fade": {
-    "trades": 53,
-    "pnl": -7.23,
-    "roi": -0.0145,
-    "roi_ci": [
-     -0.0761,
-     0.045
-    ],
-    "win_rate": 0.925
-   },
-   "favorite": {
-    "trades": 94,
-    "pnl": -43.88,
-    "roi": -0.0489,
-    "roi_ci": [
-     -0.1078,
-     0.0092
-    ],
-    "win_rate": 0.872
+    "win_rate": 0.91
    },
    "corrected_holdout": {
     "trades": 29,
-    "pnl": -73.1,
-    "roi": -0.2477,
+    "pnl": -24.65,
+    "roi": -0.0866,
     "roi_ci": [
-     -0.5297,
-     0.0302
+     -0.2656,
+     0.088
     ],
-    "win_rate": 0.379
+    "win_rate": 0.724
+   }
+  },
+  {
+   "series": "KXNFLTOTAL",
+   "title": "Pro Football Total Points",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 392825,
+   "open_markets": 304,
+   "median_spread": 0.01,
+   "quotes": 6266,
+   "events": 111,
+   "brier_market": 0.172,
+   "fade": {
+    "trades": 209,
+    "pnl": -46.93,
+    "roi": -0.0239,
+    "roi_ci": [
+     -0.0579,
+     0.008
+    ],
+    "win_rate": 0.919
+   },
+   "favorite": {
+    "trades": 325,
+    "pnl": -100.59,
+    "roi": -0.0323,
+    "roi_ci": [
+     -0.0635,
+     -0.0036
+    ],
+    "win_rate": 0.902
+   },
+   "corrected_holdout": {
+    "trades": 80,
+    "pnl": -22.48,
+    "roi": -0.0273,
+    "roi_ci": [
+     -0.3539,
+     0.2731
+    ],
+    "win_rate": 0.3
    }
   },
   {
@@ -2553,21 +2401,21 @@
    "title": "NBA Spread",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 577400,
-   "open_markets": 363,
+   "vol24": 132807,
+   "open_markets": 165,
    "median_spread": 0.01,
-   "quotes": 6940,
-   "events": 96,
-   "brier_market": 0.156,
+   "quotes": 7663,
+   "events": 105,
+   "brier_market": 0.1564,
    "fade": {
-    "trades": 496,
-    "pnl": -95.26,
-    "roi": -0.0202,
+    "trades": 555,
+    "pnl": -146.16,
+    "roi": -0.0277,
     "roi_ci": [
-     -0.0374,
-     -0.0013
+     -0.0469,
+     -0.0091
     ],
-    "win_rate": 0.931
+    "win_rate": 0.924
    },
    "favorite": {
     "trades": 7,
@@ -2577,257 +2425,14 @@
     "win_rate": 0.857
    },
    "corrected_holdout": {
-    "trades": 94,
-    "pnl": -89.76,
-    "roi": -0.0936,
+    "trades": 124,
+    "pnl": -105.58,
+    "roi": -0.0828,
     "roi_ci": [
-     -0.2896,
-     0.122
+     -0.2938,
+     0.1117
     ],
-    "win_rate": 0.383
-   }
-  },
-  {
-   "series": "KXWTI",
-   "title": "WTI oil on day",
-   "category": "Commodities",
-   "frequency": "daily",
-   "vol24": 74601,
-   "open_markets": 60,
-   "median_spread": 0.02,
-   "quotes": 2389,
-   "events": 51,
-   "brier_market": 0.107,
-   "fade": {
-    "trades": 104,
-    "pnl": -21.91,
-    "roi": -0.0221,
-    "roi_ci": [
-     -0.0697,
-     0.0193
-    ],
-    "win_rate": 0.933
-   },
-   "favorite": {
-    "trades": 147,
-    "pnl": -48.71,
-    "roi": -0.0346,
-    "roi_ci": [
-     -0.0802,
-     0.007
-    ],
-    "win_rate": 0.905
-   },
-   "corrected_holdout": {
-    "trades": 23,
-    "pnl": -68.28,
-    "roi": -0.2978,
-    "roi_ci": [
-     -0.5301,
-     -0.0681
-    ],
-    "win_rate": 0.522
-   }
-  },
-  {
-   "series": "KXEPLSPREAD",
-   "title": "English Premier League Spread",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 60133,
-   "open_markets": 44,
-   "median_spread": 0.01,
-   "quotes": 222,
-   "events": 20,
-   "brier_market": 0.1243,
-   "fade": {
-    "trades": 25,
-    "pnl": -5.56,
-    "roi": -0.0236,
-    "roi_ci": [
-     -0.1162,
-     0.0627
-    ],
-    "win_rate": 0.92
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 3,
-    "pnl": -31.02,
-    "roi": -1.0,
-    "roi_ci": null,
-    "win_rate": 0.0
-   }
-  },
-  {
-   "series": "KXNHLGOAL",
-   "title": "NHL Goalscorer",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 208337,
-   "open_markets": 319,
-   "median_spread": 0.02,
-   "quotes": 2035,
-   "events": 57,
-   "brier_market": 0.1154,
-   "fade": {
-    "trades": 358,
-    "pnl": -106.72,
-    "roi": -0.0314,
-    "roi_ci": [
-     -0.0572,
-     -0.0087
-    ],
-    "win_rate": 0.919
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 14,
-    "pnl": 48.89,
-    "roi": 0.3369,
-    "roi_ci": [
-     -0.3739,
-     1.1917
-    ],
-    "win_rate": 0.429
-   }
-  },
-  {
-   "series": "KXNBAPTS",
-   "title": "NBA Player Points",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 151100,
-   "open_markets": 411,
-   "median_spread": 0.01,
-   "quotes": 4030,
-   "events": 74,
-   "brier_market": 0.1798,
-   "fade": {
-    "trades": 141,
-    "pnl": -51.8,
-    "roi": -0.0389,
-    "roi_ci": [
-     -0.0816,
-     -0.0013
-    ],
-    "win_rate": 0.908
-   },
-   "favorite": {
-    "trades": 88,
-    "pnl": -33.99,
-    "roi": -0.0402,
-    "roi_ci": [
-     -0.1036,
-     0.0193
-    ],
-    "win_rate": 0.875
-   },
-   "corrected_holdout": {
-    "trades": 72,
-    "pnl": -29.4,
-    "roi": -0.0401,
-    "roi_ci": [
-     -0.2618,
-     0.2035
-    ],
-    "win_rate": 0.417
-   }
-  },
-  {
-   "series": "KXNFLREC",
-   "title": "Pro Football Player Receptions",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 54825,
-   "open_markets": 81,
-   "median_spread": 0.02,
-   "quotes": 6646,
-   "events": 93,
-   "brier_market": 0.1576,
-   "fade": {
-    "trades": 459,
-    "pnl": -170.96,
-    "roi": -0.0391,
-    "roi_ci": [
-     -0.0606,
-     -0.0171
-    ],
-    "win_rate": 0.915
-   },
-   "favorite": {
-    "trades": 95,
-    "pnl": -76.55,
-    "roi": -0.0843,
-    "roi_ci": [
-     -0.1471,
-     -0.0072
-    ],
-    "win_rate": 0.832
-   },
-   "corrected_holdout": {
-    "trades": 31,
-    "pnl": -100.11,
-    "roi": -0.3157,
-    "roi_ci": [
-     -0.628,
-     -0.0203
-    ],
-    "win_rate": 0.29
-   }
-  },
-  {
-   "series": "KXNBAREB",
-   "title": "NBA Player Rebounds",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 55158,
-   "open_markets": 432,
-   "median_spread": 0.01,
-   "quotes": 2816,
-   "events": 52,
-   "brier_market": 0.1632,
-   "fade": {
-    "trades": 76,
-    "pnl": -30.5,
-    "roi": -0.0423,
-    "roi_ci": [
-     -0.1089,
-     0.01
-    ],
-    "win_rate": 0.908
-   },
-   "favorite": {
-    "trades": 107,
-    "pnl": -42.21,
-    "roi": -0.0413,
-    "roi_ci": [
-     -0.0996,
-     0.0113
-    ],
-    "win_rate": 0.888
-   },
-   "corrected_holdout": {
-    "trades": 55,
-    "pnl": -47.52,
-    "roi": -0.0846,
-    "roi_ci": [
-     -0.3581,
-     0.2367
-    ],
-    "win_rate": 0.382
+    "win_rate": 0.347
    }
   },
   {
@@ -2835,77 +2440,227 @@
    "title": "College Football Team Total Points",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 317840,
-   "open_markets": 97,
-   "median_spread": 0.03,
-   "quotes": 622,
-   "events": 10,
-   "brier_market": 0.1916,
+   "vol24": 47514,
+   "open_markets": 177,
+   "median_spread": 0.04,
+   "quotes": 1294,
+   "events": 20,
+   "brier_market": 0.19,
    "fade": {
-    "trades": 18,
-    "pnl": -9.63,
-    "roi": -0.0568,
+    "trades": 35,
+    "pnl": -49.61,
+    "roi": -0.1505,
     "roi_ci": [
-     -0.177,
-     0.0613
+     -0.2706,
+     -0.0289
     ],
-    "win_rate": 0.889
+    "win_rate": 0.8
    },
    "favorite": {
-    "trades": 37,
-    "pnl": -23.87,
-    "roi": -0.0669,
+    "trades": 73,
+    "pnl": -27.46,
+    "roi": -0.0391,
     "roi_ci": [
-     -0.1746,
-     0.0264
+     -0.1038,
+     0.0244
     ],
-    "win_rate": 0.865
+    "win_rate": 0.89
    },
    "corrected_holdout": {
-    "trades": 15,
-    "pnl": -52.0,
-    "roi": -0.3399,
+    "trades": 35,
+    "pnl": -37.91,
+    "roi": -0.1047,
     "roi_ci": [
-     -0.753,
-     0.0999
+     -0.4875,
+     0.4105
     ],
-    "win_rate": 0.333
+    "win_rate": 0.286
    }
   },
   {
-   "series": "KXNHLFIRSTGOAL",
-   "title": "NHL First Goal",
+   "series": "KXNFLREC",
+   "title": "Pro Football Player Receptions",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 101734,
-   "open_markets": 175,
-   "median_spread": 0.02,
-   "quotes": 277,
-   "events": 20,
-   "brier_market": 0.0476,
+   "vol24": 75710,
+   "open_markets": 463,
+   "median_spread": 0.05,
+   "quotes": 7275,
+   "events": 101,
+   "brier_market": 0.1591,
    "fade": {
-    "trades": 60,
-    "pnl": -36.49,
-    "roi": -0.0633,
+    "trades": 498,
+    "pnl": -203.43,
+    "roi": -0.0429,
     "roi_ci": [
-     -0.1338,
-     -0.0093
+     -0.0656,
+     -0.0224
+    ],
+    "win_rate": 0.912
+   },
+   "favorite": {
+    "trades": 102,
+    "pnl": -68.91,
+    "roi": -0.0706,
+    "roi_ci": [
+     -0.1328,
+     -0.0039
+    ],
+    "win_rate": 0.843
+   },
+   "corrected_holdout": {
+    "trades": 59,
+    "pnl": -93.75,
+    "roi": -0.1543,
+    "roi_ci": [
+     -0.4616,
+     0.183
+    ],
+    "win_rate": 0.305
+   }
+  },
+  {
+   "series": "KXSUEZWEEKLY",
+   "title": "Traffic through the Suez Canal",
+   "category": "Politics",
+   "frequency": "weekly",
+   "vol24": 58172,
+   "open_markets": 11,
+   "median_spread": 0.01,
+   "quotes": 339,
+   "events": 15,
+   "brier_market": 0.1269,
+   "fade": {
+    "trades": 8,
+    "pnl": 4.36,
+    "roi": 0.0576,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 20,
+    "pnl": -8.27,
+    "roi": -0.0432,
+    "roi_ci": [
+     -0.1562,
+     0.0623
+    ],
+    "win_rate": 0.9
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXITFWMATCH",
+   "title": "ITF Women's Singles Match",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 1237039,
+   "open_markets": 16,
+   "median_spread": 0.02,
+   "quotes": 430,
+   "events": 108,
+   "brier_market": 0.1917,
+   "fade": {
+    "trades": 20,
+    "pnl": -9.26,
+    "roi": -0.0489,
+    "roi_ci": [
+     -0.1567,
+     0.0557
     ],
     "win_rate": 0.9
    },
    "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
+    "trades": 26,
+    "pnl": -12.14,
+    "roi": -0.0493,
+    "roi_ci": [
+     -0.1704,
+     0.046
+    ],
+    "win_rate": 0.885
    },
    "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
+    "trades": 4,
+    "pnl": -22.46,
+    "roi": -0.5417,
     "roi_ci": null,
-    "win_rate": null
+    "win_rate": 0.25
+   }
+  },
+  {
+   "series": "KXNBAGAME",
+   "title": "NBA Game",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 633836,
+   "open_markets": 52,
+   "median_spread": 0.02,
+   "quotes": 682,
+   "events": 115,
+   "brier_market": 0.1991,
+   "fade": {
+    "trades": 3,
+    "pnl": 2.05,
+    "roi": 0.0733,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 7,
+    "pnl": -14.6,
+    "roi": -0.2192,
+    "roi_ci": null,
+    "win_rate": 0.714
+   },
+   "corrected_holdout": {
+    "trades": 19,
+    "pnl": -55.84,
+    "roi": -0.2837,
+    "roi_ci": [
+     -1.0,
+     0.5503
+    ],
+    "win_rate": 0.105
+   }
+  },
+  {
+   "series": "KXT20MATCH",
+   "title": "Men's T20 Cricket Match",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 5197517,
+   "open_markets": 30,
+   "median_spread": 0.035,
+   "quotes": 441,
+   "events": 86,
+   "brier_market": 0.2264,
+   "fade": {
+    "trades": 4,
+    "pnl": 1.94,
+    "roi": 0.051,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 6,
+    "pnl": 4.87,
+    "roi": 0.0838,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "corrected_holdout": {
+    "trades": 5,
+    "pnl": 33.39,
+    "roi": 0.6598,
+    "roi_ci": null,
+    "win_rate": 0.8
    }
   },
   {
@@ -2913,12 +2668,12 @@
    "title": "NFL Game",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 2931577,
-   "open_markets": 34,
+   "vol24": 2821605,
+   "open_markets": 64,
    "median_spread": 0.01,
-   "quotes": 600,
-   "events": 101,
-   "brier_market": 0.2252,
+   "quotes": 648,
+   "events": 109,
+   "brier_market": 0.2188,
    "fade": {
     "trades": 1,
     "pnl": 0.74,
@@ -2934,218 +2689,14 @@
     "win_rate": 0.667
    },
    "corrected_holdout": {
-    "trades": 8,
-    "pnl": 10.12,
-    "roi": 0.1236,
-    "roi_ci": null,
-    "win_rate": 0.5
-   }
-  },
-  {
-   "series": "KXNBAGAME",
-   "title": "NBA Game",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 1607155,
-   "open_markets": 66,
-   "median_spread": 0.015,
-   "quotes": 628,
-   "events": 106,
-   "brier_market": 0.1871,
-   "fade": {
-    "trades": 3,
-    "pnl": 2.05,
-    "roi": 0.0733,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 6,
-    "pnl": -5.04,
-    "roi": -0.0884,
-    "roi_ci": null,
-    "win_rate": 0.833
-   },
-   "corrected_holdout": {
-    "trades": 11,
-    "pnl": -113.34,
-    "roi": -1.0,
-    "roi_ci": [
-     -1.0,
-     -1.0
-    ],
-    "win_rate": 0.0
-   }
-  },
-  {
-   "series": "KXEPLGAME",
-   "title": "English Premier League Game",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 1276696,
-   "open_markets": 93,
-   "median_spread": 0.01,
-   "quotes": 545,
-   "events": 61,
-   "brier_market": 0.2154,
-   "fade": {
-    "trades": 2,
-    "pnl": 1.01,
-    "roi": 0.0532,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 1,
-    "pnl": 1.44,
-    "roi": 0.1506,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "corrected_holdout": {
     "trades": 12,
-    "pnl": 124.88,
-    "roi": 1.0143,
+    "pnl": -31.79,
+    "roi": -0.2568,
     "roi_ci": [
-     0.336,
-     1.702
+     -0.6956,
+     0.2876
     ],
-    "win_rate": 0.667
-   }
-  },
-  {
-   "series": "KXLIGAPORTUGALGAME",
-   "title": "Liga Portugal Game",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 1103429,
-   "open_markets": 24,
-   "median_spread": 0.01,
-   "quotes": 89,
-   "events": 10,
-   "brier_market": 0.1718,
-   "fade": {
-    "trades": 3,
-    "pnl": 1.57,
-    "roi": 0.0552,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 1,
-    "pnl": 1.23,
-    "roi": 0.1259,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "corrected_holdout": {
-    "trades": 1,
-    "pnl": -10.44,
-    "roi": -1.0,
-    "roi_ci": null,
-    "win_rate": 0.0
-   }
-  },
-  {
-   "series": "KXNCAAF",
-   "title": "NCAAF Championship",
-   "category": "Sports",
-   "frequency": "annual",
-   "vol24": 913298,
-   "open_markets": 8,
-   "median_spread": 0.01,
-   "quotes": 2,
-   "events": 1,
-   "brier_market": 0.0002,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXNCAAWBTOTAL",
-   "title": "Women's College Basketball Total Points",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 820743,
-   "open_markets": 741,
-   "median_spread": 0.08,
-   "quotes": 1852,
-   "events": 91,
-   "brier_market": 0.2036,
-   "fade": {
-    "trades": 1,
-    "pnl": -9.63,
-    "roi": -1.0,
-    "roi_ci": null,
-    "win_rate": 0.0
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 7,
-    "pnl": 11.33,
-    "roi": 0.1603,
-    "roi_ci": null,
-    "win_rate": 0.571
-   }
-  },
-  {
-   "series": "KXLALIGAGAME",
-   "title": "La Liga Game",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 802075,
-   "open_markets": 33,
-   "median_spread": 0.01,
-   "quotes": 596,
-   "events": 67,
-   "brier_market": 0.1852,
-   "fade": {
-    "trades": 12,
-    "pnl": -3.04,
-    "roi": -0.0269,
-    "roi_ci": [
-     -0.2051,
-     0.0704
-    ],
-    "win_rate": 0.917
-   },
-   "favorite": {
-    "trades": 3,
-    "pnl": -7.79,
-    "roi": -0.2706,
-    "roi_ci": null,
-    "win_rate": 0.667
-   },
-   "corrected_holdout": {
-    "trades": 7,
-    "pnl": -34.68,
-    "roi": -0.4838,
-    "roi_ci": null,
-    "win_rate": 0.286
+    "win_rate": 0.333
    }
   },
   {
@@ -3153,8 +2704,8 @@
    "title": "Rotten Tomatoes Scores",
    "category": "Entertainment",
    "frequency": "custom",
-   "vol24": 732783,
-   "open_markets": 167,
+   "vol24": 1100988,
+   "open_markets": 228,
    "median_spread": 0.01,
    "quotes": 163,
    "events": 33,
@@ -3185,49 +2736,154 @@
    }
   },
   {
-   "series": "KXNCAAWBSPREAD",
-   "title": "Women's College Basketball Spread",
+   "series": "KXEGYPLTOTAL",
+   "title": "Point Total",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 719048,
-   "open_markets": 549,
-   "median_spread": 0.06,
-   "quotes": 1485,
-   "events": 85,
-   "brier_market": 0.1993,
+   "vol24": 948828,
+   "open_markets": 18,
+   "median_spread": 0.01,
+   "quotes": 165,
+   "events": 10,
+   "brier_market": 0.135,
    "fade": {
-    "trades": 2,
-    "pnl": 1.02,
-    "roi": 0.0537,
-    "roi_ci": null,
+    "trades": 12,
+    "pnl": 5.73,
+    "roi": 0.0501,
+    "roi_ci": [
+     0.0406,
+     0.0616
+    ],
     "win_rate": 1.0
    },
    "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
+    "trades": 8,
+    "pnl": -3.09,
+    "roi": -0.0406,
     "roi_ci": null,
-    "win_rate": null
+    "win_rate": 0.875
    },
    "corrected_holdout": {
-    "trades": 6,
-    "pnl": 1.28,
-    "roi": 0.0211,
+    "trades": 5,
+    "pnl": 36.87,
+    "roi": 0.7073,
     "roi_ci": null,
-    "win_rate": 0.5
+    "win_rate": 0.4
    }
   },
   {
-   "series": "KXNHLGAME",
-   "title": "NHL Game",
+   "series": "KXEGYPLGAME",
+   "title": "Egyptian Premier League Game",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 555356,
-   "open_markets": 68,
+   "vol24": 614272,
+   "open_markets": 27,
    "median_spread": 0.02,
-   "quotes": 580,
-   "events": 97,
-   "brier_market": 0.2254,
+   "quotes": 90,
+   "events": 10,
+   "brier_market": 0.209,
+   "fade": {
+    "trades": 1,
+    "pnl": 0.84,
+    "roi": 0.0917,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 3,
+    "pnl": -3.63,
+    "roi": -0.1185,
+    "roi_ci": null,
+    "win_rate": 0.333
+   }
+  },
+  {
+   "series": "KXBOXINGMOV",
+   "title": "Boxing Method of Victory",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 577041,
+   "open_markets": 25,
+   "median_spread": 0.01,
+   "quotes": 54,
+   "events": 7,
+   "brier_market": 0.1188,
+   "fade": {
+    "trades": 3,
+    "pnl": 1.67,
+    "roi": 0.0589,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXUAEPLTOTAL",
+   "title": "Point Total",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 575443,
+   "open_markets": 18,
+   "median_spread": 0.02,
+   "quotes": 177,
+   "events": 10,
+   "brier_market": 0.1408,
+   "fade": {
+    "trades": 6,
+    "pnl": 4.26,
+    "roi": 0.0764,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 10,
+    "pnl": 3.38,
+    "roi": 0.035,
+    "roi_ci": [
+     0.0308,
+     0.0392
+    ],
+    "win_rate": 1.0
+   },
+   "corrected_holdout": {
+    "trades": 9,
+    "pnl": 106.29,
+    "roi": 1.1465,
+    "roi_ci": null,
+    "win_rate": 0.556
+   }
+  },
+  {
+   "series": "KXUAEPLGAME",
+   "title": "UAE Pro League",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 489061,
+   "open_markets": 9,
+   "median_spread": 0.01,
+   "quotes": 89,
+   "events": 10,
+   "brier_market": 0.1881,
    "fade": {
     "trades": 0,
     "pnl": 0.0,
@@ -3243,14 +2899,44 @@
     "win_rate": null
    },
    "corrected_holdout": {
-    "trades": 12,
-    "pnl": 123.18,
-    "roi": 1.0195,
-    "roi_ci": [
-     0.9109,
-     1.1626
-    ],
-    "win_rate": 1.0
+    "trades": 7,
+    "pnl": -19.39,
+    "roi": -0.2716,
+    "roi_ci": null,
+    "win_rate": 0.286
+   }
+  },
+  {
+   "series": "KXNCAAF",
+   "title": "NCAAF Championship",
+   "category": "Sports",
+   "frequency": "annual",
+   "vol24": 406312,
+   "open_markets": 8,
+   "median_spread": 0.01,
+   "quotes": 2,
+   "events": 1,
+   "brier_market": 0.0002,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
    }
   },
   {
@@ -3258,9 +2944,9 @@
    "title": "Year-end top LLM",
    "category": "Science and Technology",
    "frequency": "custom",
-   "vol24": 524083,
+   "vol24": 324909,
    "open_markets": 8,
-   "median_spread": 0.001,
+   "median_spread": 0.002,
    "quotes": 11,
    "events": 7,
    "brier_market": 0.0002,
@@ -3287,49 +2973,16 @@
    }
   },
   {
-   "series": "KXROLEINPRODUCTIONDOOMSDAY",
-   "title": "WHO WILL BE PLAYING WHAT IN AVENGERS DOOMSDAY",
-   "category": "Entertainment",
-   "frequency": "one_off",
-   "vol24": 288945,
-   "open_markets": 11,
-   "median_spread": 0.01,
-   "quotes": 15,
-   "events": 1,
-   "brier_market": 0.0401,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 2,
-    "pnl": 2.16,
-    "roi": 0.1089,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXEASLGAME",
-   "title": "East Asia Super League Game",
+   "series": "KXNFLMATCHUP",
+   "title": "Pro Football Matchups",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 280281,
-   "open_markets": 6,
-   "median_spread": 0.33,
-   "quotes": 23,
-   "events": 6,
-   "brier_market": 0.2254,
+   "vol24": 305095,
+   "open_markets": 153,
+   "median_spread": 0.01,
+   "quotes": 2,
+   "events": 1,
+   "brier_market": null,
    "fade": {
     "trades": 0,
     "pnl": 0.0,
@@ -3357,7 +3010,7 @@
    "title": "Fed meeting",
    "category": "Economics",
    "frequency": "custom",
-   "vol24": 261957,
+   "vol24": 227528,
    "open_markets": 45,
    "median_spread": 0.01,
    "quotes": 18,
@@ -3386,176 +3039,11 @@
    }
   },
   {
-   "series": "KXNFLPLAYOFF",
-   "title": "Pro Football Playoff Qualifiers",
-   "category": "Sports",
-   "frequency": "annual",
-   "vol24": 237734,
-   "open_markets": 17,
-   "median_spread": 0.01,
-   "quotes": 10,
-   "events": 1,
-   "brier_market": 0.0052,
-   "fade": {
-    "trades": 1,
-    "pnl": 0.37,
-    "roi": 0.0384,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 1,
-    "pnl": 0.84,
-    "roi": 0.0917,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXLIGAPORTUGAL1HTOTAL",
-   "title": "1st Half Total",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 230718,
-   "open_markets": 12,
-   "median_spread": 0.025,
-   "quotes": 68,
-   "events": 10,
-   "brier_market": 0.1579,
-   "fade": {
-    "trades": 3,
-    "pnl": 1.57,
-    "roi": 0.0552,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXLIGAPORTUGALTOTAL",
-   "title": "Point Total",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 215619,
-   "open_markets": 25,
-   "median_spread": 0.01,
-   "quotes": 182,
-   "events": 10,
-   "brier_market": 0.1729,
-   "fade": {
-    "trades": 7,
-    "pnl": 2.76,
-    "roi": 0.041,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 9,
-    "pnl": -13.64,
-    "roi": -0.1612,
-    "roi_ci": null,
-    "win_rate": 0.778
-   },
-   "corrected_holdout": {
-    "trades": 2,
-    "pnl": -19.89,
-    "roi": -1.0,
-    "roi_ci": null,
-    "win_rate": 0.0
-   }
-  },
-  {
-   "series": "KXVLEAGUE1GAME",
-   "title": "Vietnam V-League 1 Game",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 214024,
-   "open_markets": 9,
-   "median_spread": 0.01,
-   "quotes": 86,
-   "events": 10,
-   "brier_market": 0.1954,
-   "fade": {
-    "trades": 1,
-    "pnl": 0.65,
-    "roi": 0.0695,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 1,
-    "pnl": -10.22,
-    "roi": -1.0,
-    "roi_ci": null,
-    "win_rate": 0.0
-   }
-  },
-  {
-   "series": "KXTRUMPADMINLEAVE",
-   "title": "Who will leave the Trump administration",
-   "category": "Politics",
-   "frequency": "annual",
-   "vol24": 203555,
-   "open_markets": 108,
-   "median_spread": 0.05,
-   "quotes": 10,
-   "events": 2,
-   "brier_market": 0.2789,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
    "series": "KXGTA6UNITS",
    "title": "GTA VI reported units sold-in",
    "category": "Entertainment",
    "frequency": "custom",
-   "vol24": 184663,
+   "vol24": 199111,
    "open_markets": 23,
    "median_spread": 0.01,
    "quotes": 60,
@@ -3584,52 +3072,454 @@
    }
   },
   {
-   "series": "KXLIGAPORTUGALSPREAD",
+   "series": "KXDOTA2GAME",
+   "title": "Dota 2 Game",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 198581,
+   "open_markets": 30,
+   "median_spread": 0.03,
+   "quotes": 326,
+   "events": 70,
+   "brier_market": 0.2218,
+   "fade": {
+    "trades": 5,
+    "pnl": -6.94,
+    "roi": -0.1478,
+    "roi_ci": null,
+    "win_rate": 0.8
+   },
+   "favorite": {
+    "trades": 9,
+    "pnl": -2.76,
+    "roi": -0.0326,
+    "roi_ci": null,
+    "win_rate": 0.889
+   },
+   "corrected_holdout": {
+    "trades": 4,
+    "pnl": 39.21,
+    "roi": 0.9613,
+    "roi_ci": null,
+    "win_rate": 0.75
+   }
+  },
+  {
+   "series": "KXEGYPLBTTS",
+   "title": "BTTS",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 177025,
+   "open_markets": 3,
+   "median_spread": 0.01,
+   "quotes": 29,
+   "events": 10,
+   "brier_market": 0.3115,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 2,
+    "pnl": 6.53,
+    "roi": 0.319,
+    "roi_ci": null,
+    "win_rate": 0.5
+   }
+  },
+  {
+   "series": "KXAAAGASW",
+   "title": "US gas price up",
+   "category": "Economics",
+   "frequency": "weekly",
+   "vol24": 168419,
+   "open_markets": 25,
+   "median_spread": 0.01,
+   "quotes": 145,
+   "events": 15,
+   "brier_market": 0.0632,
+   "fade": {
+    "trades": 3,
+    "pnl": 1.2,
+    "roi": 0.0417,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 5,
+    "pnl": 4.17,
+    "roi": 0.0872,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "corrected_holdout": {
+    "trades": 1,
+    "pnl": 2.38,
+    "roi": 0.2474,
+    "roi_ci": null,
+    "win_rate": 1.0
+   }
+  },
+  {
+   "series": "KXTRUMPADMINLEAVE",
+   "title": "Who will leave the Trump administration",
+   "category": "Politics",
+   "frequency": "annual",
+   "vol24": 161331,
+   "open_markets": 108,
+   "median_spread": 0.05,
+   "quotes": 10,
+   "events": 2,
+   "brier_market": 0.2789,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXROLEINPRODUCTIONDOOMSDAY",
+   "title": "WHO WILL BE PLAYING WHAT IN AVENGERS DOOMSDAY",
+   "category": "Entertainment",
+   "frequency": "one_off",
+   "vol24": 148378,
+   "open_markets": 11,
+   "median_spread": 0.01,
+   "quotes": 15,
+   "events": 1,
+   "brier_market": 0.0401,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 2,
+    "pnl": 2.16,
+    "roi": 0.1089,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXUAEPLSPREAD",
    "title": "Spread",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 183870,
-   "open_markets": 19,
-   "median_spread": 0.01,
-   "quotes": 108,
+   "vol24": 132074,
+   "open_markets": 13,
+   "median_spread": 0.02,
+   "quotes": 107,
    "events": 10,
-   "brier_market": 0.1327,
+   "brier_market": 0.1067,
+   "fade": {
+    "trades": 11,
+    "pnl": 5.84,
+    "roi": 0.0561,
+    "roi_ci": [
+     0.0483,
+     0.0636
+    ],
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 2,
+    "pnl": 6.4,
+    "roi": 0.3107,
+    "roi_ci": null,
+    "win_rate": 0.5
+   }
+  },
+  {
+   "series": "KXCS2GAME",
+   "title": "Counter-Strike 2 Game",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 116102,
+   "open_markets": 12,
+   "median_spread": 0.01,
+   "quotes": 617,
+   "events": 134,
+   "brier_market": 0.2037,
+   "fade": {
+    "trades": 5,
+    "pnl": 2.88,
+    "roi": 0.0611,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 9,
+    "pnl": -3.67,
+    "roi": -0.0423,
+    "roi_ci": null,
+    "win_rate": 0.889
+   },
+   "corrected_holdout": {
+    "trades": 10,
+    "pnl": -84.86,
+    "roi": -0.8171,
+    "roi_ci": [
+     -1.0,
+     -0.4469
+    ],
+    "win_rate": 0.1
+   }
+  },
+  {
+   "series": "KXNASDAQ100U",
+   "title": "Nasdaq above/below",
+   "category": "Financials",
+   "frequency": "hourly",
+   "vol24": 116045,
+   "open_markets": 800,
+   "median_spread": 0.03,
+   "quotes": 134,
+   "events": 7,
+   "brier_market": 0.0334,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXBBSINGLE",
+   "title": "where will song rank on billboard chart",
+   "category": "Entertainment",
+   "frequency": "one_off",
+   "vol24": 112969,
+   "open_markets": 242,
+   "median_spread": 0.12,
+   "quotes": 52,
+   "events": 14,
+   "brier_market": 0.0707,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXITFSETWINNER",
+   "title": "ITF Men's Singles Set Winner",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 101289,
+   "open_markets": 16,
+   "median_spread": 0.355,
+   "quotes": 38,
+   "events": 10,
+   "brier_market": 0.1628,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 1,
+    "pnl": 1.23,
+    "roi": 0.1259,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXBTCMINMON",
+   "title": "BTC one touch minimum",
+   "category": "Crypto",
+   "frequency": "monthly",
+   "vol24": 100851,
+   "open_markets": 10,
+   "median_spread": 0.01,
+   "quotes": 53,
+   "events": 4,
+   "brier_market": 0.0808,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 4,
+    "pnl": 4.36,
+    "roi": 0.1158,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXVLEAGUE1GAME",
+   "title": "Vietnam V-League 1 Game",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 98704,
+   "open_markets": 6,
+   "median_spread": 0.015,
+   "quotes": 167,
+   "events": 19,
+   "brier_market": 0.1995,
+   "fade": {
+    "trades": 1,
+    "pnl": 0.65,
+    "roi": 0.0695,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 4,
+    "pnl": -14.14,
+    "roi": -0.3437,
+    "roi_ci": null,
+    "win_rate": 0.25
+   }
+  },
+  {
+   "series": "KXLALIGAGAME",
+   "title": "La Liga Game",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 90551,
+   "open_markets": 30,
+   "median_spread": 0.01,
+   "quotes": 641,
+   "events": 72,
+   "brier_market": 0.1873,
    "fade": {
     "trades": 12,
-    "pnl": -4.67,
-    "roi": -0.0407,
+    "pnl": -3.04,
+    "roi": -0.0269,
     "roi_ci": [
-     -0.2087,
-     0.0483
+     -0.2051,
+     0.0704
     ],
     "win_rate": 0.917
    },
    "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
+    "trades": 3,
+    "pnl": -7.79,
+    "roi": -0.2706,
     "roi_ci": null,
-    "win_rate": null
+    "win_rate": 0.667
    },
    "corrected_holdout": {
-    "trades": 2,
-    "pnl": -20.71,
-    "roi": -1.0,
+    "trades": 8,
+    "pnl": -63.77,
+    "roi": -0.7704,
     "roi_ci": null,
-    "win_rate": 0.0
+    "win_rate": 0.125
    }
   },
   {
-   "series": "KXISRPLGAME",
-   "title": "Israeli Premier League Game",
-   "category": "Sports",
-   "frequency": "one_off",
-   "vol24": 167492,
-   "open_markets": 3,
+   "series": "KXBTCMINY",
+   "title": "How low will Bitcoin fall this year?",
+   "category": "Crypto",
+   "frequency": "annual",
+   "vol24": 83784,
+   "open_markets": 7,
    "median_spread": 0.01,
-   "quotes": 90,
-   "events": 10,
-   "brier_market": 0.1891,
+   "quotes": 8,
+   "events": 1,
+   "brier_market": 0.0969,
    "fade": {
     "trades": 0,
     "pnl": 0.0,
@@ -3645,11 +3535,344 @@
     "win_rate": null
    },
    "corrected_holdout": {
-    "trades": 2,
-    "pnl": 6.39,
-    "roi": 0.31,
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
     "roi_ci": null,
-    "win_rate": 0.5
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXXRPD",
+   "title": "XRP Price above/below",
+   "category": "Crypto",
+   "frequency": "hourly",
+   "vol24": 77925,
+   "open_markets": 162,
+   "median_spread": 0.03,
+   "quotes": 31,
+   "events": 2,
+   "brier_market": 0.0451,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXLEADERSOUT",
+   "title": "World leaders out this year?",
+   "category": "Elections",
+   "frequency": "annual",
+   "vol24": 75201,
+   "open_markets": 34,
+   "median_spread": 0.013,
+   "quotes": 5,
+   "events": 1,
+   "brier_market": 0.0018,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 1,
+    "pnl": 0.27,
+    "roi": 0.0277,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXETHMINY",
+   "title": "How low will Ethereum fall this year?",
+   "category": "Crypto",
+   "frequency": "annual",
+   "vol24": 67637,
+   "open_markets": 3,
+   "median_spread": 0.01,
+   "quotes": 2,
+   "events": 1,
+   "brier_market": 0.0784,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXHIGHTATL",
+   "title": "Atlanta Max Temperature",
+   "category": "Climate and Weather",
+   "frequency": "daily",
+   "vol24": 67023,
+   "open_markets": 12,
+   "median_spread": 0.03,
+   "quotes": 140,
+   "events": 30,
+   "brier_market": 0.0382,
+   "fade": {
+    "trades": 1,
+    "pnl": 0.27,
+    "roi": 0.0277,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 1,
+    "pnl": 0.37,
+    "roi": 0.0384,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXNHLGAME",
+   "title": "NHL Game",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 62003,
+   "open_markets": 82,
+   "median_spread": 0.03,
+   "quotes": 634,
+   "events": 106,
+   "brier_market": 0.2268,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 12,
+    "pnl": 124.65,
+    "roi": 1.0272,
+    "roi_ci": [
+     0.9237,
+     1.168
+    ],
+    "win_rate": 1.0
+   }
+  },
+  {
+   "series": "KXAFCCLGAME",
+   "title": "AFC Champions League Game",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 59351,
+   "open_markets": 3,
+   "median_spread": 0.01,
+   "quotes": 178,
+   "events": 20,
+   "brier_market": 0.1539,
+   "fade": {
+    "trades": 2,
+    "pnl": 1.49,
+    "roi": 0.0805,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 3,
+    "pnl": 25.98,
+    "roi": 0.8375,
+    "roi_ci": null,
+    "win_rate": 0.667
+   }
+  },
+  {
+   "series": "KXDIESELW",
+   "title": "diesel price week",
+   "category": "Economics",
+   "frequency": "weekly",
+   "vol24": 55398,
+   "open_markets": 21,
+   "median_spread": 0.01,
+   "quotes": 96,
+   "events": 14,
+   "brier_market": 0.0363,
+   "fade": {
+    "trades": 2,
+    "pnl": 1.02,
+    "roi": 0.0537,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "favorite": {
+    "trades": 4,
+    "pnl": 2.7,
+    "roi": 0.0705,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXEBASKETBALLGAME",
+   "title": "eBasketball Game",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 55003,
+   "open_markets": 24,
+   "median_spread": 0.035,
+   "quotes": 39,
+   "events": 20,
+   "brier_market": null,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXACTBLUETOP",
+   "title": "Top ActBlue fundraiser?",
+   "category": "Politics",
+   "frequency": "weekly",
+   "vol24": 53697,
+   "open_markets": 9,
+   "median_spread": 0.001,
+   "quotes": 64,
+   "events": 10,
+   "brier_market": 0.0109,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 1,
+    "pnl": 0.46,
+    "roi": 0.0482,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXAAAGASM",
+   "title": "US gas price",
+   "category": "Economics",
+   "frequency": "monthly",
+   "vol24": 52935,
+   "open_markets": 20,
+   "median_spread": 0.03,
+   "quotes": 20,
+   "events": 2,
+   "brier_market": 0.0054,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 2,
+    "pnl": 1.71,
+    "roi": 0.0886,
+    "roi_ci": null,
+    "win_rate": 1.0
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
    }
   },
   {
@@ -3657,10 +3880,10 @@
    "title": "Bills become law this year?",
    "category": "Politics",
    "frequency": "annual",
-   "vol24": 154118,
-   "open_markets": 46,
+   "vol24": 50553,
+   "open_markets": 44,
    "median_spread": 0.01,
-   "quotes": 5,
+   "quotes": 6,
    "events": 1,
    "brier_market": 0.004,
    "fade": {
@@ -3686,249 +3909,81 @@
    }
   },
   {
-   "series": "KXROML1GAME",
-   "title": "Romanian Liga I Game",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 151019,
-   "open_markets": 3,
-   "median_spread": null,
-   "quotes": 179,
-   "events": 20,
-   "brier_market": 0.202,
-   "fade": {
-    "trades": 1,
-    "pnl": 0.74,
-    "roi": 0.0799,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 3,
-    "pnl": -5.97,
-    "roi": -0.1928,
-    "roi_ci": null,
-    "win_rate": 0.333
-   }
-  },
-  {
-   "series": "KXEPLBTTS",
-   "title": "EPL Both Teams to Score",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 142452,
-   "open_markets": 11,
-   "median_spread": 0.02,
-   "quotes": 57,
-   "events": 20,
-   "brier_market": 0.2532,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 1,
-    "pnl": -9.86,
-    "roi": -1.0,
-    "roi_ci": null,
-    "win_rate": 0.0
-   }
-  },
-  {
-   "series": "KXNFLWINS",
-   "title": "Pro Football Wins",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 131699,
-   "open_markets": 100,
-   "median_spread": 0.015,
-   "quotes": 123,
-   "events": 31,
-   "brier_market": 0.0075,
-   "fade": {
-    "trades": 7,
-    "pnl": 2.84,
-    "roi": 0.0423,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 7,
-    "pnl": 3.73,
-    "roi": 0.0554,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXLIGAPORTUGAL1H",
-   "title": "1st Half Winner",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 131167,
-   "open_markets": 9,
-   "median_spread": 0.01,
-   "quotes": 60,
-   "events": 10,
-   "brier_market": 0.2146,
-   "fade": {
-    "trades": 3,
-    "pnl": -8.23,
-    "roi": -0.2915,
-    "roi_ci": null,
-    "win_rate": 0.667
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 1,
-    "pnl": 16.84,
-    "roi": 1.6575,
-    "roi_ci": null,
-    "win_rate": 1.0
-   }
-  },
-  {
-   "series": "KXDOTA2GAME",
-   "title": "Dota 2 Game",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 127633,
-   "open_markets": 24,
-   "median_spread": 0.085,
-   "quotes": 281,
-   "events": 60,
-   "brier_market": 0.2168,
-   "fade": {
-    "trades": 4,
-    "pnl": -7.4,
-    "roi": -0.1979,
-    "roi_ci": null,
-    "win_rate": 0.75
-   },
-   "favorite": {
-    "trades": 8,
-    "pnl": -3.32,
-    "roi": -0.0441,
-    "roi_ci": null,
-    "win_rate": 0.875
-   },
-   "corrected_holdout": {
-    "trades": 2,
-    "pnl": 5.83,
-    "roi": 0.289,
-    "roi_ci": null,
-    "win_rate": 0.5
-   }
-  },
-  {
-   "series": "KXNCAAF1HTOTAL",
-   "title": "College Football 1st Half Total",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 126617,
-   "open_markets": 69,
-   "median_spread": 0.06,
-   "quotes": 376,
-   "events": 10,
-   "brier_market": 0.1342,
-   "fade": {
-    "trades": 7,
-    "pnl": -16.38,
-    "roi": -0.2468,
-    "roi_ci": null,
-    "win_rate": 0.714
-   },
-   "favorite": {
-    "trades": 11,
-    "pnl": 7.41,
-    "roi": 0.0702,
-    "roi_ci": [
-     0.0528,
-     0.0896
-    ],
-    "win_rate": 1.0
-   },
-   "corrected_holdout": {
-    "trades": 3,
-    "pnl": -30.52,
-    "roi": -1.0,
-    "roi_ci": null,
-    "win_rate": 0.0
-   }
-  },
-  {
-   "series": "KXSAPSLGAME",
-   "title": "South African Premiership Game",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 121154,
-   "open_markets": 6,
-   "median_spread": 0.22,
-   "quotes": 90,
-   "events": 10,
-   "brier_market": 0.2343,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 3,
-    "pnl": -11.22,
-    "roi": -0.3713,
-    "roi_ci": null,
-    "win_rate": 0.333
-   }
-  },
-  {
-   "series": "KXCLAUDE",
-   "title": "Claude Model Release",
-   "category": "Science and Technology",
+   "series": "KXBTC40VS50",
+   "title": "Will BTC hit $40,000 before $50,000?",
+   "category": "Crypto",
    "frequency": "one_off",
-   "vol24": 118160,
-   "open_markets": 24,
+   "vol24": 50073,
+   "open_markets": 1,
    "median_spread": 0.02,
-   "quotes": 8,
-   "events": 5,
+   "quotes": 3,
+   "events": 1,
+   "brier_market": 0.1444,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXELECTIONEMERGENCY",
+   "title": "Will Trump declare an election emergency?",
+   "category": "Politics",
+   "frequency": "one_off",
+   "vol24": 47057,
+   "open_markets": 1,
+   "median_spread": 0.01,
+   "quotes": 3,
+   "events": 1,
+   "brier_market": 0.0024,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXBIGGESTQUAKEMONTH",
+   "title": "Biggest earthquake in a given month",
+   "category": "Climate and Weather",
+   "frequency": "monthly",
+   "vol24": 45228,
+   "open_markets": 18,
+   "median_spread": 0.01,
+   "quotes": 2,
+   "events": 1,
    "brier_market": null,
    "fade": {
     "trades": 0,
@@ -3953,118 +4008,52 @@
    }
   },
   {
-   "series": "KXNCAAMB1HSPREAD",
-   "title": "Men's College Basketball 1st Half Spread",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 101386,
-   "open_markets": 234,
-   "median_spread": 0.03,
-   "quotes": 463,
-   "events": 19,
-   "brier_market": 0.1875,
-   "fade": {
-    "trades": 2,
-    "pnl": 0.54,
-    "roi": 0.0277,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 8,
-    "pnl": -55.96,
-    "roi": -0.6912,
-    "roi_ci": null,
-    "win_rate": 0.125
-   }
-  },
-  {
-   "series": "KXISRPLTOTAL",
-   "title": "Point Total",
-   "category": "Sports",
-   "frequency": "one_off",
-   "vol24": 92523,
-   "open_markets": 7,
-   "median_spread": 0.01,
-   "quotes": 178,
-   "events": 10,
-   "brier_market": 0.1725,
+   "series": "KXNATGASW",
+   "title": "Natural Gas Weekly",
+   "category": "Commodities",
+   "frequency": "weekly",
+   "vol24": 43139,
+   "open_markets": 40,
+   "median_spread": 0.02,
+   "quotes": 164,
+   "events": 14,
+   "brier_market": 0.0633,
    "fade": {
     "trades": 6,
-    "pnl": 3.14,
-    "roi": 0.0552,
+    "pnl": 2.96,
+    "roi": 0.0519,
     "roi_ci": null,
     "win_rate": 1.0
    },
    "favorite": {
     "trades": 10,
-    "pnl": -4.61,
-    "roi": -0.0482,
+    "pnl": 6.98,
+    "roi": 0.0735,
     "roi_ci": [
-     -0.2575,
-     0.0686
+     0.0599,
+     0.0858
     ],
-    "win_rate": 0.9
+    "win_rate": 1.0
    },
    "corrected_holdout": {
-    "trades": 1,
-    "pnl": 16.84,
-    "roi": 1.6575,
+    "trades": 2,
+    "pnl": 4.07,
+    "roi": 0.2042,
     "roi_ci": null,
     "win_rate": 1.0
    }
   },
   {
-   "series": "KXEPLTEAMTOTAL",
-   "title": "Team Total",
+   "series": "KXNEXTTEAMNFL",
+   "title": "Player Next Team",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 90009,
-   "open_markets": 6,
-   "median_spread": 0.01,
-   "quotes": 345,
-   "events": 20,
-   "brier_market": 0.1776,
-   "fade": {
-    "trades": 5,
-    "pnl": 2.68,
-    "roi": 0.0566,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 9,
-    "pnl": -0.83,
-    "roi": -0.0097,
-    "roi_ci": null,
-    "win_rate": 0.889
-   },
-   "corrected_holdout": {
-    "trades": 7,
-    "pnl": -8.32,
-    "roi": -0.1167,
-    "roi_ci": null,
-    "win_rate": 0.429
-   }
-  },
-  {
-   "series": "KXEPLGOAL",
-   "title": "EPL Goalscorer",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 89566,
-   "open_markets": 31,
-   "median_spread": 0.02,
-   "quotes": 175,
-   "events": 10,
-   "brier_market": null,
+   "vol24": 43018,
+   "open_markets": 64,
+   "median_spread": 0.045,
+   "quotes": 2,
+   "events": 1,
+   "brier_market": 0.0002,
    "fade": {
     "trades": 0,
     "pnl": 0.0,
@@ -4088,174 +4077,72 @@
    }
   },
   {
-   "series": "KXNCAAMB1HTOTAL",
-   "title": "Men's College Basketball 1st Half Total",
+   "series": "KXBOXINGDISTANCE",
+   "title": "Boxing Fight to Go the Distance",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 88069,
-   "open_markets": 236,
+   "vol24": 41956,
+   "open_markets": 5,
+   "median_spread": 0.04,
+   "quotes": 8,
+   "events": 6,
+   "brier_market": 0.18,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXAPRPOTUS",
+   "title": "President RCP approval rating this week",
+   "category": "Politics",
+   "frequency": "weekly",
+   "vol24": 41488,
+   "open_markets": 8,
    "median_spread": 0.03,
-   "quotes": 489,
-   "events": 18,
-   "brier_market": 0.1513,
+   "quotes": 125,
+   "events": 9,
+   "brier_market": 0.0659,
    "fade": {
-    "trades": 1,
-    "pnl": 0.27,
-    "roi": 0.0277,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 5,
-    "pnl": 2.89,
-    "roi": 0.0601,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "corrected_holdout": {
-    "trades": 12,
-    "pnl": 0.62,
-    "roi": 0.0051,
+    "trades": 10,
+    "pnl": 4.42,
+    "roi": 0.0462,
     "roi_ci": [
-     -0.5748,
-     0.6004
+     0.0359,
+     0.0579
     ],
-    "win_rate": 0.417
-   }
-  },
-  {
-   "series": "KXROML1SPREAD",
-   "title": "Spread",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 85451,
-   "open_markets": 7,
-   "median_spread": 0.01,
-   "quotes": 113,
-   "events": 10,
-   "brier_market": 0.0997,
-   "fade": {
-    "trades": 13,
-    "pnl": -3.9,
-    "roi": -0.0315,
-    "roi_ci": [
-     -0.1886,
-     0.0508
-    ],
-    "win_rate": 0.923
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXNHL1PTOTAL",
-   "title": "NHL 1st Period Total",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 84458,
-   "open_markets": 49,
-   "median_spread": 0.09,
-   "quotes": 86,
-   "events": 10,
-   "brier_market": 0.2258,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 1,
-    "pnl": 1.13,
-    "roi": 0.1145,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "corrected_holdout": {
-    "trades": 3,
-    "pnl": 7.34,
-    "roi": 0.2394,
-    "roi_ci": null,
-    "win_rate": 0.333
-   }
-  },
-  {
-   "series": "KXHIGHNY",
-   "title": "Highest temperature in NYC",
-   "category": "Climate and Weather",
-   "frequency": "daily",
-   "vol24": 83506,
-   "open_markets": 12,
-   "median_spread": 0.01,
-   "quotes": 376,
-   "events": 77,
-   "brier_market": 0.1574,
-   "fade": {
-    "trades": 6,
-    "pnl": 2.48,
-    "roi": 0.0431,
-    "roi_ci": null,
     "win_rate": 1.0
    },
    "favorite": {
-    "trades": 7,
-    "pnl": -17.15,
-    "roi": -0.2554,
-    "roi_ci": null,
-    "win_rate": 0.714
-   },
-   "corrected_holdout": {
     "trades": 1,
     "pnl": 0.65,
     "roi": 0.0695,
     "roi_ci": null,
     "win_rate": 1.0
-   }
-  },
-  {
-   "series": "KXNCAAMB1H",
-   "title": "Men's College Basketball 1st Half Winner",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 83284,
-   "open_markets": 210,
-   "median_spread": 0.04,
-   "quotes": 125,
-   "events": 19,
-   "brier_market": 0.1293,
-   "fade": {
-    "trades": 8,
-    "pnl": 2.74,
-    "roi": 0.0355,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 5,
-    "pnl": 2.5,
-    "roi": 0.0526,
-    "roi_ci": null,
-    "win_rate": 1.0
    },
    "corrected_holdout": {
-    "trades": 3,
-    "pnl": -11.63,
-    "roi": -0.3797,
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
     "roi_ci": null,
-    "win_rate": 0.333
+    "win_rate": null
    }
   },
   {
@@ -4263,7 +4150,7 @@
    "title": "National Football Conference East Winner",
    "category": "Sports",
    "frequency": "annual",
-   "vol24": 71346,
+   "vol24": 41393,
    "open_markets": 2,
    "median_spread": 0.01,
    "quotes": 2,
@@ -4292,69 +4179,36 @@
    }
   },
   {
-   "series": "KXCS2GAME",
-   "title": "Counter-Strike 2 Game",
+   "series": "KXNFLPLAYOFF",
+   "title": "Pro Football Playoff Qualifiers",
    "category": "Sports",
-   "frequency": "custom",
-   "vol24": 67743,
-   "open_markets": 22,
-   "median_spread": 0.035,
-   "quotes": 574,
-   "events": 124,
-   "brier_market": 0.2091,
+   "frequency": "annual",
+   "vol24": 38580,
+   "open_markets": 14,
+   "median_spread": 0.01,
+   "quotes": 10,
+   "events": 1,
+   "brier_market": 0.0052,
    "fade": {
-    "trades": 5,
-    "pnl": 2.88,
-    "roi": 0.0611,
+    "trades": 1,
+    "pnl": 0.37,
+    "roi": 0.0384,
     "roi_ci": null,
     "win_rate": 1.0
    },
    "favorite": {
-    "trades": 9,
-    "pnl": -3.67,
-    "roi": -0.0423,
+    "trades": 1,
+    "pnl": 0.84,
+    "roi": 0.0917,
     "roi_ci": null,
-    "win_rate": 0.889
+    "win_rate": 1.0
    },
    "corrected_holdout": {
-    "trades": 6,
-    "pnl": -42.52,
-    "roi": -0.6912,
+    "trades": 1,
+    "pnl": -10.58,
+    "roi": -1.0,
     "roi_ci": null,
-    "win_rate": 0.167
-   }
-  },
-  {
-   "series": "KXTRUTHSOCIAL",
-   "title": "Number of Trump Truth Social posts this week?",
-   "category": "Politics",
-   "frequency": "weekly",
-   "vol24": 63095,
-   "open_markets": 7,
-   "median_spread": 0.02,
-   "quotes": 118,
-   "events": 13,
-   "brier_market": 0.084,
-   "fade": {
-    "trades": 5,
-    "pnl": -8.07,
-    "roi": -0.1679,
-    "roi_ci": null,
-    "win_rate": 0.8
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
+    "win_rate": 0.0
    }
   },
   {
@@ -4362,9 +4216,9 @@
    "title": "PGA Tour",
    "category": "Sports",
    "frequency": "custom",
-   "vol24": 59529,
+   "vol24": 38351,
    "open_markets": 52,
-   "median_spread": 0.002,
+   "median_spread": 0.001,
    "quotes": 183,
    "events": 12,
    "brier_market": 0.0757,
@@ -4394,16 +4248,16 @@
    }
   },
   {
-   "series": "KXNCAAFDRAFTDECLARE",
-   "title": "Players to Declare for the NFL Draft",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 59052,
-   "open_markets": 6,
-   "median_spread": 0.045,
-   "quotes": 4,
+   "series": "KXMCDFT",
+   "title": "McDonald's Foot Traffic",
+   "category": "Financials",
+   "frequency": "one_off",
+   "vol24": 36881,
+   "open_markets": 11,
+   "median_spread": 0.05,
+   "quotes": 6,
    "events": 2,
-   "brier_market": 0.1806,
+   "brier_market": 0.0002,
    "fade": {
     "trades": 0,
     "pnl": 0.0,
@@ -4427,60 +4281,159 @@
    }
   },
   {
-   "series": "KXT20MATCH",
-   "title": "Men's T20 Cricket Match",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 57327,
-   "open_markets": 34,
-   "median_spread": 0.07,
-   "quotes": 390,
-   "events": 76,
-   "brier_market": 0.2171,
+   "series": "KXLOCALELECTION",
+   "title": "US local election winner?",
+   "category": "Elections",
+   "frequency": "one_off",
+   "vol24": 36641,
+   "open_markets": 57,
+   "median_spread": 0.02,
+   "quotes": 12,
+   "events": 2,
+   "brier_market": 0.0915,
    "fade": {
-    "trades": 4,
-    "pnl": 1.94,
-    "roi": 0.051,
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
     "roi_ci": null,
-    "win_rate": 1.0
+    "win_rate": null
    },
    "favorite": {
-    "trades": 6,
-    "pnl": 4.87,
-    "roi": 0.0838,
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
     "roi_ci": null,
-    "win_rate": 1.0
+    "win_rate": null
    },
    "corrected_holdout": {
-    "trades": 4,
-    "pnl": 5.78,
-    "roi": 0.1437,
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
     "roi_ci": null,
-    "win_rate": 0.5
+    "win_rate": null
    }
   },
   {
-   "series": "KXDIESELW",
-   "title": "diesel price week",
-   "category": "Economics",
+   "series": "KXYTVIEWSW",
+   "title": "Highest daily view count this week",
+   "category": "Entertainment",
    "frequency": "weekly",
-   "vol24": 56186,
+   "vol24": 36626,
+   "open_markets": 148,
+   "median_spread": 0.11,
+   "quotes": 551,
+   "events": 44,
+   "brier_market": 0.0237,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXBTCPRICE",
+   "title": "will Bitcoin hit price target by date",
+   "category": "Crypto",
+   "frequency": "one_off",
+   "vol24": 35558,
+   "open_markets": 37,
+   "median_spread": 0.02,
+   "quotes": 32,
+   "events": 3,
+   "brier_market": 0.0691,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXDIESELMON",
+   "title": "Diesel Prices month",
+   "category": "Economics",
+   "frequency": "monthly",
+   "vol24": 35480,
    "open_markets": 21,
    "median_spread": 0.01,
-   "quotes": 96,
-   "events": 14,
-   "brier_market": 0.0363,
+   "quotes": 4,
+   "events": 2,
+   "brier_market": 0.0011,
    "fade": {
-    "trades": 2,
-    "pnl": 1.02,
-    "roi": 0.0537,
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXNFLWINS",
+   "title": "Pro Football Wins",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 35377,
+   "open_markets": 98,
+   "median_spread": 0.01,
+   "quotes": 143,
+   "events": 31,
+   "brier_market": 0.0073,
+   "fade": {
+    "trades": 8,
+    "pnl": 3.49,
+    "roi": 0.0456,
     "roi_ci": null,
     "win_rate": 1.0
    },
    "favorite": {
-    "trades": 4,
-    "pnl": 2.7,
-    "roi": 0.0705,
+    "trades": 9,
+    "pnl": 5.53,
+    "roi": 0.064,
     "roi_ci": null,
     "win_rate": 1.0
    },
@@ -4493,22 +4446,58 @@
    }
   },
   {
-   "series": "KXIDNSLGAME",
-   "title": "Indonesia Super League Game",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 54155,
-   "open_markets": 24,
-   "median_spread": 0.02,
-   "quotes": 90,
-   "events": 10,
-   "brier_market": 0.2697,
+   "series": "KXBTCMAXMON",
+   "title": "Bitcoin monthly one touch",
+   "category": "Crypto",
+   "frequency": "monthly",
+   "vol24": 33557,
+   "open_markets": 8,
+   "median_spread": 0.01,
+   "quotes": 11,
+   "events": 3,
+   "brier_market": 0.0958,
    "fade": {
     "trades": 0,
     "pnl": 0.0,
     "roi": null,
     "roi_ci": null,
     "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXVLEAGUE1SPREAD",
+   "title": "Spread",
+   "category": "Sports",
+   "frequency": "custom",
+   "vol24": 33490,
+   "open_markets": 5,
+   "median_spread": 0.015,
+   "quotes": 110,
+   "events": 10,
+   "brier_market": 0.0575,
+   "fade": {
+    "trades": 10,
+    "pnl": 4.41,
+    "roi": 0.0461,
+    "roi_ci": [
+     0.0379,
+     0.0545
+    ],
+    "win_rate": 1.0
    },
    "favorite": {
     "trades": 0,
@@ -4519,498 +4508,135 @@
    },
    "corrected_holdout": {
     "trades": 1,
-    "pnl": -10.4,
+    "pnl": -10.51,
     "roi": -1.0,
     "roi_ci": null,
     "win_rate": 0.0
    }
   },
   {
-   "series": "KXBTCMINY",
-   "title": "How low will Bitcoin fall this year?",
-   "category": "Crypto",
-   "frequency": "annual",
-   "vol24": 54020,
-   "open_markets": 7,
-   "median_spread": 0.01,
-   "quotes": 8,
+   "series": "KXOPENSHARE",
+   "title": "OpenAI Market Share",
+   "category": "Science and Technology",
+   "frequency": "one_off",
+   "vol24": 22449,
+   "open_markets": 9,
+   "median_spread": 0.02,
+   "quotes": 57,
+   "events": 13,
+   "brier_market": 0.0424,
+   "fade": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXEARNINGSMENTIONYUM",
+   "title": "Yum! Brands",
+   "category": "Mentions",
+   "frequency": "one_off",
+   "vol24": 1764,
+   "open_markets": 17,
+   "median_spread": 0.08,
+   "quotes": 39,
    "events": 1,
-   "brier_market": 0.0969,
+   "brier_market": 0.083,
    "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXLIGAPORTUGAL1HSPREAD",
-   "title": "1st Half Spread",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 53883,
-   "open_markets": 6,
-   "median_spread": 0.015,
-   "quotes": 29,
-   "events": 10,
-   "brier_market": 0.031,
-   "fade": {
-    "trades": 7,
-    "pnl": 3.42,
-    "roi": 0.0514,
+    "trades": 1,
+    "pnl": 0.37,
+    "roi": 0.0384,
     "roi_ci": null,
     "win_rate": 1.0
    },
    "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXNCAAF1QSPREAD",
-   "title": "College Football 1st Quarter Spread",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 53589,
-   "open_markets": 80,
-   "median_spread": 0.07,
-   "quotes": 280,
-   "events": 10,
-   "brier_market": 0.1807,
-   "fade": {
-    "trades": 7,
-    "pnl": 3.24,
-    "roi": 0.0485,
+    "trades": 1,
+    "pnl": 1.03,
+    "roi": 0.1033,
     "roi_ci": null,
     "win_rate": 1.0
    },
-   "favorite": {
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   }
+  },
+  {
+   "series": "KXSECPRESSMENTION",
+   "title": "Sec Press mentions",
+   "category": "Mentions",
+   "frequency": "custom",
+   "vol24": 1489,
+   "open_markets": 26,
+   "median_spread": 0.08,
+   "quotes": 48,
+   "events": 1,
+   "brier_market": 0.2086,
+   "fade": {
     "trades": 0,
     "pnl": 0.0,
     "roi": null,
     "roi_ci": null,
     "win_rate": null
    },
-   "corrected_holdout": {
-    "trades": 4,
-    "pnl": 4.14,
-    "roi": 0.1013,
+   "favorite": {
+    "trades": 1,
+    "pnl": -9.97,
+    "roi": -1.0,
     "roi_ci": null,
-    "win_rate": 0.5
+    "win_rate": 0.0
+   },
+   "corrected_holdout": {
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
    }
   },
   {
-   "series": "KXNCAAF1QTOTAL",
-   "title": "College Football 1st Quarter Total",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 48428,
-   "open_markets": 88,
-   "median_spread": 0.09,
-   "quotes": 294,
-   "events": 10,
-   "brier_market": 0.1349,
+   "series": "KXEARNINGSMENTIONRY",
+   "title": "Royal Bank of Canada",
+   "category": "Mentions",
+   "frequency": "one_off",
+   "vol24": 400,
+   "open_markets": 15,
+   "median_spread": 0.08,
+   "quotes": 35,
+   "events": 1,
+   "brier_market": 0.1659,
    "fade": {
-    "trades": 6,
-    "pnl": 2.49,
+    "trades": 0,
+    "pnl": 0.0,
+    "roi": null,
+    "roi_ci": null,
+    "win_rate": null
+   },
+   "favorite": {
+    "trades": 2,
+    "pnl": 0.83,
     "roi": 0.0433,
     "roi_ci": null,
     "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 5,
-    "pnl": 3.36,
-    "roi": 0.0705,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "corrected_holdout": {
-    "trades": 3,
-    "pnl": -30.65,
-    "roi": -1.0,
-    "roi_ci": null,
-    "win_rate": 0.0
-   }
-  },
-  {
-   "series": "KXISLGAME",
-   "title": "Israel Super League Game",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 48330,
-   "open_markets": 6,
-   "median_spread": 0.1,
-   "quotes": 98,
-   "events": 17,
-   "brier_market": 0.325,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 2,
-    "pnl": 1.97,
-    "roi": 0.1035,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "corrected_holdout": {
-    "trades": 1,
-    "pnl": 16.56,
-    "roi": 1.5862,
-    "roi_ci": null,
-    "win_rate": 1.0
-   }
-  },
-  {
-   "series": "KXDIESELMINY",
-   "title": "Lowest U.S. diesel price by year",
-   "category": "Economics",
-   "frequency": "annual",
-   "vol24": 48199,
-   "open_markets": 8,
-   "median_spread": 0.015,
-   "quotes": 1,
-   "events": 1,
-   "brier_market": null,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXAAAGASM",
-   "title": "US gas price",
-   "category": "Economics",
-   "frequency": "monthly",
-   "vol24": 45041,
-   "open_markets": 14,
-   "median_spread": 0.01,
-   "quotes": 20,
-   "events": 2,
-   "brier_market": 0.0054,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 2,
-    "pnl": 1.71,
-    "roi": 0.0886,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXLALIGA2GAME",
-   "title": "LaLiga 2 Game",
-   "category": "Sports",
-   "frequency": "custom",
-   "vol24": 44091,
-   "open_markets": 3,
-   "median_spread": 0.01,
-   "quotes": 168,
-   "events": 19,
-   "brier_market": 0.1919,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 4,
-    "pnl": 34.31,
-    "roi": 0.8432,
-    "roi_ci": null,
-    "win_rate": 0.75
-   }
-  },
-  {
-   "series": "KXHIGHMIA",
-   "title": "Highest temperature in Miami",
-   "category": "Climate and Weather",
-   "frequency": "daily",
-   "vol24": 38345,
-   "open_markets": 12,
-   "median_spread": 0.015,
-   "quotes": 319,
-   "events": 67,
-   "brier_market": null,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXHIGHLAX",
-   "title": "Highest temperature in Los Angeles",
-   "category": "Climate and Weather",
-   "frequency": "daily",
-   "vol24": 36996,
-   "open_markets": 12,
-   "median_spread": 0.01,
-   "quotes": 368,
-   "events": 79,
-   "brier_market": 0.0008,
-   "fade": {
-    "trades": 1,
-    "pnl": 0.27,
-    "roi": 0.0277,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "favorite": {
-    "trades": 1,
-    "pnl": 0.27,
-    "roi": 0.0277,
-    "roi_ci": null,
-    "win_rate": 1.0
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXEBOLACOUNTRY",
-   "title": "Which countries will report an Ebola case?",
-   "category": "Science and Technology",
-   "frequency": "one_off",
-   "vol24": 36377,
-   "open_markets": 37,
-   "median_spread": 0.05,
-   "quotes": 1,
-   "events": 1,
-   "brier_market": null,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXWTIMAX",
-   "title": "WTI oil high",
-   "category": "Commodities",
-   "frequency": "annual",
-   "vol24": 21356,
-   "open_markets": 10,
-   "median_spread": 0.003,
-   "quotes": 60,
-   "events": 3,
-   "brier_market": 0.055,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXEARNINGSMENTIONLYFT",
-   "title": "Lyft Earnings",
-   "category": "Mentions",
-   "frequency": "one_off",
-   "vol24": 2737,
-   "open_markets": 18,
-   "median_spread": 0.09,
-   "quotes": 16,
-   "events": 1,
-   "brier_market": null,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXEARNINGSMENTIONPG",
-   "title": "Procter & Gamble Earnings",
-   "category": "Mentions",
-   "frequency": "one_off",
-   "vol24": 1385,
-   "open_markets": 16,
-   "median_spread": 0.08,
-   "quotes": 31,
-   "events": 1,
-   "brier_market": 0.2371,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 1,
-    "pnl": -9.35,
-    "roi": -1.0,
-    "roi_ci": null,
-    "win_rate": 0.0
-   },
-   "corrected_holdout": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   }
-  },
-  {
-   "series": "KXEARNINGSMENTIONSBUX",
-   "title": "Starbucks Earnings Call",
-   "category": "Mentions",
-   "frequency": "one_off",
-   "vol24": 973,
-   "open_markets": 16,
-   "median_spread": 0.08,
-   "quotes": 16,
-   "events": 1,
-   "brier_market": null,
-   "fade": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
-   },
-   "favorite": {
-    "trades": 0,
-    "pnl": 0.0,
-    "roi": null,
-    "roi_ci": null,
-    "win_rate": null
    },
    "corrected_holdout": {
     "trades": 0,
@@ -5024,85 +4650,85 @@
  "timing": [
   {
    "hours_before": 24,
-   "quotes": 44093,
+   "quotes": 40766,
    "median_spread": 0.02,
-   "brier_market": 0.1459,
+   "brier_market": 0.1431,
    "fade": {
-    "trades": 5875,
-    "pnl": -127.24,
-    "roi": -0.0023,
+    "trades": 5543,
+    "pnl": -239.54,
+    "roi": -0.0045,
     "roi_ci": [
-     -0.0072,
-     0.0027
+     -0.0095,
+     0.001
     ],
-    "win_rate": 0.95
+    "win_rate": 0.948
    },
    "favorite": {
-    "trades": 2160,
-    "pnl": -868.84,
-    "roi": -0.042,
+    "trades": 2124,
+    "pnl": -614.89,
+    "roi": -0.0302,
     "roi_ci": [
-     -0.0532,
-     -0.0303
+     -0.04,
+     -0.0187
     ],
-    "win_rate": 0.894
+    "win_rate": 0.905
    }
   },
   {
    "hours_before": 6,
-   "quotes": 54396,
+   "quotes": 43550,
    "median_spread": 0.01,
-   "brier_market": 0.1451,
+   "brier_market": 0.1437,
    "fade": {
-    "trades": 8111,
-    "pnl": -691.0,
-    "roi": -0.009,
+    "trades": 7017,
+    "pnl": -663.63,
+    "roi": -0.01,
     "roi_ci": [
-     -0.0132,
-     -0.0045
+     -0.0148,
+     -0.0049
     ],
-    "win_rate": 0.942
+    "win_rate": 0.94
    },
    "favorite": {
-    "trades": 3033,
-    "pnl": -591.86,
-    "roi": -0.0204,
+    "trades": 2588,
+    "pnl": -467.05,
+    "roi": -0.0188,
     "roi_ci": [
-     -0.0293,
-     -0.0106
+     -0.0291,
+     -0.0087
     ],
-    "win_rate": 0.909
+    "win_rate": 0.911
    }
   },
   {
    "hours_before": 1,
-   "quotes": 48940,
-   "median_spread": 0.02,
-   "brier_market": 0.1267,
+   "quotes": 38702,
+   "median_spread": 0.01,
+   "brier_market": 0.1286,
    "fade": {
-    "trades": 7185,
-    "pnl": -593.09,
-    "roi": -0.0087,
+    "trades": 6311,
+    "pnl": -823.34,
+    "roi": -0.0137,
     "roi_ci": [
-     -0.0133,
-     -0.0043
+     -0.0189,
+     -0.0085
     ],
-    "win_rate": 0.944
+    "win_rate": 0.939
    },
    "favorite": {
-    "trades": 2822,
-    "pnl": 87.57,
-    "roi": 0.0032,
+    "trades": 2643,
+    "pnl": -176.39,
+    "roi": -0.007,
     "roi_ci": [
-     -0.005,
-     0.0119
+     -0.0162,
+     0.002
     ],
-    "win_rate": 0.934
+    "win_rate": 0.925
    }
   }
  ],
  "arbitrage": {
-  "ladders_checked": 714,
+  "ladders_checked": 596,
   "opportunities": [],
   "count": 0
  }
