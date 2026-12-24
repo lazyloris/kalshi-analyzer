@@ -4,8 +4,6 @@ name: Sports paper test - NBA small leads + soccer not 2 more goals
 # minute) and logs paper bets. Paper only; no keys needed.
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-sredks]
 
 permissions:
   contents: write
@@ -24,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Watch, settle and report
-        run: python -m kalshi_analyzer.sports_paper watch ${{ github.event_name == 'push' && '30' || '170' }}
+        run: python -m kalshi_analyzer.sports_paper watch 170
       - name: Save results to the repo
         if: ${{ !cancelled() }}
         run: |
