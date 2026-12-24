@@ -1,0 +1,72 @@
+name: Sports test - late game, NO on the losing team
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: late-underdog
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore downloads (soccer scores + earlier sports data)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/backtest_cache
+          key: late-${{ github.run_id }}
+          restore-keys: |
+            late-
+            sportsodds-
+      - name: Fill gaps from the permanent copy (release "backtest-data", sports_cache.tar)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data/backtest_cache
+          if gh release download backtest-data -p sports_cache.tar -D /tmp; then
+            tar -xf /tmp/sports_cache.tar --skip-old-files -C data && rm /tmp/sports_cache.tar
+          fi
+          ls data/backtest_cache | wc -l
+      - name: Backtest (owner's late-game rules)
+        env:
+          LATE_BUDGET_MIN: "130"
+        run: python -m kalshi_analyzer.backtest.late_underdog all
+      - name: Edge map (real score timelines, every state)
+        if: ${{ !cancelled() }}
+        run: python -m kalshi_analyzer.backtest.edge_map all --budget 150
+      - name: Save downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/backtest_cache
+          key: late-${{ github.run_id }}
+      - name: Save a permanent copy of the sports downloads (owner asked to keep the soccer data)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd data && tar -cf /tmp/sports_cache.tar $(cd backtest_cache && ls | grep -E '^(sports_|late_|espn)' | sed 's|^|backtest_cache/|')
+          ls -lh /tmp/sports_cache.tar
+          gh release view backtest-data >/dev/null 2>&1 || gh release create backtest-data --title "Backtest data (downloaded history)" --notes "Raw history used by the backtests; not a software release." --latest=false
+          gh release upload backtest-data /tmp/sports_cache.tar --clobber
+      - name: Save results to this branch
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "kalshi-paper-bot"
+          git config user.email "kalshi-paper-bot@users.noreply.github.com"
+          git add reports/late_underdog.md dashboard/data/late_underdog.json reports/edge_map.md dashboard/data/edge_map.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "late underdog results $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0; sleep 5; done
+          exit 1
