@@ -10,7 +10,7 @@ Each settled paper trade replayed as a resting order at 1 - YES ask (filled afte
 
 ## SOL/XRP upside NO (testing)
 
-- Paper trades replayed: 13; resting order would have filled 4 (30.8%)
+- Paper trades replayed: 16; resting order would have filled 4 (25.0%)
 - Resting orders: $+3.64, +9.5% per $, 0 losses
-- Paper (taker) on all trades: $-2.68, -2.2% per $
+- Paper (taker) on all trades: $-1.01, -0.7% per $
 
