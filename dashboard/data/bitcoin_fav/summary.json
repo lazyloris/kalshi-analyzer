@@ -5,7 +5,7 @@
  "kind": "crypto",
  "unit": "$",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-25T17:21+00:00",
+ "generated_at": "2026-12-25T18:01+00:00",
  "strategy_version": "btc-fav-v1",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -25,7 +25,7 @@
   "KXBTCD"
  ],
  "bankroll": 973.32,
- "open_exposure": 0,
+ "open_exposure": 19.16,
  "totals": {
   "n": 72,
   "wins": 61,
@@ -38,11 +38,19 @@
   "brier_model": 0.1346,
   "brier_market": 0.1247
  },
- "open_count": 0,
- "open_mark_pnl": 0,
- "open_marked": 0,
- "open_expected_pnl": 0,
- "upcoming": [],
+ "open_count": 2,
+ "open_mark_pnl": -0.28,
+ "open_marked": 2,
+ "open_expected_pnl": 1.49,
+ "upcoming": [
+  {
+   "results_by": "2026-12-25T23:00+00:00",
+   "closes_at": "2026-12-25T22:00:00Z",
+   "n": 2,
+   "at_risk": 19.16,
+   "expected_pnl": 1.49
+  }
+ ],
  "breakdowns": {
   "city": {
    "Bitcoin": {
