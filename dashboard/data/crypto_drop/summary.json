@@ -5,7 +5,7 @@
  "kind": "crypto",
  "unit": "$",
  "starting_bankroll": 1000.0,
- "generated_at": "2026-12-29T17:21+00:00",
+ "generated_at": "2026-12-29T18:01+00:00",
  "strategy_version": "crypto-drop-v1",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -26,7 +26,7 @@
   "KXETHD"
  ],
  "bankroll": 992.04,
- "open_exposure": 0,
+ "open_exposure": 28.71,
  "totals": {
   "n": 20,
   "wins": 18,
@@ -39,11 +39,19 @@
   "brier_model": 0.0945,
   "brier_market": 0.0862
  },
- "open_count": 0,
- "open_mark_pnl": 0,
- "open_marked": 0,
- "open_expected_pnl": 0,
- "upcoming": [],
+ "open_count": 3,
+ "open_mark_pnl": -0.51,
+ "open_marked": 3,
+ "open_expected_pnl": 0.3,
+ "upcoming": [
+  {
+   "results_by": "2026-12-29T23:00+00:00",
+   "closes_at": "2026-12-29T22:00:00Z",
+   "n": 3,
+   "at_risk": 28.71,
+   "expected_pnl": 0.3
+  }
+ ],
  "breakdowns": {
   "city": {
    "Bitcoin": {
