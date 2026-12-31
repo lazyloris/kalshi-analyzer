@@ -550,3 +550,19 @@ sold at Friday's close, 0.05% per buy and per sell (none when a stock is kept), 
 26 weeks from 2027-01-04. Stop early if 8+ points behind SPY after week 8. Pass only if it beats SPY after costs
 and wins 13+ of 26 weeks; a pass earns a longer paper run, not real money. Picks are logged by a weekly Claude
 run to branch `claude/stock-picks-log`; the hourly workflow scores them; dashboard page `/stocks`.
+
+## 2026-12-30/31: "who pays us?" bots, three paper tests (PR #80, owner: "test em all")
+
+New framing after ~50 failed prediction tests: only bots where someone structurally pays. All read-only.
+- **Kalshi liquidity rewards: RENEWED, scanner running.** `lip_scan.py`. 7,058 active liquidity programs (~$69k/day
+  total) and 1,240 upcoming starting 12-31 to 01-02, so the program continues past its filed 01-01 end. A snapshot only
+  counts if BOTH sides meet the target size (usually 1,000), so in thin books we'd have to fill it ourselves. One holiday
+  snapshot estimates 2-13%/day on tied-up cash before pick-off losses: too good to trust. Runs every 6h (clock.yml);
+  judge after ~1 week, then shadow quoting against the trade feed.
+- **Be the house on combos: FAIL.** `backtest/combo_house.py`. Any member may answer combo RFQs. 3,425 sampled combo buys
+  with every leg priced (481 won). Quoting at the legs' product, undercutting buyers who paid more: +0.9% per $ at risk
+  at 0% markup, +0.5-0.6% at 2-10%, t under 2 everywhere (bar +3%, t 3). One-game combos +2.5%, still t under 3.
+  The 14% buyer loss (12-22) isn't capturable by undercutting: it sits in the legs' own prices, which our quote copies.
+- **Funding carry (spot + short perp): FAIL.** `funding_carry.py`. Coinbase US funding history needs a login (401), so
+  Deribit was used as a proxy, 2023-2026: always-on net ~4.6%/yr BTC, 3.5% ETH on cash used; switching on funding sign
+  is worse (-18%/yr from costs). Newer half weaker. Don't retry.
