@@ -2,6 +2,8 @@ name: Liquidity rewards scan (read-only)
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
   push:
     branches: [claude/project-thread-7t68f2]
     paths: [kalshi_analyzer/lip_scan.py, .github/workflows/lip_scan.yml]

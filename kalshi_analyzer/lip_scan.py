@@ -73,6 +73,14 @@ def estimate(prog, book, now):
            "end": prog["end_date"], "days_left": round((end - now).total_seconds() / 86400, 2),
            "target": target, "discount": df, "yes_bid": yb, "no_bid": nb,
            "yes_competing": round(ys, 1), "no_competing": round(ns, 1)}
+    # Kalshi skips a snapshot unless BOTH sides reach the target size, so in thin books we must post
+    # enough to fill the target ourselves. "fill" = max(100, target - what's already there) per side.
+    if yb and nb and 0.05 <= yb <= 0.95 and 0.05 <= nb <= 0.95:
+        fy, fn = max(100, target - ys), max(100, target - ns)
+        share = (fy / (fy + ys) + fn / (fn + ns)) / 2
+        cash = fy * yb + fn * nb
+        row.update(fill_yes=fy, fill_no=fn, share_fill=round(share, 3), usd_day_fill=round(per_day * share, 2),
+                   cash_fill=round(cash, 2), pct_day_fill=round(100 * per_day * share / cash, 3) if cash else None)
     for n in SIZES:
         share = (n / (n + ys) + n / (n + ns)) / 2
         cash = n * ((yb or 0.5) + (nb or 0.5))
@@ -98,7 +106,7 @@ def main(max_markets=2000):
             errors += 1
             print("skip", prog.get("market_ticker"), e)
         time.sleep(0.08)
-    rows.sort(key=lambda r: -(r.get("pct_day_100") or 0))
+    rows.sort(key=lambda r: -(r.get("pct_day_fill") or 0))
     stamp = now.strftime("%Y-%m-%dT%H%MZ")
     os.makedirs("data/lip", exist_ok=True)
     with open(f"data/lip/scan-{stamp}.json", "w") as f:
@@ -121,16 +129,17 @@ def write_report(now, active, upcoming, rows, errors):
         f"- Latest end date among active programs: **{ends[-1] if ends else 'none'}**.",
         f"- Upcoming programs (start later, any type): **{len(upcoming)}** {up_types or ''}.",
         f"- Order books that failed to load: {errors}.", "",
-        "## Best markets for $100-a-side resting orders (estimate, before pick-off losses)", "",
-        "Share assumes our contracts sit at the best bid on both sides; competing size is scored like Kalshi does "
-        "(size x discount^ticks, up to the target size).", "",
-        "| Market | Reward/day | Days left | Competing YES/NO | Our share @100 | $/day @100 | Cash tied @100 | %/day @100 | $/day @500 |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "## Best markets if we post enough to meet the target size (estimate, before pick-off losses)", "",
+        "Only markets with both sides bid between 5c and 95c and at least ~1 day left. Our orders sit at the best bid; "
+        "competing size is scored like Kalshi does (size x discount^ticks, up to the target). One snapshot: real "
+        "competition changes all day.", "",
+        "| Market | Reward/day | Days left | YES/NO bid | Competing YES/NO | We post YES/NO | Our share | $/day | Cash tied | %/day |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
-    for r in rows[:30]:
-        lines.append(f"| {r['ticker']} | ${r['reward_per_day']:.2f} | {r['days_left']} | "
-                     f"{r['yes_competing']:.0f}/{r['no_competing']:.0f} | {r['share_100']:.0%} | "
-                     f"${r['usd_day_100']:.2f} | ${r['cash_100']:.0f} | {r['pct_day_100']}% | ${r['usd_day_500']:.2f} |")
+    for r in [r for r in rows if r.get("pct_day_fill") is not None and r["days_left"] >= 0.9][:30]:
+        lines.append(f"| {r['ticker']} | ${r['reward_per_day']:.2f} | {r['days_left']} | {r['yes_bid']}/{r['no_bid']} | "
+                     f"{r['yes_competing']:.0f}/{r['no_competing']:.0f} | {r['fill_yes']:.0f}/{r['fill_no']:.0f} | "
+                     f"{r['share_fill']:.0%} | ${r['usd_day_fill']:.2f} | ${r['cash_fill']:.0f} | {r['pct_day_fill']}% |")
     os.makedirs("reports", exist_ok=True)
     with open("reports/lip_scan.md", "w") as f:
         f.write("\n".join(lines) + "\n")
