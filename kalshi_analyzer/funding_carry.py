@@ -45,6 +45,43 @@ def day_rates(symbol, day):
     return out
 
 
+DERIBIT = "https://www.deribit.com/api/v2/public/get_funding_rate_history"
+
+
+def probe():
+    """Print raw answers so a wrong symbol or host shows in the log."""
+    import urllib.request
+    day = (dt.date.today() - dt.timedelta(days=2)).isoformat()
+    for sym in ["BIPZ30", "BIP", "BTC-PERP", "BIP-20DEC30-CDE", "ETPZ30"]:
+        url = f"{BASE}?symbol={sym}&trading_session_date={day}"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
+                print("probe", sym, r.status, r.read()[:300])
+        except Exception as e:
+            print("probe", sym, "ERR", repr(e)[:300])
+
+
+def fetch_deribit(coin):
+    """Proxy history: Deribit (Coinbase-owned, not open to US users) hourly funding. Labeled as a proxy."""
+    inst = f"{coin}-PERPETUAL"
+    days, end = {}, dt.datetime.now(dt.timezone.utc)
+    t = dt.datetime(2023, 1, 1, tzinfo=dt.timezone.utc)
+    while t < end:
+        t2 = min(t + dt.timedelta(days=20), end)
+        try:
+            res = get_json(DERIBIT, {"instrument_name": inst, "start_timestamp": int(t.timestamp() * 1000),
+                                     "end_timestamp": int(t2.timestamp() * 1000)}, retries=3).get("result") or []
+        except Exception as e:
+            print("deribit", inst, e)
+            res = []
+        for r in res:
+            d = dt.datetime.fromtimestamp(r["timestamp"] / 1000, dt.timezone.utc).date().isoformat()
+            days.setdefault(d, []).append((r["timestamp"], float(r["interest_1h"])))
+        t = t2
+        time.sleep(0.1)
+    return f"{inst} (Deribit proxy)", days
+
+
 def fetch(coin):
     today = dt.date.today()
     for symbol in SYMBOLS[coin]:
@@ -96,8 +133,11 @@ def main():
              f"(spot plus {int(MARGIN*100)}% margin).", "",
              "| Coin | Contract | Days | Gross funding | Always on, net/yr | Switched, net/yr | Switches | 1st half | 2nd half | Negative days | Pass? |",
              "|---|---|---|---|---|---|---|---|---|---|---|"]
+    probe()
     for coin in SYMBOLS:
         symbol, days = fetch(coin)
+        if not days:
+            symbol, days = fetch_deribit(coin)
         with open(f"data/funding/{coin}.json", "w") as f:
             json.dump({"symbol": symbol, "days": days}, f)
         if not days:
