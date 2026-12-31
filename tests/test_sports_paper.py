@@ -1,0 +1,54 @@
+from kalshi_analyzer import sports_paper as P
+
+
+def _nba(period, clock, hs, as_):
+    return {"id": "1", "name": "BOS @ NY", "period": period, "clock": clock,
+            "home": {"names": ["NY", "New York Knicks", "Knicks", "New York"], "score": hs},
+            "away": {"names": ["BOS", "Boston Celtics", "Celtics", "Boston"], "score": as_}}
+
+
+def test_nba_rule():
+    assert P.nba_signal(_nba(3, 600, 60, 58), 200) == ("lead 1-2", "home")
+    assert P.nba_signal(_nba(4, 300, 70, 74), 200) == ("lead 3-4", "away")
+    assert P.nba_signal(_nba(3, 600, 60, 58), 100) is None      # score changed too recently
+    assert P.nba_signal(_nba(2, 600, 60, 58), 500) is None      # first half
+    assert P.nba_signal(_nba(5, 200, 90, 88), 500) is None      # overtime
+    assert P.nba_signal(_nba(3, 600, 60, 55), 500) is None      # lead 5
+    assert P.nba_signal(_nba(3, 600, 60, 60), 500) is None      # tied
+
+
+def _soc(minute, score, goals):
+    return {"state": "in", "minute": minute, "score": score, "goals": goals}
+
+
+def test_soccer_rule():
+    assert P.soccer_signal(_soc(60, (1, 0), [30])) == ("lead 1", 2.5)
+    assert P.soccer_signal(_soc(70, (0, 0), [])) == ("level", 1.5)
+    assert P.soccer_signal(_soc(80, (2, 0), [20, 55])) == ("lead 2+", 3.5)
+    assert P.soccer_signal(_soc(60, (1, 0), [52])) is None       # goal 8 min ago
+    assert P.soccer_signal(_soc(45, (0, 0), [])) is None
+    assert P.soccer_signal(_soc(90, (0, 0), [])) is None
+    assert P.soccer_signal(_soc(60, (1, 0), [])) is None         # goal list incomplete
+
+
+def test_quote_rules():
+    assert P.quote_ok(0.60, 0.62, "yes") == 0.62
+    assert P.quote_ok(0.80, 0.82, "no") == 0.2
+    assert P.quote_ok(0.50, 0.60, "yes") is None                  # spread too wide
+    assert P.quote_ok(0.98, 0.99, "yes") is None                  # above 97c
+
+
+def test_match_nba_codes():
+    evs = [{"event": "E1", "markets": [{"ticker": "KXNBAGAME-26DEC24BOSNYK-BOS", "name": "Boston"},
+                                         {"ticker": "KXNBAGAME-26DEC24BOSNYK-NYK", "name": "New York"}]}]
+    mk = P.match_nba(_nba(3, 600, 1, 0), evs)
+    assert mk["home"]["ticker"].endswith("NYK") and mk["away"]["ticker"].endswith("BOS")
+
+
+def test_combos_pair_close_picks_only():
+    def b(g, t, won, price=0.6):
+        return {"game": g, "game_name": g, "bet": "x", "t": t, "start": "2026-12-24", "price": price, "won": won, "cost": 10.0,
+                "pnl": 6.0 if won else -10.0}
+    c = P.combos([b("a", 0, True), b("b", 600, True), b("c", 5000, False), b("d", 9000, True)])
+    assert c["pairs"] == 1 and c["wins"] == 1 and c["combo_pnl"] > 0
+    assert P.combos([b("a", 0, True), b("a", 60, True)])["pairs"] == 0   # same game never pairs

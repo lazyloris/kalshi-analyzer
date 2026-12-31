@@ -92,6 +92,7 @@ details.grp > summary { cursor: pointer; margin: 12px 0 4px; } details.grp > sum
   <h1>Sports test: late-game favorites</h1>
   <p class="sub">Your manual idea, kept apart from the crypto bot. Late in a tennis match or soccer game, buy the favorite at 90¢+ and hold to the end.
   Real Kalshi prices (1-minute), fees included, $10 a bet. Nothing here places bets.</p>
+  <div id="paper"></div>
   <div id="edge"></div>
   <div id="root"><div class="card">Waiting for the first test run…</div></div>
   <footer id="foot"></footer>
@@ -142,6 +143,39 @@ Promise.all([fetch("data/sports_test.json", {cache: "no-store"}).then(r => r.ok 
       ["Markets", c => c.markets, "num"], ["With 1-min prices", c => c.with_minute_data, "num"]]) + `</div></details>`;
   document.getElementById("root").innerHTML = h;
   document.getElementById("foot").textContent = `Last run ${d.generated_at} UTC · last ${d.days} days of markets`;
+});
+</script>
+<script>
+// Live paper test of the 12-23 edge-map leads (sports_paper.py)
+fetch("data/sports_paper.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null).then(e => {
+  const el = document.getElementById("paper");
+  let h = `<details class="sec" open><summary><span>Live paper test: NBA small leads + soccer "not 2 more goals"</span>`;
+  if (!e) { el.innerHTML = h + `<span class="pill p-na">STARTING</span></summary><div class="card"><p class="note">Waiting for the first live games.</p></div></details>`; return; }
+  const pend = e.ideas.some(i => i.verdict.pass == null);
+  h += (pend ? `<span class="pill p-near">COLLECTING</span>` : "") + `</summary><div class="card scroll">
+    <p class="note">The two leads from the late-game backtest, now on new games. Live scores (ESPN) and Kalshi prices are checked every minute.
+    <b>NBA:</b> YES on the team up 1-4 points in the 3rd or 4th quarter, once the score has held for 3 minutes.
+    <b>Soccer:</b> NO on "2 more goals" (minute 50-89, no goal in the last 12 minutes). $10 paper bets, fees included.
+    Each idea is judged at 150 bets or Feb 15: needs +2% per $, still positive at 1¢ worse.</p>`;
+  h += table(e.ideas.map(i => ({...i.all, name: i.title, v: i.verdict, open: i.open, w: i.worse_1c})), [
+    ["Idea", r => esc(r.name) + `<div class="desc">${esc(r.v.text)}</div>`], ["Bets", r => r.bets || 0, "num"], ["Open", r => r.open, "num"],
+    ["Won", r => r.win_rate == null ? "–" : (r.win_rate * 100).toFixed(0) + "%", "num"],
+    ["Return per $", r => `<span class="${cls(r.roi)}">${pct(r.roi)}</span>`, "num"],
+    ["If 1¢ worse", r => `<span class="${cls((r.w || {}).roi)}">${pct((r.w || {}).roi)}</span>`, "num"],
+    ["Profit", r => `<span class="${cls(r.pnl)}">${usd(r.pnl)}</span>`, "num"]]);
+  const st = e.ideas.flatMap(i => i.by_state.map(s => ({...s, name: i.idea === "nba" ? "NBA " + s.state : "Soccer " + s.state})));
+  if (st.length) h += `<h2>By situation</h2>` + table(st, [["Situation", r => esc(r.name)], ["Bets", r => r.bets, "num"],
+    ["Return per $", r => `<span class="${cls(r.roi)}">${pct(r.roi)}</span>`, "num"], ["Profit", r => `<span class="${cls(r.pnl)}">${usd(r.pnl)}</span>`, "num"]]);
+  const c = e.combos || {};
+  h += `<h2>Combos of picks made within ${c.window_min || 30} minutes of each other</h2>
+    <p class="note">${c.pairs || 0} combos, ${c.wins || 0} won. Price = the two leg prices multiplied (best case; Kalshi's own combo quotes may be worse).
+    Combo: <span class="${cls(c.combo_roi)}">${pct(c.combo_roi)}</span> per $ (${usd(c.combo_pnl)}) · Same legs bet separately: <span class="${cls(c.separate_roi)}">${pct(c.separate_roi)}</span> per $ (${usd(c.separate_pnl)})</p>`;
+  const bl = (e.open || []).concat(e.recent || []);
+  if (bl.length) h += `<details class="grp"><summary><b>Recent paper bets</b></summary>` + table(bl, [
+    ["Game", b => esc(b.game_name) + `<div class="desc">${esc(b.detail || "")} · ${esc(b.start.slice(0, 16).replace("T", " "))} UTC</div>`],
+    ["Bet", b => esc(b.bet)], ["Paid", b => Math.round(b.price * 100) + "¢", "num"],
+    ["Result", b => b.status === "open" ? "open" : b.status === "void" ? "void" : `<span class="${cls(b.pnl)}">${usd(b.pnl)}</span>`, "num"]]) + `</details>`;
+  el.innerHTML = h + `<p class="note">Updated ${esc(e.generated_at)} UTC</p></div></details>`;
 });
 </script>
 <script>
