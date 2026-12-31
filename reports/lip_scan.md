@@ -1,47 +1,17 @@
 # Kalshi liquidity rewards scan (read-only)
 
-Scanned 2026-12-31T02:12+00:00. No orders placed.
+Scanned 2026-12-31T14:33+00:00. No orders placed.
 
 ## Is the program still running?
 
-- Active liquidity programs: **7058**, paying about **$69,017/day** in total.
+- Active liquidity programs: **6894**, paying about **$69,022/day** in total.
 - Latest end date among active programs: **2027-01-01T05:00:00Z**.
-- Upcoming programs (start later, any type): **1240** {'liquidity': 1240}.
+- Upcoming programs (start later, any type): **5366** {'liquidity': 5366}.
 - Order books that failed to load: 0.
 
-## Best markets for $100-a-side resting orders (estimate, before pick-off losses)
+## Best markets if we post enough to meet the target size (estimate, before pick-off losses)
 
-Share assumes our contracts sit at the best bid on both sides; competing size is scored like Kalshi does (size x discount^ticks, up to the target size).
+Only markets with both sides bid between 5c and 95c and at least ~1 day left. Our orders sit at the best bid; competing size is scored like Kalshi does (size x discount^ticks, up to the target). One snapshot: real competition changes all day.
 
-| Market | Reward/day | Days left | Competing YES/NO | Our share @100 | $/day @100 | Cash tied @100 | %/day @100 | $/day @500 |
-|---|---|---|---|---|---|---|---|---|
-| KXROLEINPRODUCTION-HP27DEC31-CIL | $46.02 | 1.12 | 101/50 | 58% | $26.76 | $4 | 669.087% | $40.05 |
-| KXAAAGASM-26DEC31-3.40 | $515.00 | 0.12 | 0/0 | 100% | $515.00 | $100 | 515.0% | $515.00 |
-| KXONIONACT-30JAN01-27JAN01 | $354.48 | 1.12 | 0/1000 | 55% | $193.35 | $149 | 129.766% | $236.32 |
-| KXYTVIEWSW-OLI27JAN03-11.0M | $17.26 | 1.12 | 500/9 | 54% | $9.38 | $17 | 55.188% | $12.80 |
-| KXYTVIEWSW-OLI27JAN03-10.0M | $17.26 | 1.12 | 75/1 | 78% | $13.47 | $27 | 49.893% | $16.12 |
-| KXAAAGASM-26DEC31-3.35 | $128.58 | 0.12 | 0/1000 | 55% | $70.14 | $149 | 47.072% | $85.72 |
-| KXAAAGASM-26DEC31-3.33 | $128.58 | 0.12 | 1000/0 | 55% | $70.14 | $149 | 47.072% | $85.72 |
-| KXAAAGASM-26DEC31-3.31 | $128.58 | 0.12 | 1000/0 | 55% | $70.14 | $149 | 47.072% | $85.72 |
-| KXYTVIEWSW-OLI27JAN03-10.5M | $17.26 | 1.12 | 500/67 | 38% | $6.59 | $15 | 43.95% | $11.92 |
-| KXRT-PEN-5 | $100.00 | 0.12 | 505/0 | 58% | $58.26 | $149 | 39.104% | $74.88 |
-| KXSOMALIAREMITBAN-26DEC-JAN03 | $54.13 | 1.12 | 162/2 | 68% | $36.82 | $99 | 37.196% | $47.39 |
-| KXRT-PEN-55 | $100.00 | 0.12 | 0/1000 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXTRUMPPHOTO-27JAN03-T3 | $100.00 | 0.12 | 0/1000 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXRT-ART-60 | $100.00 | 0.12 | 1000/0 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXRT-ART-50 | $100.00 | 0.12 | 1000/0 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXRT-PEN-85 | $100.00 | 0.12 | 0/1000 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXSUEZWEEKLY-27JAN03-T360 | $100.00 | 0.12 | 0/1000 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXRT-ART-80 | $100.00 | 0.12 | 1000/0 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXRT-PEN-50 | $100.00 | 0.12 | 0/1000 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXRT-PEN-60 | $100.00 | 0.12 | 0/1000 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXRT-ART-75 | $100.00 | 0.12 | 1000/0 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXRT-PEN-90 | $100.00 | 0.12 | 0/1000 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXRT-ART-55 | $100.00 | 0.12 | 1000/0 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXRT-ART-70 | $100.00 | 0.12 | 1000/0 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXEOWEEK-26DEC19-3 | $100.00 | 0.12 | 0/1000 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXRT-PEN-75 | $100.00 | 0.12 | 0/1000 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXEOWEEK-26DEC19-1 | $100.00 | 0.12 | 0/1000 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXRT-PEN-45 | $100.00 | 0.12 | 0/1000 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXEOWEEK-26DEC19-2 | $100.00 | 0.12 | 0/1000 | 55% | $54.55 | $149 | 36.608% | $66.67 |
-| KXRT-PEN-70 | $100.00 | 0.12 | 0/1000 | 55% | $54.55 | $149 | 36.608% | $66.67 |
+| Market | Reward/day | Days left | YES/NO bid | Competing YES/NO | We post YES/NO | Our share | $/day | Cash tied | %/day |
+|---|---|---|---|---|---|---|---|---|---|
