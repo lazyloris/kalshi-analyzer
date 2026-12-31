@@ -142,6 +142,40 @@ def comebacks(gs):
     return out
 
 
+LATE_BANDS = {"90-97c": (0.90, 0.97), "93-97c": (0.93, 0.97)}
+
+
+def late_sure(lg):
+    series, _ = SERIES[lg]
+    d = D._load(f"late_{series}", None) or {"markets": {}, "candles": {}}
+    by_ev = defaultdict(list)
+    for m in d["markets"].values():
+        by_ev[m["event_ticker"]].append(m)
+    out = []
+    for name, (lo, hi) in LATE_BANDS.items():
+        trs = []
+        for ev, ms in by_ev.items():
+            if len(ms) != 2:
+                continue
+            close = max(D._ts(m["close_time"]) for m in ms)
+            hits = []
+            for m in ms:
+                for c in sorted(d["candles"].get(m["ticker"]) or []):
+                    if close - 1800 <= c[0] < close - 60 and c[1] is not None and c[2] is not None and c[2] - c[1] <= MAX_SPREAD and lo <= c[2] <= hi:
+                        hits.append((c[0], c[2], m["result"] == "yes"))
+                        break
+            if hits:
+                t, p, won = min(hits)
+                b = LU.bet("yes", p, won, t, ev, 0)
+                if b:
+                    trs.append(b)
+        s = G.summarize(name, "", trs)
+        s1 = sum(t["pnl1"] for t in trs) / sum(t["cost1"] for t in trs) if trs else None
+        out.append({"league": lg, "band": name, "trades": s["trades"], "win_rate": s["win_rate"], "avg_price": s["avg_price"],
+                    "roi": s["roi"], "roi_1c": s1, "t": s["t"], "first_half": s["first_half"], "second_half": s["second_half"]})
+    return out
+
+
 def pct(x):
     return "–" if x is None else f"{x * 100:+.1f}%"
 
@@ -158,9 +192,10 @@ def score():
     verdict = ("NOT ENOUGH DATA" if j["trades"] < 150 else "PASS" if ok else "FAIL") + \
         f": NHL, drop 15c: {j['trades']} bets, won {(j['win_rate'] or 0):.0%} at {(j['avg_price'] or 0) * 100:.0f}c, " \
         f"{pct(j['roi'])} per $ ({pct(j['roi_1c'])} at 1c worse), t {j['t']}."
+    late = [r for lg in SERIES for r in late_sure(lg)]
     gs = nhl_periods()
     cb = comebacks(gs)
-    o = {"verdict": verdict, "pass": ok, "favorites": favs, "rows": rows, "nhl_games": len(gs), "comebacks": cb}
+    o = {"verdict": verdict, "pass": ok, "favorites": favs, "rows": rows, "nhl_games": len(gs), "comebacks": cb, "late_sure": late}
     OUT_JSON.write_text(json.dumps(o, indent=1))
     md = ["# Favorite falls behind early (buy the dip)", "", f"**{verdict}**", "",
           f"Pre-game favorites (>= 60c) per league: {favs}.", "",
@@ -172,6 +207,10 @@ def score():
                   f"{'–' if r['avg_price'] is None else f'{r[chr(97)+chr(118)+chr(103)+chr(95)+chr(112)+chr(114)+chr(105)+chr(99)+chr(101)] * 100:.0f}c'} | "
                   f"{pct(r['roi'])} | {pct(r['roi_1c'])} | {r['t']} | {r['first_half']:+.0f} | {r['second_half']:+.0f} | "
                   f"{pct(r['strong_fav'])} ({r['n_strong']}) |")
+    md += ["", "## Small sure wins: first 90-97c price in the last 30 min (context)", "",
+           "| League | Band | Bets | Won | Avg price | Per $ | 1c worse | t |", "|---|---|---|---|---|---|---|---|"]
+    md += [f"| {r['league']} | {r['band']} | {r['trades']} | {'–' if r['win_rate'] is None else round(r['win_rate'] * 100, 1)}% | "
+           f"{'–' if r['avg_price'] is None else round(r['avg_price'] * 100)}c | {pct(r['roi'])} | {pct(r['roi_1c'])} | {r['t']} |" for r in late]
     md += ["", f"## NHL comebacks, real games ({len(gs)} ESPN games, last 3 seasons)", "",
            "| Behind after | By | Games | Still won |", "|---|---|---|---|"]
     md += [f"| period {c['after_period']} | {c['down']} | {c['games']} | {pct(c['came_back'])[1:] if c['came_back'] is not None else '–'} |" for c in cb]

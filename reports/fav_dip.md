@@ -19,6 +19,17 @@ Pre-game favorites (>= 60c) per league: {'nhl': 205, 'nba': 333, 'college': 1211
 | college | 20c | 308 | 53% | 52c | -4.0% | -5.7% | -1.58 | -18 | -105 | +0.8% (188) |
 | college | 25c | 246 | 47% | 46c | -3.1% | -5.1% | -1.36 | -38 | -40 | +0.6% (146) |
 
+## Small sure wins: first 90-97c price in the last 30 min (context)
+
+| League | Band | Bets | Won | Avg price | Per $ | 1c worse | t |
+|---|---|---|---|---|---|---|---|
+| nhl | 90-97c | 354 | 91.5% | 93c | -1.7% | -2.7% | -0.31 |
+| nhl | 93-97c | 311 | 94.2% | 94c | -0.7% | -1.6% | 0.84 |
+| nba | 90-97c | 359 | 96.7% | 93c | +3.4% | +2.3% | 3.95 |
+| nba | 93-97c | 327 | 97.9% | 95c | +2.8% | +1.8% | 4.7 |
+| college | 90-97c | 827 | 95.4% | 93c | +1.6% | +0.5% | -0.08 |
+| college | 93-97c | 780 | 96.4% | 95c | +1.1% | +0.1% | 0.63 |
+
 ## NHL comebacks, real games (4320 ESPN games, last 3 seasons)
 
 | Behind after | By | Games | Still won |
