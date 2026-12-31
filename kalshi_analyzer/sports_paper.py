@@ -16,6 +16,11 @@ PRE-REGISTERED before any live data. The rules copy the backtest families (backt
     games, 96.7% won; that backtest knew the real end time, so this live version uses the game clock instead):
     4th quarter with 6:00 or less on the clock, or overtime. Buy YES on whichever team first shows a Kalshi ask of
     90-97c (spread <= 5c). One bet per game. Owner (12-31): small ~95% wins are fine if they beat fees.
+  Pre-game hints (added 2026-12-31; backtest ideas.py, all weak, t < 1, likely luck; tracked because they're free):
+    15 min (10-20) before the ESPN start time, buy YES at the ask (spread <= 5c):
+    - "nba_streak": NBA team that won its last 3+ games (from settled Kalshi games of the last 3 weeks).
+    - "nhl_rested": NHL team whose opponent also played yesterday and it didn't.
+    - "cbb_drift": college basketball team whose Kalshi mid rose 4c+ since we first saw it 45+ min before the start.
   All: price 3-97c, bid/ask spread <= 6c, $10 a bet, Kalshi taker fee, held to the end.
   Combos (owner's ask): picks from different games entered within COMBO_WINDOW (30 min) of each other are paired in
     entry order into 2-leg combos. Kalshi doesn't quote these combos here, so the price is the two leg prices
@@ -51,7 +56,11 @@ JUDGE_BETS, JUDGE_DATE = 150, "2027-02-15"
 POLL = 60
 ESPN_NBA = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
 ESPN_SOCCER = "https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard"
-IDEAS = {"nba": "NBA: YES on a team up 1-4 in the 2nd half", "nba_late": "NBA: late favorite at 90-97c (last 6 min)", "soccer": "Soccer: not 2 more goals (minute 50-89)"}
+PREGAME = {"nba_streak": ("KXNBAGAME", "basketball/nba", {}),
+           "nhl_rested": ("KXNHLGAME", "hockey/nhl", {}),
+           "cbb_drift": ("KXNCAAMBGAME", "basketball/mens-college-basketball", {"groups": 50, "limit": 300})}
+IDEAS = {"nba_streak": "NBA pre-game: team on a 3+ win streak", "nhl_rested": "NHL pre-game: rested team vs back-to-back",
+         "cbb_drift": "College pre-game: price rose 4c+ in the last hour", "nba": "NBA: YES on a team up 1-4 in the 2nd half", "nba_late": "NBA: late favorite at 90-97c (last 6 min)", "soccer": "Soccer: not 2 more goals (minute 50-89)"}
 # Kalshi soccer total-goals series (from the 12-23 backtest's series list)
 SOCCER_TOTALS = """KXEPLTOTAL KXLALIGATOTAL KXSERIEATOTAL KXBUNDESLIGATOTAL KXLIGUE1TOTAL KXUCLTOTAL KXUELTOTAL KXUECLTOTAL
 KXEFLCHAMPIONSHIPTOTAL KXEFLL1TOTAL KXEFLL2TOTAL KXENGNLTOTAL KXLALIGA2TOTAL KXSERIEBTOTAL KXBUNDESLIGA2TOTAL KXLIGUE2TOTAL
@@ -161,6 +170,71 @@ def nba_live():
             out.append({"id": ev["id"], "name": ev.get("shortName") or ev.get("name") or "", "period": int(st.get("period") or 0),
                         "clock": _secs(st.get("displayClock")), "home": t["home"], "away": t["away"]})
     return out
+
+
+def espn_upcoming(path, params):
+    """Scheduled games: id, start ts, team names."""
+    try:
+        data = get_json(f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard", params or None, retries=2)
+    except Exception as e:
+        log(f"ESPN {path}: {e}")
+        return []
+    out = []
+    for ev in data.get("events") or []:
+        comp = (ev.get("competitions") or [{}])[0]
+        if ((comp.get("status") or {}).get("type") or {}).get("state") != "pre":
+            continue
+        t = {}
+        for c in comp.get("competitors") or []:
+            tm = c.get("team") or {}
+            t[c.get("homeAway")] = {"names": [tm.get("abbreviation") or "", tm.get("displayName") or "", tm.get("shortDisplayName") or "",
+                                             tm.get("location") or ""], "score": 0}
+        start = dt.datetime.fromisoformat(ev["date"].replace("Z", "+00:00")).timestamp() if ev.get("date") else None
+        if "home" in t and "away" in t and start:
+            out.append({"id": ev["id"], "name": ev.get("shortName") or "", "start": start, "home": t["home"], "away": t["away"]})
+    return out
+
+
+def kalshi_recent_results(series, days=21):
+    """{team code: [(game date tag, won)] in date order} from settled Kalshi games."""
+    out = defaultdict(list)
+    cursor, since = None, time.time() - days * 86400
+    for _ in range(10):
+        params = {"series_ticker": series, "status": "settled", "with_nested_markets": "true", "limit": 200}
+        if cursor:
+            params["cursor"] = cursor
+        try:
+            data = get_json(f"{K}/events", params, retries=2)
+        except Exception as e:
+            log(f"{series} settled: {e}")
+            break
+        evs = data.get("events") or []
+        for ev in evs:
+            for m in ev.get("markets") or []:
+                ct = m.get("close_time") or ""
+                if m.get("result") in ("yes", "no") and ct and dt.datetime.fromisoformat(ct.replace("Z", "+00:00")).timestamp() >= since:
+                    out[m["ticker"].rsplit("-", 1)[-1]].append((ct, m["result"] == "yes"))
+        cursor = data.get("cursor")
+        if not cursor or not evs:
+            break
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def win_streak(results):
+    n = 0
+    for _, w in reversed(results):
+        if not w:
+            break
+        n += 1
+    return n
+
+
+def played_yesterday(results, start):
+    """True if the team's last settled game closed 12-36 h before this start."""
+    if not results:
+        return False
+    last = dt.datetime.fromisoformat(results[-1][0].replace("Z", "+00:00")).timestamp()
+    return 12 * 3600 <= start - last <= 36 * 3600
 
 
 def soccer_live(lg):
@@ -285,6 +359,10 @@ class Watcher:
         self.nba_events, self.nba_events_t = [], 0
         self.totals, self.totals_t = [], 0
         self.live_lgs, self.lgs_t = set(), 0
+        self.pre_t, self.first_mid, self.results, self.results_t, self.events = 0, {}, {}, {}, {}
+        for b in self.bets:
+            if b["idea"] in PREGAME:
+                self.taken.add((b["game"], b["idea"]))
 
     def add(self, row):
         self.bets.append(row)
@@ -345,6 +423,60 @@ class Watcher:
                       "detail": f"{'OT' if g['period'] > 4 else 'Q4'} {int(g['clock'] // 60)}:{int(g['clock'] % 60):02d}, {sc[0]}-{sc[1]}"})
             return
 
+    def pregame_pass(self, t):
+        if t - self.pre_t < 300:
+            return
+        self.pre_t = t
+        for idea, (series, path, params) in PREGAME.items():
+            games = [g for g in espn_upcoming(path, params) if 0 < g["start"] - t <= 90 * 60]
+            if not games:
+                continue
+            if t - self.results_t.get(series, 0) > 3 * 3600:
+                self.results[series], self.results_t[series] = kalshi_recent_results(series), t
+            if t - self.events.get(series, (0, []))[0] > 900:
+                self.events[series] = (t, kalshi_events(series))
+            for g in games:
+                if (g["id"], idea) in self.taken:
+                    continue
+                mk = match_nba(g, self.events[series][1])
+                if not mk:
+                    continue
+                left = g["start"] - t
+                codes = {side: mk[side]["ticker"].rsplit("-", 1)[-1] for side in ("home", "away")}
+                if idea == "cbb_drift":
+                    for side in ("home", "away"):
+                        m = mk[side]
+                        if m["bid"] is not None and m["ask"] is not None and left >= 45 * 60:
+                            self.first_mid.setdefault(m["ticker"], ((m["bid"] + m["ask"]) / 2, t))
+                if not 10 * 60 <= left <= 20 * 60:
+                    continue
+                fresh = {m["ticker"]: m for m in (kalshi_event(mk["event"]) or [])}
+                res = self.results.get(series, {})
+                pick = None
+                for side in ("home", "away"):
+                    other = "away" if side == "home" else "home"
+                    m = fresh.get(mk[side]["ticker"])
+                    if not m or m["bid"] is None or m["ask"] is None or m["ask"] - m["bid"] > LATE_SPREAD or not PMIN <= m["ask"] <= PMAX:
+                        continue
+                    if idea == "nba_streak" and win_streak(res.get(codes[side], [])) >= 3:
+                        pick = (side, m, f"won last {win_streak(res.get(codes[side], []))}")
+                    elif idea == "nhl_rested" and played_yesterday(res.get(codes[other], []), g["start"]) and \
+                            not played_yesterday(res.get(codes[side], []), g["start"]):
+                        pick = (side, m, "opponent played yesterday")
+                    elif idea == "cbb_drift" and m["ticker"] in self.first_mid:
+                        mid0 = self.first_mid[m["ticker"]][0]
+                        if (m["bid"] + m["ask"]) / 2 - mid0 >= 0.04:
+                            pick = (side, m, f"mid {mid0 * 100:.0f}c -> {(m['bid'] + m['ask']) * 50:.0f}c")
+                    if pick:
+                        break
+                if not pick:
+                    continue
+                side, m, why = pick
+                self.taken.add((g["id"], idea))
+                self.add({"idea": idea, "idea_state": "pre-game", "game": g["id"], "game_name": g["name"], "ticker": m["ticker"],
+                          "side": "yes", "bet": f"{g[side]['names'][1]} to win", "price": m["ask"], "t": t, "start": iso(t),
+                          "status": "open", "detail": why})
+
     def soccer_pass(self, t):
         if t - self.lgs_t > 600:
             self.lgs_t, self.live_lgs = t, set()
@@ -386,7 +518,7 @@ class Watcher:
         stop = now() + minutes * 60
         while now() < stop:
             t0 = now()
-            for fn in (self.nba_pass, self.soccer_pass):
+            for fn in (self.nba_pass, self.soccer_pass, self.pregame_pass):
                 try:
                     fn(t0)
                 except Exception as e:          # one bad pass must not end the watch

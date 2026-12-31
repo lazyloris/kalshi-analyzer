@@ -59,3 +59,11 @@ def test_late_window():
     assert P.late_window(_nba(5, 200, 100, 98))
     assert not P.late_window(_nba(4, 400, 90, 80))
     assert not P.late_window(_nba(3, 100, 90, 80))
+
+
+def test_pregame_helpers():
+    r = [("2026-12-20T03:00:00Z", False), ("2026-12-22T03:00:00Z", True), ("2026-12-24T03:00:00Z", True), ("2026-12-26T03:00:00Z", True)]
+    assert P.win_streak(r) == 3 and P.win_streak(r[:2]) == 1 and P.win_streak([]) == 0
+    import datetime as dt
+    last = dt.datetime(2026, 12, 26, 3, tzinfo=dt.timezone.utc).timestamp()
+    assert P.played_yesterday(r, last + 22 * 3600) and not P.played_yesterday(r, last + 46 * 3600)
