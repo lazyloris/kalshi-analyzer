@@ -1,12 +1,12 @@
 # Kalshi liquidity rewards scan (read-only)
 
-Scanned 2026-12-31T14:33+00:00. No orders placed.
+Scanned 2026-12-31T23:38+00:00. No orders placed.
 
 ## Is the program still running?
 
-- Active liquidity programs: **6894**, paying about **$69,022/day** in total.
+- Active liquidity programs: **6786**, paying about **$68,935/day** in total.
 - Latest end date among active programs: **2027-01-01T05:00:00Z**.
-- Upcoming programs (start later, any type): **5366** {'liquidity': 5366}.
+- Upcoming programs (start later, any type): **5731** {'liquidity': 5731}.
 - Order books that failed to load: 0.
 
 ## Best markets if we post enough to meet the target size (estimate, before pick-off losses)
