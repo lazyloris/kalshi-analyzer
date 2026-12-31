@@ -52,3 +52,10 @@ def test_combos_pair_close_picks_only():
     c = P.combos([b("a", 0, True), b("b", 600, True), b("c", 5000, False), b("d", 9000, True)])
     assert c["pairs"] == 1 and c["wins"] == 1 and c["combo_pnl"] > 0
     assert P.combos([b("a", 0, True), b("a", 60, True)])["pairs"] == 0   # same game never pairs
+
+
+def test_late_window():
+    assert P.late_window(_nba(4, 300, 90, 80))
+    assert P.late_window(_nba(5, 200, 100, 98))
+    assert not P.late_window(_nba(4, 400, 90, 80))
+    assert not P.late_window(_nba(3, 100, 90, 80))

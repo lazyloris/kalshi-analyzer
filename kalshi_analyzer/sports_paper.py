@@ -12,6 +12,10 @@ PRE-REGISTERED before any live data. The rules copy the backtest families (backt
   Soccer "not 2 more goals" (owner's hunch; backtest only +0.1 to +1.7%/$):
     ESPN live score, minute 50-89, no goal in the last 12 minutes. Buy NO on Kalshi's total-goals line at the current
     total + 1.5 (wins unless 2+ more goals). First chance per game.
+  NBA late favorite (added 2026-12-31; backtest fav_dip.py: first 90-97c price in the last 30 min, +3.4%/$ on 359
+    games, 96.7% won; that backtest knew the real end time, so this live version uses the game clock instead):
+    4th quarter with 6:00 or less on the clock, or overtime. Buy YES on whichever team first shows a Kalshi ask of
+    90-97c (spread <= 5c). One bet per game. Owner (12-31): small ~95% wins are fine if they beat fees.
   All: price 3-97c, bid/ask spread <= 6c, $10 a bet, Kalshi taker fee, held to the end.
   Combos (owner's ask): picks from different games entered within COMBO_WINDOW (30 min) of each other are paired in
     entry order into 2-leg combos. Kalshi doesn't quote these combos here, so the price is the two leg prices
@@ -47,7 +51,7 @@ JUDGE_BETS, JUDGE_DATE = 150, "2027-02-15"
 POLL = 60
 ESPN_NBA = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
 ESPN_SOCCER = "https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard"
-IDEAS = {"nba": "NBA: YES on a team up 1-4 in the 2nd half", "soccer": "Soccer: not 2 more goals (minute 50-89)"}
+IDEAS = {"nba": "NBA: YES on a team up 1-4 in the 2nd half", "nba_late": "NBA: late favorite at 90-97c (last 6 min)", "soccer": "Soccer: not 2 more goals (minute 50-89)"}
 # Kalshi soccer total-goals series (from the 12-23 backtest's series list)
 SOCCER_TOTALS = """KXEPLTOTAL KXLALIGATOTAL KXSERIEATOTAL KXBUNDESLIGATOTAL KXLIGUE1TOTAL KXUCLTOTAL KXUELTOTAL KXUECLTOTAL
 KXEFLCHAMPIONSHIPTOTAL KXEFLL1TOTAL KXEFLL2TOTAL KXENGNLTOTAL KXLALIGA2TOTAL KXSERIEBTOTAL KXBUNDESLIGA2TOTAL KXLIGUE2TOTAL
@@ -246,6 +250,14 @@ def nba_signal(g, quiet_for):
     return state, "home" if diff > 0 else "away"
 
 
+LATE_LO, LATE_HI, LATE_SPREAD, LATE_CLOCK = 0.90, 0.97, 0.05, 360
+
+
+def late_window(g):
+    """4th quarter with <= 6:00 left, or overtime."""
+    return g["clock"] is not None and (g["period"] > 4 or (g["period"] == 4 and g["clock"] <= LATE_CLOCK))
+
+
 def soccer_signal(g):
     """(state, line) when the soccer rule fires, else None."""
     mn = g.get("minute")
@@ -266,6 +278,7 @@ class Watcher:
     def __init__(self):
         self.bets = read_bets()
         self.taken = {(b["game"], b["idea_state"]) for b in self.bets if b["idea"] == "nba"} | \
+                     {(b["game"], "late") for b in self.bets if b["idea"] == "nba_late"} | \
                      {(b["game"], "soccer") for b in self.bets if b["idea"] == "soccer"}
         self.nba_seen = {}           # game id -> (score tuple, time of last change, first seen)
         self.soccer_seen = {}        # game id -> (score, time of last change)
@@ -281,6 +294,8 @@ class Watcher:
     def nba_pass(self, t):
         for g in nba_live():
             sc = (g["home"]["score"], g["away"]["score"])
+            if late_window(g) and (g["id"], "late") not in self.taken:
+                self.late_check(g, t, sc)
             prev = self.nba_seen.get(g["id"])
             if prev is None:
                 self.nba_seen[g["id"]] = (sc, t, t)
@@ -307,6 +322,28 @@ class Watcher:
             self.add({"idea": "nba", "idea_state": sig[0], "game": g["id"], "game_name": g["name"], "ticker": m["ticker"], "side": "yes",
                       "bet": f"{leader} to win", "price": price, "t": t, "start": iso(t), "status": "open",
                       "detail": f"Q{g['period']} {int(g['clock'] // 60)}:{int(g['clock'] % 60):02d}, {sc[0]}-{sc[1]}"})
+
+    def nba_market(self, g, t):
+        if t - self.nba_events_t > 900 or not self.nba_events:
+            self.nba_events, self.nba_events_t = kalshi_events("KXNBAGAME"), t
+        mk = match_nba(g, self.nba_events)
+        if not mk:
+            return None, None
+        return mk, {m["ticker"]: m for m in (kalshi_event(mk["event"]) or [])}
+
+    def late_check(self, g, t, sc):
+        mk, fresh = self.nba_market(g, t)
+        if not mk:
+            return
+        for side in ("home", "away"):
+            m = fresh.get(mk[side]["ticker"])
+            if not m or m["bid"] is None or m["ask"] is None or m["ask"] - m["bid"] > LATE_SPREAD or not LATE_LO <= m["ask"] <= LATE_HI:
+                continue
+            self.taken.add((g["id"], "late"))
+            self.add({"idea": "nba_late", "idea_state": "90-97c", "game": g["id"], "game_name": g["name"], "ticker": m["ticker"],
+                      "side": "yes", "bet": f"{g[side]['names'][1]} to win", "price": m["ask"], "t": t, "start": iso(t), "status": "open",
+                      "detail": f"{'OT' if g['period'] > 4 else 'Q4'} {int(g['clock'] // 60)}:{int(g['clock'] % 60):02d}, {sc[0]}-{sc[1]}"})
+            return
 
     def soccer_pass(self, t):
         if t - self.lgs_t > 600:
