@@ -531,3 +531,12 @@ Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: 
 - **Paper since 11-17 is about break-even**: 122 bets, 7 losses. Same dates in the backtest: 103 bets, 4 losses, +1.9%/$. The paper
   bot's second pass (about 1:18pm ET) added most of the 36 extra bets, with 3 of the 7 losses and -$6 in total.
 - Verdict: the edge is probably real but about +2%/$, too thin to restart real money on. The official paper test stays FAILED.
+
+## 2026-12-30: weekly round, "pick the exact thing" sports markets
+
+- Idea: fans overpay for exact score, first scorer and winning margin, so sell those tickets (buy NO at YES bid 3-20c, 6h before the
+  latest close). `lottery.py`, rules set first, cache only.
+- **FAIL.** Older 70%: 1,856 bets on 49 days, -1.7%/$, t -4.0, -2.6% at 1c worse. Newest 30% left unseen. All three groups lost.
+- Buying them loses too: first touchdown YES at the asking price lost 28% per $ (826 markets, older 70%). The buy-sell gap and
+  the fee take both sides' money. Buying YES on margin or method looked positive but was noise (t under 1). Don't retry.
+- Small caveat: the cache holds up to 30 outcomes per game, which may slightly favor outcomes that won.
