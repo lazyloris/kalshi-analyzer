@@ -1,0 +1,464 @@
+"""Live paper test of the two leads from the 12-23 late-game edge map (started 2026-12-24). Paper only; SEPARATE
+from the crypto books. python -m kalshi_analyzer.sports_paper [watch MINUTES|settle|report|all]
+
+Owner asked (12-24): "add paper track and include combos of our winning ideas if they run near each other".
+
+PRE-REGISTERED before any live data. The rules copy the backtest families (backtest/edge_map.py); don't tune them.
+  NBA small lead (backtest +8-9%/$ on ~200 bets each; college basketball disagreed):
+    Kalshi NBA winner market (KXNBAGAME). 2nd half of regulation (3rd or 4th quarter, no overtime). The score must not
+    have changed for 3 minutes (as in the backtest, where it kept prices and scores in step). Buy YES on the leading
+    team at the ask when it leads by 1-2 points (idea "lead 1-2") or 3-4 points ("lead 3-4"): the first chance per
+    game for each, so one game can give one bet of each.
+  Soccer "not 2 more goals" (owner's hunch; backtest only +0.1 to +1.7%/$):
+    ESPN live score, minute 50-89, no goal in the last 12 minutes. Buy NO on Kalshi's total-goals line at the current
+    total + 1.5 (wins unless 2+ more goals). First chance per game.
+  All: price 3-97c, bid/ask spread <= 6c, $10 a bet, Kalshi taker fee, held to the end.
+  Combos (owner's ask): picks from different games entered within COMBO_WINDOW (30 min) of each other are paired in
+    entry order into 2-leg combos. Kalshi doesn't quote these combos here, so the price is the two leg prices
+    multiplied (best case, no markup) plus one taker fee. Compared with $10 on each leg separately.
+  PASS, per idea (NBA = both lead sizes pooled; soccer), judged at 150 settled bets or on 2027-02-15:
+    >= +2% per $, still > 0 at 1c worse, t (by day) >= 2. Combos are context, not judged.
+"""
+import datetime as dt
+import json
+import re
+import sys
+import time
+from collections import defaultdict
+
+from . import config as C
+from .backtest.sports_odds import sim, split_title
+from .backtest.sports_scores import LEAGUES as SOCCER_LEAGUES, minute_of
+from .http import get_json
+from .model import taker_fee
+from .sports_edge import _f, stats, pct
+
+UTC = dt.timezone.utc
+K = C.KALSHI_API
+DIR = C.DATA_DIR / "sports_paper"
+BETS = DIR / "bets.jsonl"
+OUT_JSON = C.DASHBOARD_DATA / "sports_paper.json"
+STAKE = 10.0
+PMIN, PMAX, MAX_SPREAD = 0.03, 0.97, 0.06
+NBA_QUIET = 180
+SOCCER_QUIET_MIN = 12
+COMBO_WINDOW = 30 * 60
+JUDGE_BETS, JUDGE_DATE = 150, "2027-02-15"
+POLL = 60
+ESPN_NBA = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+ESPN_SOCCER = "https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard"
+IDEAS = {"nba": "NBA: YES on a team up 1-4 in the 2nd half", "soccer": "Soccer: not 2 more goals (minute 50-89)"}
+# Kalshi soccer total-goals series (from the 12-23 backtest's series list)
+SOCCER_TOTALS = """KXEPLTOTAL KXLALIGATOTAL KXSERIEATOTAL KXBUNDESLIGATOTAL KXLIGUE1TOTAL KXUCLTOTAL KXUELTOTAL KXUECLTOTAL
+KXEFLCHAMPIONSHIPTOTAL KXEFLL1TOTAL KXEFLL2TOTAL KXENGNLTOTAL KXLALIGA2TOTAL KXSERIEBTOTAL KXBUNDESLIGA2TOTAL KXLIGUE2TOTAL
+KXEREDIVISIETOTAL KXLIGAPORTUGALTOTAL KXSCOTTISHPREMTOTAL KXBELGIANPLTOTAL KXSUPERLIGTOTAL KXSLGREECETOTAL KXMLSTOTAL
+KXLIGAMXTOTAL KXBRASILEIROTOTAL KXARGPREMDIVTOTAL KXALLSVENSKANTOTAL KXELITESERIENTOTAL KXDENSUPERLIGATOTAL
+KXSWISSLEAGUETOTAL KXAUTBUNDESTOTAL KXEKSTRAKLASATOTAL KXJLEAGUETOTAL KXKLEAGUETOTAL KXCHNSLTOTAL KXCONMEBOLLIBTOTAL
+KXCONMEBOLSUDTOTAL KXFACUPTOTAL KXEFLCUPTOTAL KXCOPADELREYTOTAL KXCOPPAITALIATOTAL KXDFBPOKALTOTAL KXCOUPEDEFRANCETOTAL
+KXSOCCERTOTAL KXGER3LTOTAL KXSAUDIPLTOTAL""".split()
+
+
+def log(msg):
+    print(f"[sports_paper] {msg}", flush=True)
+
+
+def now():
+    return time.time()
+
+
+def iso(t):
+    return dt.datetime.fromtimestamp(t, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def read_bets():
+    if not BETS.exists():
+        return []
+    return [json.loads(x) for x in BETS.read_text().splitlines() if x.strip()]
+
+
+def write_bets(bets):
+    DIR.mkdir(parents=True, exist_ok=True)
+    BETS.write_text("".join(json.dumps(b, separators=(",", ":")) + "\n" for b in bets))
+
+
+def quote_ok(bid, ask, side):
+    """Price we'd pay on this side, or None if the quote breaks the rules."""
+    if bid is None or ask is None or ask - bid > MAX_SPREAD or bid <= 0 or ask >= 1:
+        return None
+    p = ask if side == "yes" else round(1 - bid, 4)
+    return p if PMIN <= p <= PMAX else None
+
+
+def _mkt(m):
+    bid, ask = _f(m.get("yes_bid_dollars")), _f(m.get("yes_ask_dollars"))
+    if ask is None and m.get("yes_ask") is not None:
+        bid, ask = (m.get("yes_bid") or 0) / 100, m["yes_ask"] / 100
+    floor = _f(m.get("floor_strike"))
+    if floor is None:
+        tail = m["ticker"].rsplit("-", 1)[-1]
+        floor = int(tail) - 0.5 if tail.isdigit() else None
+    return {"ticker": m["ticker"], "name": m.get("yes_sub_title") or "", "bid": bid, "ask": ask, "floor": floor,
+            "status": m.get("status")}
+
+
+def kalshi_events(series):
+    out = []
+    try:
+        data = get_json(f"{K}/events", {"series_ticker": series, "status": "open", "with_nested_markets": "true", "limit": 200}, retries=2)
+    except Exception as e:
+        log(f"{series}: {e}")
+        return out
+    for ev in data.get("events") or []:
+        out.append({"event": ev.get("event_ticker"), "title": ev.get("title") or "", "markets": [_mkt(m) for m in ev.get("markets") or []]})
+    return out
+
+
+def kalshi_event(ticker):
+    try:
+        data = get_json(f"{K}/events/{ticker}", {"with_nested_markets": "true"}, retries=2)
+    except Exception as e:
+        log(f"event {ticker}: {e}")
+        return None
+    ms = data.get("markets") or (data.get("event") or {}).get("markets") or []
+    return [_mkt(m) for m in ms]
+
+
+# ---------------------------------------------------------------- ESPN live
+
+def _secs(clock):
+    m = re.match(r"(\d+):(\d+(?:\.\d+)?)", clock or "")
+    if m:
+        return int(m.group(1)) * 60 + float(m.group(2))
+    try:
+        return float(clock)
+    except (TypeError, ValueError):
+        return None
+
+
+def nba_live():
+    """In-progress NBA games: id, period, clock secs, team names and scores."""
+    try:
+        data = get_json(ESPN_NBA, retries=2)
+    except Exception as e:
+        log(f"ESPN NBA: {e}")
+        return []
+    out = []
+    for ev in data.get("events") or []:
+        comp = (ev.get("competitions") or [{}])[0]
+        st = comp.get("status") or {}
+        if (st.get("type") or {}).get("state") != "in":
+            continue
+        t = {}
+        for c in comp.get("competitors") or []:
+            tm = c.get("team") or {}
+            t[c.get("homeAway")] = {"names": [tm.get("abbreviation") or "", tm.get("displayName") or "", tm.get("shortDisplayName") or "",
+                                             tm.get("location") or ""], "score": int(c.get("score") or 0)}
+        if "home" in t and "away" in t:
+            out.append({"id": ev["id"], "name": ev.get("shortName") or ev.get("name") or "", "period": int(st.get("period") or 0),
+                        "clock": _secs(st.get("displayClock")), "home": t["home"], "away": t["away"]})
+    return out
+
+
+def soccer_live(lg):
+    try:
+        data = get_json(ESPN_SOCCER.format(lg=lg), retries=2)
+    except Exception as e:
+        log(f"ESPN {lg}: {e}")
+        return []
+    out = []
+    for ev in data.get("events") or []:
+        comp = (ev.get("competitions") or [{}])[0]
+        st = comp.get("status") or {}
+        state = (st.get("type") or {}).get("state")
+        if state not in ("in", "pre"):
+            continue
+        teams = {c.get("id"): (c.get("homeAway"), (c.get("team") or {}).get("displayName") or "", int(c.get("score") or 0))
+                 for c in comp.get("competitors") or []}
+        side = {v[0]: v for v in teams.values()}
+        if "home" not in side or "away" not in side:
+            continue
+        goals = []
+        for d in comp.get("details") or []:
+            typ = ((d.get("type") or {}).get("text") or "").lower()
+            if (d.get("scoringPlay") or "goal" in typ) and "disallowed" not in typ:
+                mn = minute_of((d.get("clock") or {}).get("displayValue"))
+                if mn is not None:
+                    goals.append(mn)
+        out.append({"id": ev["id"], "lg": lg, "state": state, "minute": minute_of(st.get("displayClock")) if state == "in" else None,
+                    "period": int(st.get("period") or 0), "home": side["home"][1], "away": side["away"][1],
+                    "score": (side["home"][2], side["away"][2]), "goals": goals, "kickoff": ev.get("date")})
+    return out
+
+
+# ---------------------------------------------------------------- matching
+
+def _team_score(code, sub, names):
+    if code and code == names[0]:
+        return 1.0
+    return max([sim(sub, n) for n in names[1:] if n] or [0.0]) if sub else 0.0
+
+
+def match_nba(game, events):
+    """Kalshi event for an ESPN game -> {"home": market, "away": market} or None."""
+    best, bs = None, 0.0
+    for ev in events:
+        ms = [m for m in ev["markets"] if m["name"]]
+        if len(ms) != 2:
+            continue
+        codes = [m["ticker"].rsplit("-", 1)[-1] for m in ms]
+        s1 = (_team_score(codes[0], ms[0]["name"], game["home"]["names"]) + _team_score(codes[1], ms[1]["name"], game["away"]["names"])) / 2
+        s2 = (_team_score(codes[0], ms[0]["name"], game["away"]["names"]) + _team_score(codes[1], ms[1]["name"], game["home"]["names"])) / 2
+        s, mk = (s1, {"home": ms[0], "away": ms[1], "event": ev["event"]}) if s1 >= s2 else (s2, {"home": ms[1], "away": ms[0], "event": ev["event"]})
+        if s > bs:
+            best, bs = mk, s
+    return best if bs >= 0.75 else None
+
+
+def match_soccer(game, events):
+    best, bs = None, 0.0
+    for ev in events:
+        home, away = split_title(ev["title"])
+        if not home:
+            continue
+        s = max((sim(home, game["home"]) + sim(away, game["away"])) / 2, (sim(home, game["away"]) + sim(away, game["home"])) / 2)
+        if s > bs:
+            best, bs = ev, s
+    return best if bs >= 0.72 else None
+
+
+# ---------------------------------------------------------------- rules (pure, tested)
+
+def nba_signal(g, quiet_for):
+    """(idea state, leader side) when the NBA rule fires, else None."""
+    if g["period"] not in (3, 4) or g["clock"] is None or quiet_for < NBA_QUIET:
+        return None
+    left = (4 - g["period"]) * 720 + g["clock"]
+    if not 0 < left < 1500:
+        return None
+    diff = g["home"]["score"] - g["away"]["score"]
+    lead = abs(diff)
+    if lead in (1, 2):
+        state = "lead 1-2"
+    elif lead in (3, 4):
+        state = "lead 3-4"
+    else:
+        return None
+    return state, "home" if diff > 0 else "away"
+
+
+def soccer_signal(g):
+    """(state, line) when the soccer rule fires, else None."""
+    mn = g.get("minute")
+    if g.get("state") != "in" or mn is None or not 50 <= mn < 90:
+        return None
+    if any(mn - x < SOCCER_QUIET_MIN for x in g["goals"] if x <= mn + 0.5) or (g["goals"] and max(g["goals"]) > mn + 0.5):
+        return None
+    if len(g["goals"]) != sum(g["score"]):
+        return None          # goal list doesn't match the score: can't check the quiet rule
+    total = sum(g["score"])
+    lead = abs(g["score"][0] - g["score"][1])
+    return ("level" if not lead else "lead 1" if lead == 1 else "lead 2+"), total + 1.5
+
+
+# ---------------------------------------------------------------- watcher
+
+class Watcher:
+    def __init__(self):
+        self.bets = read_bets()
+        self.taken = {(b["game"], b["idea_state"]) for b in self.bets if b["idea"] == "nba"} | \
+                     {(b["game"], "soccer") for b in self.bets if b["idea"] == "soccer"}
+        self.nba_seen = {}           # game id -> (score tuple, time of last change, first seen)
+        self.soccer_seen = {}        # game id -> (score, time of last change)
+        self.nba_events, self.nba_events_t = [], 0
+        self.totals, self.totals_t = [], 0
+        self.live_lgs, self.lgs_t = set(), 0
+
+    def add(self, row):
+        self.bets.append(row)
+        write_bets(self.bets)
+        log(f"PAPER BET {row['idea']} {row['idea_state']}: {row['game']} {row['bet']} at {row['price']}")
+
+    def nba_pass(self, t):
+        for g in nba_live():
+            sc = (g["home"]["score"], g["away"]["score"])
+            prev = self.nba_seen.get(g["id"])
+            if prev is None:
+                self.nba_seen[g["id"]] = (sc, t, t)
+                continue
+            if sc != prev[0]:
+                self.nba_seen[g["id"]] = (sc, t, prev[2])
+                continue
+            quiet = t - prev[1] if prev[1] != prev[2] else t - prev[2]    # since the last change we saw (or since first seen)
+            sig = nba_signal(g, quiet)
+            if not sig or (g["id"], sig[0]) in self.taken:
+                continue
+            if t - self.nba_events_t > 900 or not self.nba_events:
+                self.nba_events, self.nba_events_t = kalshi_events("KXNBAGAME"), t
+            mk = match_nba(g, self.nba_events)
+            if not mk:
+                continue
+            fresh = {m["ticker"]: m for m in (kalshi_event(mk["event"]) or [])}
+            m = fresh.get(mk[sig[1]]["ticker"])
+            price = quote_ok(m["bid"], m["ask"], "yes") if m else None
+            if price is None:
+                continue
+            self.taken.add((g["id"], sig[0]))
+            leader = g[sig[1]]["names"][1]
+            self.add({"idea": "nba", "idea_state": sig[0], "game": g["id"], "game_name": g["name"], "ticker": m["ticker"], "side": "yes",
+                      "bet": f"{leader} to win", "price": price, "t": t, "start": iso(t), "status": "open",
+                      "detail": f"Q{g['period']} {int(g['clock'] // 60)}:{int(g['clock'] % 60):02d}, {sc[0]}-{sc[1]}"})
+
+    def soccer_pass(self, t):
+        if t - self.lgs_t > 600:
+            self.lgs_t, self.live_lgs = t, set()
+            for lg in SOCCER_LEAGUES:
+                gs = soccer_live(lg)
+                if any(g["state"] == "in" for g in gs):
+                    self.live_lgs.add(lg)
+        for lg in sorted(self.live_lgs):
+            for g in soccer_live(lg):
+                if g["state"] != "in":
+                    continue
+                prev = self.soccer_seen.get(g["id"])
+                if prev is None or prev[0] != g["score"]:
+                    self.soccer_seen[g["id"]] = (g["score"], t if prev else 0)
+                    if prev:
+                        continue
+                if self.soccer_seen[g["id"]][1] and t - self.soccer_seen[g["id"]][1] < SOCCER_QUIET_MIN * 60:
+                    continue
+                sig = soccer_signal(g)
+                if not sig or (g["id"], "soccer") in self.taken:
+                    continue
+                if t - self.totals_t > 1800 or not self.totals:
+                    self.totals = [ev for s in SOCCER_TOTALS for ev in kalshi_events(s)]
+                    self.totals_t = t
+                ev = match_soccer(g, self.totals)
+                if not ev:
+                    continue
+                fresh = kalshi_event(ev["event"]) or []
+                m = next((x for x in fresh if x["floor"] is not None and abs(x["floor"] - sig[1]) < 1e-6 and x["status"] in (None, "active", "open")), None)
+                price = quote_ok(m["bid"], m["ask"], "no") if m else None
+                if price is None:
+                    continue
+                self.taken.add((g["id"], "soccer"))
+                self.add({"idea": "soccer", "idea_state": sig[0], "game": g["id"], "game_name": f"{g['home']} vs {g['away']}", "lg": lg,
+                          "ticker": m["ticker"], "side": "no", "bet": f"not {int(sig[1] + 0.5)}+ total goals", "price": price, "t": t,
+                          "start": iso(t), "status": "open", "detail": f"{int(g['minute'])}', {g['score'][0]}-{g['score'][1]}"})
+
+    def run(self, minutes):
+        stop = now() + minutes * 60
+        while now() < stop:
+            t0 = now()
+            for fn in (self.nba_pass, self.soccer_pass):
+                try:
+                    fn(t0)
+                except Exception as e:          # one bad pass must not end the watch
+                    log(f"{fn.__name__}: {e}")
+            time.sleep(max(5, POLL - (now() - t0)))
+
+
+# ---------------------------------------------------------------- settle + report
+
+def settle():
+    bets = read_bets()
+    changed = 0
+    for b in bets:
+        if b["status"] != "open" or b["t"] > now() - 2 * 3600:
+            continue
+        try:
+            m = get_json(f"{K}/markets/{b['ticker']}", retries=3).get("market") or {}
+        except Exception as e:
+            log(f"settle {b['ticker']}: {e}")
+            continue
+        res = m.get("result")
+        if res not in ("yes", "no"):
+            if m.get("status") in ("finalized", "settled") or res in ("void", "scalar"):
+                b.update(status="void", pnl=0.0)
+                changed += 1
+            continue
+        n = max(1, int(STAKE // b["price"]))
+        cost = n * b["price"] + taker_fee(n, b["price"], C.FEE_RATE)
+        won = res == b["side"]
+        b.update(status="settled", result=res, won=won, cost=round(cost, 2), pnl=round((n if won else 0) - cost, 2))
+        changed += 1
+    if changed:
+        write_bets(bets)
+    log(f"settled {changed}")
+
+
+def combos(rows, window=COMBO_WINDOW):
+    """Pair settled picks from different games entered within `window` seconds, in entry order."""
+    pool = sorted(rows, key=lambda r: r["t"])
+    used, pairs = set(), []
+    for i, a in enumerate(pool):
+        if i in used:
+            continue
+        for j in range(i + 1, len(pool)):
+            b = pool[j]
+            if b["t"] - a["t"] > window:
+                break
+            if j not in used and b["game"] != a["game"]:
+                used |= {i, j}
+                pairs.append((a, b))
+                break
+    combo, sep, wins, rows_out = {"cost": 0.0, "pnl": 0.0}, {"cost": 0.0, "pnl": 0.0}, 0, []
+    for a, b in pairs:
+        price = a["price"] * b["price"]
+        n = max(1, int(STAKE // price))
+        c = n * price + taker_fee(n, price, C.FEE_RATE)
+        won = a["won"] and b["won"]
+        p = (n if won else 0) - c
+        combo["cost"] += c
+        combo["pnl"] += p
+        wins += won
+        for leg in (a, b):
+            sep["cost"] += leg["cost"]
+            sep["pnl"] += leg["pnl"]
+        rows_out.append({"start": a["start"], "legs": [f"{a['game_name']}: {a['bet']}", f"{b['game_name']}: {b['bet']}"],
+                         "price": round(price, 3), "won": won, "pnl": round(p, 2)})
+    return {"pairs": len(pairs), "wins": wins, "window_min": window // 60,
+            "combo_roi": combo["pnl"] / combo["cost"] if combo["cost"] else None, "combo_pnl": round(combo["pnl"], 2),
+            "separate_roi": sep["pnl"] / sep["cost"] if sep["cost"] else None, "separate_pnl": round(sep["pnl"], 2),
+            "recent": rows_out[-20:][::-1]}
+
+
+def verdict(s, s1):
+    n = s.get("bets", 0)
+    done = n >= JUDGE_BETS or dt.date.today().isoformat() >= JUDGE_DATE
+    if not done:
+        return {"pass": None, "text": f"COLLECTING: {n} of {JUDGE_BETS} settled bets (judged at {JUDGE_BETS} or on {JUDGE_DATE})."}
+    ok = n and s["roi"] is not None and s["roi"] >= 0.02 and (s1.get("roi") or -1) > 0 and (s.get("t") or 0) >= 2
+    return {"pass": bool(ok), "text": ("PASS" if ok else "FAIL") + f": {n} bets, {pct(s.get('roi'))} per $, {pct(s1.get('roi'))} at 1c worse, t {s.get('t')}."}
+
+
+def report():
+    bets = read_bets()
+    done = [b for b in bets if b["status"] == "settled"]
+    ideas = []
+    for k, title in IDEAS.items():
+        rows = [b for b in done if b["idea"] == k]
+        s, s1 = stats(rows), stats(rows, 0.01)
+        states = sorted({b["idea_state"] for b in rows})
+        ideas.append({"idea": k, "title": title, "verdict": verdict(s, s1), "all": s, "worse_1c": s1,
+                      "by_state": [{"state": st, **stats([b for b in rows if b["idea_state"] == st])} for st in states],
+                      "open": sum(1 for b in bets if b["idea"] == k and b["status"] == "open")})
+    out = {"generated_at": dt.datetime.now(UTC).strftime("%Y-%m-%d %H:%M"), "ideas": ideas, "combos": combos(done),
+           "open": [b for b in bets if b["status"] == "open"][-30:],
+           "recent": sorted(done, key=lambda b: b["t"], reverse=True)[:30]}
+    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+    OUT_JSON.write_text(json.dumps(out, indent=1))
+    for i in ideas:
+        log(f"{i['title']}: {i['verdict']['text']}")
+
+
+def main():
+    what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what in ("watch", "all"):
+        Watcher().run(float(sys.argv[2]) if len(sys.argv) > 2 else 170)
+    if what in ("settle", "all", "watch"):
+        settle()
+    report()
+
+
+if __name__ == "__main__":
+    main()
