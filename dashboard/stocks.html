@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock test: AI picks vs S&amp;P 500</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --up: #006300; --down: #d03b3b; --border: #e1e0d9;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #6250d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --up: #0ca30c; --down: #e66767; --border: #2c2c2a;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --up: #0ca30c; --down: #e66767; --border: #2c2c2a;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 16px; margin: 28px 0 10px; }
+a { color: var(--s1); }
+.sub { color: var(--ink-2); margin: 0 0 16px; font-size: 14px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.scroll { overflow-x: auto; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+.glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 0; }
+.glance div { background: var(--page); border-radius: 8px; padding: 8px; } .glance b { display: block; font-size: 18px; } .glance span { font-size: 12px; color: var(--ink-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+.sw { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+.note { color: var(--ink-2); font-size: 13px; margin: 6px 0; }
+.pill { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--grid); color: var(--ink-2); }
+@media (max-width: 640px) { main { padding: 16px 12px 48px; } .glance { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <p class="sub"><a href="./">← Live paper trader</a> · <a href="sports">Sports test</a></p>
+  <h1>Stock test: AI picks vs S&amp;P 500</h1>
+  <p class="sub">Paper only. Each Sunday evening Claude reads the week's news and picks 3 to 5 US stocks. They're bought at Monday's open
+  and sold at Friday's close, with 0.05% charged on every buy and sell. Holding SPY (an S&amp;P 500 fund) over the same days is the bar to beat.</p>
+  <div id="root"><div class="card">Waiting for the first scoring run…</div></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const sp = x => x == null ? "–" : (x >= 0 ? "+" : "") + x.toFixed(2) + "%";
+const cls = x => x == null ? "" : x > 0 ? "up" : x < 0 ? "down" : "";
+function chart(curve) {
+  if (curve.length < 2) return `<p class="note">The chart appears after two weeks of results.</p>`;
+  const W = 700, H = 220, L = 52, R = 10, T = 10, B = 24;
+  const vals = curve.flatMap(p => [p.ai, p.spy]).concat([1000]);
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.1 || 10; lo -= pad; hi += pad;
+  const x = i => L + i * (W - L - R) / (curve.length - 1), y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  const line = (k, c) => `<polyline fill="none" stroke="var(${c})" stroke-width="2" points="${curve.map((p, i) => x(i) + "," + y(p[k])).join(" ")}"/>`;
+  const ticks = [lo + pad, (lo + hi) / 2, hi - pad].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/>
+    <text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">$${Math.round(v)}</text>`).join("");
+  const dates = [0, curve.length - 1].map(i => `<text x="${x(i)}" y="${H - 6}" text-anchor="${i ? "end" : "start"}">${curve[i].date.slice(5)}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="AI picks vs SPY, value of $1,000">${ticks}${dates}${line("spy", "--s2")}${line("ai", "--s1")}</svg>
+    <div class="legend"><span><span class="sw" style="background:var(--s1)"></span>AI picks</span><span><span class="sw" style="background:var(--s2)"></span>SPY</span></div>`;
+}
+fetch("data/stock_picks.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(s => {
+  if (!s) return;
+  const r = s.rules;
+  let h = `<div class="card"><p class="verdict"><b>${esc(s.verdict)}</b></p>
+    <div class="glance"><div><b class="${cls(s.ai.total_pct)}">${sp(s.ai.total_pct)}</b><span>AI picks ($${s.ai.equity.toFixed(0)})</span></div>
+      <div><b class="${cls(s.spy.total_pct)}">${sp(s.spy.total_pct)}</b><span>SPY ($${s.spy.equity.toFixed(0)})</span></div>
+      <div><b class="${cls(s.gap_pts)}">${(s.gap_pts >= 0 ? "+" : "") + s.gap_pts.toFixed(2)}</b><span>points vs SPY</span></div>
+      <div><b>${s.weeks_won} of ${s.weeks_done}</b><span>weeks AI won</span></div></div>
+    <h2>Value of $1,000</h2>${chart(s.curve || [])}
+    <p class="note">Rules set before the first pick: ${r.weeks} weeks from ${r.start}. Stop early at ${esc(r.stop)}. Pass: ${esc(r.pass)}.
+    A pass only earns a longer paper run, not real money.</p></div><h2>Weeks</h2>`;
+  for (const w of s.weeks) {
+    const head = w.ai == null ? `<span class="pill">${esc(w.status)}</span>`
+      : `AI <b class="${cls(w.ai)}">${sp(w.ai)}</b> vs SPY <b class="${cls(w.spy)}">${sp(w.spy)}</b> <span class="pill">${esc(w.status)}${w.status === "open" ? " through " + esc(w.through) : ""}</span>`;
+    h += `<div class="card" style="margin-bottom:10px"><p style="margin:0 0 6px">Week of <b>${esc(w.week)}</b> · ${head}</p><table>
+      <tr><th>Stock</th><th>Why</th><th class="num">Week</th></tr>` + w.picks.map(p => `<tr><td><b>${esc(p.symbol)}</b></td>
+      <td class="desc">${esc(p.reason)}</td><td class="num ${cls(p.ret)}">${p.ret == null ? esc(p.note || "–") : sp(p.ret)}</td></tr>`).join("") + `</table></div>`;
+  }
+  if (!s.weeks.length) h += `<div class="card"><p class="note">No picks yet. The first picks are made Sunday, January 3.</p></div>`;
+  document.getElementById("root").innerHTML = h;
+  document.getElementById("foot").textContent = `Updated ${s.updated} UTC. Prices: Nasdaq daily open/close.` +
+    (s.fetch_errors && s.fetch_errors.length ? ` Price errors: ${s.fetch_errors.join("; ")}` : "");
+});
+</script>
+</body>
+</html>

@@ -35,6 +35,14 @@ jobs:
             git show FETCH_HEAD:data/news_check/verdicts.jsonl > data/news_check/verdicts.jsonl 2>/dev/null || true
           fi
           python -m kalshi_analyzer.news_check score
+      - name: Score the AI stock picks vs SPY (picks come from the claude/stock-picks-log branch; paper only)
+        continue-on-error: true
+        run: |
+          mkdir -p data/stock_picks
+          if git fetch -q --depth 1 origin claude/stock-picks-log 2>/dev/null; then
+            git show FETCH_HEAD:data/stock_picks/picks.jsonl > data/stock_picks/picks.jsonl 2>/dev/null || true
+          fi
+          python -m kalshi_analyzer.stock_picks score
       - name: Live plan dry run (decides what real money WOULD buy; sends nothing)
         continue-on-error: true
         run: python -m kalshi_analyzer.live
