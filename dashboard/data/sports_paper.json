@@ -1,54 +1,54 @@
 {
- "generated_at": "2026-12-31 21:00",
+ "generated_at": "2026-12-31 23:59",
  "ideas": [
   {
    "idea": "nba",
    "title": "NBA: YES on a team up 1-4 in the 2nd half",
    "verdict": {
     "pass": null,
-    "text": "COLLECTING: 2 of 150 settled bets (judged at 150 or on 2027-02-15)."
+    "text": "COLLECTING: 4 of 150 settled bets (judged at 150 or on 2027-02-15)."
    },
    "all": {
-    "bets": 2,
+    "bets": 4,
     "win_rate": 0.5,
-    "avg_price": 0.565,
-    "roi": -0.365544167886774,
-    "pnl": -7.49,
-    "t": null,
-    "max_drawdown": 10.44
+    "avg_price": 0.56,
+    "roi": -0.37810945273631846,
+    "pnl": -15.2,
+    "t": -69.09,
+    "max_drawdown": 20.76
    },
    "worse_1c": {
-    "bets": 2,
+    "bets": 4,
     "win_rate": 0.5,
-    "avg_price": 0.565,
-    "roi": -0.39086294416243655,
-    "pnl": -7.7,
-    "t": null,
-    "max_drawdown": 10.31
+    "avg_price": 0.56,
+    "roi": -0.3917891535732388,
+    "pnl": -15.46,
+    "t": -257.67,
+    "max_drawdown": 20.56
    },
    "by_state": [
     {
      "state": "lead 1-2",
-     "bets": 1,
-     "win_rate": 0.0,
-     "avg_price": 0.37,
-     "roi": -1.0,
-     "pnl": -10.44,
-     "t": null,
+     "bets": 2,
+     "win_rate": 0.5,
+     "avg_price": 0.5700000000000001,
+     "roi": -0.394856278366112,
+     "pnl": -7.83,
+     "t": -0.6,
      "max_drawdown": 10.44
     },
     {
      "state": "lead 3-4",
-     "bets": 1,
-     "win_rate": 1.0,
-     "avg_price": 0.76,
-     "roi": 0.2935323383084576,
-     "pnl": 2.95,
-     "t": null,
-     "max_drawdown": 0.0
+     "bets": 2,
+     "win_rate": 0.5,
+     "avg_price": 0.55,
+     "roi": -0.3618065783014237,
+     "pnl": -7.37,
+     "t": -0.56,
+     "max_drawdown": 10.32
     }
    ],
-   "open": 2
+   "open": 1
   },
   {
    "idea": "soccer",
@@ -80,18 +80,20 @@
  "open": [
   {
    "idea": "nba",
-   "idea_state": "lead 3-4",
-   "game": "401910226",
-   "game_name": "SA @ CHA",
-   "ticker": "KXNBAGAME-26DEC31SASCHA-CHA",
+   "idea_state": "lead 1-2",
+   "game": "401910230",
+   "game_name": "DEN @ MIN",
+   "ticker": "KXNBAGAME-26DEC31DENMIN-DEN",
    "side": "yes",
-   "bet": "Charlotte Hornets to win",
-   "price": 0.34,
-   "t": 1798745094.8834176,
-   "start": "2026-12-31T19:24:54Z",
+   "bet": "Denver Nuggets to win",
+   "price": 0.57,
+   "t": 1798756730.9073603,
+   "start": "2026-12-31T22:38:50Z",
    "status": "open",
-   "detail": "Q3 11:57, 58-55"
-  },
+   "detail": "Q3 6:47, 67-68"
+  }
+ ],
+ "recent": [
   {
    "idea": "nba",
    "idea_state": "lead 1-2",
@@ -103,11 +105,31 @@
    "price": 0.77,
    "t": 1798745874.885043,
    "start": "2026-12-31T19:37:54Z",
-   "status": "open",
-   "detail": "Q3 7:38, 62-64"
-  }
- ],
- "recent": [
+   "status": "settled",
+   "detail": "Q3 7:38, 62-64",
+   "result": "yes",
+   "won": true,
+   "cost": 9.39,
+   "pnl": 2.61
+  },
+  {
+   "idea": "nba",
+   "idea_state": "lead 3-4",
+   "game": "401910226",
+   "game_name": "SA @ CHA",
+   "ticker": "KXNBAGAME-26DEC31SASCHA-CHA",
+   "side": "yes",
+   "bet": "Charlotte Hornets to win",
+   "price": 0.34,
+   "t": 1798745094.8834176,
+   "start": "2026-12-31T19:24:54Z",
+   "status": "settled",
+   "detail": "Q3 11:57, 58-55",
+   "result": "no",
+   "won": false,
+   "cost": 10.32,
+   "pnl": -10.32
+  },
   {
    "idea": "nba",
    "idea_state": "lead 1-2",
