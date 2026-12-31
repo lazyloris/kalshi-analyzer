@@ -540,3 +540,13 @@ Rules fixed in `kalshi_analyzer/backtest/updown15.py` before fetching. Results: 
 - Buying them loses too: first touchdown YES at the asking price lost 28% per $ (826 markets, older 70%). The buy-sell gap and
   the fee take both sides' money. Buying YES on margin or method looked positive but was noise (t under 1). Don't retry.
 - Small caveat: the cache holds up to 30 outcomes per game, which may slightly favor outcomes that won.
+
+## 2026-12-31: AI stock picks vs SPY (forward paper test, no backtest possible)
+
+Owner said yes to one AI making a few paper stock picks a week, compared with holding SPY. Can't be backtested
+fairly (the AI may already know what happened next), so it's forward-only. Rules fixed in
+`kalshi_analyzer/stock_picks.py` before the first pick: 3-5 US single stocks a week, bought at Monday's open,
+sold at Friday's close, 0.05% per buy and per sell (none when a stock is kept), SPY over the same days as the bar.
+26 weeks from 2027-01-04. Stop early if 8+ points behind SPY after week 8. Pass only if it beats SPY after costs
+and wins 13+ of 26 weeks; a pass earns a longer paper run, not real money. Picks are logged by a weekly Claude
+run to branch `claude/stock-picks-log`; the hourly workflow scores them; dashboard page `/stocks`.
