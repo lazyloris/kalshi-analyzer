@@ -40,3 +40,11 @@ Pre-game favorites (>= 60c) per league: {'nhl': 205, 'nba': 333, 'college': 1211
 | period 2 | 1 | 1544 | 25.0% |
 | period 2 | 2 | 1040 | 9.7% |
 | period 2 | 3 | 491 | 3.5% |
+
+## Team by team: behind after the 1st period (owner 12-31, Rangers example)
+
+All teams: behind after the 1st in 2833 games, won 779; as the pre-game favorite (ESPN odds, known for 0% of games): behind 0, won 0.
+
+Does it carry over? Team comeback rate one season vs the next: correlation 0.09 over 90 team-seasons. Top quarter of comeback teams: 41.6% that season, 28.8% the next (bottom quarter next season: 25.6%).
+
+Rangers (NYR) by season: 2023-24: behind 23, won 12 (as favorite 0 of 0); 2024-25: behind 27, won 5 (as favorite 0 of 0); 2025-26: behind 34, won 5 (as favorite 0 of 0); 2026-27: behind 15, won 2 (as favorite 0 of 0)
