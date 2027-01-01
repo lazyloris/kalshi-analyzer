@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01 21:00",
+ "generated_at": "2027-01-01 23:59",
  "ideas": [
   {
    "idea": "nba",
@@ -55,23 +55,23 @@
    "title": "Soccer: not 2 more goals (minute 50-89)",
    "verdict": {
     "pass": null,
-    "text": "COLLECTING: 28 of 150 settled bets (judged at 150 or on 2027-02-15)."
+    "text": "COLLECTING: 29 of 150 settled bets (judged at 150 or on 2027-02-15)."
    },
    "all": {
-    "bets": 28,
-    "win_rate": 0.6071428571428571,
-    "avg_price": 0.6035714285714285,
-    "roi": -0.047276649289951435,
-    "pnl": -13.15,
+    "bets": 29,
+    "win_rate": 0.6206896551724138,
+    "avg_price": 0.6068965517241379,
+    "roi": -0.031787895613548,
+    "pnl": -9.16,
     "t": null,
     "max_drawdown": 40.25
    },
    "worse_1c": {
-    "bets": 28,
-    "win_rate": 0.6071428571428571,
-    "avg_price": 0.6035714285714285,
-    "roi": -0.05791671127288296,
-    "pnl": -16.23,
+    "bets": 29,
+    "win_rate": 0.6206896551724138,
+    "avg_price": 0.6068965517241379,
+    "roi": -0.04263379020593702,
+    "pnl": -12.38,
     "t": null,
     "max_drawdown": 39.67
    },
@@ -88,11 +88,11 @@
     },
     {
      "state": "lead 2+",
-     "bets": 10,
-     "win_rate": 0.7,
-     "avg_price": 0.635,
-     "roi": 0.07592367032074705,
-     "pnl": 7.48,
+     "bets": 11,
+     "win_rate": 0.7272727272727273,
+     "avg_price": 0.6409090909090909,
+     "roi": 0.10568506403759328,
+     "pnl": 11.47,
      "t": null,
      "max_drawdown": 19.79
     },
@@ -253,6 +253,25 @@
  },
  "open": [],
  "recent": [
+  {
+   "idea": "soccer",
+   "idea_state": "lead 2+",
+   "game": "401879182",
+   "game_name": "Leeds United vs Everton",
+   "lg": "eng.1",
+   "ticker": "KXEPLTOTAL-27JAN01LEEEVE-5",
+   "side": "no",
+   "bet": "not 5+ total goals",
+   "price": 0.7,
+   "t": 1798838286.0057652,
+   "start": "2027-01-01T21:18:06Z",
+   "status": "settled",
+   "detail": "58', 3-0",
+   "result": "no",
+   "won": true,
+   "cost": 10.01,
+   "pnl": 3.99
+  },
   {
    "idea": "soccer",
    "idea_state": "lead 2+",
@@ -802,24 +821,6 @@
    "won": true,
    "cost": 9.7,
    "pnl": 5.3
-  },
-  {
-   "idea": "nba",
-   "idea_state": "lead 1-2",
-   "game": "401910233",
-   "game_name": "MIA @ OKC",
-   "ticker": "KXNBAGAME-26DEC31MIAOKC-OKC",
-   "side": "yes",
-   "bet": "Oklahoma City Thunder to win",
-   "price": 0.58,
-   "t": 1798770344.6832523,
-   "start": "2027-01-01T02:25:44Z",
-   "status": "settled",
-   "detail": "Q3 12:00, 56-54",
-   "result": "yes",
-   "won": true,
-   "cost": 10.15,
-   "pnl": 6.85
   }
  ]
 }
