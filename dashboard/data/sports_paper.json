@@ -1,40 +1,40 @@
 {
- "generated_at": "2026-12-31 23:59",
+ "generated_at": "2027-01-01 02:59",
  "ideas": [
   {
    "idea": "nba",
    "title": "NBA: YES on a team up 1-4 in the 2nd half",
    "verdict": {
     "pass": null,
-    "text": "COLLECTING: 4 of 150 settled bets (judged at 150 or on 2027-02-15)."
+    "text": "COLLECTING: 5 of 150 settled bets (judged at 150 or on 2027-02-15)."
    },
    "all": {
-    "bets": 4,
-    "win_rate": 0.5,
-    "avg_price": 0.56,
-    "roi": -0.37810945273631846,
-    "pnl": -15.2,
-    "t": -69.09,
+    "bets": 5,
+    "win_rate": 0.6,
+    "avg_price": 0.562,
+    "roi": -0.16317991631799167,
+    "pnl": -8.19,
+    "t": -1.21,
     "max_drawdown": 20.76
    },
    "worse_1c": {
-    "bets": 4,
-    "win_rate": 0.5,
-    "avg_price": 0.56,
-    "roi": -0.3917891535732388,
-    "pnl": -15.46,
-    "t": -257.67,
+    "bets": 5,
+    "win_rate": 0.6,
+    "avg_price": 0.562,
+    "roi": -0.1735537190082645,
+    "pnl": -8.61,
+    "t": -1.27,
     "max_drawdown": 20.56
    },
    "by_state": [
     {
      "state": "lead 1-2",
-     "bets": 2,
-     "win_rate": 0.5,
-     "avg_price": 0.5700000000000001,
-     "roi": -0.394856278366112,
-     "pnl": -7.83,
-     "t": -0.6,
+     "bets": 3,
+     "win_rate": 0.6666666666666666,
+     "avg_price": 0.57,
+     "roi": -0.027498323272971168,
+     "pnl": -0.82,
+     "t": -0.04,
      "max_drawdown": 10.44
     },
     {
@@ -48,7 +48,7 @@
      "max_drawdown": 10.32
     }
    ],
-   "open": 1
+   "open": 2
   },
   {
    "idea": "soccer",
@@ -81,6 +81,36 @@
   {
    "idea": "nba",
    "idea_state": "lead 1-2",
+   "game": "401910233",
+   "game_name": "MIA @ OKC",
+   "ticker": "KXNBAGAME-26DEC31MIAOKC-OKC",
+   "side": "yes",
+   "bet": "Oklahoma City Thunder to win",
+   "price": 0.58,
+   "t": 1798770344.6832523,
+   "start": "2027-01-01T02:25:44Z",
+   "status": "open",
+   "detail": "Q3 12:00, 56-54"
+  },
+  {
+   "idea": "nba",
+   "idea_state": "lead 3-4",
+   "game": "401910233",
+   "game_name": "MIA @ OKC",
+   "ticker": "KXNBAGAME-26DEC31MIAOKC-OKC",
+   "side": "yes",
+   "bet": "Oklahoma City Thunder to win",
+   "price": 0.63,
+   "t": 1798771544.6855888,
+   "start": "2027-01-01T02:45:44Z",
+   "status": "open",
+   "detail": "Q3 4:15, 78-74"
+  }
+ ],
+ "recent": [
+  {
+   "idea": "nba",
+   "idea_state": "lead 1-2",
    "game": "401910230",
    "game_name": "DEN @ MIN",
    "ticker": "KXNBAGAME-26DEC31DENMIN-DEN",
@@ -89,11 +119,13 @@
    "price": 0.57,
    "t": 1798756730.9073603,
    "start": "2026-12-31T22:38:50Z",
-   "status": "open",
-   "detail": "Q3 6:47, 67-68"
-  }
- ],
- "recent": [
+   "status": "settled",
+   "detail": "Q3 6:47, 67-68",
+   "result": "yes",
+   "won": true,
+   "cost": 9.99,
+   "pnl": 7.01
+  },
   {
    "idea": "nba",
    "idea_state": "lead 1-2",
