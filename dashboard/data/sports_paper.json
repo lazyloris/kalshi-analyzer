@@ -1,54 +1,54 @@
 {
- "generated_at": "2027-01-01 02:59",
+ "generated_at": "2027-01-01 05:59",
  "ideas": [
   {
    "idea": "nba",
    "title": "NBA: YES on a team up 1-4 in the 2nd half",
    "verdict": {
     "pass": null,
-    "text": "COLLECTING: 5 of 150 settled bets (judged at 150 or on 2027-02-15)."
+    "text": "COLLECTING: 7 of 150 settled bets (judged at 150 or on 2027-02-15)."
    },
    "all": {
-    "bets": 5,
-    "win_rate": 0.6,
-    "avg_price": 0.562,
-    "roi": -0.16317991631799167,
-    "pnl": -8.19,
-    "t": -1.21,
+    "bets": 7,
+    "win_rate": 0.7142857142857143,
+    "avg_price": 0.5742857142857143,
+    "roi": 0.05653912050256994,
+    "pnl": 3.96,
+    "t": 0.23,
     "max_drawdown": 20.76
    },
    "worse_1c": {
-    "bets": 5,
-    "win_rate": 0.6,
-    "avg_price": 0.562,
-    "roi": -0.1735537190082645,
-    "pnl": -8.61,
-    "t": -1.27,
+    "bets": 7,
+    "win_rate": 0.7142857142857143,
+    "avg_price": 0.5742857142857143,
+    "roi": 0.04076322636600174,
+    "pnl": 2.82,
+    "t": 0.17,
     "max_drawdown": 20.56
    },
    "by_state": [
     {
      "state": "lead 1-2",
-     "bets": 3,
-     "win_rate": 0.6666666666666666,
-     "avg_price": 0.57,
-     "roi": -0.027498323272971168,
-     "pnl": -0.82,
-     "t": -0.04,
+     "bets": 4,
+     "win_rate": 0.75,
+     "avg_price": 0.5725,
+     "roi": 0.15086314736052042,
+     "pnl": 6.03,
+     "t": 0.32,
      "max_drawdown": 10.44
     },
     {
      "state": "lead 3-4",
-     "bets": 2,
-     "win_rate": 0.5,
-     "avg_price": 0.55,
-     "roi": -0.3618065783014237,
-     "pnl": -7.37,
-     "t": -0.56,
+     "bets": 3,
+     "win_rate": 0.6666666666666666,
+     "avg_price": 0.5766666666666667,
+     "roi": -0.0688393747921517,
+     "pnl": -2.07,
+     "t": -0.14,
      "max_drawdown": 10.32
     }
    ],
-   "open": 2
+   "open": 0
   },
   {
    "idea": "soccer",
@@ -77,21 +77,8 @@
   "separate_pnl": 0.0,
   "recent": []
  },
- "open": [
-  {
-   "idea": "nba",
-   "idea_state": "lead 1-2",
-   "game": "401910233",
-   "game_name": "MIA @ OKC",
-   "ticker": "KXNBAGAME-26DEC31MIAOKC-OKC",
-   "side": "yes",
-   "bet": "Oklahoma City Thunder to win",
-   "price": 0.58,
-   "t": 1798770344.6832523,
-   "start": "2027-01-01T02:25:44Z",
-   "status": "open",
-   "detail": "Q3 12:00, 56-54"
-  },
+ "open": [],
+ "recent": [
   {
    "idea": "nba",
    "idea_state": "lead 3-4",
@@ -103,11 +90,31 @@
    "price": 0.63,
    "t": 1798771544.6855888,
    "start": "2027-01-01T02:45:44Z",
-   "status": "open",
-   "detail": "Q3 4:15, 78-74"
-  }
- ],
- "recent": [
+   "status": "settled",
+   "detail": "Q3 4:15, 78-74",
+   "result": "yes",
+   "won": true,
+   "cost": 9.7,
+   "pnl": 5.3
+  },
+  {
+   "idea": "nba",
+   "idea_state": "lead 1-2",
+   "game": "401910233",
+   "game_name": "MIA @ OKC",
+   "ticker": "KXNBAGAME-26DEC31MIAOKC-OKC",
+   "side": "yes",
+   "bet": "Oklahoma City Thunder to win",
+   "price": 0.58,
+   "t": 1798770344.6832523,
+   "start": "2027-01-01T02:25:44Z",
+   "status": "settled",
+   "detail": "Q3 12:00, 56-54",
+   "result": "yes",
+   "won": true,
+   "cost": 10.15,
+   "pnl": 6.85
+  },
   {
    "idea": "nba",
    "idea_state": "lead 1-2",
