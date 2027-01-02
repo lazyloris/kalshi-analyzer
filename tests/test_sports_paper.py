@@ -52,3 +52,18 @@ def test_combos_pair_close_picks_only():
     c = P.combos([b("a", 0, True), b("b", 600, True), b("c", 5000, False), b("d", 9000, True)])
     assert c["pairs"] == 1 and c["wins"] == 1 and c["combo_pnl"] > 0
     assert P.combos([b("a", 0, True), b("a", 60, True)])["pairs"] == 0   # same game never pairs
+
+
+def test_late_window():
+    assert P.late_window(_nba(4, 300, 90, 80))
+    assert P.late_window(_nba(5, 200, 100, 98))
+    assert not P.late_window(_nba(4, 400, 90, 80))
+    assert not P.late_window(_nba(3, 100, 90, 80))
+
+
+def test_pregame_helpers():
+    r = [("2026-12-20T03:00:00Z", False), ("2026-12-22T03:00:00Z", True), ("2026-12-24T03:00:00Z", True), ("2026-12-26T03:00:00Z", True)]
+    assert P.win_streak(r) == 3 and P.win_streak(r[:2]) == 1 and P.win_streak([]) == 0
+    import datetime as dt
+    last = dt.datetime(2026, 12, 26, 3, tzinfo=dt.timezone.utc).timestamp()
+    assert P.played_yesterday(r, last + 22 * 3600) and not P.played_yesterday(r, last + 46 * 3600)
