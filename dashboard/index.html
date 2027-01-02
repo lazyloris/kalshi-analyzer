@@ -145,6 +145,9 @@ footer { color: var(--muted); font-size: 12px; margin-top: 40px; }
     <div class="scroll" id="trades"></div>
   </div>
 
+  <h2>Sports rules (paper, separate from the crypto bot)</h2>
+  <div class="card scroll" id="sportsRules"><div class="empty">Loading…</div></div>
+
   <h2>Current rules</h2>
   <div class="card scroll" id="rules"></div>
 
@@ -525,6 +528,42 @@ function drawTrades(trades) {
   }), [3, 4, 5, 9]) + (rows.length > shown ? `<p><button id="more">Show more (${rows.length - shown} left)</button></p>` : "");
   const mb = $("more"); if (mb) mb.onclick = () => { shown += 50; drawTrades(trades); };
 }
+</script>
+<script>
+/* Sports paper rules card (reads data/sports_paper.json). Self-contained on purpose. */
+(function () {
+  const el = document.getElementById("sportsRules");
+  const e = v => String(v ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const p = v => v == null ? "–" : (v >= 0 ? "+" : "") + (v * 100).toFixed(1) + "%";
+  const m = v => (v < 0 ? "−$" : "+$") + Math.abs(v).toFixed(2);
+  const col = v => v > 0 ? "var(--good)" : v < 0 ? "var(--bad)" : "inherit";
+  const MIN = 20;
+  function tag(i) {
+    const s = i.all || {}, n = s.bets || 0, v = i.verdict || {};
+    if (v.pass === true) return ["PASSED", "var(--good)"];
+    if (v.pass === false) return ["FAILED", "var(--bad)"];
+    if (n < MIN) return ["Too early", "var(--muted)"];
+    return (s.roi || 0) > 0 ? ["Ahead so far, unproven", "var(--good)"] : ["Behind so far", "var(--bad)"];
+  }
+  fetch("data/sports_paper.json", {cache: "no-store"}).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    const ideas = (d.ideas || []).slice().sort((a, b) => ((b.all || {}).pnl || 0) - ((a.all || {}).pnl || 0));
+    const ahead = new Set(ideas.filter(i => tag(i)[0] === "PASSED" || tag(i)[0].startsWith("Ahead")).map(i => i.idea));
+    const title = Object.fromEntries(ideas.map(i => [i.idea, i.title]));
+    let h = `<p class="sub" style="margin:0 0 8px">$10 fake bets on real Kalshi sports prices. Each rule is judged at 150 bets or on Feb 15, 2027: it must make +2% per $, still profit at 1¢ worse prices, and not look like luck. Until then, "ahead" means lucky or good, we can't tell yet. Full details on the <a href="/sports">Sports page</a>. Updated ${e(d.generated_at)} UTC.</p>`;
+    h += ideas.map(i => { const s = i.all || {}, [t, c] = tag(i), n = s.bets || 0;
+      return `<div style="padding:8px 0;border-bottom:1px solid var(--border)"><div style="font-weight:600;font-size:14px">${ahead.has(i.idea) ? "★ " : ""}${e(i.title)} <span class="pill" style="color:${c}">${e(t)}</span></div>` +
+        `<div style="font-size:13px;color:var(--ink-2);margin-top:2px">${n ? `${n} bets · ${Math.round(s.win_rate * 100)}% won · <span style="color:${col(s.pnl)}">${m(s.pnl)}</span> · <span style="color:${col(s.roi)}">${p(s.roi)}</span> per $` : "no settled bets yet"}${i.open ? ` · ${i.open} open` : ""}${i.since_jan1 && i.since_jan1.bets !== n ? `<br>Since Jan 1: ${i.since_jan1.bets || 0} bets · <span style="color:${col(i.since_jan1.pnl)}">${m(i.since_jan1.pnl || 0)}</span>` : ""}</div></div>`; }).join("");
+    const rows = [...(d.open || []), ...(d.recent || [])].filter(b => ahead.has(b.idea)).slice(0, 15);
+    h += `<h3 style="font-size:14px;margin:14px 0 6px">Trades from rules that are ahead (★)</h3>`;
+    h += rows.length ? rows.map(b => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px">` +
+        `${b.status === "open" ? `<span class="pill open">open</span>` : b.won ? `<span class="pill win">won</span>` : `<span class="pill loss">lost</span>`} ` +
+        `<b>${e(b.game_name)}</b>${b.detail ? ` <span style="color:var(--muted)">(${e(b.detail)})</span>` : ""}<br>` +
+        `${e((b.side || "").toUpperCase())} ${e(b.bet)} at ${Math.round(b.price * 100)}¢${b.pnl != null ? ` · <span style="color:${col(b.pnl)}">${m(b.pnl)}</span>` : ""}` +
+        ` <span style="color:var(--muted)">· ${e(title[b.idea] || b.idea)} · ${e(new Date(b.t * 1000).toLocaleString(undefined, {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}))}</span></div>`).join("")
+      : `<div class="empty">No rule is ahead yet with ${MIN}+ bets.</div>`;
+    el.innerHTML = h;
+  }).catch(() => { el.innerHTML = `<div class="empty">Sports data not available yet.</div>`; });
+})();
 </script>
 <a href="" class="refresh-fab" onclick="location.reload();return false" aria-label="Refresh">&#x21bb;</a>
 <style>.refresh-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;background:#2563eb;color:#fff;font-size:28px;line-height:52px;text-align:center;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);z-index:50}</style>
