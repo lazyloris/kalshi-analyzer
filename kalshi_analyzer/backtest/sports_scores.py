@@ -34,6 +34,10 @@ OUT_JSON = C.DASHBOARD_DATA / "sports_scores.json"
 OUT_MD = C.ROOT / "reports" / "sports_scores.md"
 
 
+DESC_QUIET = "Buy the leading team at the Kalshi ask, only if no goal in the last 15 min. The honest row."
+DESC_STALE = ("Buy the leading team at the Kalshi ask, any game. OVERSTATED: our goal clock runs a few minutes early, so right "
+              "after a goal the price hadn't caught up yet. Trust the 'no goal in last 15 min' row instead.")
+
 def minute_of(clock):
     """'67'' -> 67; '45'+2'' -> 45.x (stays in the first half); '90'+3'' -> 93."""
     m = re.match(r"(\d+)'?(?:\s*\+\s*(\d+))?", clock or "")
@@ -187,11 +191,10 @@ def run():
         for lead, settled in ((1, False), (1, True), (2, False), (2, True)):
             judged = minute == 75 and lead == 2 and settled
             label = f"Up by {'2+' if lead == 2 else '1'} at minute {minute}" + (", no goal in last 15 min" if settled else "")
-            sm = S.summary(label + (" (JUDGED)" if judged else ""),
-                           "Buy the leading team at the Kalshi ask", trades[(minute, lead, settled)])
+            sm = S.summary(label + (" (JUDGED)" if judged else ""), DESC_QUIET if settled else DESC_STALE, trades[(minute, lead, settled)])
             sm.pop("curve", None)
             n, sp, w = states[(minute, lead, settled)]
-            sm["rule"], sm["band"], sm["judged"] = f"minute {minute}", f"up {'2+' if lead == 2 else 1}", judged
+            sm["rule"], sm["band"], sm["judged"] = f"minute {minute}" + (", no goal in last 15 min" if settled else ", any"), f"up {'2+' if lead == 2 else 1}", judged
             sm["state_price"] = round(sp / n, 3) if n else None
             sm["state_win"] = round(w / n, 3) if n else None
             rows.append(sm)

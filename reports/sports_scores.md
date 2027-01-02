@@ -1,5 +1,7 @@
 # Soccer: real score states
 
+> **Note (2027-01-02):** rows without "no goal in last 15 min" are OVERSTATED: our goal clock runs a few minutes early (see the price-move check below), so right after a goal the price had not caught up yet. Trust the "no goal in last 15 min" rows. The later edge map (goals timed from the price jump) found buying a 2+ goal leader at minute 85-89 about break-even (+0.6%/$, 295 bets).
+
 **NOT ENOUGH DATA: 108 bets (need 200).**
 
 Real scores from ESPN: 5301 games, 1089/2635 Kalshi games matched. Clock check: the scoring team's price moved +14.2c on average around 3225 goals (should be clearly positive). Price move after 2nd-half goals vs our clock (minutes after estimate): -6m +0.0c, -4m -0.0c, -2m +0.2c, +0m +3.2c, +2m +9.8c, +4m +15.0c, +6m +17.8c, +8m +18.7c, +10m +19.6c, +12m +20.3c, +14m +21.8c.

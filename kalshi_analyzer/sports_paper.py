@@ -25,7 +25,16 @@ PRE-REGISTERED before any live data. The rules copy the backtest families (backt
     found buying the leader there only break-even, +0.6%/$, but NO on "another goal" with a 2+ lead at minute 85-89
     made +3.9%/$ on 431 bets and held on unseen games): ESPN minute 80-89, a team up by 2+, score unchanged for 3 min.
     Buy NO on Kalshi's total-goals line at the current total + 0.5 (wins if nobody scores again). One bet per game.
-  All: price 3-97c, bid/ask spread <= 6c, $10 a bet, Kalshi taker fee, held to the end.
+  Soccer leader up 2+ at minute 85 (added 2027-01-02, the owner's exact rule): ESPN minute 85-89, a team up 2+, no
+    goal in the last 15 min. Buy YES on the leading team (winner market), price up to 99c. One bet per game.
+  Accuracy checks (added 2027-01-02): each bet logs the contracts for sale at our price (and 1c/3c worse) and the
+    price ~1 min later ("price_1m"). The report scores the same bets at the 1-min-later price ("at_1m") beside the
+    real entry ("same_bets_now"): if the edge survives only at the first price, it was a stale quote.
+  Soccer "3 or fewer" / "4 or fewer" goals (added 2027-01-02, owner's ask): NO on Kalshi's over 3.5 / over 4.5 line,
+    only when a team is up 2+ and the line is 1 goal away (minute 50-89) or 2 goals away (minute 50-69), the spots the
+    12-23 edge map confirmed. Score steady 3 min. "soccer_upset": NO on a team up exactly 2 at minute 60-69 (edge map,
+    confirmed +30.9%/$ on unseen games; cheap ~9c bets, rare big wins).
+  All: price 3-97c (soccer_lead2 up to 99c), bid/ask spread <= 6c, $10 a bet, Kalshi taker fee, held to the end.
   Combos (owner's ask): picks from different games entered within COMBO_WINDOW (30 min) of each other are paired in
     entry order into 2-leg combos. Kalshi doesn't quote these combos here, so the price is the two leg prices
     multiplied (best case, no markup) plus one taker fee. Compared with $10 on each leg separately.
@@ -40,6 +49,7 @@ import time
 from collections import defaultdict
 
 from . import config as C
+from . import depth as DEPTH
 from .backtest.sports_odds import sim, split_title
 from .backtest.sports_scores import LEAGUES as SOCCER_LEAGUES, minute_of
 from .http import get_json
@@ -55,11 +65,13 @@ STAKE = 10.0
 PMIN, PMAX, MAX_SPREAD = 0.03, 0.97, 0.06
 NBA_QUIET = 180
 SOCCER_QUIET_MIN = 12
+LEAD2_MIN, LEAD2_QUIET, LEAD2_PMAX = 85, 15, 0.99   # soccer_lead2: owner's exact rule (leader YES, up 2+, min 85, quiet 15)
 LATE_SOCCER_MIN, LATE_SOCCER_QUIET = 80, 3   # soccer_late: minute 80-89, lead 2+, score steady for 3 min
 COMBO_WINDOW = 30 * 60
 JUDGE_BETS, JUDGE_DATE = 150, "2027-02-15"
 SINCE = dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc).timestamp()   # "since Jan 1" view (owner: restart paper trades for January); judging unchanged
 POLL = 60
+RECHECK_SEC = 60   # owner 01-02 "more accurate results": re-price every bet ~1 min later and score on that price too
 ESPN_NBA = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
 ESPN_SOCCER = "https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard"
 PREGAME = {"nba_streak": ("KXNBAGAME", "basketball/nba", {}),
@@ -67,7 +79,11 @@ PREGAME = {"nba_streak": ("KXNBAGAME", "basketball/nba", {}),
            "cbb_drift": ("KXNCAAMBGAME", "basketball/mens-college-basketball", {"groups": 50, "limit": 300})}
 IDEAS = {"nba_streak": "NBA pre-game: team on a 3+ win streak", "nhl_rested": "NHL pre-game: rested team vs back-to-back",
          "cbb_drift": "College pre-game: price rose 4c+ in the last hour", "nba": "NBA: YES on a team up 1-4 in the 2nd half", "nba_late": "NBA: late favorite at 90-97c (last 6 min)", "soccer": "Soccer: not 2 more goals (minute 50-89)",
-         "soccer_late": "Soccer: no more goals, team up 2+ (minute 80-89)"}
+         "soccer_late": "Soccer: no more goals, team up 2+ (minute 80-89)",
+         "soccer_lead2": "Soccer: leading team up 2+ at minute 85, no goal in 15 min",
+         "soccer_max3": "Soccer: 3 goals or fewer in the game (team up 2+, minute 50+)",
+         "soccer_max4": "Soccer: 4 goals or fewer in the game (team up 2+, minute 50+)",
+         "soccer_upset": "Soccer: team up exactly 2 at minute 60-69 does NOT win"}
 # Kalshi soccer total-goals series (from the 12-23 backtest's series list)
 SOCCER_TOTALS = """KXEPLTOTAL KXLALIGATOTAL KXSERIEATOTAL KXBUNDESLIGATOTAL KXLIGUE1TOTAL KXUCLTOTAL KXUELTOTAL KXUECLTOTAL
 KXEFLCHAMPIONSHIPTOTAL KXEFLL1TOTAL KXEFLL2TOTAL KXENGNLTOTAL KXLALIGA2TOTAL KXSERIEBTOTAL KXBUNDESLIGA2TOTAL KXLIGUE2TOTAL
@@ -76,6 +92,7 @@ KXLIGAMXTOTAL KXBRASILEIROTOTAL KXARGPREMDIVTOTAL KXALLSVENSKANTOTAL KXELITESERI
 KXSWISSLEAGUETOTAL KXAUTBUNDESTOTAL KXEKSTRAKLASATOTAL KXJLEAGUETOTAL KXKLEAGUETOTAL KXCHNSLTOTAL KXCONMEBOLLIBTOTAL
 KXCONMEBOLSUDTOTAL KXFACUPTOTAL KXEFLCUPTOTAL KXCOPADELREYTOTAL KXCOPPAITALIATOTAL KXDFBPOKALTOTAL KXCOUPEDEFRANCETOTAL
 KXSOCCERTOTAL KXGER3LTOTAL KXSAUDIPLTOTAL""".split()
+SOCCER_GAMES = [x.replace("TOTAL", "GAME") for x in SOCCER_TOTALS]   # winner series (same naming)
 
 
 def log(msg):
@@ -101,12 +118,12 @@ def write_bets(bets):
     BETS.write_text("".join(json.dumps(b, separators=(",", ":")) + "\n" for b in bets))
 
 
-def quote_ok(bid, ask, side):
+def quote_ok(bid, ask, side, pmax=None):
     """Price we'd pay on this side, or None if the quote breaks the rules."""
     if bid is None or ask is None or ask - bid > MAX_SPREAD or bid <= 0 or ask >= 1:
         return None
     p = ask if side == "yes" else round(1 - bid, 4)
-    return p if PMIN <= p <= PMAX else None
+    return p if PMIN <= p <= (pmax or PMAX) else None
 
 
 def _mkt(m):
@@ -353,6 +370,47 @@ def soccer_signal(g):
     return ("level" if not lead else "lead 1" if lead == 1 else "lead 2+"), total + 1.5
 
 
+def soccer_lead2_signal(g):
+    """Owner's rule from the 12-18 real-score test: minute 85-89, a team up 2+, no goal in the last 15 min -> YES on the
+    leader. Returns leader index (0 home, 1 away) or None. Backtest: 93 bets, all won, +2.4%/$ (the 188-bet '+7%' row
+    without the quiet filter was inflated by a goal clock that ran early); 12-23 edge map: +0.6%/$ on 295 = break-even."""
+    mn = g.get("minute")
+    if g.get("state") != "in" or mn is None or not LEAD2_MIN <= mn < 90:
+        return None
+    a, b = g["score"]
+    if abs(a - b) < 2 or len(g["goals"]) != a + b:
+        return None
+    if any(mn - x < LEAD2_QUIET for x in g["goals"]) :
+        return None
+    return 0 if a > b else 1
+
+
+def soccer_max_signal(g, cap):
+    """Owner 01-02: "no more than 3 goals / 4 goals" = NO on Kalshi's over (cap + 0.5) line. Only in the spots the 12-23
+    edge map confirmed on unseen games: a team up 2+, and the line is 1 more goal away (minute 50-89; held +2.7% to
+    +29.7%/$) or 2 more goals away (minute 50-69 only; held +2.8% / +5.6%). Returns (state, line) or None."""
+    mn = g.get("minute")
+    if g.get("state") != "in" or mn is None or not 50 <= mn < 90:
+        return None
+    a, b = g["score"]
+    if abs(a - b) < 2:
+        return None
+    left = cap - (a + b)                    # goals still allowed
+    if left == 0 or (left == 1 and mn < 70):
+        return f"{left + 1} more ends it", cap + 0.5
+    return None
+
+
+def soccer_upset_signal(g):
+    """12-23 edge map, confirmed: NO on the leader when up exactly 2 at minute 60-69 (held +30.9%/$, +8.7% at 1c worse,
+    143 bets, price ~9c: rare big wins). Returns leader index or None."""
+    mn = g.get("minute")
+    if g.get("state") != "in" or mn is None or not 60 <= mn < 70:
+        return None
+    a, b = g["score"]
+    return (0 if a > b else 1) if abs(a - b) == 2 else None
+
+
 def soccer_late_signal(g):
     """(state, line) for soccer_late: minute 80-89 with a 2+ goal lead -> NO on total + 0.5 (no more goals).
     12-23 edge map: 431 bets, +3.9%/$ (+2.5% at 1c worse), held on unseen games (+3.4%)."""
@@ -371,11 +429,13 @@ class Watcher:
         self.bets = read_bets()
         self.taken = {(b["game"], b["idea_state"]) for b in self.bets if b["idea"] == "nba"} | \
                      {(b["game"], "late") for b in self.bets if b["idea"] == "nba_late"} | \
-                     {(b["game"], b["idea"]) for b in self.bets if b["idea"] in ("soccer", "soccer_late")}
+                     {(b["game"], b["idea"]) for b in self.bets if b["idea"] in ("soccer", "soccer_late", "soccer_lead2", "soccer_max3", "soccer_max4", "soccer_upset")}
         self.nba_seen = {}           # game id -> (score tuple, time of last change, first seen)
         self.soccer_seen = {}        # game id -> (score, time of last change)
         self.nba_events, self.nba_events_t = [], 0
         self.totals, self.totals_t = [], 0
+        self.games, self.games_t = [], 0
+        self.rechecks = []           # (due time, bet) -> fill price_1m
         self.live_lgs, self.lgs_t = set(), 0
         self.pre_t, self.first_mid, self.results, self.results_t, self.events = 0, {}, {}, {}, {}
         for b in self.bets:
@@ -383,6 +443,12 @@ class Watcher:
                 self.taken.add((b["game"], b["idea"]))
 
     def add(self, row):
+        try:                                   # how many contracts were really for sale at our price (and 1c/3c worse)
+            a = DEPTH.asks(get_json(f"{K}/markets/{row['ticker']}/orderbook", retries=1), row["side"])
+            row["depth"] = {f"{c}c": DEPTH.available(a, row["price"] + c / 100)[0] for c in (0, 1, 3)}
+        except Exception as e:
+            log(f"depth {row['ticker']}: {e}")
+        self.rechecks.append((row["t"] + RECHECK_SEC, row))
         self.bets.append(row)
         write_bets(self.bets)
         log(f"PAPER BET {row['idea']} {row['idea_state']}: {row['game']} {row['bet']} at {row['price']}")
@@ -517,6 +583,19 @@ class Watcher:
                     sig = soccer_signal(g)
                     if sig:
                         cands.append(("soccer", sig))
+                if since >= 180 and (g["id"], "soccer_lead2") not in self.taken:
+                    lead = soccer_lead2_signal(g)
+                    if lead is not None:
+                        self.lead2_bet(g, lg, t, lead)
+                if since >= 180 and (g["id"], "soccer_upset") not in self.taken:
+                    lead = soccer_upset_signal(g)
+                    if lead is not None:
+                        self.lead2_bet(g, lg, t, lead, idea="soccer_upset", side="no")
+                for cap in (3, 4):
+                    if since >= LATE_SOCCER_QUIET * 60 and (g["id"], f"soccer_max{cap}") not in self.taken:
+                        sig = soccer_max_signal(g, cap)
+                        if sig:
+                            cands.append((f"soccer_max{cap}", sig))
                 if since >= LATE_SOCCER_QUIET * 60 and (g["id"], "soccer_late") not in self.taken:
                     sig = soccer_late_signal(g)
                     if sig:
@@ -533,6 +612,27 @@ class Watcher:
                 for idea, sig in cands:
                     self.soccer_bet(g, lg, t, fresh, idea, sig)
 
+    def lead2_bet(self, g, lg, t, lead, idea="soccer_lead2", side="yes"):
+        if t - self.games_t > 1800 or not self.games:
+            self.games = [ev for s in SOCCER_GAMES for ev in kalshi_events(s)]
+            self.games_t = t
+        ev = match_soccer(g, self.games)
+        if not ev:
+            return
+        team = (g["home"], g["away"])[lead]
+        fresh = [m for m in (kalshi_event(ev["event"]) or []) if not re.search(r"tie|draw", m["name"], re.I)
+                 and m["status"] in (None, "active", "open")]
+        m = max(fresh, key=lambda x: sim(x["name"], team), default=None)
+        if not m or sim(m["name"], team) < 0.6:
+            return
+        price = quote_ok(m["bid"], m["ask"], side, pmax=LEAD2_PMAX)
+        if price is None:
+            return
+        self.taken.add((g["id"], idea))
+        self.add({"idea": idea, "idea_state": "lead 2+" if side == "yes" else "lead 2", "game": g["id"], "game_name": f"{g['home']} vs {g['away']}", "lg": lg,
+                  "ticker": m["ticker"], "side": side, "bet": f"{team} {'to win' if side == 'yes' else 'does NOT win'}", "price": price, "t": t,
+                  "start": iso(t), "status": "open", "detail": f"{int(g['minute'])}', {g['score'][0]}-{g['score'][1]}"})
+
     def soccer_bet(self, g, lg, t, fresh, idea, sig):
         m = next((x for x in fresh if x["floor"] is not None and abs(x["floor"] - sig[1]) < 1e-6 and x["status"] in (None, "active", "open")), None)
         price = quote_ok(m["bid"], m["ask"], "no") if m else None
@@ -543,11 +643,25 @@ class Watcher:
                   "ticker": m["ticker"], "side": "no", "bet": f"not {int(sig[1] + 0.5)}+ total goals", "price": price, "t": t,
                   "start": iso(t), "status": "open", "detail": f"{int(g['minute'])}', {g['score'][0]}-{g['score'][1]}"})
 
+    def recheck_pass(self, t):
+        due, self.rechecks = [r for r in self.rechecks if r[0] <= t], [r for r in self.rechecks if r[0] > t]
+        for _, b in due:
+            try:
+                m = _mkt(get_json(f"{K}/markets/{b['ticker']}", retries=1).get("market") or {"ticker": b["ticker"]})
+            except Exception as e:
+                log(f"recheck {b['ticker']}: {e}")
+                continue
+            p = m["ask"] if b["side"] == "yes" else (round(1 - m["bid"], 4) if m["bid"] is not None else None)
+            if p is not None and 0 < p < 1:
+                b["price_1m"] = p
+        if due:
+            write_bets(self.bets)
+
     def run(self, minutes):
         stop = now() + minutes * 60
         while now() < stop:
             t0 = now()
-            for fn in (self.nba_pass, self.soccer_pass, self.pregame_pass):
+            for fn in (self.recheck_pass, self.nba_pass, self.soccer_pass, self.pregame_pass):
                 try:
                     fn(t0)
                 except Exception as e:          # one bad pass must not end the watch
@@ -639,6 +753,8 @@ def report():
         states = sorted({b["idea_state"] for b in rows})
         ideas.append({"idea": k, "title": title, "verdict": verdict(s, s1), "all": s, "worse_1c": s1,
                       "since_jan1": stats([b for b in rows if b["t"] >= SINCE]),
+                      "at_1m": stats([{**b, "price": b["price_1m"]} for b in rows if b.get("price_1m")]),
+                      "same_bets_now": stats([b for b in rows if b.get("price_1m")]),
                       "by_state": [{"state": st, **stats([b for b in rows if b["idea_state"] == st])} for st in states],
                       "open": sum(1 for b in bets if b["idea"] == k and b["status"] == "open")})
     out = {"generated_at": dt.datetime.now(UTC).strftime("%Y-%m-%d %H:%M"), "ideas": ideas, "combos": combos(done),
