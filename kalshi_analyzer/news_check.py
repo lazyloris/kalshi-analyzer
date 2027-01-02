@@ -16,7 +16,9 @@ check never pushes to main. The hourly workflow copies that file here and runs `
 from __future__ import annotations
 
 import csv
+import io
 import json
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,11 +42,24 @@ def _ts(s: str) -> datetime | None:
         return None
 
 
+def _from_main(path: Path) -> str | None:
+    """The file as committed on origin/main. The daily check runs on the log branch and (until its prompt is
+    updated) restores only the retired v1 book's file, so read the current book straight from main when we can."""
+    try:
+        out = subprocess.run(["git", "show", f"origin/main:{path.relative_to(ROOT).as_posix()}"], cwd=ROOT,
+                             capture_output=True, text=True, timeout=30)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+    return out.stdout if out.returncode == 0 and out.stdout.strip() else None
+
+
 def load_trades(path: Path = TRADES) -> list[dict]:
-    if not path.exists():
-        return []
-    with path.open(newline="") as f:
-        return list(csv.DictReader(f))
+    text = _from_main(path) if path == TRADES else None
+    if text is None:
+        if not path.exists():
+            return []
+        text = path.read_text(encoding="utf-8")
+    return list(csv.DictReader(io.StringIO(text)))
 
 
 def load_verdicts(path: Path = VERDICTS) -> dict[str, dict]:
