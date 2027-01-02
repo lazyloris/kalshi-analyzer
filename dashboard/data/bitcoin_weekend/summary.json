@@ -5,7 +5,7 @@
  "kind": "crypto",
  "unit": "$",
  "starting_bankroll": 1000.0,
- "generated_at": "2027-01-02T01:21+00:00",
+ "generated_at": "2027-01-02T02:21+00:00",
  "strategy_version": "btc-weekend-v1",
  "rules": {
   "MIN_EDGE": 0.08,
@@ -55,5 +55,7 @@
    "text": "Only 0 settled trades. Wait for 20+ before changing any rule."
   }
  ],
- "bankroll_curve": []
+ "bankroll_curve": [],
+ "record_start": "2027-01-01",
+ "before_restart": null
 }
