@@ -1,0 +1,49 @@
+name: NBA player points - bet under a star's recent low
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-u1tueo]
+    paths: [kalshi_analyzer/backtest/player_floor.py, .github/workflows/player_floor.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: player-floor
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore earlier downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: data/backtest_cache
+          key: playerfloor-${{ github.run_id }}
+          restore-keys: |
+            playerfloor-
+      - name: Download and score
+        run: python -m kalshi_analyzer.backtest.player_floor
+      - name: Save downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/backtest_cache
+          key: playerfloor-${{ github.run_id }}
+      - name: Save results to this branch
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "kalshi-paper-bot"
+          git config user.email "kalshi-paper-bot@users.noreply.github.com"
+          git add reports/player_floor.md dashboard/data/player_floor.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "player floor results $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0; sleep 5; done
+          exit 1
