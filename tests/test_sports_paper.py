@@ -69,6 +69,15 @@ def test_soccer_late_signal():
     assert P.soccer_late_signal(_soc(90, (2, 0), [])) is None      # stoppage time: skip
 
 
+def test_soccer_lead2_signal():
+    assert P.soccer_lead2_signal(_soc(86, (3, 1), [10, 20, 30, 60])) == 0
+    assert P.soccer_lead2_signal(_soc(87, (0, 2), [5, 40])) == 1
+    assert P.soccer_lead2_signal(_soc(86, (3, 1), [10, 20, 30, 75])) is None   # goal 11 min ago
+    assert P.soccer_lead2_signal(_soc(86, (2, 1), [10, 20, 30])) is None       # lead 1
+    assert P.soccer_lead2_signal(_soc(80, (2, 0), [10, 20])) is None           # too early
+    assert P.soccer_lead2_signal(_soc(86, (2, 0), [10])) is None               # goal list incomplete
+
+
 def test_pregame_helpers():
     r = [("2026-12-20T03:00:00Z", False), ("2026-12-22T03:00:00Z", True), ("2026-12-24T03:00:00Z", True), ("2026-12-26T03:00:00Z", True)]
     assert P.win_streak(r) == 3 and P.win_streak(r[:2]) == 1 and P.win_streak([]) == 0
