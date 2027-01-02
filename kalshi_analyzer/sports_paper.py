@@ -58,6 +58,7 @@ SOCCER_QUIET_MIN = 12
 LATE_SOCCER_MIN, LATE_SOCCER_QUIET = 80, 3   # soccer_late: minute 80-89, lead 2+, score steady for 3 min
 COMBO_WINDOW = 30 * 60
 JUDGE_BETS, JUDGE_DATE = 150, "2027-02-15"
+SINCE = dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc).timestamp()   # "since Jan 1" view (owner: restart paper trades for January); judging unchanged
 POLL = 60
 ESPN_NBA = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
 ESPN_SOCCER = "https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard"
@@ -637,6 +638,7 @@ def report():
         s, s1 = stats(rows), stats(rows, 0.01)
         states = sorted({b["idea_state"] for b in rows})
         ideas.append({"idea": k, "title": title, "verdict": verdict(s, s1), "all": s, "worse_1c": s1,
+                      "since_jan1": stats([b for b in rows if b["t"] >= SINCE]),
                       "by_state": [{"state": st, **stats([b for b in rows if b["idea_state"] == st])} for st in states],
                       "open": sum(1 for b in bets if b["idea"] == k and b["status"] == "open")})
     out = {"generated_at": dt.datetime.now(UTC).strftime("%Y-%m-%d %H:%M"), "ideas": ideas, "combos": combos(done),
