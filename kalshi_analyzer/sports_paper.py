@@ -21,6 +21,10 @@ PRE-REGISTERED before any live data. The rules copy the backtest families (backt
     - "nba_streak": NBA team that won its last 3+ games (from settled Kalshi games of the last 3 weeks).
     - "nhl_rested": NHL team whose opponent also played yesterday and it didn't.
     - "cbb_drift": college basketball team whose Kalshi mid rose 4c+ since we first saw it 45+ min before the start.
+  Soccer late "no more goals" (added 2027-01-02, owner asked about the "up 2+ at minute 85" rule; the 12-23 edge map
+    found buying the leader there only break-even, +0.6%/$, but NO on "another goal" with a 2+ lead at minute 85-89
+    made +3.9%/$ on 431 bets and held on unseen games): ESPN minute 80-89, a team up by 2+, score unchanged for 3 min.
+    Buy NO on Kalshi's total-goals line at the current total + 0.5 (wins if nobody scores again). One bet per game.
   All: price 3-97c, bid/ask spread <= 6c, $10 a bet, Kalshi taker fee, held to the end.
   Combos (owner's ask): picks from different games entered within COMBO_WINDOW (30 min) of each other are paired in
     entry order into 2-leg combos. Kalshi doesn't quote these combos here, so the price is the two leg prices
@@ -51,6 +55,7 @@ STAKE = 10.0
 PMIN, PMAX, MAX_SPREAD = 0.03, 0.97, 0.06
 NBA_QUIET = 180
 SOCCER_QUIET_MIN = 12
+LATE_SOCCER_MIN, LATE_SOCCER_QUIET = 80, 3   # soccer_late: minute 80-89, lead 2+, score steady for 3 min
 COMBO_WINDOW = 30 * 60
 JUDGE_BETS, JUDGE_DATE = 150, "2027-02-15"
 POLL = 60
@@ -60,7 +65,8 @@ PREGAME = {"nba_streak": ("KXNBAGAME", "basketball/nba", {}),
            "nhl_rested": ("KXNHLGAME", "hockey/nhl", {}),
            "cbb_drift": ("KXNCAAMBGAME", "basketball/mens-college-basketball", {"groups": 50, "limit": 300})}
 IDEAS = {"nba_streak": "NBA pre-game: team on a 3+ win streak", "nhl_rested": "NHL pre-game: rested team vs back-to-back",
-         "cbb_drift": "College pre-game: price rose 4c+ in the last hour", "nba": "NBA: YES on a team up 1-4 in the 2nd half", "nba_late": "NBA: late favorite at 90-97c (last 6 min)", "soccer": "Soccer: not 2 more goals (minute 50-89)"}
+         "cbb_drift": "College pre-game: price rose 4c+ in the last hour", "nba": "NBA: YES on a team up 1-4 in the 2nd half", "nba_late": "NBA: late favorite at 90-97c (last 6 min)", "soccer": "Soccer: not 2 more goals (minute 50-89)",
+         "soccer_late": "Soccer: no more goals, team up 2+ (minute 80-89)"}
 # Kalshi soccer total-goals series (from the 12-23 backtest's series list)
 SOCCER_TOTALS = """KXEPLTOTAL KXLALIGATOTAL KXSERIEATOTAL KXBUNDESLIGATOTAL KXLIGUE1TOTAL KXUCLTOTAL KXUELTOTAL KXUECLTOTAL
 KXEFLCHAMPIONSHIPTOTAL KXEFLL1TOTAL KXEFLL2TOTAL KXENGNLTOTAL KXLALIGA2TOTAL KXSERIEBTOTAL KXBUNDESLIGA2TOTAL KXLIGUE2TOTAL
@@ -346,6 +352,17 @@ def soccer_signal(g):
     return ("level" if not lead else "lead 1" if lead == 1 else "lead 2+"), total + 1.5
 
 
+def soccer_late_signal(g):
+    """(state, line) for soccer_late: minute 80-89 with a 2+ goal lead -> NO on total + 0.5 (no more goals).
+    12-23 edge map: 431 bets, +3.9%/$ (+2.5% at 1c worse), held on unseen games (+3.4%)."""
+    mn = g.get("minute")
+    if g.get("state") != "in" or mn is None or not LATE_SOCCER_MIN <= mn < 90:
+        return None
+    if abs(g["score"][0] - g["score"][1]) < 2:
+        return None
+    return "lead 2+", sum(g["score"]) + 0.5
+
+
 # ---------------------------------------------------------------- watcher
 
 class Watcher:
@@ -353,7 +370,7 @@ class Watcher:
         self.bets = read_bets()
         self.taken = {(b["game"], b["idea_state"]) for b in self.bets if b["idea"] == "nba"} | \
                      {(b["game"], "late") for b in self.bets if b["idea"] == "nba_late"} | \
-                     {(b["game"], "soccer") for b in self.bets if b["idea"] == "soccer"}
+                     {(b["game"], b["idea"]) for b in self.bets if b["idea"] in ("soccer", "soccer_late")}
         self.nba_seen = {}           # game id -> (score tuple, time of last change, first seen)
         self.soccer_seen = {}        # game id -> (score, time of last change)
         self.nba_events, self.nba_events_t = [], 0
@@ -493,10 +510,17 @@ class Watcher:
                     self.soccer_seen[g["id"]] = (g["score"], t if prev else 0)
                     if prev:
                         continue
-                if self.soccer_seen[g["id"]][1] and t - self.soccer_seen[g["id"]][1] < SOCCER_QUIET_MIN * 60:
-                    continue
-                sig = soccer_signal(g)
-                if not sig or (g["id"], "soccer") in self.taken:
+                since = t - self.soccer_seen[g["id"]][1] if self.soccer_seen[g["id"]][1] else 1e9
+                cands = []
+                if since >= SOCCER_QUIET_MIN * 60 and (g["id"], "soccer") not in self.taken:
+                    sig = soccer_signal(g)
+                    if sig:
+                        cands.append(("soccer", sig))
+                if since >= LATE_SOCCER_QUIET * 60 and (g["id"], "soccer_late") not in self.taken:
+                    sig = soccer_late_signal(g)
+                    if sig:
+                        cands.append(("soccer_late", sig))
+                if not cands:
                     continue
                 if t - self.totals_t > 1800 or not self.totals:
                     self.totals = [ev for s in SOCCER_TOTALS for ev in kalshi_events(s)]
@@ -505,14 +529,18 @@ class Watcher:
                 if not ev:
                     continue
                 fresh = kalshi_event(ev["event"]) or []
-                m = next((x for x in fresh if x["floor"] is not None and abs(x["floor"] - sig[1]) < 1e-6 and x["status"] in (None, "active", "open")), None)
-                price = quote_ok(m["bid"], m["ask"], "no") if m else None
-                if price is None:
-                    continue
-                self.taken.add((g["id"], "soccer"))
-                self.add({"idea": "soccer", "idea_state": sig[0], "game": g["id"], "game_name": f"{g['home']} vs {g['away']}", "lg": lg,
-                          "ticker": m["ticker"], "side": "no", "bet": f"not {int(sig[1] + 0.5)}+ total goals", "price": price, "t": t,
-                          "start": iso(t), "status": "open", "detail": f"{int(g['minute'])}', {g['score'][0]}-{g['score'][1]}"})
+                for idea, sig in cands:
+                    self.soccer_bet(g, lg, t, fresh, idea, sig)
+
+    def soccer_bet(self, g, lg, t, fresh, idea, sig):
+        m = next((x for x in fresh if x["floor"] is not None and abs(x["floor"] - sig[1]) < 1e-6 and x["status"] in (None, "active", "open")), None)
+        price = quote_ok(m["bid"], m["ask"], "no") if m else None
+        if price is None:
+            return
+        self.taken.add((g["id"], idea))
+        self.add({"idea": idea, "idea_state": sig[0], "game": g["id"], "game_name": f"{g['home']} vs {g['away']}", "lg": lg,
+                  "ticker": m["ticker"], "side": "no", "bet": f"not {int(sig[1] + 0.5)}+ total goals", "price": price, "t": t,
+                  "start": iso(t), "status": "open", "detail": f"{int(g['minute'])}', {g['score'][0]}-{g['score'][1]}"})
 
     def run(self, minutes):
         stop = now() + minutes * 60
