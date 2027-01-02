@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TRADES = ROOT / "data" / "crypto_upside" / "trades.csv"
+TRADES = ROOT / "data" / "crypto_upside_safe" / "trades.csv"  # 2027-01-01: v1 retired, safer version replaces it
 VERDICTS = ROOT / "data" / "news_check" / "verdicts.jsonl"
 OUT = ROOT / "dashboard" / "data" / "news_check.json"
 

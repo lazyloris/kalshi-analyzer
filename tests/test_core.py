@@ -348,7 +348,7 @@ def test_retired_settled_book_makes_no_outside_calls(tmp_repo):
 def test_retired_books_hidden_from_dashboard(tmp_repo):
     app.run(now=NOW, fetcher=FakeFetcher({}), do_settle=False)
     ids = [b["id"] for b in json.loads((C.DASHBOARD_DATA / "books.json").read_text())["books"]]
-    assert not {"weather_high", "weather_low", "trending", "bitcoin_fav"} & set(ids) and "crypto_upside" in ids
+    assert not {"weather_high", "weather_low", "trending", "bitcoin_fav"} & set(ids) and "crypto_upside" not in ids and "crypto_upside_safe" in ids
 
 
 def test_crypto_upside_alts_uses_same_rule(tmp_repo):
@@ -433,3 +433,46 @@ def test_settlement_basis(monkeypatch):
     assert crypto.settlement_basis("KXGOLDD", "PAXG-USD") == pytest.approx(1.01)
     monkeypatch.setattr(D, "settled_markets", lambda **k: rows[:3])
     assert crypto.settlement_basis("KXGOLDD", "PAXG-USD") is None
+
+
+def test_crypto_upside_safe_one_round_and_30_per_coin(tmp_repo):
+    b, old = C.BOOKS["crypto_upside_safe"], C.BOOKS["crypto_upside"]
+    assert old.get("retired") and b["strategy"] == "upside_no" and b["coin_day_budget"] == 30.0
+    for k in ("lead_hours", "yes_bid_band", "rules", "series"):
+        assert b[k] == old[k]
+    at4h = dt.datetime(2026, 11, 10, 18, 0, tzinfo=dt.timezone.utc)
+    mkt = lambda t, bid, ev="KXBTCD-26NOV1017", s="KXBTCD": mk(t, "greater", 80000, None, bid, bid + 0.02, day="2026-11-10",
+                                                          series=s, close="2026-11-10T22:00:00Z", event=ev)
+    cands = [strategy.evaluate("crypto_upside_safe", m, {}, at4h)[1]
+             for m in (mkt("A", 0.05), mkt("B", 0.06), mkt("C", 0.08), mkt("E", 0.05, "KXETHD-26NOV1017", "KXETHD"))]
+    got = strategy.day_budget("crypto_upside_safe", cands, [])
+    btc = [c for c in got if c["event_ticker"] == "KXBTCD-26NOV1017"]
+    eth = [c for c in got if c["event_ticker"] == "KXETHD-26NOV1017"]
+    assert len(btc) == 3 and sum(c["contracts"] * c["price"] for c in btc) <= 30.0 + 1e-9
+    assert all(c["contracts"] == 10 for c in btc)            # $10 each at 90-95c -> 10 contracts
+    assert len(eth) == 1 and eth[0]["contracts"] == 31       # whole $30 on the one ETH strike at 95c
+    assert eth[0]["expected_pnl"] == round(31 * 0.98 - eth[0]["cost"], 2)
+    # A later run the same day: BTC already bet, so only fresh events get trades.
+    later = strategy.day_budget("crypto_upside_safe", cands, [{"event_ticker": "KXBTCD-26NOV1017", "ticker": "A"}])
+    assert {c["event_ticker"] for c in later} == {"KXETHD-26NOV1017"}
+    assert strategy.day_budget("crypto_upside_alts", cands, []) == cands     # other books unchanged
+
+
+def test_new_record_archives_2026_trades_once(tmp_repo):
+    P = C.paths("bitcoin")
+    row = lambda tid, day, status="settled", pnl="1.0": {"trade_id": tid, "book": "bitcoin", "ticker": tid, "event_ticker": "E",
+        "target_date": day, "opened_at": day + "T10:00+00:00", "status": status, "won": "1", "pnl": pnl, "cost": "9.0",
+        "fee": "0.1", "edge": "0.05", "model_p": "0.9", "price": "0.85", "unit": "$"}
+    ledger.write(P["trades"], [row("a", "2026-12-30"), row("b", "2026-12-31", pnl="-9.0"), row("c", "2027-01-01"),
+                               row("d", "2027-01-02", "open", "")], ledger.TRADE_FIELDS)
+    assert app.new_record("bitcoin") == 2
+    assert app.new_record("bitcoin") == 0                     # idempotent
+    assert [t["trade_id"] for t in ledger.read(P["trades"])] == ["c", "d"]
+    arch = ledger.read(P["dir"] / "archive" / C.RECORD_ARCHIVE)
+    assert [t["trade_id"] for t in arch] == ["a", "b"]
+    br = app.before_restart("bitcoin")
+    assert br["n"] == 2 and br["pnl"] == -8.0
+    # Retired books keep their old record.
+    Pw = C.paths("weather_high")
+    ledger.write(Pw["trades"], [row("w", "2026-12-01")], ledger.TRADE_FIELDS)
+    assert app.new_record("weather_high") == 0 and len(ledger.read(Pw["trades"])) == 1

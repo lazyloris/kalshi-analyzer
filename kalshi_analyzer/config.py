@@ -41,6 +41,13 @@ DEFAULT_RULES = {
     "STAKE_DOLLARS": 10.0,        # paper dollars per trade
 }
 
+# 2027-01-01 restart (owner 2027-01-02: "restart all paper trades since it's the first", pick a go-live at the end of
+# January). Every active book starts a fresh $1,000 record with markets dated on or after this day. Older settled trades
+# move to data/<book>/archive/trades-2026.csv once (see __main__.new_record) and stay on the dashboard as a
+# "before the restart" tile for comparison. Retired books keep their old record untouched.
+RECORD_START = "2027-01-01"
+RECORD_ARCHIVE = "trades-2026.csv"
+
 # Estimated tax set-aside on net profit (federal + Arizona 2.5%), shown on the dashboard. An estimate, not tax advice.
 TAX_RATE = 0.30
 
@@ -207,12 +214,29 @@ BOOKS = {
     # Kill rules (Fable's, set before any live data): drop from peak over $45, or 7 losses in the
     # first 130 trades. Test runs 60 days.
     "crypto_upside": {
-        "name": "TESTING: Crypto 5pm upside long shots, buy NO (pre-registered, from 11/17)", "short": "★ Crypto upside NO (testing)",
+        "name": "FAILED: Crypto 5pm upside long shots, buy NO (v1, stopped 12/22, replaced 1/1 by the safer version)", "short": "Crypto upside NO v1 (failed)",
+        "retired": "2027-01-01",  # kill rule tripped 2026-12-22 (7 losses in 122); replaced by crypto_upside_safe. Record kept as is.
         "kind": "crypto", "asset": "BTC-USD", "version": "crypto-upside-v1", "bankroll": 1000.0, "unit": "$",
         "strategy": "upside_no", "lead_hours": (3.5, 4.5), "yes_bid_band": (0.03, 0.12), "backtest_win_rate": 0.98,
         "test_start": "2026-11-17", "test_days": 60,
         "kill": {"max_drawdown": 45.0, "max_losses": 7, "loss_window_trades": 130},
-        "keep_running_after_test": True,   # owner 2026-12-15: keep paper trading after 2027-01-16 (kill rules off then)
+        "keep_running_after_test": True,   # owner 2026-12-15; moot now: "retired" stops new trades regardless
+        "series": {"KXBTCD": "BTC", "KXETHD": "ETH"}, "event_suffix": "17", "fallback_vol": 0.50,
+        "rules": {"MAX_SPREAD": 0.03, "MAX_POSITIONS_PER_EVENT": 20, "MAX_PRICE": 0.97, "MIN_PRICE": 0.88},
+    },
+    # 2027-01-01: the safer Crypto upside NO (coordinator's reading of the owner's "restart all paper trades", research
+    # thread's recommendation after the 12-22 loss). SAME entry rule as crypto_upside v1, run the way live would run it:
+    #   - one entry round a day: if this book already bet on a coin's 5pm event in an earlier run, skip that coin today
+    #     (the second ~1:18pm ET pass added 36 bets and 3 losses in v1);
+    #   - $30 per coin per day in total, split evenly across that coin's qualifying strikes (v1 bet $10 on every strike).
+    # Backtest at this sizing (complete data incl. 12-22): worst drop about $63 vs $136. Paper only; the live bot and its
+    # dry run are NOT pointed at this book. No kill rule: judged at the end-of-January review (docs/january-2027-restart.md).
+    "crypto_upside_safe": {
+        "name": "TESTING: Crypto 5pm upside long shots, buy NO, safer version (1 round a day, $30 per coin, from 1/1)",
+        "short": "★ Crypto upside NO (safer)",
+        "kind": "crypto", "asset": "BTC-USD", "version": "crypto-upside-v2", "bankroll": 1000.0, "unit": "$",
+        "strategy": "upside_no", "lead_hours": (3.5, 4.5), "yes_bid_band": (0.03, 0.12), "backtest_win_rate": 0.98,
+        "coin_day_budget": 30.0, "one_round_per_day": True, "kill": None,
         "series": {"KXBTCD": "BTC", "KXETHD": "ETH"}, "event_suffix": "17", "fallback_vol": 0.50,
         "rules": {"MAX_SPREAD": 0.03, "MAX_POSITIONS_PER_EVENT": 20, "MAX_PRICE": 0.97, "MIN_PRICE": 0.88},
     },

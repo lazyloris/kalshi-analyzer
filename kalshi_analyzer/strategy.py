@@ -292,6 +292,36 @@ def upside_no(book_id, m, now):
     }
 
 
+def resize(c, stake):
+    """Re-size one candidate trade to `stake` dollars (at least 1 contract), keeping its price and model chance."""
+    price, p = float(c["price"]), float(c["model_p"])
+    contracts = max(1, math.floor(stake / price + 1e-9))
+    fee = taker_fee(contracts, price, C.FEE_RATE)
+    cost = contracts * price + fee
+    return {**c, "contracts": contracts, "fee": fee, "cost": round(cost, 2),
+            "edge": round(p - price - fee / contracts, 4), "expected_pnl": round(contracts * p - cost, 2)}
+
+
+def day_budget(book_id, candidates, trades):
+    """Live-style limits for books with coin_day_budget (crypto_upside_safe):
+    one entry round a day (skip an event this book already bet on in an earlier run), and the day's budget per coin
+    split evenly across that coin's qualifying strikes (best edge first, up to MAX_POSITIONS_PER_EVENT)."""
+    book, R = C.BOOKS[book_id], C.rules(book_id)
+    budget = book.get("coin_day_budget")
+    if not budget:
+        return candidates
+    done = {t["event_ticker"] for t in trades} if book.get("one_round_per_day") else set()
+    traded = {t["ticker"] for t in trades}
+    by_event = {}
+    for c in sorted(candidates, key=lambda c: -c["edge"]):
+        if c["event_ticker"] in done or c["ticker"] in traded:
+            continue
+        g = by_event.setdefault(c["event_ticker"], [])
+        if len(g) < R["MAX_POSITIONS_PER_EVENT"]:
+            g.append(c)
+    return [resize(c, budget / len(g)) for g in by_event.values() for c in g]
+
+
 def nowcast_trade(book_id, m, ctx, now, snap):
     """Core CPI side test (PR #29): Normal(nowcast, sigma) on the released value, taker, 5c edge, 2.5-3.5h out."""
     book, R = C.BOOKS[book_id], C.rules(book_id)

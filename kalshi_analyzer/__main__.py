@@ -157,6 +157,7 @@ def run_book(book_id, f, now, do_settle=True):
     if stopped:
         log(f"[{book_id}] test stopped, no new trades: {stopped}")
         candidates = []
+    candidates = strategy.day_budget(book_id, candidates, trades)
     # Favorite book: one trade per band per event (cap_key); the backtest's best fill is the closest to 4h.
     cap = 1 if book.get("strategy") == "favorite" else R["MAX_POSITIONS_PER_EVENT"]
     for c in sorted(candidates, key=lambda c: -c["edge"]):
@@ -189,9 +190,41 @@ def run_book(book_id, f, now, do_settle=True):
     return summary
 
 
+def new_record(book_id):
+    """2027-01-01 restart: move this book's settled trades on markets before C.RECORD_START into
+    archive/trades-2026.csv, so the book starts a fresh $1,000 record. Runs every time and does nothing once done.
+    Retired books keep their old record. Open trades are never moved (none were open at the restart)."""
+    book, P = C.BOOKS[book_id], C.paths(book_id)
+    if book.get("retired") or not P["trades"].exists():
+        return 0
+    trades = ledger.read(P["trades"], {"book": book_id, "unit": book["unit"]})
+    old = [t for t in trades if t["status"] == "settled" and t["target_date"] < C.RECORD_START]
+    if not old:
+        return 0
+    dest = P["dir"] / "archive" / C.RECORD_ARCHIVE
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    have = {t["trade_id"] for t in ledger.read(dest)} if dest.exists() else set()
+    ledger.append(dest, [t for t in old if t["trade_id"] not in have], ledger.TRADE_FIELDS)
+    ids = {id(t) for t in old}
+    ledger.write(P["trades"], [t for t in trades if id(t) not in ids], ledger.TRADE_FIELDS)
+    log(f"[{book_id}] new record from {C.RECORD_START}: moved {len(old)} older trades to {dest.relative_to(C.ROOT)}")
+    return len(old)
+
+
+def before_restart(book_id):
+    """Totals of the archived pre-restart record, shown on the dashboard for comparison."""
+    dest = C.paths(book_id)["dir"] / "archive" / C.RECORD_ARCHIVE
+    if not dest.exists():
+        return None
+    rows = [t for t in ledger.read(dest) if t.get("status") == "settled"]
+    return {**analysis.summarize(rows), "until": C.RECORD_START} if rows else None
+
+
 def write_outputs(book_id, trades, forecasts, actuals, now):
     P = C.paths(book_id)
     summary = analysis.build(book_id, trades, forecasts, actuals, now)
+    summary["record_start"] = C.RECORD_START if not C.BOOKS[book_id].get("retired") else ""
+    summary["before_restart"] = before_restart(book_id)
     P["dash"].mkdir(parents=True, exist_ok=True)
     (P["dash"] / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     recent = sorted(trades, key=lambda t: t["opened_at"], reverse=True)[:500]
@@ -225,6 +258,11 @@ def run(now=None, fetcher=None, do_settle=True, books=None):
     """books: only trade these (the others just get their dashboard files rebuilt, no new looks)."""
     now = now or dt.datetime.now(dt.timezone.utc)
     migrate()
+    for book_id in C.BOOKS:
+        try:
+            new_record(book_id)
+        except Exception as e:  # never block trading over the archive step
+            log(f"[{book_id}] new record step FAILED: {e!r}")
     f = fetcher or Fetcher()
     summaries = []
     for book_id in C.BOOKS:
@@ -243,6 +281,11 @@ def run(now=None, fetcher=None, do_settle=True, books=None):
 def report_only(now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     migrate()
+    for book_id in C.BOOKS:
+        try:
+            new_record(book_id)
+        except Exception as e:  # never block trading over the archive step
+            log(f"[{book_id}] new record step FAILED: {e!r}")
     summaries = []
     for book_id in C.BOOKS:
         P = C.paths(book_id)

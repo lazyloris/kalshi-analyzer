@@ -277,7 +277,7 @@ addEventListener("resize", () => { if (cur) drawChart(R.books[cur].strategies); 
 </script>
 <script>
 fetch("data/maker_shadow.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(j => {
-  const b = j && j.books && j.books.crypto_upside; if (!b || !b.trades) return;
+  const b = j && j.books && (j.books.crypto_upside_safe && j.books.crypto_upside_safe.trades ? j.books.crypto_upside_safe : j.books.crypto_upside); if (!b || !b.trades) return;
   const p = v => v == null ? "–" : (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(1) + "%";
   const el = document.getElementById("makerLine"); el.style.display = "";
   el.innerHTML = `<b>Resting-order shadow test</b> (round 5 passed; read-only replay of the paper trades): ${b.filled} of ${b.trades} would have filled, ` +

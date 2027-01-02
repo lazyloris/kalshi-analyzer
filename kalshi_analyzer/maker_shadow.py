@@ -16,7 +16,7 @@ import math
 from . import config as C, ledger
 from .backtest import fav_extra as F
 
-BOOKS = ("crypto_upside", "crypto_upside_alts")
+BOOKS = ("crypto_upside", "crypto_upside_safe", "crypto_upside_alts")
 Q, STAKE = 500, 10.0
 OUT = C.DATA_DIR / "maker_shadow"
 
