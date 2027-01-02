@@ -78,6 +78,19 @@ def test_soccer_lead2_signal():
     assert P.soccer_lead2_signal(_soc(86, (2, 0), [10])) is None               # goal list incomplete
 
 
+def test_soccer_max_and_upset():
+    assert P.soccer_max_signal(_soc(75, (3, 0), []), 3) == ("1 more ends it", 3.5)
+    assert P.soccer_max_signal(_soc(60, (2, 0), []), 3) == ("2 more ends it", 3.5)
+    assert P.soccer_max_signal(_soc(75, (2, 0), []), 3) is None        # 2 away only before minute 70
+    assert P.soccer_max_signal(_soc(75, (2, 1), []), 3) is None        # lead 1
+    assert P.soccer_max_signal(_soc(80, (3, 1), []), 4) == ("1 more ends it", 4.5)
+    assert P.soccer_max_signal(_soc(80, (4, 0), []), 3) is None        # already over
+    assert P.soccer_max_signal(_soc(45, (3, 0), []), 3) is None
+    assert P.soccer_upset_signal(_soc(65, (0, 2), [])) == 1
+    assert P.soccer_upset_signal(_soc(65, (3, 0), [])) is None
+    assert P.soccer_upset_signal(_soc(72, (2, 0), [])) is None
+
+
 def test_pregame_helpers():
     r = [("2026-12-20T03:00:00Z", False), ("2026-12-22T03:00:00Z", True), ("2026-12-24T03:00:00Z", True), ("2026-12-26T03:00:00Z", True)]
     assert P.win_streak(r) == 3 and P.win_streak(r[:2]) == 1 and P.win_streak([]) == 0
