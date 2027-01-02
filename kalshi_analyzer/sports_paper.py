@@ -27,6 +27,9 @@ PRE-REGISTERED before any live data. The rules copy the backtest families (backt
     Buy NO on Kalshi's total-goals line at the current total + 0.5 (wins if nobody scores again). One bet per game.
   Soccer leader up 2+ at minute 85 (added 2027-01-02, the owner's exact rule): ESPN minute 85-89, a team up 2+, no
     goal in the last 15 min. Buy YES on the leading team (winner market), price up to 99c. One bet per game.
+  Accuracy checks (added 2027-01-02): each bet logs the contracts for sale at our price (and 1c/3c worse) and the
+    price ~1 min later ("price_1m"). The report scores the same bets at the 1-min-later price ("at_1m") beside the
+    real entry ("same_bets_now"): if the edge survives only at the first price, it was a stale quote.
   All: price 3-97c (soccer_lead2 up to 99c), bid/ask spread <= 6c, $10 a bet, Kalshi taker fee, held to the end.
   Combos (owner's ask): picks from different games entered within COMBO_WINDOW (30 min) of each other are paired in
     entry order into 2-leg combos. Kalshi doesn't quote these combos here, so the price is the two leg prices
@@ -42,6 +45,7 @@ import time
 from collections import defaultdict
 
 from . import config as C
+from . import depth as DEPTH
 from .backtest.sports_odds import sim, split_title
 from .backtest.sports_scores import LEAGUES as SOCCER_LEAGUES, minute_of
 from .http import get_json
@@ -63,6 +67,7 @@ COMBO_WINDOW = 30 * 60
 JUDGE_BETS, JUDGE_DATE = 150, "2027-02-15"
 SINCE = dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc).timestamp()   # "since Jan 1" view (owner: restart paper trades for January); judging unchanged
 POLL = 60
+RECHECK_SEC = 60   # owner 01-02 "more accurate results": re-price every bet ~1 min later and score on that price too
 ESPN_NBA = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
 ESPN_SOCCER = "https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard"
 PREGAME = {"nba_streak": ("KXNBAGAME", "basketball/nba", {}),
@@ -397,6 +402,7 @@ class Watcher:
         self.nba_events, self.nba_events_t = [], 0
         self.totals, self.totals_t = [], 0
         self.games, self.games_t = [], 0
+        self.rechecks = []           # (due time, bet) -> fill price_1m
         self.live_lgs, self.lgs_t = set(), 0
         self.pre_t, self.first_mid, self.results, self.results_t, self.events = 0, {}, {}, {}, {}
         for b in self.bets:
@@ -404,6 +410,12 @@ class Watcher:
                 self.taken.add((b["game"], b["idea"]))
 
     def add(self, row):
+        try:                                   # how many contracts were really for sale at our price (and 1c/3c worse)
+            a = DEPTH.asks(get_json(f"{K}/markets/{row['ticker']}/orderbook", retries=1), row["side"])
+            row["depth"] = {f"{c}c": DEPTH.available(a, row["price"] + c / 100)[0] for c in (0, 1, 3)}
+        except Exception as e:
+            log(f"depth {row['ticker']}: {e}")
+        self.rechecks.append((row["t"] + RECHECK_SEC, row))
         self.bets.append(row)
         write_bets(self.bets)
         log(f"PAPER BET {row['idea']} {row['idea_state']}: {row['game']} {row['bet']} at {row['price']}")
@@ -589,11 +601,25 @@ class Watcher:
                   "ticker": m["ticker"], "side": "no", "bet": f"not {int(sig[1] + 0.5)}+ total goals", "price": price, "t": t,
                   "start": iso(t), "status": "open", "detail": f"{int(g['minute'])}', {g['score'][0]}-{g['score'][1]}"})
 
+    def recheck_pass(self, t):
+        due, self.rechecks = [r for r in self.rechecks if r[0] <= t], [r for r in self.rechecks if r[0] > t]
+        for _, b in due:
+            try:
+                m = _mkt(get_json(f"{K}/markets/{b['ticker']}", retries=1).get("market") or {"ticker": b["ticker"]})
+            except Exception as e:
+                log(f"recheck {b['ticker']}: {e}")
+                continue
+            p = m["ask"] if b["side"] == "yes" else (round(1 - m["bid"], 4) if m["bid"] is not None else None)
+            if p is not None and 0 < p < 1:
+                b["price_1m"] = p
+        if due:
+            write_bets(self.bets)
+
     def run(self, minutes):
         stop = now() + minutes * 60
         while now() < stop:
             t0 = now()
-            for fn in (self.nba_pass, self.soccer_pass, self.pregame_pass):
+            for fn in (self.recheck_pass, self.nba_pass, self.soccer_pass, self.pregame_pass):
                 try:
                     fn(t0)
                 except Exception as e:          # one bad pass must not end the watch
@@ -685,6 +711,8 @@ def report():
         states = sorted({b["idea_state"] for b in rows})
         ideas.append({"idea": k, "title": title, "verdict": verdict(s, s1), "all": s, "worse_1c": s1,
                       "since_jan1": stats([b for b in rows if b["t"] >= SINCE]),
+                      "at_1m": stats([{**b, "price": b["price_1m"]} for b in rows if b.get("price_1m")]),
+                      "same_bets_now": stats([b for b in rows if b.get("price_1m")]),
                       "by_state": [{"state": st, **stats([b for b in rows if b["idea_state"] == st])} for st in states],
                       "open": sum(1 for b in bets if b["idea"] == k and b["status"] == "open")})
     out = {"generated_at": dt.datetime.now(UTC).strftime("%Y-%m-%d %H:%M"), "ideas": ideas, "combos": combos(done),

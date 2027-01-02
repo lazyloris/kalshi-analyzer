@@ -84,3 +84,19 @@ def test_pregame_helpers():
     import datetime as dt
     last = dt.datetime(2026, 12, 26, 3, tzinfo=dt.timezone.utc).timestamp()
     assert P.played_yesterday(r, last + 22 * 3600) and not P.played_yesterday(r, last + 46 * 3600)
+
+
+def test_add_logs_depth_and_recheck(monkeypatch):
+    monkeypatch.setattr(P, "read_bets", lambda: [])
+    monkeypatch.setattr(P, "write_bets", lambda bets: None)
+    book = {"orderbook": {"yes": [[90, 5]], "no": [[8, 40], [6, 100]]}}   # YES asks: 92c x40, 94c x100
+    mkt = {"market": {"ticker": "T", "yes_bid_dollars": "0.95", "yes_ask_dollars": "0.96"}}
+    monkeypatch.setattr(P, "get_json", lambda url, *a, **k: book if url.endswith("/orderbook") else mkt)
+    w = P.Watcher()
+    w.add({"idea": "nba_late", "idea_state": "late", "game": "g", "bet": "x", "ticker": "T", "side": "yes", "price": 0.92, "t": 1000.0})
+    b = w.bets[0]
+    assert b["depth"] == {"0c": 40, "1c": 40, "3c": 140}
+    w.recheck_pass(1030)
+    assert "price_1m" not in b
+    w.recheck_pass(1061)
+    assert b["price_1m"] == 0.96 and not w.rechecks

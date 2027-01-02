@@ -221,15 +221,16 @@ fetch("data/sports_edge.json", {cache: "no-store"}).then(r => r.ok ? r.json() : 
 <script>
 // "Tracking now": one short line per live rule, phone friendly
 Promise.all(["data/sports_paper.json", "data/sports_edge.json"].map(u => fetch(u, {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null))).then(([p, e]) => {
-  const rows = ((p && p.ideas) || []).map(i => ({name: i.title, s: i.all || {}, j: i.since_jan1, v: i.verdict || {}, open: i.open || 0}));
+  const rows = ((p && p.ideas) || []).map(i => ({name: i.title, s: i.all || {}, j: i.since_jan1, k: i.at_1m, v: i.verdict || {}, open: i.open || 0}));
   if (e) rows.push({name: "Kalshi cheaper than sportsbooks (pre-game)", s: e.all || {}, v: e.verdict || {}, open: (e.open || []).length});
   rows.sort((a, b) => (b.s.pnl || 0) - (a.s.pnl || 0));
   const tag = r => r.v.pass === true ? ["PASSED", "p-pass"] : r.v.pass === false ? ["FAILED", "p-fail"] : (r.s.bets || 0) < 20 ? ["TOO EARLY", "p-na"] : (r.s.roi || 0) > 0 ? ["AHEAD", "p-near"] : ["BEHIND", "p-fail"];
-  document.getElementById("now").innerHTML = rows.length ? `<p class="note">Judged at 150 bets or Feb 15. Until then "ahead" could be luck.</p>` + rows.map(r => {
+  document.getElementById("now").innerHTML = rows.length ? `<p class="note">Judged at 150 bets or Feb 15. Until then "ahead" could be luck. "If bought 1 min later" re-prices each bet a minute after entry: if a rule only wins at the first price, that price was stale.</p>` + rows.map(r => {
     const [t, c] = tag(r), n = r.s.bets || 0;
     return `<div class="nowrow"><div class="nm">${esc(r.name)} <span class="pill ${c}">${t}</span></div><div class="nv">` +
       (n ? `${n} bets · ${Math.round(r.s.win_rate * 100)}% won · <span class="${cls(r.s.pnl)}">${usd(r.s.pnl)}</span> · <span class="${cls(r.s.roi)}">${pct(r.s.roi)}</span> per $` : "no settled bets yet") +
-      (r.open ? ` · ${r.open} open` : "") + (r.j && r.j.bets !== n ? `<br>Since Jan 1: ${r.j.bets || 0} bets · <span class="${cls(r.j.pnl)}">${usd(r.j.pnl || 0)}</span>` : "") + `</div></div>`; }).join("") : `<p class="note">No live rules yet.</p>`;
+      (r.open ? ` · ${r.open} open` : "") + (r.j && r.j.bets !== n ? `<br>Since Jan 1: ${r.j.bets || 0} bets · <span class="${cls(r.j.pnl)}">${usd(r.j.pnl || 0)}</span>` : "") +
+      (r.k && r.k.bets ? `<br>If bought 1 min later: <span class="${cls(r.k.roi)}">${pct(r.k.roi)}</span> per $ (${r.k.bets} bets)` : "") + `</div></div>`; }).join("") : `<p class="note">No live rules yet.</p>`;
 });
 </script>
 <style>.nowrow{padding:8px 0;border-bottom:1px solid var(--border,#e1e0d9)}.nowrow:last-child{border-bottom:0}.nowrow .nm{font-weight:600;font-size:14px}.nowrow .nv{font-size:13px;color:var(--ink-2,#555);margin-top:2px}h2.top{font-size:16px;margin:18px 0 8px}</style>
