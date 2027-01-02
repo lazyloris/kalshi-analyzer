@@ -208,7 +208,7 @@ function load(id) {
 
 function render(s, trades) {
   const t = s.totals || {n: 0};
-  $("sub").textContent = `${s.name} · strategy ${s.strategy_version} · its own $${s.starting_bankroll.toFixed(0)} paper bankroll · updated ${new Date(s.generated_at).toLocaleString()}`;
+  $("sub").textContent = `${s.name} · strategy ${s.strategy_version} · its own $${s.starting_bankroll.toFixed(0)} paper bankroll${s.record_start ? " from " + s.record_start : ""} · updated ${new Date(s.generated_at).toLocaleString()}`;
   const start = s.starting_bankroll, pnl = s.bankroll - start;
   unit = s.unit;
   $("accWrap").style.display = s.kind === "weather" ? "" : "none";
@@ -224,6 +224,9 @@ function render(s, trades) {
         ` · model expects ${money(s.open_expected_pnl)} at settlement`],
     ["Brier score (lower is better)", t.n ? t.brier_model : "–", t.n ? `market prices: ${t.brier_market} · ${t.brier_model < t.brier_market ? "model is ahead" : "market is ahead"}` : "model vs market"],
   ];
+  const br = s.before_restart;
+  if (br && br.n) tiles.push(["Before the Jan 1 restart", `<span class="${cls(br.pnl)}">${money(br.pnl)}</span>`,
+    `${br.n} trades · ${pct(br.win_rate)} won · ${pct(br.roi)} return on cost · kept for comparison, not in the bankroll`]);
   $("tiles").innerHTML = tiles.map(([l, v, n]) => `<div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`).join("");
 
   drawNews(current);
@@ -256,8 +259,8 @@ function render(s, trades) {
 
 // News check: once a day Claude reads BTC/ETH news and marks each upside NO pick keep or skip before the result.
 function drawNews(id) {
-  $("newsWrap").style.display = id === "crypto_upside" ? "" : "none";
-  if (id !== "crypto_upside") return;
+  $("newsWrap").style.display = id === "crypto_upside_safe" ? "" : "none";
+  if (id !== "crypto_upside_safe") return;
   getJSON("data/news_check.json").then(n => {
     if (!n.checked) { $("news").innerHTML = `<div class="empty">No verdicts yet. The first check runs after the next 11 AM Arizona picks.</div>`; return; }
     const v = n.check_value, line = (l, x) => [l, x.n, x.losses, `<span class="${cls(x.pnl)}">${money(x.pnl)}</span>`];

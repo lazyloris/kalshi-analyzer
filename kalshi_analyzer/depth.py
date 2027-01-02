@@ -127,7 +127,7 @@ def log_fees(series_list, now, fetch=get_json):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--books", default="crypto_upside")
+    ap.add_argument("--books", default="crypto_upside_safe")
     a = ap.parse_args()
     now = dt.datetime.now(dt.timezone.utc)
     series = set()

@@ -26,7 +26,7 @@ jobs:
         run: python -m kalshi_analyzer run
       - name: Log order book depth for new paper trades (read-only, never blocks)
         continue-on-error: true
-        run: python -m kalshi_analyzer.depth --books crypto_upside
+        run: python -m kalshi_analyzer.depth --books crypto_upside_safe
       - name: Score the daily news check (verdicts come from the claude/news-check-log branch; paper only)
         continue-on-error: true
         run: |
